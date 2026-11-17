@@ -1,0 +1,5 @@
+# Ignore all Markdown documentation
+*.md
+
+# Allow only README.md
+!README.md
