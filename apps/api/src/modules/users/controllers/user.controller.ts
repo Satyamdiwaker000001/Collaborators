@@ -1,0 +1,196 @@
+import type { Request, Response, NextFunction } from 'express';
+import type { UserService } from '../services/user.service.js';
+import {
+  CreateUserSchema,
+  UpdateProfileSchema,
+  AdminUpdateUserSchema,
+  UpdateAccountStatusSchema,
+  ListUsersQuerySchema,
+} from '../dto/user.schemas.js';
+import { AppError } from '../../../utils/app-error.js';
+import { Roles } from '../../../common/auth/roles.js';
+
+export class UserController {
+  constructor(private readonly userService: UserService) {}
+
+  /**
+   * GET /api/v1/users
+   * List users with search, filters, pagination.
+   */
+  public listUsers = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const parsedQuery = ListUsersQuerySchema.safeParse(req.query);
+      if (!parsedQuery.success) {
+        throw new AppError(400, `Invalid query parameters: ${parsedQuery.error.message}`);
+      }
+
+      const result = await this.userService.listUsers(parsedQuery.data);
+
+      res.status(200).json({
+        success: true,
+        data: result.data,
+        meta: result.meta,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  /**
+   * POST /api/v1/users
+   * Admin creates/invites user.
+   */
+  public createUser = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const parsed = CreateUserSchema.safeParse(req.body);
+      if (!parsed.success) {
+        throw new AppError(400, `Validation failed: ${parsed.error.message}`);
+      }
+
+      const user = await this.userService.createUser(parsed.data);
+
+      res.status(201).json({
+        success: true,
+        data: user,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  /**
+   * GET /api/v1/users/me
+   * Get current authenticated user's profile.
+   */
+  public getMe = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      if (!req.user) {
+        throw new AppError(401, 'Authentication required');
+      }
+
+      const user = await this.userService.getUserById(req.user.id);
+
+      res.status(200).json({
+        success: true,
+        data: user,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  /**
+   * PATCH /api/v1/users/me
+   * Update own profile.
+   */
+  public updateMe = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      if (!req.user) {
+        throw new AppError(401, 'Authentication required');
+      }
+
+      const parsed = UpdateProfileSchema.safeParse(req.body);
+      if (!parsed.success) {
+        throw new AppError(400, `Validation failed: ${parsed.error.message}`);
+      }
+
+      const updated = await this.userService.updateUser(req.user.id, parsed.data, req.user);
+
+      res.status(200).json({
+        success: true,
+        data: updated,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  /**
+   * GET /api/v1/users/:userId
+   * Get user details.
+   */
+  public getUserById = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const userId = Array.isArray(req.params.userId) ? req.params.userId[0] : req.params.userId;
+      if (!userId) {
+        throw new AppError(400, 'User ID is required');
+      }
+
+      const user = await this.userService.getUserById(userId);
+
+      res.status(200).json({
+        success: true,
+        data: user,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  /**
+   * PATCH /api/v1/users/:userId
+   * Update user details (Self or Admin).
+   */
+  public updateUser = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      if (!req.user) {
+        throw new AppError(401, 'Authentication required');
+      }
+
+      const userId = Array.isArray(req.params.userId) ? req.params.userId[0] : req.params.userId;
+      if (!userId) {
+        throw new AppError(400, 'User ID is required');
+      }
+
+      const schema = req.user.role === Roles.ADMIN ? AdminUpdateUserSchema : UpdateProfileSchema;
+      const parsed = schema.safeParse(req.body);
+      if (!parsed.success) {
+        throw new AppError(400, `Validation failed: ${parsed.error.message}`);
+      }
+
+      const updated = await this.userService.updateUser(userId, parsed.data, req.user);
+
+      res.status(200).json({
+        success: true,
+        data: updated,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  /**
+   * PATCH /api/v1/users/:userId/status
+   * Activate, Suspend, or Deactivate account (Admin only).
+   */
+  public updateAccountStatus = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    try {
+      if (!req.user) {
+        throw new AppError(401, 'Authentication required');
+      }
+
+      const userId = Array.isArray(req.params.userId) ? req.params.userId[0] : req.params.userId;
+      if (!userId) {
+        throw new AppError(400, 'User ID is required');
+      }
+
+      const parsed = UpdateAccountStatusSchema.safeParse(req.body);
+      if (!parsed.success) {
+        throw new AppError(400, `Validation failed: ${parsed.error.message}`);
+      }
+
+      const updated = await this.userService.updateAccountStatus(userId, parsed.data, req.user);
+
+      res.status(200).json({
+        success: true,
+        data: updated,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+}
