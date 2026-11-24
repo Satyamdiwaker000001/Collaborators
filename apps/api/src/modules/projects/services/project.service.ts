@@ -557,7 +557,7 @@ export class ProjectService {
    * Get all active projects for the current authenticated user (developer or mentor).
    */
   async getMyProjects(currentUser: AuthenticatedUser): Promise<ProjectResponse[]> {
-    if (currentUser.role === Roles.CANDIDATE) {
+    if ((currentUser.role as string) === "CANDIDATE") {
       return [];
     }
 

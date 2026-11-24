@@ -18,5 +18,9 @@ dist/
 # Logs
 *.log
 
+# Local test databases
+*.db
+apps/api/.data/*.db
+
 #test folder
 test

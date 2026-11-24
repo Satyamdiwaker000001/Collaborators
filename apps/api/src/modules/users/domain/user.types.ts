@@ -22,6 +22,7 @@ export function isAccountStatus(value: unknown): value is AccountStatus {
  */
 export interface User {
   id: string;
+  supabaseAuthId?: string | null;
   email: string;
   firstName: string;
   lastName: string | null;
@@ -42,6 +43,7 @@ export interface User {
  */
 export type UserResponse = {
   id: string;
+  supabaseAuthId?: string | null;
   email: string;
   firstName: string;
   lastName: string | null;
@@ -59,6 +61,7 @@ export type UserResponse = {
 export function toUserResponse(user: User): UserResponse {
   return {
     id: user.id,
+    supabaseAuthId: user.supabaseAuthId ?? null,
     email: user.email,
     firstName: user.firstName,
     lastName: user.lastName,

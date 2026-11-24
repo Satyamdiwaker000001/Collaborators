@@ -19,6 +19,26 @@ export interface AuthorizeOptions {
 }
 
 /**
+ * Express middleware requiring an authenticated user with an active account.
+ * Rejects unauthenticated requests with 401.
+ */
+export function requireAuth(): RequestHandler {
+  return (req: Request, _res: Response, next: NextFunction): void => {
+    const user = req.user;
+
+    if (!user) {
+      return next(new AppError(401, 'Authentication required'));
+    }
+
+    if (!user.isActive) {
+      return next(new AppError(403, 'Account is inactive or suspended'));
+    }
+
+    return next();
+  };
+}
+
+/**
  * Express middleware requiring the authenticated user to hold an allowed role.
  * Denies access with 401 if unauthenticated, or 403 if the user's role is not in the allowed list.
  */

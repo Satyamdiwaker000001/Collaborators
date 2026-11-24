@@ -18,6 +18,7 @@ export interface PaginatedResult<T> {
 export interface IUserRepository {
   findById(id: string): Promise<User | null>;
   findByEmail(email: string): Promise<User | null>;
+  findBySupabaseAuthId(authId: string): Promise<User | null>;
   findMany(query: ListUsersQueryDto): Promise<PaginatedResult<User>>;
   create(user: Omit<User, 'createdAt' | 'updatedAt' | 'lastActiveAt'>): Promise<User>;
   update(id: string, updates: Partial<Omit<User, 'id' | 'createdAt' | 'updatedAt'>>): Promise<User | null>;

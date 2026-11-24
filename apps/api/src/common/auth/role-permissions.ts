@@ -255,29 +255,7 @@ export const ROLE_PERMISSIONS: Readonly<Record<Role, ReadonlySet<Permission>>> =
     Permissions.NOTIFICATIONS_MANAGE_OWN,
   ]),
 
-  [Roles.CANDIDATE]: new Set<Permission>([
-    // Profile
-    Permissions.USERS_PROFILE_VIEW_OWN,
-    Permissions.USERS_PROFILE_UPDATE_OWN,
 
-    // Candidate details
-    Permissions.CANDIDATES_VIEW_OWN,
-
-    // Assessments & Exam (Own attempt only)
-    Permissions.ASSESSMENTS_EXAM_START,
-    Permissions.ASSESSMENTS_RESPONSES_SUBMIT,
-    Permissions.ASSESSMENTS_RESULTS_VIEW_PUBLISHED,
-
-    // Documents
-    Permissions.DOCUMENTS_PERSONAL_UPLOAD,
-    Permissions.DOCUMENTS_PERSONAL_VIEW,
-    Permissions.DOCUMENTS_PERSONAL_DELETE,
-    Permissions.DOCUMENTS_DOWNLOAD_URL_GENERATE,
-
-    // Notifications
-    Permissions.NOTIFICATIONS_VIEW_OWN,
-    Permissions.NOTIFICATIONS_MANAGE_OWN,
-  ]),
 };
 
 /**

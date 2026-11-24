@@ -1,0 +1,412 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color-scheme: light dark;
+
+    /* Light Theme Canvas & Surface Tokens */
+    --app-bg: #d0e2ee;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --card-border: rgba(202, 240, 248, 0.85);
+    --card-shadow: 0 8px 24px -6px rgba(0, 119, 182, 0.08);
+
+    /* Official Brand Palette */
+    --deep-twilight: #03045e;
+    --bright-teal-blue: #0077b6;
+    --turquoise-surf: #00b4d8;
+    --frosted-blue: #90e0ef;
+    --light-cyan: #caf0f8;
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    /* Dark Theme Canvas & Surface Tokens (Cyberpunk / Modern Twilight Tech) */
+    --app-bg: #090e17;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --card-bg: rgba(15, 23, 42, 0.82);
+    --card-border: rgba(56, 189, 248, 0.22);
+    --card-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
+
+    --deep-twilight: #38bdf8;
+    --bright-teal-blue: #38bdf8;
+    --turquoise-surf: #00b4d8;
+    --frosted-blue: #0284c7;
+    --light-cyan: rgba(56, 189, 248, 0.15);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    box-sizing: border-box;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background-color: var(--app-bg);
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100%;
+  }
+
+  /* Prevent browser default autofill blue tint */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 40px #f4f8fa inset !important;
+    -webkit-text-fill-color: #1e293b !important;
+    caret-color: #0284c7 !important;
+    border-radius: 9999px !important;
+    font-family: inherit !important;
+  }
+}
+
+/* Global Hidden Scrollbar Utility (Scrollable without visible scrollbar bar) */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none !important;
+  width: 0px !important;
+  height: 0px !important;
+}
+
+html,
+body,
+*,
+.no-scrollbar,
+.scrollbar-none {
+  -ms-overflow-style: none !important; /* IE and Edge */
+  scrollbar-width: none !important; /* Firefox */
+}
+
+/* ============================================================== */
+/* Authentic Glassmorphism Design Tokens (Adaptive Light & Dark)  */
+/* ============================================================== */
+.glass-header {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-surface {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-dropdown {
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.glass-modal {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+/* ============================================================== */
+/* Authentic Claymorphism Design Tokens                           */
+/* ============================================================== */
+.clay-stat-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1.5px solid rgba(202, 240, 248, 0.9);
+  box-shadow:
+    0 10px 24px -6px rgba(0, 119, 182, 0.08),
+    0 4px 8px -2px rgba(0, 119, 182, 0.03),
+    inset 0 2px 3px rgba(255, 255, 255, 1),
+    inset 0 -3px 6px rgba(144, 224, 239, 0.25);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clay-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 28px -5px rgba(0, 119, 182, 0.12),
+    0 6px 12px -2px rgba(0, 119, 182, 0.05),
+    inset 0 2px 4px rgba(255, 255, 255, 1),
+    inset 0 -4px 8px rgba(144, 224, 239, 0.35);
+}
+
+.clay-btn-primary {
+  background: linear-gradient(135deg, #0077b6 0%, #0096c7 60%, #00b4d8 100%);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow:
+    0 6px 16px -3px rgba(0, 119, 182, 0.35),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 4px rgba(0, 119, 182, 0.2);
+  transition: all 0.18s ease;
+}
+
+.clay-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 8px 20px -3px rgba(0, 119, 182, 0.45),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.75),
+    inset 0 -2px 4px rgba(0, 119, 182, 0.25);
+}
+
+.clay-btn-primary:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 3px 8px -1px rgba(0, 119, 182, 0.35),
+    inset 0 2px 4px rgba(0, 119, 182, 0.25);
+}
+
+.clay-icon-bubble {
+  background: linear-gradient(135deg, #caf0f8 0%, #e0f8fc 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 4px 10px -2px rgba(0, 119, 182, 0.12),
+    inset 0 1.5px 2px #ffffff,
+    inset 0 -1.5px 3px rgba(0, 180, 216, 0.22);
+}
+
+.clay-pill-badge {
+  border-radius: 9999px;
+  border: 1px solid rgba(144, 224, 239, 0.45);
+  box-shadow:
+    0 2px 5px -1px rgba(0, 119, 182, 0.08),
+    inset 0 1px 1.5px #ffffff,
+    inset 0 -1px 2px rgba(144, 224, 239, 0.2);
+}
+
+.clay-sidebar-active {
+  background: #0077b6; /* Bright Teal Blue */
+  color: #ffffff;
+  border: 1px solid rgba(144, 224, 239, 0.6);
+  box-shadow:
+    0 4px 12px -2px rgba(0, 119, 182, 0.35),
+    inset 0 1px 2px rgba(255, 255, 255, 0.35),
+    inset 0 -2px 3px rgba(0, 119, 182, 0.25);
+}
+
+/* Authentic Claymorphism & Glassmorphism Design Tokens */
+.glass-container {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 
+    0 16px 36px -10px rgba(15, 118, 110, 0.08),
+    0 4px 12px -2px rgba(2, 132, 199, 0.04),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+.clay-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 16px 32px -8px rgba(15, 118, 110, 0.09),
+    0 6px 14px -4px rgba(2, 132, 199, 0.05),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95),
+    inset 0 -4px 8px rgba(186, 230, 253, 0.24);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clay-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 20px 38px -6px rgba(15, 118, 110, 0.13),
+    0 8px 18px -4px rgba(2, 132, 199, 0.08),
+    inset 0 2px 4px rgba(255, 255, 255, 1),
+    inset 0 -4px 8px rgba(186, 230, 253, 0.32);
+}
+
+.clay-pill-chip {
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 4px 10px -2px rgba(15, 118, 110, 0.1),
+    inset 0 1.5px 2px #ffffff,
+    inset 0 -2px 4px rgba(186, 230, 253, 0.3);
+}
+
+.clay-auth-card {
+  background: rgba(248, 250, 252, 0.94);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-radius: clamp(28px, 3vw, 40px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 26px 54px -12px rgba(15, 118, 110, 0.14),
+    0 12px 24px -8px rgba(2, 132, 199, 0.08),
+    inset 0 2px 4px rgba(255, 255, 255, 0.9),
+    inset 0 -5px 12px rgba(186, 230, 253, 0.28);
+}
+
+.clay-pill-input {
+  background: #f1f5f9;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(226, 232, 240, 0.95);
+  box-shadow:
+    0 4px 10px -2px rgba(15, 23, 42, 0.06),
+    0 2px 4px -1px rgba(0, 0, 0, 0.04),
+    inset 0 2px 3px rgba(15, 23, 42, 0.04),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.9);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clay-pill-input:hover {
+  border-color: #cbd5e1;
+  box-shadow:
+    0 6px 14px -2px rgba(15, 23, 42, 0.08),
+    0 2px 5px -1px rgba(0, 0, 0, 0.04),
+    inset 0 1px 2px rgba(15, 23, 42, 0.03),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.95);
+}
+
+.clay-pill-input:focus-within {
+  background: #ffffff;
+  border-color: #0284c7;
+  box-shadow:
+    0 6px 16px -2px rgba(2, 132, 199, 0.16),
+    0 0 0 3.5px rgba(2, 132, 199, 0.14),
+    inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.clay-pill-btn-primary {
+  background: linear-gradient(135deg, #0d9488 0%, #0284c7 65%, #0369a1 100%);
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 14px 28px -5px rgba(13, 148, 136, 0.38),
+    0 6px 12px -2px rgba(2, 132, 199, 0.26),
+    inset 0 2px 4px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.22);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clay-pill-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 18px 32px -5px rgba(13, 148, 136, 0.44),
+    0 8px 16px -2px rgba(2, 132, 199, 0.32),
+    inset 0 2px 4px rgba(255, 255, 255, 0.75),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.25);
+}
+
+.clay-pill-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    0 6px 12px -2px rgba(13, 148, 136, 0.35),
+    inset 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Feature Badge Cards */
+.clay-feature-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  border-radius: clamp(16px, 1.8vw, 22px);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 10px 22px -5px rgba(14, 116, 144, 0.08),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(186, 230, 253, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clay-feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 26px -4px rgba(14, 116, 144, 0.13),
+    inset 0 2px 3px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(186, 230, 253, 0.25);
+}
+
+.clay-feature-icon {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 1);
+  box-shadow:
+    0 4px 10px -1px rgba(14, 116, 144, 0.12),
+    inset 0 2px 3px #ffffff,
+    inset 0 -1.5px 2px rgba(14, 165, 233, 0.16);
+}
+
+/* Professional Collaborative Glass Centerpiece */
+.clay-scene-base {
+  background: linear-gradient(180deg, #ffffff 0%, #ecfeff 100%);
+  border-radius: 36px;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 24px 44px -10px rgba(14, 165, 233, 0.22),
+    0 10px 18px -4px rgba(0, 0, 0, 0.04),
+    inset 0 2px 4px #ffffff,
+    inset 0 -6px 12px rgba(165, 243, 252, 0.7);
+}
+
+.clay-glass-dome {
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.7) 50%, rgba(186, 230, 253, 0.35) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 24px 48px -12px rgba(2, 132, 199, 0.2),
+    inset 0 4px 12px rgba(255, 255, 255, 0.95),
+    inset 0 -8px 20px rgba(56, 189, 248, 0.3);
+}
+
+.clay-panel-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 14px 28px -5px rgba(14, 116, 144, 0.15),
+    0 4px 10px -2px rgba(0, 0, 0, 0.03),
+    inset 0 2px 3px #ffffff,
+    inset 0 -3px 6px rgba(186, 230, 253, 0.35);
+  transition: transform 0.25s ease;
+}
+
+.clay-panel-card:hover {
+  transform: translateY(-3px);
+}

@@ -129,8 +129,6 @@ export class PermissionService {
         return this.enforceDeveloperBoundaries(user, resource);
       case Roles.MENTOR:
         return this.enforceMentorBoundaries(user, resource);
-      case Roles.CANDIDATE:
-        return this.enforceCandidateBoundaries(user, resource);
       case Roles.ADMIN:
         return { allowed: true };
       default:
@@ -268,29 +266,7 @@ export class PermissionService {
     return { allowed: true };
   }
 
-  /**
-   * CANDIDATE: Strictly limited to own candidate profile, own assessment attempt, and own documents.
-   */
-  private enforceCandidateBoundaries(
-    user: AuthenticatedUser,
-    resource: ResourceContext,
-  ): AuthorizationResult {
-    if (resource.targetUserId && resource.targetUserId !== user.id) {
-      return {
-        allowed: false,
-        reason: 'Candidate cannot access another user or candidate resources',
-      };
-    }
 
-    if (resource.ownerId && resource.ownerId !== user.id) {
-      return {
-        allowed: false,
-        reason: 'Candidate can only access self-owned resources',
-      };
-    }
-
-    return { allowed: true };
-  }
 }
 
 export const permissionService = new PermissionService();

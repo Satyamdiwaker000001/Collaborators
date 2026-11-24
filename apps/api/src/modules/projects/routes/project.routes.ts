@@ -1,127 +1,115 @@
 import { Router } from 'express';
-import { requirePermission } from '../../../common/auth/index.js';
-import { Permissions } from '../../../common/auth/permissions.js';
-import type { ProjectController } from '../controllers/project.controller.js';
-import type { IProjectRepository } from '../repositories/project-repository.interface.js';
+import type { Request, Response, NextFunction } from 'express';
+import { postgresProjectRepository } from '../repositories/postgres-project.repository.js';
+import { postgresProjectDocumentRepository } from '../repositories/postgres-project-document.repository.js';
+import { requireAuth, requireRoles } from '../../../common/auth/authorize.middleware.js';
+import { Roles } from '../../../common/auth/roles.js';
+import { z } from 'zod';
 
-export function createProjectRouter(
-  projectController: ProjectController,
-  projectRepository?: IProjectRepository,
-): Router {
+const createProjectSchema = z.object({
+  name: z.string().min(2).max(100),
+  slug: z.string().min(2).max(100),
+  description: z.string().optional(),
+  githubRepositoryUrl: z.string().url().optional(),
+});
+
+const assignTeamSchema = z.object({
+  teamId: z.string().uuid(),
+});
+
+export function createProjectRouter(): Router {
   const router = Router();
+  router.use(requireAuth());
 
-  /**
-   * Helper to resolve project resource context for permission middleware
-   */
-  const projectResourceResolver = async (req: import('express').Request) => {
-    const rawId = req.params.projectId;
-    const projectId = Array.isArray(rawId) ? rawId[0] : rawId;
-    if (!projectId || !projectRepository) {
-      return { projectId: projectId ?? '' };
+  // List projects
+  router.get('/', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const page = parseInt(req.query.page as string, 10) || 1;
+      const limit = parseInt(req.query.limit as string, 10) || 20;
+      const result = await postgresProjectRepository.list(page, limit);
+      return res.status(200).json({ success: true, data: result });
+    } catch (err) {
+      return next(err);
     }
-    const project = await projectRepository.findById(projectId);
-    return {
-      projectId,
-      teamId: project?.teamId,
-    };
-  };
+  });
 
-  // 1. My projects (assigned to current user)
-  router.get(
-    '/my',
-    requirePermission({
-      permission: Permissions.PROJECTS_VIEW_ASSIGNED,
-    }),
-    projectController.getMyProjects,
-  );
+  // Get project by ID with SDLC phases and milestones
+  router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const project = await postgresProjectRepository.findById(req.params.id as string);
+      if (!project) return res.status(404).json({ success: false, error: { message: 'Project not found' } });
+      return res.status(200).json({ success: true, data: project });
+    } catch (err) {
+      return next(err);
+    }
+  });
 
-  // 2. List projects (with scoping based on role)
-  router.get(
-    '/',
-    requirePermission({
-      permission: Permissions.PROJECTS_VIEW_ASSIGNED,
-    }),
-    projectController.listProjects,
-  );
+  // Create project (ADMIN only)
+  router.post('/', requireRoles(Roles.ADMIN), async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const parsed = createProjectSchema.parse(req.body);
+      const project = await postgresProjectRepository.create({
+        name: parsed.name,
+        slug: parsed.slug,
+        description: parsed.description,
+        githubRepositoryUrl: parsed.githubRepositoryUrl,
+        createdBy: req.user!.id,
+      });
+      return res.status(201).json({ success: true, data: project });
+    } catch (err) {
+      return next(err);
+    }
+  });
 
-  // 3. Create project (Admin only)
-  router.post(
-    '/',
-    requirePermission({
-      permission: Permissions.PROJECTS_CREATE,
-    }),
-    projectController.createProject,
-  );
+  // Assign Team to Project (ADMIN only)
+  router.post('/:id/teams', requireRoles(Roles.ADMIN), async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const parsed = assignTeamSchema.parse(req.body);
+      const assignment = await postgresProjectRepository.assignTeam({
+        projectId: req.params.id as string,
+        teamId: parsed.teamId,
+        assignedBy: req.user!.id,
+      });
+      return res.status(201).json({ success: true, data: assignment });
+    } catch (err) {
+      return next(err);
+    }
+  });
 
-  // 4. Get project by ID
-  router.get(
-    '/:projectId',
-    requirePermission({
-      permission: Permissions.PROJECTS_VIEW_ASSIGNED,
-      resource: projectResourceResolver,
-    }),
-    projectController.getProjectById,
-  );
+  // Upload Project Document (PRD, BRD, SRS, ERD, etc.)
+  router.post('/:id/documents', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { category, title, filename, contentBase64, contentType } = req.body;
+      if (!category || !title || !filename || !contentBase64) {
+        return res.status(400).json({ success: false, error: { message: 'Missing required document fields' } });
+      }
+      const buffer = Buffer.from(contentBase64, 'base64');
+      const doc = await postgresProjectDocumentRepository.uploadAndRecordDocument({
+        projectId: req.params.id as string,
+        category,
+        title,
+        filename,
+        content: buffer,
+        contentType: contentType || 'application/octet-stream',
+        uploadedBy: req.user!.id,
+      });
+      return res.status(201).json({ success: true, data: doc });
+    } catch (err) {
+      return next(err);
+    }
+  });
 
-  // 5. Update project (Admin only)
-  router.patch(
-    '/:projectId',
-    requirePermission({
-      permission: Permissions.PROJECTS_UPDATE,
-      resource: projectResourceResolver,
-    }),
-    projectController.updateProject,
-  );
-
-  // 6. Archive project (Admin only)
-  router.post(
-    '/:projectId/archive',
-    requirePermission({
-      permission: Permissions.PROJECTS_ARCHIVE,
-      resource: projectResourceResolver,
-    }),
-    projectController.archiveProject,
-  );
-
-  // 7. Delete project (Admin only)
-  router.delete(
-    '/:projectId',
-    requirePermission({
-      permission: Permissions.PROJECTS_DELETE,
-      resource: projectResourceResolver,
-    }),
-    projectController.deleteProject,
-  );
-
-  // 8. Assign developer to project (Admin only)
-  router.post(
-    '/:projectId/members',
-    requirePermission({
-      permission: Permissions.PROJECTS_MEMBERS_ASSIGN,
-      resource: projectResourceResolver,
-    }),
-    projectController.assignMember,
-  );
-
-  // 9. Remove developer from project (Admin only)
-  router.delete(
-    '/:projectId/members/:userId',
-    requirePermission({
-      permission: Permissions.PROJECTS_MEMBERS_REMOVE,
-      resource: projectResourceResolver,
-    }),
-    projectController.removeMember,
-  );
-
-  // 10. View member history (Admin, assigned mentor, assigned developer)
-  router.get(
-    '/:projectId/members/history',
-    requirePermission({
-      permission: Permissions.PROJECTS_HISTORY_VIEW,
-      resource: projectResourceResolver,
-    }),
-    projectController.getMemberHistory,
-  );
+  // List Project Documents
+  router.get('/:id/documents', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const docs = await postgresProjectDocumentRepository.findByProject(req.params.id as string);
+      return res.status(200).json({ success: true, data: docs });
+    } catch (err) {
+      return next(err);
+    }
+  });
 
   return router;
 }
+
+export const defaultProjectRouter = createProjectRouter();

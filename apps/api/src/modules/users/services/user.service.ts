@@ -16,9 +16,13 @@ import {
 import { Roles } from '../../../common/auth/roles.js';
 import { AppError } from '../../../utils/app-error.js';
 import type { AuthenticatedUser } from '../../../common/auth/principal.js';
+import type { AccountProvisioningManager } from '../../../common/auth/provisioning.manager.js';
 
 export class UserService {
-  constructor(private readonly userRepository: IUserRepository) {}
+  constructor(
+    private readonly userRepository: IUserRepository,
+    private readonly provisioningManager?: AccountProvisioningManager,
+  ) {}
 
   /**
    * List users with search, filtering, sorting, and pagination.
@@ -57,8 +61,35 @@ export class UserService {
       throw new AppError(400, 'Direct creation of ADMIN role is prohibited');
     }
 
+    if ((dto.role as string) === 'CANDIDATE') {
+      throw new AppError(400, 'Candidate is an external recruitment entity and cannot be created as an internal user');
+    }
+
+    if (dto.role === Roles.DEVELOPER) {
+      throw new AppError(
+        400,
+        'Direct creation of DEVELOPER account is prohibited. Developer accounts are provisioned exclusively via Final Recruitment confirmation.',
+      );
+    }
+
+    // If Supabase Auth provisioning manager is active and feature gate is enabled, provision Auth identity
+    if (this.provisioningManager && this.provisioningManager.getIsFeatureGateEnabled()) {
+      const provisionResult = await this.provisioningManager.provisionInternalUser({
+        email: dto.email,
+        firstName: dto.firstName,
+        lastName: dto.lastName,
+        displayName: dto.displayName,
+        role: dto.role,
+        phone: dto.phone,
+        bio: dto.bio,
+        profileImageRef: dto.profileImageRef,
+      });
+      return toUserResponse(provisionResult.internalUser);
+    }
+
     const newUser = await this.userRepository.create({
       id: randomUUID(),
+      supabaseAuthId: null,
       email: dto.email.toLowerCase().trim(),
       firstName: dto.firstName,
       lastName: dto.lastName ?? null,

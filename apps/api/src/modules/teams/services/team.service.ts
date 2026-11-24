@@ -108,8 +108,8 @@ export class TeamService {
       if (!currentUser.assignments.teamIds.has(teamId)) {
         throw new AppError(403, 'Developers can only access teams they belong to');
       }
-    } else if (currentUser.role === Roles.CANDIDATE) {
-      throw new AppError(403, 'Candidates cannot access team details');
+    } else {
+      throw new AppError(403, 'Unauthorized access to team details');
     }
 
     const activeMemberCount = await this.teamRepository.countActiveMembers(teamId);
@@ -179,8 +179,6 @@ export class TeamService {
 
     if (currentUser.role === Roles.MENTOR || currentUser.role === Roles.DEVELOPER) {
       scopedTeamIds = currentUser.assignments.teamIds;
-    } else if (currentUser.role === Roles.CANDIDATE) {
-      throw new AppError(403, 'Candidates cannot access teams');
     }
 
     const result = await this.teamRepository.findMany(query, scopedTeamIds);
@@ -497,8 +495,6 @@ export class TeamService {
       if (!currentUser.assignments.assignedDeveloperIds.has(developerId)) {
         throw new AppError(403, 'Mentors can only view teams of assigned developers');
       }
-    } else if (currentUser.role === Roles.CANDIDATE) {
-      throw new AppError(403, 'Candidates cannot access team memberships');
     }
 
     const memberships = await this.teamRepository.findMembershipsByUser(developerId, true);

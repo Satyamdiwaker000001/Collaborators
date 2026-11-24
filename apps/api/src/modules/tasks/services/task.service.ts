@@ -351,7 +351,7 @@ export class TaskService {
     query: ListTasksQueryDto,
     currentUser: AuthenticatedUser,
   ): Promise<PaginatedResult<TaskResponse>> {
-    if (currentUser.role === Roles.CANDIDATE) {
+    if ((currentUser.role as string) === "CANDIDATE") {
       return { data: [], total: 0, page: query.page, limit: query.limit, totalPages: 0 };
     }
 

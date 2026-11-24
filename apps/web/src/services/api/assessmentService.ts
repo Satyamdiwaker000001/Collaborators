@@ -1,0 +1,151 @@
+import { apiClient } from './client';
+import type {
+  ApiSuccessResponse,
+  AssessmentItem,
+  AdminAssessmentDetailResponse,
+  CreateAssessmentInput,
+  UploadQuestionPaperInput,
+  AssessmentAssignmentItem,
+  InvigilationSessionItem,
+  CandidateExamViewData,
+  CandidateSubmitInput,
+  CandidateResultViewData,
+  AdminAssessmentResultItem,
+  CandidateApplicationItem,
+} from '@/types';
+
+export const assessmentService = {
+  async listAssessments(): Promise<ApiSuccessResponse<AssessmentItem[]>> {
+    return apiClient.get('/assessments');
+  },
+
+  async getAdminDetail(id: string): Promise<ApiSuccessResponse<AdminAssessmentDetailResponse>> {
+    return apiClient.get(`/assessments/${id}/admin`);
+  },
+
+  async createAssessment(data: CreateAssessmentInput): Promise<ApiSuccessResponse<AssessmentItem>> {
+    return apiClient.post('/assessments', data);
+  },
+
+  async uploadQuestionPaper(data: UploadQuestionPaperInput): Promise<ApiSuccessResponse<AdminAssessmentDetailResponse>> {
+    return apiClient.post('/assessments/upload', data);
+  },
+
+  async publishAssessment(id: string): Promise<ApiSuccessResponse<AssessmentItem>> {
+    return apiClient.post(`/assessments/${id}/publish`);
+  },
+
+  // Challenge 3: Assignment & Invigilation
+  async assignAssessment(data: {
+    assessmentId: string;
+    candidateEmail: string;
+    candidateName: string;
+  }): Promise<ApiSuccessResponse<AssessmentAssignmentItem>> {
+    return apiClient.post('/assessments/assignments', data);
+  },
+
+  async listAssignments(assessmentId?: string): Promise<ApiSuccessResponse<AssessmentAssignmentItem[]>> {
+    return apiClient.get('/assessments/assignments', {
+      params: assessmentId ? { assessmentId } : undefined,
+    });
+  },
+
+  async listInvigilations(): Promise<ApiSuccessResponse<InvigilationSessionItem[]>> {
+    return apiClient.get('/assessments/invigilations');
+  },
+
+  // Candidate Portal Endpoints
+  async candidateLogin(data: {
+    candidateEmail: string;
+    accessPasscode: string;
+  }): Promise<ApiSuccessResponse<CandidateExamViewData>> {
+    return apiClient.post('/assessments/portal/login', data);
+  },
+
+  async sendHeartbeat(
+    assignmentId: string,
+    data: {
+      cameraStatus: 'GRANTED' | 'DENIED' | 'DISCONNECTED';
+      violationDetected?: boolean;
+      violationReason?: string;
+    }
+  ): Promise<ApiSuccessResponse<InvigilationSessionItem>> {
+    return apiClient.post(`/assessments/portal/heartbeat/${assignmentId}`, data);
+  },
+
+  async submitExam(
+    assignmentId: string,
+    data: CandidateSubmitInput
+  ): Promise<ApiSuccessResponse<CandidateResultViewData>> {
+    return apiClient.post(`/assessments/portal/submit/${assignmentId}`, data);
+  },
+
+  // Challenge 5 & 6: Results & Merit
+  async listAllEvaluations(): Promise<ApiSuccessResponse<any[]>> {
+    return apiClient.get('/assessments/evaluations');
+  },
+
+  async listResults(assessmentId: string): Promise<ApiSuccessResponse<AdminAssessmentResultItem[]>> {
+    return apiClient.get(`/assessments/${assessmentId}/results`);
+  },
+
+  async selectTopCandidates(
+    assessmentId: string,
+    data: { topN?: number; candidateEmails?: string[] }
+  ): Promise<ApiSuccessResponse<{ selectedCount: number; selectedEmails: string[] }>> {
+    return apiClient.post(`/assessments/${assessmentId}/select`, data);
+  },
+
+  async finalRecruit(
+    assessmentId: string,
+    data: { candidateEmails: string[] }
+  ): Promise<ApiSuccessResponse<{ recruitedCount: number; accountsProvisioned: any[] }>> {
+    return apiClient.post(`/assessments/${assessmentId}/final-recruit`, data);
+  },
+
+  // Challenge 8: Candidate Applications & Intake
+  async listApplications(): Promise<ApiSuccessResponse<CandidateApplicationItem[]>> {
+    return apiClient.get('/assessments/applications');
+  },
+
+  async screenApplication(
+    applicationId: string,
+    data: { status: string; screeningNotes?: string }
+  ): Promise<ApiSuccessResponse<CandidateApplicationItem>> {
+    return apiClient.patch(`/assessments/applications/${applicationId}/screen`, data);
+  },
+
+  // WebRTC Live Signaling Endpoints
+  async getIceConfig(): Promise<ApiSuccessResponse<{ iceServers: RTCIceServer[] }>> {
+    return apiClient.get('/assessments/webrtc/ice-config');
+  },
+
+  async joinSignaling(
+    assignmentId: string,
+    data: { peerType: 'CANDIDATE' | 'EXAMINER'; peerId: string; candidateEmail?: string }
+  ): Promise<ApiSuccessResponse<any>> {
+    return apiClient.post(`/assessments/webrtc/join/${assignmentId}`, data);
+  },
+
+  async postSignalingMessage(
+    assignmentId: string,
+    data: { senderType: 'CANDIDATE' | 'EXAMINER'; senderId: string; type: string; payload?: any }
+  ): Promise<ApiSuccessResponse<any>> {
+    return apiClient.post(`/assessments/webrtc/message/${assignmentId}`, data);
+  },
+
+  async pollSignalingMessages(
+    assignmentId: string,
+    params: { recipientType: 'CANDIDATE' | 'EXAMINER'; since?: number }
+  ): Promise<ApiSuccessResponse<any[]>> {
+    return apiClient.get(`/assessments/webrtc/messages/${assignmentId}`, { params });
+  },
+
+  async getDriveShortlisted(driveId: string): Promise<ApiSuccessResponse<any>> {
+    return apiClient.get(`/recruitment/drives/${driveId}/shortlisted-candidates`);
+  },
+};
+
+
+
+

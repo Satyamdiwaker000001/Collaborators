@@ -20,6 +20,54 @@ const envSchema = z.object({
   LOG_LEVEL: z
     .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'])
     .default('info'),
+
+  ORGANIZATION_EMAIL_DOMAIN: z
+    .string()
+    .optional(),
+
+  // Supabase Auth credentials (optional in dev/test, validated when present)
+  SUPABASE_URL: z
+    .string()
+    .url()
+    .optional(),
+
+  SUPABASE_ANON_KEY: z
+    .string()
+    .optional(),
+
+  SUPABASE_SERVICE_ROLE_KEY: z
+    .string()
+    .optional(),
+
+  SUPABASE_JWT_SECRET: z
+    .string()
+    .optional(),
+
+  // PostgreSQL / Database connections
+  DATABASE_URL: z
+    .string()
+    .optional(),
+
+  DIRECT_URL: z
+    .string()
+    .optional(),
+
+  // WebRTC STUN / TURN credentials
+  STUN_SERVER_URL: z
+    .string()
+    .optional(),
+
+  TURN_SERVER_URL: z
+    .string()
+    .optional(),
+
+  TURN_SERVER_USERNAME: z
+    .string()
+    .optional(),
+
+  TURN_SERVER_CREDENTIAL: z
+    .string()
+    .optional(),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);

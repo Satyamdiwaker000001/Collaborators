@@ -1,6 +1,7 @@
 import type { User } from '../domain/user.types.js';
 import type { ListUsersQueryDto } from '../dto/user.schemas.js';
 import type { IUserRepository, PaginatedResult } from './user-repository.interface.js';
+import { SEEDED_ACCOUNTS } from '../domain/seeded-users.js';
 
 /**
  * In-memory implementation of IUserRepository.
@@ -8,11 +9,34 @@ import type { IUserRepository, PaginatedResult } from './user-repository.interfa
  */
 export class InMemoryUserRepository implements IUserRepository {
   private users: Map<string, User> = new Map();
+  private passwordHashes: Map<string, string> = new Map(); // email -> hash
 
-  constructor(initialUsers: User[] = []) {
-    for (const user of initialUsers) {
-      this.users.set(user.id, { ...user });
+  constructor(initialUsers: User[] = [], seedDefaults = false) {
+    if (seedDefaults && initialUsers.length === 0) {
+      for (const account of SEEDED_ACCOUNTS) {
+        this.users.set(account.user.id, { ...account.user });
+        this.passwordHashes.set(account.user.email.toLowerCase(), account.passwordHash);
+      }
+    } else {
+      for (const user of initialUsers) {
+        this.users.set(user.id, { ...user });
+      }
     }
+  }
+
+  public seedDefaultAccounts(): void {
+    for (const account of SEEDED_ACCOUNTS) {
+      this.users.set(account.user.id, { ...account.user });
+      this.passwordHashes.set(account.user.email.toLowerCase(), account.passwordHash);
+    }
+  }
+
+  public setPasswordHash(email: string, hash: string): void {
+    this.passwordHashes.set(email.toLowerCase().trim(), hash);
+  }
+
+  public getPasswordHash(email: string): string | null {
+    return this.passwordHashes.get(email.toLowerCase().trim()) ?? null;
   }
 
   public async findById(id: string): Promise<User | null> {
@@ -24,6 +48,16 @@ export class InMemoryUserRepository implements IUserRepository {
     const normalized = email.toLowerCase().trim();
     for (const user of this.users.values()) {
       if (user.email.toLowerCase() === normalized) {
+        return { ...user };
+      }
+    }
+    return null;
+  }
+
+  public async findBySupabaseAuthId(authId: string): Promise<User | null> {
+    const trimmed = authId.trim();
+    for (const user of this.users.values()) {
+      if (user.supabaseAuthId && user.supabaseAuthId === trimmed) {
         return { ...user };
       }
     }

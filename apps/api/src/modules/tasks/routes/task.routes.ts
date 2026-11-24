@@ -1,283 +1,137 @@
 import { Router } from 'express';
-import { requirePermission } from '../../../common/auth/index.js';
-import { Permissions } from '../../../common/auth/permissions.js';
-import type { IProjectRepository } from '../../projects/repositories/project-repository.interface.js';
-import type { TaskController } from '../controllers/task.controller.js';
-import type { IMilestoneRepository, ITaskRepository } from '../repositories/task-repository.interface.js';
+import type { Request, Response, NextFunction } from 'express';
+import { postgresTaskRepository } from '../repositories/postgres-task.repository.js';
+import { prisma } from '../../../infrastructure/database/prisma.service.js';
+import { requireAuth, requireRoles } from '../../../common/auth/authorize.middleware.js';
+import { Roles } from '../../../common/auth/roles.js';
+import { z } from 'zod';
 
-export function createTaskRouter(
-  taskController: TaskController,
-  taskRepository?: ITaskRepository,
-  projectRepository?: IProjectRepository,
-  milestoneRepository?: IMilestoneRepository,
-): { taskRouter: Router; projectMilestonesRouter: Router } {
-  const taskRouter = Router();
-  const projectMilestonesRouter = Router({ mergeParams: true });
+const createTaskSchema = z.object({
+  projectId: z.string().uuid(),
+  phaseId: z.string().uuid(),
+  title: z.string().min(2).max(200),
+  description: z.string().optional(),
+  priority: z.enum(['LOW', 'MEDIUM', 'HIGH', 'URGENT']).optional(),
+  dueAt: z.string().datetime().optional(),
+});
 
-  // Resource resolver for task routes
-  const taskResourceResolver = async (req: import('express').Request) => {
-    const rawId = req.params.taskId;
-    const taskId = Array.isArray(rawId) ? rawId[0] : rawId;
-    if (!taskId || !taskRepository) {
-      return { resourceType: 'task', resourceId: taskId };
+const assignTaskSchema = z.object({
+  developerUserId: z.string().uuid(),
+});
+
+const updateTaskStatusSchema = z.object({
+  status: z.enum(['PENDING', 'IN_PROGRESS', 'SUBMITTED', 'REJECTED', 'VERIFIED', 'CANCELLED']),
+});
+
+export function createTaskRouter(): Router {
+  const router = Router();
+  router.use(requireAuth());
+
+  // List Tasks (Optionally filtered by projectId)
+  router.get('/', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const projectId = req.query.projectId as string | undefined;
+      const page = parseInt(req.query.page as string, 10) || 1;
+      const limit = parseInt(req.query.limit as string, 10) || 30;
+
+      if (projectId) {
+        const result = await postgresTaskRepository.listByProject(projectId, page, limit);
+        return res.status(200).json({ success: true, data: result });
+      }
+
+      // If no projectId, query across tasks
+      const skip = (page - 1) * limit;
+      const [total, items] = await Promise.all([
+        prisma.tasks.count(),
+        prisma.tasks.findMany({
+          skip,
+          take: limit,
+          orderBy: { created_at: 'desc' },
+          include: {
+            projects: { select: { id: true, name: true, slug: true } },
+            project_phases: { select: { id: true, phase_key: true, name: true } },
+            task_assignments: {
+              where: { ended_at: null },
+              include: {
+                users_task_assignments_developer_user_idTousers: {
+                  select: { id: true, full_name: true, email: true },
+                },
+              },
+            },
+          },
+        }),
+      ]);
+
+      return res.status(200).json({
+        success: true,
+        data: {
+          data: items,
+          meta: { total, page, limit, totalPages: Math.ceil(total / limit) || 1 },
+        },
+      });
+    } catch (err) {
+      return next(err);
     }
-    const task = await taskRepository.findById(taskId);
-    if (!task) {
-      return { resourceType: 'task', resourceId: taskId };
+  });
+
+  // Get Task Details
+  router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const task = await postgresTaskRepository.findById(req.params.id as string);
+      if (!task) return res.status(404).json({ success: false, error: { message: 'Task not found' } });
+      return res.status(200).json({ success: true, data: task });
+    } catch (err) {
+      return next(err);
     }
-    const project = projectRepository ? await projectRepository.findById(task.projectId) : null;
-    const activeAssignments = await taskRepository.findAssignmentsByTask(taskId, true);
-    const isAssigned = req.user ? activeAssignments.some((a) => a.userId === req.user?.id) : false;
-    return {
-      resourceType: 'task',
-      resourceId: taskId,
-      projectId: task.projectId,
-      teamId: project?.teamId,
-      ownerId: task.createdById,
-      assigneeId: isAssigned && req.user ? req.user.id : undefined,
-    };
-  };
+  });
 
-  // Resource resolver for project/milestone routes
-  const projectResourceResolver = async (req: import('express').Request) => {
-    const rawProjectId = req.params.projectId;
-    const projectId = Array.isArray(rawProjectId) ? rawProjectId[0] : rawProjectId;
-    if (!projectId || !projectRepository) {
-      return { projectId };
+  // Create Task (ADMIN & MENTOR only)
+  router.post('/', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const parsed = createTaskSchema.parse(req.body);
+      const task = await postgresTaskRepository.create({
+        projectId: parsed.projectId,
+        phaseId: parsed.phaseId,
+        title: parsed.title,
+        description: parsed.description,
+        priority: parsed.priority,
+        dueAt: parsed.dueAt ? new Date(parsed.dueAt) : undefined,
+        createdBy: req.user!.id,
+      });
+      return res.status(201).json({ success: true, data: task });
+    } catch (err) {
+      return next(err);
     }
-    const project = await projectRepository.findById(projectId);
-    return {
-      projectId,
-      teamId: project?.teamId,
-    };
-  };
+  });
 
-  // ==========================================
-  // PROJECT MILESTONE ROUTES (/projects/:projectId/milestones)
-  // ==========================================
+  // Assign Task to Developer (ADMIN & MENTOR only)
+  router.post('/:id/assign', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const parsed = assignTaskSchema.parse(req.body);
+      const assignment = await postgresTaskRepository.assign({
+        taskId: req.params.id as string,
+        developerUserId: parsed.developerUserId,
+        assignedBy: req.user!.id,
+      });
+      return res.status(201).json({ success: true, data: assignment });
+    } catch (err) {
+      return next(err);
+    }
+  });
 
-  projectMilestonesRouter.post(
-    '/',
-    requirePermission({
-      permission: Permissions.MILESTONES_CREATE,
-      resource: projectResourceResolver,
-    }),
-    taskController.createMilestone,
-  );
+  // Update Task Status
+  router.patch('/:id/status', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const parsed = updateTaskStatusSchema.parse(req.body);
+      const updated = await postgresTaskRepository.updateStatus(req.params.id as string, parsed.status);
+      return res.status(200).json({ success: true, data: updated });
+    } catch (err) {
+      return next(err);
+    }
+  });
 
-  projectMilestonesRouter.get(
-    '/',
-    requirePermission({
-      permission: Permissions.MILESTONES_VIEW,
-      resource: projectResourceResolver,
-    }),
-    taskController.listMilestonesByProject,
-  );
-
-  projectMilestonesRouter.get(
-    '/:milestoneId',
-    requirePermission({
-      permission: Permissions.MILESTONES_VIEW,
-      resource: projectResourceResolver,
-    }),
-    taskController.getMilestoneById,
-  );
-
-  projectMilestonesRouter.patch(
-    '/:milestoneId',
-    requirePermission({
-      permission: Permissions.MILESTONES_UPDATE,
-      resource: projectResourceResolver,
-    }),
-    taskController.updateMilestone,
-  );
-
-  projectMilestonesRouter.delete(
-    '/:milestoneId',
-    requirePermission({
-      permission: Permissions.MILESTONES_DELETE,
-      resource: projectResourceResolver,
-    }),
-    taskController.deleteMilestone,
-  );
-
-  // ==========================================
-  // TASK ROUTES (/tasks)
-  // ==========================================
-
-  // 1. List accessible tasks
-  taskRouter.get(
-    '/',
-    requirePermission({
-      permission: Permissions.TASKS_VIEW_ASSIGNED,
-    }),
-    taskController.listTasks,
-  );
-
-  // 2. Create task
-  taskRouter.post(
-    '/',
-    requirePermission({
-      permission: Permissions.TASKS_CREATE,
-      resource: async (req) => {
-        const projectId = req.body?.projectId;
-        if (!projectId || !projectRepository) return { projectId };
-        const project = await projectRepository.findById(projectId);
-        return { projectId, teamId: project?.teamId };
-      },
-    }),
-    taskController.createTask,
-  );
-
-  // 3. Get task details
-  taskRouter.get(
-    '/:taskId',
-    requirePermission({
-      permission: Permissions.TASKS_VIEW_ASSIGNED,
-      resource: taskResourceResolver,
-    }),
-    taskController.getTaskById,
-  );
-
-  // 4. Update task metadata
-  taskRouter.patch(
-    '/:taskId',
-    requirePermission({
-      permission: Permissions.TASKS_UPDATE,
-      resource: taskResourceResolver,
-    }),
-    taskController.updateTask,
-  );
-
-  // 5. Update task status
-  taskRouter.patch(
-    '/:taskId/status',
-    requirePermission({
-      permission: Permissions.TASKS_STATUS_UPDATE,
-      resource: taskResourceResolver,
-    }),
-    taskController.updateTaskStatus,
-  );
-
-  // 6. Archive task
-  taskRouter.post(
-    '/:taskId/archive',
-    requirePermission({
-      permission: Permissions.TASKS_ARCHIVE,
-      resource: taskResourceResolver,
-    }),
-    taskController.archiveTask,
-  );
-
-  // 7. Delete task
-  taskRouter.delete(
-    '/:taskId',
-    requirePermission({
-      permission: Permissions.TASKS_DELETE,
-      resource: taskResourceResolver,
-    }),
-    taskController.deleteTask,
-  );
-
-  // 8. Assign users to task
-  taskRouter.post(
-    '/:taskId/assignees',
-    requirePermission({
-      permission: Permissions.TASKS_ASSIGN,
-      resource: taskResourceResolver,
-    }),
-    taskController.assignUsers,
-  );
-
-  // 9. Remove user from task
-  taskRouter.delete(
-    '/:taskId/assignees/:developerId',
-    requirePermission({
-      permission: Permissions.TASKS_ASSIGN,
-      resource: taskResourceResolver,
-    }),
-    taskController.unassignUser,
-  );
-
-  // 10. Create subtask
-  taskRouter.post(
-    '/:taskId/subtasks',
-    requirePermission({
-      permission: Permissions.TASKS_CREATE,
-      resource: taskResourceResolver,
-    }),
-    taskController.createSubtask,
-  );
-
-  // 11. Add task dependency
-  taskRouter.post(
-    '/:taskId/dependencies',
-    requirePermission({
-      permission: Permissions.TASKS_UPDATE,
-      resource: taskResourceResolver,
-    }),
-    taskController.addDependency,
-  );
-
-  // 12. Remove task dependency
-  taskRouter.delete(
-    '/:taskId/dependencies/:dependsOnTaskId',
-    requirePermission({
-      permission: Permissions.TASKS_UPDATE,
-      resource: taskResourceResolver,
-    }),
-    taskController.removeDependency,
-  );
-
-  // 13. Submit task work
-  taskRouter.post(
-    '/:taskId/submissions',
-    requirePermission({
-      permission: Permissions.TASKS_WORK_SUBMIT,
-      resource: taskResourceResolver,
-    }),
-    taskController.submitWork,
-  );
-
-  // 14. Review task submission
-  taskRouter.post(
-    '/:taskId/reviews',
-    requirePermission({
-      permission: Permissions.TASKS_SUBMISSION_REVIEW,
-      resource: taskResourceResolver,
-    }),
-    taskController.reviewSubmission,
-  );
-
-  // 15. Comments
-  taskRouter.post(
-    '/:taskId/comments',
-    requirePermission({
-      permission: Permissions.TASKS_COMMENT,
-      resource: taskResourceResolver,
-    }),
-    taskController.addComment,
-  );
-
-  taskRouter.get(
-    '/:taskId/comments',
-    requirePermission({
-      permission: Permissions.TASKS_VIEW_ASSIGNED,
-      resource: taskResourceResolver,
-    }),
-    taskController.getComments,
-  );
-
-  // 16. Activity History
-  taskRouter.get(
-    '/:taskId/history',
-    requirePermission({
-      permission: Permissions.TASKS_HISTORY_VIEW,
-      resource: taskResourceResolver,
-    }),
-    taskController.getActivityHistory,
-  );
-
-  return { taskRouter, projectMilestonesRouter };
+  return router;
 }
 
+export const defaultTaskRouter = createTaskRouter();
+export const defaultProjectMilestonesRouter = Router();
