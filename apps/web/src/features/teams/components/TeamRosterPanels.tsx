@@ -81,7 +81,7 @@ export const TeamMemberList: React.FC<TeamMemberListProps> = ({
                 className={`flex items-center justify-between p-3.5 rounded-xl border transition-all shadow-xs ${
                   isTeamLeader
                     ? 'border-amber-200 bg-amber-50/30'
-                    : 'border-slate-200/80 bg-white hover:border-[#90e0ef]'
+                    : 'border-slate-200/80 bg-white hover:border-[#b7c9bd]'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">

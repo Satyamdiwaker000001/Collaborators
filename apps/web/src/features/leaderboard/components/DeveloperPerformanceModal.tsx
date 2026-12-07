@@ -32,12 +32,12 @@ export const DeveloperPerformanceModal: React.FC<DeveloperPerformanceModalProps>
           <Avatar name={developer.name} size="lg" />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#0077b6] text-white font-black text-xs">
+              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#234d39] text-white font-black text-xs">
                 #{developer.rank}
               </span>
               <h3 className="font-black text-base text-slate-900 truncate">{developer.name}</h3>
               {developer.isCurrentUser && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#caf0f8] text-[#0077b6]">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#dbe3dc] text-[#234d39]">
                   YOU
                 </span>
               )}

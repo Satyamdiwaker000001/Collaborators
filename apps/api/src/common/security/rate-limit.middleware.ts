@@ -18,11 +18,13 @@ export function createRateLimitMiddleware(
     res.setHeader('X-RateLimit-Reset', Math.ceil(result.resetTimeMs / 1000));
 
     if (!result.allowed) {
+      const retryAfterSec = Math.max(1, Math.ceil((result.resetTimeMs - Date.now()) / 1000));
+      res.setHeader('Retry-After', retryAfterSec);
       return res.status(429).json({
         success: false,
         error: {
           code: 'RATE_LIMIT_EXCEEDED',
-          message: 'Too many requests. Please try again later.',
+          message: `Too many requests. Please try again in ${retryAfterSec} seconds.`,
         },
       });
     }

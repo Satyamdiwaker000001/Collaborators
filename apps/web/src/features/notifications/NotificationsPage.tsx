@@ -153,9 +153,9 @@ export const NotificationsPage: React.FC = () => {
     const typeUpper = (eventType || resourceType || '').toUpperCase();
     if (typeUpper.includes('TASK')) {
       return {
-        icon: <CheckSquare className="w-4 h-4 text-[#0077b6]" />,
+        icon: <CheckSquare className="w-4 h-4 text-[#234d39]" />,
         label: 'Tasks',
-        bubbleBg: 'bg-[#caf0f8]/60',
+        bubbleBg: 'bg-[#dbe3dc]/60',
         route: '/tasks',
       };
     }
@@ -248,11 +248,11 @@ export const NotificationsPage: React.FC = () => {
       {/* ========================================================= */}
       {/* 1. MOBILE APP-LIKE HEADER (Visible on Mobile Only)        */}
       {/* ========================================================= */}
-      <div className="md:hidden flex items-center justify-between py-2 border-b border-[#caf0f8]">
+      <div className="md:hidden flex items-center justify-between py-2 border-b border-[#dbe3dc]">
         <div className="flex items-center gap-3">
           <button
             onClick={() => setMobileMenuOpen(true)}
-            className="p-2 rounded-xl bg-white/90 border border-[#caf0f8] shadow-xs text-slate-700 active:scale-95 transition-all"
+            className="p-2 rounded-xl bg-white/90 border border-[#dbe3dc] shadow-xs text-slate-700 active:scale-95 transition-all"
             aria-label="Open Mobile Navigation"
           >
             <Menu className="w-5 h-5 text-slate-800" />
@@ -261,7 +261,7 @@ export const NotificationsPage: React.FC = () => {
             <h1 className="text-lg font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
               <span>Notifications</span>
               {meta.unreadCount > 0 && (
-                <span className="w-2 h-2 rounded-full bg-[#0077b6] ring-2 ring-white" />
+                <span className="w-2 h-2 rounded-full bg-[#234d39] ring-2 ring-white" />
               )}
             </h1>
             <p className="text-[11px] text-slate-400">Workspace updates</p>
@@ -272,7 +272,7 @@ export const NotificationsPage: React.FC = () => {
           <button
             onClick={() => markAllRead()}
             disabled={isMarkingAll}
-            className="text-xs font-bold text-[#0077b6] bg-[#caf0f8]/50 px-2.5 py-1.5 rounded-lg border border-[#90e0ef] active:bg-[#caf0f8] transition-colors"
+            className="text-xs font-bold text-[#234d39] bg-[#dbe3dc]/50 px-2.5 py-1.5 rounded-lg border border-[#b7c9bd] active:bg-[#dbe3dc] transition-colors"
           >
             Mark all read
           </button>
@@ -289,7 +289,7 @@ export const NotificationsPage: React.FC = () => {
               Notifications
             </h1>
             {meta.unreadCount > 0 && (
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#caf0f8] text-[#0077b6] border border-[#90e0ef]">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#dbe3dc] text-[#234d39] border border-[#b7c9bd]">
                 {meta.unreadCount} Unread
               </span>
             )}
@@ -321,7 +321,7 @@ export const NotificationsPage: React.FC = () => {
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
               Total Notifications
             </span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl clay-icon-bubble text-[#0077b6]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl clay-icon-bubble text-[#234d39]">
               <Bell className="w-4 h-4" />
             </div>
           </div>
@@ -339,12 +339,12 @@ export const NotificationsPage: React.FC = () => {
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
               Unread
             </span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#caf0f8] text-[#0077b6] border border-[#90e0ef]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#dbe3dc] text-[#234d39] border border-[#b7c9bd]">
               <Clock className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-extrabold text-[#0077b6] tracking-tight">
+            <div className="text-3xl font-extrabold text-[#234d39] tracking-tight">
               {meta.unreadCount}
             </div>
             <p className="text-xs text-slate-400 mt-1">Requires your attention</p>
@@ -400,7 +400,7 @@ export const NotificationsPage: React.FC = () => {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="w-full sm:w-auto appearance-none pl-3 pr-8 py-1.5 text-xs bg-white/80 border border-[#caf0f8] rounded-lg text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#0077b6] cursor-pointer"
+              className="w-full sm:w-auto appearance-none pl-3 pr-8 py-1.5 text-xs bg-white/80 border border-[#dbe3dc] rounded-lg text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#234d39] cursor-pointer"
             >
               <option value="ALL">All Types</option>
               <option value="TASKS">Tasks</option>
@@ -415,10 +415,10 @@ export const NotificationsPage: React.FC = () => {
           {/* Sort Order Toggle */}
           <button
             onClick={() => setSortOrder(sortOrder === 'desc' ? 'asc' : 'desc')}
-            className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold bg-white/80 border border-[#caf0f8] rounded-lg text-slate-700 hover:bg-white transition-colors cursor-pointer"
+            className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold bg-white/80 border border-[#dbe3dc] rounded-lg text-slate-700 hover:bg-white transition-colors cursor-pointer"
             title="Toggle sort direction"
           >
-            <ArrowUpDown className="w-3.5 h-3.5 text-[#0077b6]" />
+            <ArrowUpDown className="w-3.5 h-3.5 text-[#234d39]" />
             <span className="hidden sm:inline">{sortOrder === 'desc' ? 'Newest' : 'Oldest'}</span>
           </button>
         </div>
@@ -451,8 +451,8 @@ export const NotificationsPage: React.FC = () => {
         ) : notifications.length === 0 ? (
           /* Empty States */
           <div className="glass-surface rounded-2xl p-12 text-center space-y-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#caf0f8]/60 text-[#0077b6] mx-auto clay-icon-bubble">
-              <Inbox className="w-6 h-6 text-[#0077b6]" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#dbe3dc]/60 text-[#234d39] mx-auto clay-icon-bubble">
+              <Inbox className="w-6 h-6 text-[#234d39]" />
             </div>
             <h3 className="text-sm font-bold text-slate-900">
               {statusFilter === 'UNREAD'
@@ -478,14 +478,14 @@ export const NotificationsPage: React.FC = () => {
                   <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                     {groupKey}
                   </span>
-                  <span className="h-px flex-1 bg-[#caf0f8]" />
+                  <span className="h-px flex-1 bg-[#dbe3dc]" />
                   <span className="text-[11px] font-semibold text-slate-400">
                     {items.length} updates
                   </span>
                 </div>
 
                 {/* Notifications in this Group */}
-                <div className="glass-surface rounded-2xl shadow-xs overflow-hidden divide-y divide-[#caf0f8]/40 border border-[#caf0f8]">
+                <div className="glass-surface rounded-2xl shadow-xs overflow-hidden divide-y divide-[#dbe3dc]/40 border border-[#dbe3dc]">
                   {items.map((item) => {
                     const isUnread = !item.read_at;
                     const cat = getCategoryDetails(item.event_type, item.resource_type);
@@ -504,7 +504,7 @@ export const NotificationsPage: React.FC = () => {
                         onClick={() => handleNotificationClick(item)}
                         className={`p-4 sm:p-4.5 flex items-start justify-between gap-3 sm:gap-4 transition-all duration-150 cursor-pointer min-h-[56px] ${
                           isUnread
-                            ? 'bg-[#caf0f8]/20 hover:bg-[#caf0f8]/40'
+                            ? 'bg-[#dbe3dc]/20 hover:bg-[#dbe3dc]/40'
                             : 'bg-white/60 hover:bg-white/95 opacity-85 hover:opacity-100'
                         }`}
                       >
@@ -526,11 +526,11 @@ export const NotificationsPage: React.FC = () => {
                               >
                                 {item.title}
                               </span>
-                              <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-white/80 text-slate-600 border border-[#caf0f8]">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-white/80 text-slate-600 border border-[#dbe3dc]">
                                 {cat.label}
                               </span>
                               {isUnread && (
-                                <span className="w-2 h-2 rounded-full bg-[#0077b6] inline-block shrink-0" />
+                                <span className="w-2 h-2 rounded-full bg-[#234d39] inline-block shrink-0" />
                               )}
                             </div>
 
@@ -549,7 +549,7 @@ export const NotificationsPage: React.FC = () => {
                         </div>
 
                         {/* Contextual Action Arrow */}
-                        <div className="flex items-center gap-1 self-center shrink-0 text-slate-400 hover:text-[#0077b6] transition-colors">
+                        <div className="flex items-center gap-1 self-center shrink-0 text-slate-400 hover:text-[#234d39] transition-colors">
                           <span className="hidden sm:inline text-xs font-semibold">View</span>
                           <ArrowRight className="w-4 h-4" />
                         </div>
@@ -570,7 +570,7 @@ export const NotificationsPage: React.FC = () => {
         <div className="text-center pt-4">
           <button
             onClick={() => setLimit((prev) => prev + 20)}
-            className="px-5 py-2 rounded-xl bg-white/90 border border-[#caf0f8] shadow-xs text-xs font-bold text-[#0077b6] hover:bg-white active:scale-95 transition-all cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-white/90 border border-[#dbe3dc] shadow-xs text-xs font-bold text-[#234d39] hover:bg-white active:scale-95 transition-all cursor-pointer"
           >
             Load Earlier Notifications
           </button>
@@ -592,9 +592,9 @@ export const NotificationsPage: React.FC = () => {
           <div className="relative w-4/5 max-w-xs bg-white h-full shadow-2xl flex flex-col justify-between z-10 animate-in slide-in-from-left duration-200">
             {/* Header / Logo */}
             <div>
-              <div className="p-5 border-b border-[#caf0f8] flex items-center justify-between bg-[#caf0f8]/20">
+              <div className="p-5 border-b border-[#dbe3dc] flex items-center justify-between bg-[#dbe3dc]/20">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-[#0077b6] to-[#00b4d8] text-white font-black text-xs shadow-md shadow-[#0077b6]/20 border border-white">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-[#234d39] to-[#2f664c] text-white font-black text-xs shadow-md shadow-[#234d39]/20 border border-white">
                     C
                   </div>
                   <span className="font-extrabold tracking-tight text-slate-900 text-sm uppercase">
@@ -610,8 +610,8 @@ export const NotificationsPage: React.FC = () => {
               </div>
 
               {/* Mobile User Profile Info */}
-              <div className="p-4 bg-slate-50/70 border-b border-[#caf0f8]/60 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#0077b6]/10 text-[#0077b6] flex items-center justify-center font-bold text-sm shrink-0">
+              <div className="p-4 bg-slate-50/70 border-b border-[#dbe3dc]/60 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#234d39]/10 text-[#234d39] flex items-center justify-center font-bold text-sm shrink-0">
                   {user?.displayName?.charAt(0) || user?.email?.charAt(0) || 'U'}
                 </div>
                 <div className="min-w-0">
@@ -621,7 +621,7 @@ export const NotificationsPage: React.FC = () => {
                   <span className="text-[11px] text-slate-400 truncate block">
                     {user?.email}
                   </span>
-                  <span className="inline-block mt-0.5 px-2 py-0.2 rounded text-[10px] font-bold bg-[#caf0f8] text-[#0077b6]">
+                  <span className="inline-block mt-0.5 px-2 py-0.2 rounded text-[10px] font-bold bg-[#dbe3dc] text-[#234d39]">
                     {user?.role || 'DEVELOPER'}
                   </span>
                 </div>
@@ -631,7 +631,7 @@ export const NotificationsPage: React.FC = () => {
               <nav className="p-3 space-y-1">
                 <button
                   onClick={() => handleMobileNav('/dashboard')}
-                  className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#caf0f8]/40 transition-colors"
+                  className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#dbe3dc]/40 transition-colors"
                 >
                   <Home className="w-4 h-4 text-slate-500" />
                   <span>Dashboard</span>
@@ -639,7 +639,7 @@ export const NotificationsPage: React.FC = () => {
 
                 <button
                   onClick={() => handleMobileNav('/projects')}
-                  className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#caf0f8]/40 transition-colors"
+                  className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#dbe3dc]/40 transition-colors"
                 >
                   <FolderKanban className="w-4 h-4 text-slate-500" />
                   <span>Projects</span>
@@ -647,7 +647,7 @@ export const NotificationsPage: React.FC = () => {
 
                 <button
                   onClick={() => handleMobileNav('/teams')}
-                  className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#caf0f8]/40 transition-colors"
+                  className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#dbe3dc]/40 transition-colors"
                 >
                   <Users2 className="w-4 h-4 text-slate-500" />
                   <span>Teams</span>
@@ -655,7 +655,7 @@ export const NotificationsPage: React.FC = () => {
 
                 <button
                   onClick={() => handleMobileNav('/tasks')}
-                  className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#caf0f8]/40 transition-colors"
+                  className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#dbe3dc]/40 transition-colors"
                 >
                   <CheckSquare className="w-4 h-4 text-slate-500" />
                   <span>Tasks</span>
@@ -678,7 +678,7 @@ export const NotificationsPage: React.FC = () => {
                 {user?.role === Roles.ADMIN && (
                   <button
                     onClick={() => handleMobileNav('/recruitment')}
-                    className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#caf0f8]/40 transition-colors"
+                    className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#dbe3dc]/40 transition-colors"
                   >
                     <Briefcase className="w-4 h-4 text-slate-500" />
                     <span>Recruitment</span>
@@ -688,7 +688,7 @@ export const NotificationsPage: React.FC = () => {
                 {(user?.role === Roles.ADMIN || user?.role === Roles.MENTOR) && (
                   <button
                     onClick={() => handleMobileNav('/reviews')}
-                    className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#caf0f8]/40 transition-colors"
+                    className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#dbe3dc]/40 transition-colors"
                   >
                     <FileCheck2 className="w-4 h-4 text-slate-500" />
                     <span>Reviews</span>
@@ -698,7 +698,7 @@ export const NotificationsPage: React.FC = () => {
             </div>
 
             {/* Bottom Actions */}
-            <div className="p-4 border-t border-[#caf0f8] space-y-2">
+            <div className="p-4 border-t border-[#dbe3dc] space-y-2">
               <button
                 onClick={() => {
                   logout();
@@ -717,10 +717,10 @@ export const NotificationsPage: React.FC = () => {
       {/* ========================================================= */}
       {/* 8. MOBILE BOTTOM NAVIGATION (Fixed App-Like Dock)         */}
       {/* ========================================================= */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#caf0f8] px-4 py-2 flex items-center justify-around shadow-lg">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#dbe3dc] px-4 py-2 flex items-center justify-around shadow-lg">
         <button
           onClick={() => navigate('/dashboard')}
-          className="flex flex-col items-center gap-1 text-[10px] font-semibold text-slate-500 active:text-[#0077b6]"
+          className="flex flex-col items-center gap-1 text-[10px] font-semibold text-slate-500 active:text-[#234d39]"
         >
           <Home className="w-4 h-4" />
           <span>Home</span>
@@ -728,7 +728,7 @@ export const NotificationsPage: React.FC = () => {
 
         <button
           onClick={() => navigate('/projects')}
-          className="flex flex-col items-center gap-1 text-[10px] font-semibold text-slate-500 active:text-[#0077b6]"
+          className="flex flex-col items-center gap-1 text-[10px] font-semibold text-slate-500 active:text-[#234d39]"
         >
           <FolderKanban className="w-4 h-4" />
           <span>Projects</span>
@@ -736,7 +736,7 @@ export const NotificationsPage: React.FC = () => {
 
         <button
           onClick={() => navigate('/tasks')}
-          className="flex flex-col items-center gap-1 text-[10px] font-semibold text-slate-500 active:text-[#0077b6]"
+          className="flex flex-col items-center gap-1 text-[10px] font-semibold text-slate-500 active:text-[#234d39]"
         >
           <CheckSquare className="w-4 h-4" />
           <span>Tasks</span>
@@ -744,18 +744,18 @@ export const NotificationsPage: React.FC = () => {
 
         <button
           onClick={() => navigate('/notifications')}
-          className="relative flex flex-col items-center gap-1 text-[10px] font-bold text-[#0077b6]"
+          className="relative flex flex-col items-center gap-1 text-[10px] font-bold text-[#234d39]"
         >
           <Bell className="w-4 h-4" />
           <span>Alerts</span>
           {meta.unreadCount > 0 && (
-            <span className="absolute -top-1 right-2 w-2 h-2 rounded-full bg-[#0077b6] ring-2 ring-white" />
+            <span className="absolute -top-1 right-2 w-2 h-2 rounded-full bg-[#234d39] ring-2 ring-white" />
           )}
         </button>
 
         <button
           onClick={() => setMobileMenuOpen(true)}
-          className="flex flex-col items-center gap-1 text-[10px] font-semibold text-slate-500 active:text-[#0077b6]"
+          className="flex flex-col items-center gap-1 text-[10px] font-semibold text-slate-500 active:text-[#234d39]"
         >
           <Menu className="w-4 h-4" />
           <span>Menu</span>

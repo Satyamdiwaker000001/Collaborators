@@ -422,7 +422,7 @@ export const DashboardPage: React.FC = () => {
             </h2>
             <Link
               to="/projects"
-              className="text-xs font-semibold text-[#0077b6] hover:text-[#00b4d8] flex items-center gap-1 transition-colors"
+              className="text-xs font-semibold text-[#234d39] hover:text-[#2f664c] flex items-center gap-1 transition-colors"
             >
               <span>View All Projects</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -479,7 +479,7 @@ export const DashboardPage: React.FC = () => {
             </h2>
             <Link
               to="/teams"
-              className="text-xs font-semibold text-[#0077b6] hover:text-[#00b4d8] flex items-center gap-1 transition-colors"
+              className="text-xs font-semibold text-[#234d39] hover:text-[#2f664c] flex items-center gap-1 transition-colors"
             >
               <span>Manage Teams</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -558,7 +558,7 @@ export const DashboardPage: React.FC = () => {
             </h2>
             <Link
               to="/tasks"
-              className="text-xs font-semibold text-[#0077b6] hover:text-[#00b4d8] flex items-center gap-1 transition-colors"
+              className="text-xs font-semibold text-[#234d39] hover:text-[#2f664c] flex items-center gap-1 transition-colors"
             >
               <span>View All Tasks</span>
               <ArrowRight className="w-3.5 h-3.5" />

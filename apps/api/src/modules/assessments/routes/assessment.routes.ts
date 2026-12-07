@@ -2,6 +2,8 @@ import { Router } from 'express';
 import { requirePermission, requireRoles } from '../../../common/auth/authorize.middleware.js';
 import { Permissions } from '../../../common/auth/permissions.js';
 import { Roles } from '../../../common/auth/roles.js';
+import { createRateLimitMiddleware } from '../../../common/security/rate-limit.middleware.js';
+import { RateLimitConfig } from '../../../infrastructure/rate-limiter/rate-limit.config.js';
 import type { AssessmentController } from '../controllers/assessment.controller.js';
 
 export function createAssessmentRouter(controller: AssessmentController): Router {
@@ -52,6 +54,13 @@ export function createAssessmentRouter(controller: AssessmentController): Router
     controller.publishAssessment,
   );
 
+  // 6b. Close / End Exam (archives assessment and closes linked recruitment drive)
+  router.post(
+    '/:id/close',
+    requirePermission({ permission: Permissions.ASSESSMENTS_PUBLISH }),
+    controller.closeAssessment,
+  );
+
   /**
    * Challenge 3: Assessment Assignment & Examiner Invigilation Routes
    */
@@ -60,6 +69,14 @@ export function createAssessmentRouter(controller: AssessmentController): Router
     '/assignments',
     requirePermission({ permission: Permissions.ASSESSMENTS_CANDIDATE_ASSIGN }),
     controller.assignAssessment,
+  );
+
+  // 7b. Bulk auto-generate & assign passkeys for shortlisted/listed candidates
+  router.post(
+    '/assignments/bulk',
+    createRateLimitMiddleware('bulk-assign', RateLimitConfig.adminSensitive.limit, RateLimitConfig.adminSensitive.windowSeconds),
+    requirePermission({ permission: Permissions.ASSESSMENTS_CANDIDATE_ASSIGN }),
+    controller.bulkAssignAssessment,
   );
 
   // 8. List assignments (Admin/Mentor)
@@ -90,6 +107,7 @@ export function createAssessmentRouter(controller: AssessmentController): Router
   // 10. Candidate Portal Entry (Identity verification & exam paper retrieval)
   router.post(
     '/portal/login',
+    createRateLimitMiddleware('candidate-login', RateLimitConfig.candidateSession.limit, RateLimitConfig.candidateSession.windowSeconds),
     controller.verifyCandidateAccess,
   );
 
@@ -117,6 +135,7 @@ export function createAssessmentRouter(controller: AssessmentController): Router
   // 13. Candidate Portal Exam Submission (Objective evaluation, answer keys strictly hidden)
   router.post(
     '/portal/submit/:assignmentId',
+    createRateLimitMiddleware('exam-submit', RateLimitConfig.assessmentSubmission.limit, RateLimitConfig.assessmentSubmission.windowSeconds),
     controller.submitExam,
   );
 
@@ -175,6 +194,19 @@ export function createAssessmentRouter(controller: AssessmentController): Router
     '/:assessmentId/export-recruits-xlsx',
     requireRoles(Roles.ADMIN, Roles.MENTOR),
     controller.exportRecruitsXlsx,
+  );
+
+  // 19. Export Candidate Emails & Auto-Generated Exam Passkeys (CSV & XLSX)
+  router.get(
+    '/:assessmentId/export-passkeys',
+    requireRoles(Roles.ADMIN, Roles.MENTOR),
+    controller.exportPasskeysCsv,
+  );
+
+  router.get(
+    '/:assessmentId/export-passkeys-xlsx',
+    requireRoles(Roles.ADMIN, Roles.MENTOR),
+    controller.exportPasskeysXlsx,
   );
 
   /**

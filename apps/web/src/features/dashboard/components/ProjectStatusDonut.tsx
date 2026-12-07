@@ -46,10 +46,10 @@ export const ProjectStatusDonut: React.FC<ProjectStatusDonutProps> = ({
   const notStartedOffset = -(inProgressStroke + completedStroke);
 
   return (
-    <div className="glass-surface rounded-2xl p-6 shadow-xs flex flex-col justify-between h-[300px] border border-[#caf0f8]">
-      <div className="flex items-center justify-between pb-3 border-b border-[#caf0f8]/60">
+    <div className="glass-surface rounded-2xl p-6 shadow-xs flex flex-col justify-between h-[300px] border border-[#dbe3dc]">
+      <div className="flex items-center justify-between pb-3 border-b border-[#dbe3dc]/60">
         <div className="flex items-center gap-2">
-          <PieChart className="w-4 h-4 text-[#0077b6]" />
+          <PieChart className="w-4 h-4 text-[#234d39]" />
           <h3 className="text-sm font-bold text-slate-900">{title}</h3>
         </div>
         <span className="text-xs font-semibold text-slate-500">
@@ -86,7 +86,7 @@ export const ProjectStatusDonut: React.FC<ProjectStatusDonutProps> = ({
                   cy="50"
                   r="38"
                   fill="transparent"
-                  stroke="#0077b6"
+                  stroke="#234d39"
                   strokeWidth="12"
                   strokeDasharray={`${inProgressStroke} ${circumference}`}
                   strokeDashoffset={inProgressOffset}
@@ -141,7 +141,7 @@ export const ProjectStatusDonut: React.FC<ProjectStatusDonutProps> = ({
           <div className="space-y-2.5 min-w-[130px]">
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#0077b6] shrink-0" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#234d39] shrink-0" />
                 <span className="text-slate-600 font-medium">In Progress</span>
               </div>
               <span className="font-bold text-slate-900">{inProgress}</span>
@@ -166,7 +166,7 @@ export const ProjectStatusDonut: React.FC<ProjectStatusDonutProps> = ({
         </div>
       )}
 
-      <div className="pt-2 border-t border-[#caf0f8]/40 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+      <div className="pt-2 border-t border-[#dbe3dc]/40 flex items-center justify-between text-[11px] text-slate-500 font-medium">
         <span>Portfolio Reconciled</span>
         <span className="text-slate-400">Total: {total} Projects</span>
       </div>

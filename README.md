@@ -28,6 +28,31 @@ The system is designed around four primary engineering objectives:
 
 The initial implementation follows a modular monolith architecture, with clearly defined boundaries between business domains and independently managed infrastructure integrations.
 
+---
+
+## 02. Recruitment & Assessment Pipeline Flow
+
+Candidates progress strictly from stage to stage (Kanban-style data transfer — once a candidate advances, they leave the previous stage):
+
+```mermaid
+flowchart LR
+    A["1. Applications<br/>(SUBMITTED / UNDER_REVIEW)"] --> B["2. Screening & Shortlist<br/>(SHORTLISTED)"]
+    B --> C["3. Assessment & Exam Portal<br/>(Bulk Passkey + Proctored Exam)"]
+    C --> D["4. Evaluation & Interview<br/>(Marksheet + Admin Interview Marks)"]
+    D --> E["5. Merit List<br/>(Combined Ranking)"]
+    E --> F["6. Final Selection<br/>(Recruit & Provision)"]
+    F --> G["7. Members Directory<br/>(Developer Account Active)"]
+```
+
+| Stage | Purpose & Rules |
+| :--- | :--- |
+| **1. Applications** | Shows only intake-stage candidates (`SUBMITTED`, `UNDER_REVIEW`). Once shortlisted or moved, they are removed from this view and transferred to the next stage. |
+| **2. Screening & Shortlist** | Admin/Mentor reviews resumes & ATS scores. Closed/ended drives are automatically hidden from active dropdowns. |
+| **3. Assessment (Exam Portal)** | Admin bulk-generates passkeys for all shortlisted candidates and downloads **Excel (`.xlsx`) / CSV**. Non-members can take assessments across any active drives; existing members & ended drives are blocked. |
+| **4. Evaluation & Interview** | **Happens before Merit List.** Admin views the candidate's **Assessment Marksheet**, schedules the **Interview**, and enters **Interview Marks (0–100)**, recommendation, and notes. |
+| **5. Merit List** | Ranks candidates using combined **Assessment + Interview** performance. |
+| **6. Final Selection & Members** | Provisioning final selected candidates creates their **Developer** account (`public_users`) and immediately displays them in the **Members** section. |
+
 ## 02. Core Functional Domains
 
 The platform is organized into the following business domains.

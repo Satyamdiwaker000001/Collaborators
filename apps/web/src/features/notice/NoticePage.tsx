@@ -119,7 +119,7 @@ export function NoticePage() {
 
       {/* 4. Bulletins List */}
       {isError ? (
-        <div className="p-8 rounded-2xl bg-white border border-[#caf0f8] shadow-xs">
+        <div className="p-8 rounded-2xl bg-white border border-[#dbe3dc] shadow-xs">
           <ErrorState
             title="Failed to load bulletins"
             message={error instanceof Error ? error.message : 'An error occurred'}
@@ -144,8 +144,8 @@ export function NoticePage() {
           ))}
         </div>
       ) : notices.length === 0 ? (
-        <div className="p-12 text-center rounded-2xl bg-white border border-[#caf0f8] shadow-xs flex flex-col items-center justify-center">
-          <div className="p-4 rounded-2xl bg-sky-50 text-[#0077b6] mb-3">
+        <div className="p-12 text-center rounded-2xl bg-white border border-[#dbe3dc] shadow-xs flex flex-col items-center justify-center">
+          <div className="p-4 rounded-2xl bg-sky-50 text-[#234d39] mb-3">
             <Megaphone className="w-8 h-8" />
           </div>
           <h3 className="text-base font-bold text-slate-800">
@@ -166,7 +166,7 @@ export function NoticePage() {
             <Button
               size="sm"
               onClick={() => setIsCreateOpen(true)}
-              className="mt-4 bg-[#0077b6] hover:bg-[#023e8a] text-white font-bold gap-1.5 text-xs"
+              className="mt-4 bg-[#234d39] hover:bg-[#1a3b2c] text-white font-bold gap-1.5 text-xs"
             >
               <Plus className="w-4 h-4" />
               Create Bulletin

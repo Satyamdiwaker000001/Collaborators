@@ -124,6 +124,8 @@ export interface CandidateExamView {
   assignmentId: string;
   candidateEmail: string;
   candidateName: string;
+  driveName?: string;
+  targetRole?: string;
   title: string;
   description: string | null;
   instructions: string | null;

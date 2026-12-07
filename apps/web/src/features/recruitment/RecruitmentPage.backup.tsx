@@ -364,13 +364,13 @@ export const RecruitmentPage: React.FC = () => {
         );
       case 'SHORTLISTED':
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#caf0f8] text-[#0077b6] border border-[#90e0ef]">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#dbe3dc] text-[#234d39] border border-[#b7c9bd]">
             Shortlisted
           </span>
         );
       case 'ASSESSMENT_PENDING':
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#eef1eb] text-[#234d39] border border-[#dbe3dc]">
             Assessment Pending
           </span>
         );
@@ -457,7 +457,7 @@ export const RecruitmentPage: React.FC = () => {
               <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
                 Total Applications
               </span>
-              <div className="flex h-8 w-8 items-center justify-center clay-icon-bubble text-[#0077b6]">
+              <div className="flex h-8 w-8 items-center justify-center clay-icon-bubble text-[#234d39]">
                 <Users className="w-4 h-4" />
               </div>
             </div>
@@ -493,12 +493,12 @@ export const RecruitmentPage: React.FC = () => {
               <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
                 Assessment Stage
               </span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#caf0f8] text-[#0077b6] border border-[#90e0ef]">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#dbe3dc] text-[#234d39] border border-[#b7c9bd]">
                 <Award className="w-4 h-4" />
               </div>
             </div>
             <div className="mt-3">
-              <div className="text-3xl font-extrabold text-[#0077b6] tracking-tight">
+              <div className="text-3xl font-extrabold text-[#234d39] tracking-tight">
                 {statsLoading ? <Skeleton className="h-8 w-16" /> : stats?.assessmentStage ?? 0}
               </div>
               <p className="text-xs text-slate-400 mt-1">Assigned or test in progress</p>
@@ -526,7 +526,7 @@ export const RecruitmentPage: React.FC = () => {
       </section>
 
       {/* 9 Clearly Separated Subsection Navigation Tabs */}
-      <div className="border-b border-[#caf0f8] glass-surface rounded-t-2xl px-4 pt-2 shadow-xs">
+      <div className="border-b border-[#dbe3dc] glass-surface rounded-t-2xl px-4 pt-2 shadow-xs">
         <div className="flex space-x-1 sm:space-x-2 overflow-x-auto no-scrollbar">
           {[
             { id: 'overview', label: 'Overview', count: drives.length },
@@ -544,15 +544,15 @@ export const RecruitmentPage: React.FC = () => {
               onClick={() => setActiveTab(tab.id as RecruitmentTab)}
               className={`py-3 px-3 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                 activeTab === tab.id
-                  ? 'border-[#0077b6] text-[#0077b6]'
-                  : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-[#90e0ef]'
+                  ? 'border-[#234d39] text-[#234d39]'
+                  : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-[#b7c9bd]'
               }`}
             >
               <span>{tab.label}</span>
               <span
                 className={`px-1.5 py-0.2 rounded-full text-[10px] ${
                   activeTab === tab.id
-                    ? 'bg-[#caf0f8] text-[#0077b6] font-bold'
+                    ? 'bg-[#dbe3dc] text-[#234d39] font-bold'
                     : 'bg-slate-100 text-slate-500'
                 }`}
               >
@@ -568,21 +568,21 @@ export const RecruitmentPage: React.FC = () => {
       {/* ========================================================= */}
       {activeTab === 'overview' && (
         <div className="space-y-6">
-          <div className="glass-surface rounded-2xl border border-[#caf0f8] p-5 shadow-xs">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[#caf0f8]/60">
+          <div className="glass-surface rounded-2xl border border-[#dbe3dc] p-5 shadow-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[#dbe3dc]/60">
               <div>
                 <h2 className="text-sm font-bold text-slate-900">Active Recruitment Drives</h2>
                 <p className="text-xs text-slate-500">Live candidate intake channels</p>
               </div>
               <button
                 onClick={() => setActiveTab('drives')}
-                className="text-xs font-bold text-[#0077b6] hover:text-[#00b4d8] transition-colors"
+                className="text-xs font-bold text-[#234d39] hover:text-[#2f664c] transition-colors"
               >
                 Manage All Drives ➔
               </button>
             </div>
 
-            <div className="divide-y divide-[#caf0f8]/40 mt-2">
+            <div className="divide-y divide-[#dbe3dc]/40 mt-2">
               {drivesLoading ? (
                 <div className="py-6 space-y-3">
                   <Skeleton className="h-10 w-full" />
@@ -608,7 +608,7 @@ export const RecruitmentPage: React.FC = () => {
                           setAppDriveFilter(d.id);
                           setActiveTab('applications');
                         }}
-                        className="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-bold text-[#0077b6]"
+                        className="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-bold text-[#234d39]"
                       >
                         View Candidates
                       </button>
@@ -626,8 +626,8 @@ export const RecruitmentPage: React.FC = () => {
       {/* ========================================================= */}
       {activeTab === 'drives' && (
         <div className="space-y-4">
-          <div className="glass-surface rounded-2xl border border-[#caf0f8] shadow-xs overflow-hidden">
-            <div className="p-4 sm:p-5 border-b border-[#caf0f8] flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div className="glass-surface rounded-2xl border border-[#dbe3dc] shadow-xs overflow-hidden">
+            <div className="p-4 sm:p-5 border-b border-[#dbe3dc] flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               <div>
                 <h2 className="text-sm font-bold text-slate-900">Recruitment Drives Management</h2>
                 <p className="text-xs text-slate-500">Lifecycle, application throughput, and closing deadlines</p>
@@ -641,14 +641,14 @@ export const RecruitmentPage: React.FC = () => {
                     placeholder="Search drive name..."
                     value={driveSearch}
                     onChange={(e) => setDriveSearch(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 text-xs bg-white/80 border border-[#caf0f8] rounded-xl text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#0077b6]"
+                    className="w-full pl-8 pr-3 py-1.5 text-xs bg-white/80 border border-[#dbe3dc] rounded-xl text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#234d39]"
                   />
                 </div>
 
                 <select
                   value={driveStatusFilter}
                   onChange={(e) => setDriveStatusFilter(e.target.value)}
-                  className="px-3 py-1.5 text-xs bg-white/80 border border-[#caf0f8] rounded-xl text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#0077b6]"
+                  className="px-3 py-1.5 text-xs bg-white/80 border border-[#dbe3dc] rounded-xl text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#234d39]"
                 >
                   <option value="ALL">All Status</option>
                   <option value="OPEN">Open</option>
@@ -661,7 +661,7 @@ export const RecruitmentPage: React.FC = () => {
             <div className="overflow-x-auto no-scrollbar">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#caf0f8] bg-[#caf0f8]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                  <tr className="border-b border-[#dbe3dc] bg-[#dbe3dc]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
                     <th className="py-3 px-5">Drive Title</th>
                     <th className="py-3 px-4">Status</th>
                     <th className="py-3 px-4">Applications</th>
@@ -670,7 +670,7 @@ export const RecruitmentPage: React.FC = () => {
                     <th className="py-3 px-5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#caf0f8]/40 text-xs text-slate-700">
+                <tbody className="divide-y divide-[#dbe3dc]/40 text-xs text-slate-700">
                   {drivesLoading ? (
                     Array.from({ length: 3 }).map((_, idx) => (
                       <tr key={`drv-skel-${idx}`}>
@@ -685,7 +685,7 @@ export const RecruitmentPage: React.FC = () => {
                   ) : drives.length === 0 ? (
                     <EmptyTableState
                       colSpan={6}
-                      icon={<Briefcase className="w-5 h-5 text-[#0077b6]" />}
+                      icon={<Briefcase className="w-5 h-5 text-[#234d39]" />}
                       title="No recruitment drives found"
                       description="Create a recruitment drive to begin accepting candidate applications."
                       actionLabel={isAdmin ? 'Create Recruitment Drive' : undefined}
@@ -717,7 +717,7 @@ export const RecruitmentPage: React.FC = () => {
                                 setAppDriveFilter(d.id);
                                 setActiveTab('applications');
                               }}
-                              className="px-2.5 py-1 rounded text-xs font-bold text-[#0077b6] hover:bg-[#caf0f8]/50 transition-colors"
+                              className="px-2.5 py-1 rounded text-xs font-bold text-[#234d39] hover:bg-[#dbe3dc]/50 transition-colors"
                             >
                               Candidates
                             </button>
@@ -743,7 +743,7 @@ export const RecruitmentPage: React.FC = () => {
                               <button
                                 onClick={() => updateDriveStatus({ driveId: d.id, status: 'OPEN' })}
                                 disabled={isUpdatingDrive}
-                                className="px-2 py-1 rounded text-xs font-semibold text-[#0077b6] hover:bg-sky-50"
+                                className="px-2 py-1 rounded text-xs font-semibold text-[#234d39] hover:bg-[#eef1eb]"
                               >
                                 Reopen
                               </button>
@@ -788,8 +788,8 @@ export const RecruitmentPage: React.FC = () => {
       {/* ========================================================= */}
       {activeTab === 'screening' && (
         <div className="space-y-4">
-          <div className="glass-surface rounded-2xl border border-[#caf0f8] shadow-xs overflow-hidden">
-            <div className="p-4 sm:p-5 border-b border-[#caf0f8] flex items-center justify-between">
+          <div className="glass-surface rounded-2xl border border-[#dbe3dc] shadow-xs overflow-hidden">
+            <div className="p-4 sm:p-5 border-b border-[#dbe3dc] flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-bold text-slate-900">Candidate Screening Queue</h2>
                 <p className="text-xs text-slate-500">Review statements, evaluate eligibility, and shortlist or reject</p>
@@ -802,7 +802,7 @@ export const RecruitmentPage: React.FC = () => {
             <div className="overflow-x-auto no-scrollbar">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#caf0f8] bg-[#caf0f8]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                  <tr className="border-b border-[#dbe3dc] bg-[#dbe3dc]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
                     <th className="py-3 px-5">Candidate</th>
                     <th className="py-3 px-4">Drive</th>
                     <th className="py-3 px-4">ATS Match</th>
@@ -811,11 +811,11 @@ export const RecruitmentPage: React.FC = () => {
                     <th className="py-3 px-5 text-right">Screening Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#caf0f8]/40 text-xs text-slate-700">
+                <tbody className="divide-y divide-[#dbe3dc]/40 text-xs text-slate-700">
                   {screeningApplications.length === 0 ? (
                     <EmptyTableState
                       colSpan={6}
-                      icon={<ShieldCheck className="w-5 h-5 text-[#0077b6]" />}
+                      icon={<ShieldCheck className="w-5 h-5 text-[#234d39]" />}
                       title="Screening queue is clear"
                       description="All active applications have been reviewed."
                     />
@@ -856,7 +856,7 @@ export const RecruitmentPage: React.FC = () => {
                                 onClick={() =>
                                   window.open(`/api/v1/recruitment/applications/${app.id}/resume/download`, '_blank')
                                 }
-                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0077b6] hover:underline"
+                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#234d39] hover:underline"
                                 title="Open resume document in new tab"
                               >
                                 <FileText className="w-3.5 h-3.5" />
@@ -941,10 +941,10 @@ export const RecruitmentPage: React.FC = () => {
       {activeTab === 'evaluation' && (
         <div className="space-y-4">
           {/* Header Controls */}
-          <div className="glass-surface p-4 sm:p-5 rounded-2xl border border-[#caf0f8] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="glass-surface p-4 sm:p-5 rounded-2xl border border-[#dbe3dc] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <Award className="w-4 h-4 text-[#0077b6]" />
+                <Award className="w-4 h-4 text-[#234d39]" />
                 Technical Evaluation & Candidate Scoring
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -954,8 +954,8 @@ export const RecruitmentPage: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-2.5">
               {/* Drive Filter */}
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 border border-[#caf0f8] text-xs">
-                <Filter className="w-3.5 h-3.5 text-[#0077b6]" />
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 border border-[#dbe3dc] text-xs">
+                <Filter className="w-3.5 h-3.5 text-[#234d39]" />
                 <select
                   value={evalDriveFilter}
                   onChange={(e) => setEvalDriveFilter(e.target.value)}
@@ -978,7 +978,7 @@ export const RecruitmentPage: React.FC = () => {
                   placeholder="Search candidate / exam..."
                   value={evalSearch}
                   onChange={(e) => setEvalSearch(e.target.value)}
-                  className="pl-8 pr-3 py-1.5 text-xs rounded-xl bg-white/80 border border-[#caf0f8] text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#0077b6] w-48 sm:w-56"
+                  className="pl-8 pr-3 py-1.5 text-xs rounded-xl bg-white/80 border border-[#dbe3dc] text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#234d39] w-48 sm:w-56"
                 />
               </div>
 
@@ -986,7 +986,7 @@ export const RecruitmentPage: React.FC = () => {
               <button
                 onClick={() => refetchEvaluations()}
                 title="Refresh evaluations"
-                className="p-2 rounded-xl bg-white/80 hover:bg-[#caf0f8]/30 border border-[#caf0f8] text-slate-600 transition-colors"
+                className="p-2 rounded-xl bg-white/80 hover:bg-[#dbe3dc]/30 border border-[#dbe3dc] text-slate-600 transition-colors"
               >
                 <RotateCw className="w-3.5 h-3.5" />
               </button>
@@ -995,7 +995,7 @@ export const RecruitmentPage: React.FC = () => {
 
           {/* Metric KPI Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="glass-surface p-4 rounded-xl border border-[#caf0f8] shadow-xs">
+            <div className="glass-surface p-4 rounded-xl border border-[#dbe3dc] shadow-xs">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                 Total Evaluations
               </span>
@@ -1004,7 +1004,7 @@ export const RecruitmentPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="glass-surface p-4 rounded-xl border border-[#caf0f8] shadow-xs">
+            <div className="glass-surface p-4 rounded-xl border border-[#dbe3dc] shadow-xs">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                 Qualified for Merit
               </span>
@@ -1013,11 +1013,11 @@ export const RecruitmentPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="glass-surface p-4 rounded-xl border border-[#caf0f8] shadow-xs">
+            <div className="glass-surface p-4 rounded-xl border border-[#dbe3dc] shadow-xs">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                 Average Score
               </span>
-              <div className="text-xl font-black text-[#0077b6] mt-1">
+              <div className="text-xl font-black text-[#234d39] mt-1">
                 {combinedEvaluations.length > 0
                   ? Math.round(
                       combinedEvaluations.reduce((acc, e) => acc + (e.percentage || 0), 0) /
@@ -1028,11 +1028,11 @@ export const RecruitmentPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="glass-surface p-4 rounded-xl border border-[#caf0f8] shadow-xs">
+            <div className="glass-surface p-4 rounded-xl border border-[#dbe3dc] shadow-xs">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                 Highest Score
               </span>
-              <div className="text-xl font-black text-purple-600 mt-1">
+              <div className="text-xl font-black text-[#234d39] mt-1">
                 {combinedEvaluations.length > 0
                   ? Math.max(...combinedEvaluations.map((e) => e.obtainedMarks || 0), 0)
                   : 0}
@@ -1042,11 +1042,11 @@ export const RecruitmentPage: React.FC = () => {
           </div>
 
           {/* Evaluations Table */}
-          <div className="glass-surface rounded-2xl border border-[#caf0f8] shadow-xs overflow-hidden">
+          <div className="glass-surface rounded-2xl border border-[#dbe3dc] shadow-xs overflow-hidden">
             <div className="overflow-x-auto no-scrollbar">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#caf0f8] bg-[#caf0f8]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                  <tr className="border-b border-[#dbe3dc] bg-[#dbe3dc]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
                     <th className="py-3 px-5">Candidate</th>
                     <th className="py-3 px-4">Drive</th>
                     <th className="py-3 px-4">Assessment Title</th>
@@ -1056,11 +1056,11 @@ export const RecruitmentPage: React.FC = () => {
                     <th className="py-3 px-5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#caf0f8]/40 text-xs text-slate-700">
+                <tbody className="divide-y divide-[#dbe3dc]/40 text-xs text-slate-700">
                   {filteredEvaluations.length === 0 ? (
                     <EmptyTableState
                       colSpan={7}
-                      icon={<CheckCircle2 className="w-5 h-5 text-[#0077b6]" />}
+                      icon={<CheckCircle2 className="w-5 h-5 text-[#234d39]" />}
                       title="No completed evaluations found"
                       description={
                         combinedEvaluations.length === 0
@@ -1076,7 +1076,7 @@ export const RecruitmentPage: React.FC = () => {
                           <div className="text-[11px] text-slate-500 font-mono">{ev.candidateEmail}</div>
                         </td>
                         <td className="py-3 px-4">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#caf0f8]/60 text-[#0077b6] border border-[#90e0ef]">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#dbe3dc]/60 text-[#234d39] border border-[#b7c9bd]">
                             {ev.driveTitle}
                           </span>
                         </td>
@@ -1114,7 +1114,7 @@ export const RecruitmentPage: React.FC = () => {
                         <td className="py-3 px-5 text-right space-x-2">
                           <button
                             onClick={() => setViewingScorecard(ev)}
-                            className="px-2.5 py-1 rounded text-xs font-bold text-[#0077b6] hover:bg-[#caf0f8]/50 border border-[#90e0ef] transition-colors cursor-pointer"
+                            className="px-2.5 py-1 rounded text-xs font-bold text-[#234d39] hover:bg-[#dbe3dc]/50 border border-[#b7c9bd] transition-colors cursor-pointer"
                           >
                             Review Scorecard
                           </button>
@@ -1149,8 +1149,8 @@ export const RecruitmentPage: React.FC = () => {
       {/* ========================================================= */}
       {activeTab === 'merit' && (
         <div className="space-y-4">
-          <div className="glass-surface rounded-2xl border border-[#caf0f8] shadow-xs overflow-hidden">
-            <div className="p-4 sm:p-5 border-b border-[#caf0f8] flex items-center justify-between">
+          <div className="glass-surface rounded-2xl border border-[#dbe3dc] shadow-xs overflow-hidden">
+            <div className="p-4 sm:p-5 border-b border-[#dbe3dc] flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-bold text-slate-900">Official Candidate Merit Rankings</h2>
                 <p className="text-xs text-slate-500">Ranked by authenticated assessment scores and verified rubrics</p>
@@ -1166,7 +1166,7 @@ export const RecruitmentPage: React.FC = () => {
             <div className="overflow-x-auto no-scrollbar">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#caf0f8] bg-[#caf0f8]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                  <tr className="border-b border-[#dbe3dc] bg-[#dbe3dc]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
                     <th className="py-3 px-5 text-center w-16">Rank</th>
                     <th className="py-3 px-5">Candidate Name</th>
                     <th className="py-3 px-4">Drive</th>
@@ -1175,18 +1175,18 @@ export const RecruitmentPage: React.FC = () => {
                     <th className="py-3 px-5 text-right">Selection Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#caf0f8]/40 text-xs text-slate-700">
+                <tbody className="divide-y divide-[#dbe3dc]/40 text-xs text-slate-700">
                   {meritApplications.length === 0 ? (
                     <EmptyTableState
                       colSpan={6}
-                      icon={<Award className="w-5 h-5 text-[#0077b6]" />}
+                      icon={<Award className="w-5 h-5 text-[#234d39]" />}
                       title="Merit list not established yet"
                       description="Once candidates complete assessments and evaluations, rankings appear here automatically."
                     />
                   ) : (
                     meritApplications.map((cand, idx) => (
                       <tr key={cand.id || idx} className="hover:bg-white/80 transition-colors">
-                        <td className="py-3 px-5 text-center font-bold text-[#0077b6]">
+                        <td className="py-3 px-5 text-center font-bold text-[#234d39]">
                           #{idx + 1}
                         </td>
                         <td className="py-3 px-5">
@@ -1214,7 +1214,7 @@ export const RecruitmentPage: React.FC = () => {
                                   candidateName: cand.candidateName,
                                 });
                               }}
-                              className="px-2.5 py-1 rounded text-xs font-bold text-[#0077b6] hover:bg-[#caf0f8]/50 border border-[#90e0ef]"
+                              className="px-2.5 py-1 rounded text-xs font-bold text-[#234d39] hover:bg-[#dbe3dc]/50 border border-[#b7c9bd]"
                             >
                               Promote to Selection
                             </button>
@@ -1235,8 +1235,8 @@ export const RecruitmentPage: React.FC = () => {
       {/* ========================================================= */}
       {activeTab === 'selection' && (
         <div className="space-y-4">
-          <div className="glass-surface rounded-2xl border border-[#caf0f8] shadow-xs overflow-hidden">
-            <div className="p-4 sm:p-5 border-b border-[#caf0f8] flex items-center justify-between">
+          <div className="glass-surface rounded-2xl border border-[#dbe3dc] shadow-xs overflow-hidden">
+            <div className="p-4 sm:p-5 border-b border-[#dbe3dc] flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-bold text-slate-900">Final Candidate Selection & Provisioning</h2>
                 <p className="text-xs text-slate-500">
@@ -1251,7 +1251,7 @@ export const RecruitmentPage: React.FC = () => {
             <div className="overflow-x-auto no-scrollbar">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#caf0f8] bg-[#caf0f8]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                  <tr className="border-b border-[#dbe3dc] bg-[#dbe3dc]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
                     <th className="py-3 px-5">Candidate</th>
                     <th className="py-3 px-4">Drive</th>
                     <th className="py-3 px-4">Selection Decision</th>
@@ -1259,11 +1259,11 @@ export const RecruitmentPage: React.FC = () => {
                     <th className="py-3 px-5 text-right">Authorize Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#caf0f8]/40 text-xs text-slate-700">
+                <tbody className="divide-y divide-[#dbe3dc]/40 text-xs text-slate-700">
                   {selectionApplications.length === 0 ? (
                     <EmptyTableState
                       colSpan={5}
-                      icon={<UserCheck className="w-5 h-5 text-[#0077b6]" />}
+                      icon={<UserCheck className="w-5 h-5 text-[#234d39]" />}
                       title="No candidates selected yet"
                       description="Top merit candidates shortlisted for final selection will appear here."
                     />
@@ -1334,8 +1334,8 @@ export const RecruitmentPage: React.FC = () => {
       {/* ========================================================= */}
       {activeTab === 'history' && (
         <div className="space-y-4">
-          <div className="glass-surface rounded-2xl border border-[#caf0f8] shadow-xs overflow-hidden">
-            <div className="p-4 sm:p-5 border-b border-[#caf0f8]">
+          <div className="glass-surface rounded-2xl border border-[#dbe3dc] shadow-xs overflow-hidden">
+            <div className="p-4 sm:p-5 border-b border-[#dbe3dc]">
               <h2 className="text-sm font-bold text-slate-900">Recruitment Archive & History</h2>
               <p className="text-xs text-slate-500">Historical record of concluded hiring cycles</p>
             </div>
@@ -1343,7 +1343,7 @@ export const RecruitmentPage: React.FC = () => {
             <div className="overflow-x-auto no-scrollbar">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#caf0f8] bg-[#caf0f8]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                  <tr className="border-b border-[#dbe3dc] bg-[#dbe3dc]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
                     <th className="py-3 px-5">Drive Title</th>
                     <th className="py-3 px-4">Lifecycle Status</th>
                     <th className="py-3 px-4">Total Submissions</th>
@@ -1351,11 +1351,11 @@ export const RecruitmentPage: React.FC = () => {
                     <th className="py-3 px-5 text-right">Inspect Archives</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#caf0f8]/40 text-xs text-slate-700">
+                <tbody className="divide-y divide-[#dbe3dc]/40 text-xs text-slate-700">
                   {completedDrivesList.length === 0 ? (
                     <EmptyTableState
                       colSpan={5}
-                      icon={<Archive className="w-5 h-5 text-[#0077b6]" />}
+                      icon={<Archive className="w-5 h-5 text-[#234d39]" />}
                       title="No concluded recruitment history"
                       description="Completed and archived hiring drives will be preserved here."
                     />
@@ -1374,7 +1374,7 @@ export const RecruitmentPage: React.FC = () => {
                               setAppDriveFilter(d.id);
                               setActiveTab('applications');
                             }}
-                            className="px-2.5 py-1 rounded text-xs font-bold text-[#0077b6] hover:bg-[#caf0f8]/50"
+                            className="px-2.5 py-1 rounded text-xs font-bold text-[#234d39] hover:bg-[#dbe3dc]/50"
                           >
                             View Records
                           </button>
@@ -1394,8 +1394,8 @@ export const RecruitmentPage: React.FC = () => {
       {/* ========================================================= */}
       {isCreateModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
-          <div className="glass-modal rounded-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150 shadow-2xl border border-[#caf0f8]">
-            <div className="p-5 border-b border-[#caf0f8] flex items-center justify-between bg-white/90">
+          <div className="glass-modal rounded-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150 shadow-2xl border border-[#dbe3dc]">
+            <div className="p-5 border-b border-[#dbe3dc] flex items-center justify-between bg-white/90">
               <div>
                 <h3 className="text-sm font-bold text-slate-900">Create Recruitment Drive</h3>
                 <p className="text-xs text-slate-500">Configure public application cohort</p>
@@ -1425,7 +1425,7 @@ export const RecruitmentPage: React.FC = () => {
                   placeholder="e.g. Distributed Systems Engineering Cohort 2026"
                   value={driveName}
                   onChange={(e) => setDriveName(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-white border border-[#caf0f8] rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0077b6]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-[#dbe3dc] rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#234d39]"
                 />
               </div>
 
@@ -1438,7 +1438,7 @@ export const RecruitmentPage: React.FC = () => {
                   placeholder="Summary of role expectations, stack requirements, and cohort dates..."
                   value={driveDescription}
                   onChange={(e) => setDriveDescription(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-white border border-[#caf0f8] rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0077b6]"
+                  className="w-full px-3 py-2 text-xs bg-white border border-[#dbe3dc] rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#234d39]"
                 />
               </div>
 
@@ -1451,7 +1451,7 @@ export const RecruitmentPage: React.FC = () => {
                     type="date"
                     value={driveOpensAt}
                     onChange={(e) => setDriveOpensAt(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-[#caf0f8] rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0077b6]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-[#dbe3dc] rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#234d39]"
                   />
                 </div>
                 <div>
@@ -1462,7 +1462,7 @@ export const RecruitmentPage: React.FC = () => {
                     type="date"
                     value={driveClosesAt}
                     onChange={(e) => setDriveClosesAt(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-[#caf0f8] rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0077b6]"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-[#dbe3dc] rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#234d39]"
                   />
                 </div>
               </div>
@@ -1479,7 +1479,7 @@ export const RecruitmentPage: React.FC = () => {
                       value="OPEN"
                       checked={driveStatusToSet === 'OPEN'}
                       onChange={() => setDriveStatusToSet('OPEN')}
-                      className="text-[#0077b6] focus:ring-[#0077b6]"
+                      className="text-[#234d39] focus:ring-[#234d39]"
                     />
                     <span>Open Immediately (Visible on Public Website)</span>
                   </label>
@@ -1490,14 +1490,14 @@ export const RecruitmentPage: React.FC = () => {
                       value="DRAFT"
                       checked={driveStatusToSet === 'DRAFT'}
                       onChange={() => setDriveStatusToSet('DRAFT')}
-                      className="text-[#0077b6] focus:ring-[#0077b6]"
+                      className="text-[#234d39] focus:ring-[#234d39]"
                     />
                     <span>Save as Draft (Internal Only)</span>
                   </label>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#caf0f8] flex items-center justify-end gap-2.5">
+              <div className="pt-3 border-t border-[#dbe3dc] flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
@@ -1523,14 +1523,14 @@ export const RecruitmentPage: React.FC = () => {
       {/* ========================================================= */}
       {confirmStatusModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
-          <div className="glass-modal rounded-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-150 shadow-2xl border border-[#caf0f8] bg-white">
-            <div className="p-5 border-b border-[#caf0f8]">
+          <div className="glass-modal rounded-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-150 shadow-2xl border border-[#dbe3dc] bg-white">
+            <div className="p-5 border-b border-[#dbe3dc]">
               <h3 className="text-sm font-bold text-slate-900">
                 Confirm Candidate Status Update
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
                 Target Status:{' '}
-                <span className="font-bold text-[#0077b6]">{confirmStatusModal.targetStatus}</span> for{' '}
+                <span className="font-bold text-[#234d39]">{confirmStatusModal.targetStatus}</span> for{' '}
                 <span className="font-semibold text-slate-800">{confirmStatusModal.candidateName}</span>
               </p>
             </div>
@@ -1551,7 +1551,7 @@ export const RecruitmentPage: React.FC = () => {
                   placeholder="Add administrative notes..."
                   value={actionNotes}
                   onChange={(e) => setActionNotes(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0077b6]"
+                  className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#234d39]"
                 />
               </div>
 

@@ -221,11 +221,11 @@ export function TaskDetailPage() {
       )}
 
       {/* Hero Header Card */}
-      <div className="glass-surface rounded-2xl p-6 border border-[#caf0f8] shadow-xs">
+      <div className="glass-surface rounded-2xl p-6 border border-[#dbe3dc] shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#caf0f8]/60 text-[#0077b6] font-bold text-lg shrink-0 clay-icon-bubble">
-              <CheckSquare className="w-6 h-6 text-[#0077b6]" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#dbe3dc]/60 text-[#234d39] font-bold text-lg shrink-0 clay-icon-bubble">
+              <CheckSquare className="w-6 h-6 text-[#234d39]" />
             </div>
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
@@ -240,7 +240,7 @@ export function TaskDetailPage() {
           </div>
 
           {/* Quick Lifecycle Controls & Editing */}
-          <div className="flex items-center gap-2 border-t lg:border-t-0 lg:border-l border-[#caf0f8]/60 pt-3 lg:pt-0 lg:pl-6 shrink-0 flex-wrap">
+          <div className="flex items-center gap-2 border-t lg:border-t-0 lg:border-l border-[#dbe3dc]/60 pt-3 lg:pt-0 lg:pl-6 shrink-0 flex-wrap">
             {isMentorOrAdmin && (
               <>
                 <Button
@@ -256,7 +256,7 @@ export function TaskDetailPage() {
                   variant="outline"
                   size="sm"
                   onClick={() => setIsAssignOpen(true)}
-                  className="text-xs font-bold border-[#0077b6] text-[#0077b6] hover:bg-[#caf0f8]/30"
+                  className="text-xs font-bold border-[#234d39] text-[#234d39] hover:bg-[#dbe3dc]/30"
                 >
                   <UserCheck className="w-3.5 h-3.5 mr-1" />
                   Assign
@@ -296,12 +296,12 @@ export function TaskDetailPage() {
       </div>
 
       {/* Tab Navigation */}
-      <div className="flex items-center gap-1 border-b border-[#caf0f8] pb-1">
+      <div className="flex items-center gap-1 border-b border-[#dbe3dc] pb-1">
         <button
           onClick={() => setActiveTab('overview')}
           className={`px-4 py-2 text-xs font-bold rounded-xl transition-all ${
             activeTab === 'overview'
-              ? 'bg-[#0077b6] text-white shadow-xs'
+              ? 'bg-[#234d39] text-white shadow-xs'
               : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
           }`}
         >
@@ -311,7 +311,7 @@ export function TaskDetailPage() {
           onClick={() => setActiveTab('submissions')}
           className={`px-4 py-2 text-xs font-bold rounded-xl transition-all ${
             activeTab === 'submissions'
-              ? 'bg-[#0077b6] text-white shadow-xs'
+              ? 'bg-[#234d39] text-white shadow-xs'
               : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
           }`}
         >
@@ -321,7 +321,7 @@ export function TaskDetailPage() {
           onClick={() => setActiveTab('subtasks')}
           className={`px-4 py-2 text-xs font-bold rounded-xl transition-all ${
             activeTab === 'subtasks'
-              ? 'bg-[#0077b6] text-white shadow-xs'
+              ? 'bg-[#234d39] text-white shadow-xs'
               : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
           }`}
         >
@@ -331,7 +331,7 @@ export function TaskDetailPage() {
           onClick={() => setActiveTab('comments')}
           className={`px-4 py-2 text-xs font-bold rounded-xl transition-all ${
             activeTab === 'comments'
-              ? 'bg-[#0077b6] text-white shadow-xs'
+              ? 'bg-[#234d39] text-white shadow-xs'
               : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
           }`}
         >
@@ -343,13 +343,13 @@ export function TaskDetailPage() {
       {activeTab === 'overview' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
-            <div className="glass-surface rounded-2xl p-6 border border-[#caf0f8] shadow-xs space-y-4">
+            <div className="glass-surface rounded-2xl p-6 border border-[#dbe3dc] shadow-xs space-y-4">
               <h3 className="text-sm font-bold text-slate-900">Task Scope & Details</h3>
               <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">
                 {task.description || 'No detailed specifications recorded.'}
               </p>
 
-              <div className="pt-3 border-t border-[#caf0f8]/60 grid grid-cols-2 gap-4 text-xs">
+              <div className="pt-3 border-t border-[#dbe3dc]/60 grid grid-cols-2 gap-4 text-xs">
                 <div>
                   <span className="text-slate-400 block font-medium">Project ID</span>
                   <span className="font-bold text-slate-800">{task.projectId}</span>
@@ -390,7 +390,7 @@ export function TaskDetailPage() {
 
           {/* Right Column: Meta Info & Governance */}
           <div className="space-y-4">
-            <div className="glass-surface rounded-2xl p-6 border border-[#caf0f8] shadow-xs space-y-4">
+            <div className="glass-surface rounded-2xl p-6 border border-[#dbe3dc] shadow-xs space-y-4">
               <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                 Assignment & Timeline
               </h4>
@@ -437,13 +437,13 @@ export function TaskDetailPage() {
 
       {/* Tab 2: Submissions */}
       {activeTab === 'submissions' && (
-        <div className="glass-surface rounded-2xl border border-[#caf0f8] shadow-xs overflow-hidden">
+        <div className="glass-surface rounded-2xl border border-[#dbe3dc] shadow-xs overflow-hidden">
           {submissions.length === 0 ? (
             <div className="p-10 text-center text-xs text-slate-500">
               No deliverable submissions recorded for this task yet.
             </div>
           ) : (
-            <div className="divide-y divide-[#caf0f8]/40">
+            <div className="divide-y divide-[#dbe3dc]/40">
               {submissions.map((sub) => (
                 <div key={sub.id} className="p-4 flex items-center justify-between gap-4">
                   <div>
@@ -459,7 +459,7 @@ export function TaskDetailPage() {
                         href={sub.artifactsUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-xs font-semibold text-[#0077b6] hover:underline"
+                        className="text-xs font-semibold text-[#234d39] hover:underline"
                       >
                         Inspect Artifact
                       </a>
@@ -483,13 +483,13 @@ export function TaskDetailPage() {
 
       {/* Tab 3: Subtasks */}
       {activeTab === 'subtasks' && (
-        <div className="glass-surface rounded-2xl border border-[#caf0f8] shadow-xs overflow-hidden">
+        <div className="glass-surface rounded-2xl border border-[#dbe3dc] shadow-xs overflow-hidden">
           {subtasks.length === 0 ? (
             <div className="p-10 text-center text-xs text-slate-500">
               No subtasks attached to this parent task.
             </div>
           ) : (
-            <div className="divide-y divide-[#caf0f8]/40">
+            <div className="divide-y divide-[#dbe3dc]/40">
               {subtasks.map((st) => (
                 <div key={st.id} className="p-4 flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-900">{st.title}</span>
@@ -503,7 +503,7 @@ export function TaskDetailPage() {
 
       {/* Tab 4: Discussion */}
       {activeTab === 'comments' && (
-        <div className="glass-surface rounded-2xl p-6 border border-[#caf0f8] shadow-xs space-y-5">
+        <div className="glass-surface rounded-2xl p-6 border border-[#dbe3dc] shadow-xs space-y-5">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
             <MessageSquare className="w-4 h-4 text-slate-500" />
             <span>Task Discussion ({comments.length})</span>
@@ -516,7 +516,7 @@ export function TaskDetailPage() {
               value={commentInput}
               onChange={(e) => setCommentInput(e.target.value)}
               placeholder="Post a query, update, or blocker note..."
-              className="flex-1 h-9 px-3.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#0077b6]"
+              className="flex-1 h-9 px-3.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#234d39]"
             />
             <Button
               type="submit"

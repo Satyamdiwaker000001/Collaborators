@@ -204,7 +204,7 @@ export function TeamDetailPage() {
       <div>
         <Link
           to="/teams"
-          className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-[#0077b6] transition-colors"
+          className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-[#234d39] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5 mr-1" />
           Back to Teams Directory
@@ -225,10 +225,10 @@ export function TeamDetailPage() {
       )}
 
       {/* 2. Hero Banner Card */}
-      <div className="rounded-2xl border border-[#caf0f8] bg-white p-6 shadow-xs">
+      <div className="rounded-2xl border border-[#dbe3dc] bg-white p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0077b6] to-[#03045e] text-white font-black text-xl shadow-xs shrink-0">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#234d39] to-[#163326] text-white font-black text-xl shadow-xs shrink-0">
               {team.name.charAt(0).toUpperCase()}
             </div>
             <div>
@@ -272,12 +272,12 @@ export function TeamDetailPage() {
       </div>
 
       {/* 3. Tab Navigation */}
-      <div className="flex items-center gap-1 border-b border-[#caf0f8]/80">
+      <div className="flex items-center gap-1 border-b border-[#dbe3dc]/80">
         <button
           onClick={() => setActiveTab('overview')}
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${
             activeTab === 'overview'
-              ? 'border-[#0077b6] text-[#0077b6]'
+              ? 'border-[#234d39] text-[#234d39]'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -287,7 +287,7 @@ export function TeamDetailPage() {
           onClick={() => setActiveTab('members')}
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${
             activeTab === 'members'
-              ? 'border-[#0077b6] text-[#0077b6]'
+              ? 'border-[#234d39] text-[#234d39]'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -297,7 +297,7 @@ export function TeamDetailPage() {
           onClick={() => setActiveTab('mentors')}
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${
             activeTab === 'mentors'
-              ? 'border-[#0077b6] text-[#0077b6]'
+              ? 'border-[#234d39] text-[#234d39]'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -307,7 +307,7 @@ export function TeamDetailPage() {
           onClick={() => setActiveTab('history')}
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${
             activeTab === 'history'
-              ? 'border-[#0077b6] text-[#0077b6]'
+              ? 'border-[#234d39] text-[#234d39]'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -318,7 +318,7 @@ export function TeamDetailPage() {
       {/* 4. Tab Content */}
       {activeTab === 'overview' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="border-[#caf0f8] shadow-xs">
+          <Card className="border-[#dbe3dc] shadow-xs">
             <CardHeader>
               <CardTitle className="text-sm font-bold text-slate-900">Squad Specifications</CardTitle>
             </CardHeader>
@@ -342,7 +342,7 @@ export function TeamDetailPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-[#caf0f8] shadow-xs">
+          <Card className="border-[#dbe3dc] shadow-xs">
             <CardHeader>
               <CardTitle className="text-sm font-bold text-slate-900">Project Governance Boundary</CardTitle>
               <CardDescription className="text-xs">Associated team initiatives</CardDescription>
@@ -354,7 +354,7 @@ export function TeamDetailPage() {
               <div className="pt-2">
                 <Link to={`/tasks`}>
                   <Button variant="secondary" size="sm" className="text-xs">
-                    <FolderKanban className="w-3.5 h-3.5 mr-1.5 text-[#0077b6]" />
+                    <FolderKanban className="w-3.5 h-3.5 mr-1.5 text-[#234d39]" />
                     View Team Tasks & Projects
                   </Button>
                 </Link>
@@ -365,7 +365,7 @@ export function TeamDetailPage() {
       )}
 
       {activeTab === 'members' && (
-        <Card className="border-[#caf0f8] shadow-xs p-5">
+        <Card className="border-[#dbe3dc] shadow-xs p-5">
           <TeamMemberList
             members={members}
             canManage={canManage}
@@ -379,7 +379,7 @@ export function TeamDetailPage() {
       )}
 
       {activeTab === 'mentors' && (
-        <Card className="border-[#caf0f8] shadow-xs p-5">
+        <Card className="border-[#dbe3dc] shadow-xs p-5">
           <TeamMentorList
             mentors={mentors}
             canManage={isAdmin}
@@ -391,9 +391,9 @@ export function TeamDetailPage() {
       )}
 
       {activeTab === 'history' && (
-        <Card className="border-[#caf0f8] shadow-xs p-6">
+        <Card className="border-[#dbe3dc] shadow-xs p-6">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-900 mb-3">
-            <History className="w-4 h-4 text-[#0077b6]" />
+            <History className="w-4 h-4 text-[#234d39]" />
             Immutable Audit Trail & Roster Timeline
           </div>
           <p className="text-xs text-slate-600 leading-relaxed">
@@ -433,7 +433,7 @@ export function TeamDetailPage() {
               value={selectedUserId}
               onChange={(e) => setSelectedUserId(e.target.value)}
               required
-              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#0077b6]"
+              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#234d39]"
             >
               <option value="">-- Choose a developer --</option>
               {availableDevelopers.map((u) => (
@@ -487,7 +487,7 @@ export function TeamDetailPage() {
               value={selectedUserId}
               onChange={(e) => setSelectedUserId(e.target.value)}
               required
-              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#0077b6]"
+              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#234d39]"
             >
               <option value="">-- Choose a mentor --</option>
               {availableMentors.map((u) => (

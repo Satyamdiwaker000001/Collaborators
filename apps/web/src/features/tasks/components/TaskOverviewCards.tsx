@@ -21,7 +21,7 @@ export const TaskOverviewCards: React.FC<TaskOverviewCardsProps> = ({
 }) => {
   return (
     <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
-      <Card className="clay-stat-card border border-[#caf0f8] shadow-xs">
+      <Card className="clay-stat-card border border-[#dbe3dc] shadow-xs">
         <CardContent className="p-4 flex items-center justify-between">
           <div>
             <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
@@ -31,29 +31,29 @@ export const TaskOverviewCards: React.FC<TaskOverviewCardsProps> = ({
               {isLoading ? '—' : totalCount}
             </p>
           </div>
-          <div className="p-2.5 rounded-xl bg-[#caf0f8]/60 text-[#0077b6] clay-icon-bubble shrink-0">
-            <CheckSquare className="h-5 w-5 text-[#0077b6]" />
+          <div className="p-2.5 rounded-xl bg-[#dbe3dc]/60 text-[#234d39] clay-icon-bubble shrink-0">
+            <CheckSquare className="h-5 w-5 text-[#234d39]" />
           </div>
         </CardContent>
       </Card>
 
-      <Card className="clay-stat-card border border-[#caf0f8] shadow-xs">
+      <Card className="clay-stat-card border border-[#dbe3dc] shadow-xs">
         <CardContent className="p-4 flex items-center justify-between">
           <div>
             <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
               In Progress
             </p>
-            <p className="text-2xl font-black text-[#0077b6] mt-1">
+            <p className="text-2xl font-black text-[#234d39] mt-1">
               {isLoading ? '—' : inProgressCount}
             </p>
           </div>
-          <div className="p-2.5 rounded-xl bg-[#caf0f8]/60 text-[#0077b6] clay-icon-bubble shrink-0">
-            <Clock className="h-5 w-5 text-[#0077b6]" />
+          <div className="p-2.5 rounded-xl bg-[#dbe3dc]/60 text-[#234d39] clay-icon-bubble shrink-0">
+            <Clock className="h-5 w-5 text-[#234d39]" />
           </div>
         </CardContent>
       </Card>
 
-      <Card className="clay-stat-card border border-[#caf0f8] shadow-xs">
+      <Card className="clay-stat-card border border-[#dbe3dc] shadow-xs">
         <CardContent className="p-4 flex items-center justify-between">
           <div>
             <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
@@ -69,7 +69,7 @@ export const TaskOverviewCards: React.FC<TaskOverviewCardsProps> = ({
         </CardContent>
       </Card>
 
-      <Card className="clay-stat-card border border-[#caf0f8] shadow-xs">
+      <Card className="clay-stat-card border border-[#dbe3dc] shadow-xs">
         <CardContent className="p-4 flex items-center justify-between">
           <div>
             <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">

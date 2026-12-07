@@ -24,9 +24,9 @@ export const NeedsAdminAttention: React.FC<NeedsAdminAttentionProps> = ({
 
   return (
     <section aria-label="Needs Admin Attention" className="w-full">
-      <div className="glass-surface rounded-2xl p-6 shadow-xs border border-[#caf0f8]">
+      <div className="glass-surface rounded-2xl p-6 shadow-xs border border-[#dbe3dc]">
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#caf0f8]/60">
+        <div className="flex items-center justify-between pb-3 border-b border-[#dbe3dc]/60">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-amber-600" />
             <h3 className="text-sm font-bold text-slate-900">Needs Admin Attention</h3>
@@ -37,7 +37,7 @@ export const NeedsAdminAttention: React.FC<NeedsAdminAttentionProps> = ({
         </div>
 
         {/* Exactly Two Rows: Pending Reviews & Projects with Blockers */}
-        <div className="divide-y divide-[#caf0f8]/40 mt-1">
+        <div className="divide-y divide-[#dbe3dc]/40 mt-1">
           {/* Row 1: Pending Reviews */}
           <div className="py-3.5 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
@@ -70,7 +70,7 @@ export const NeedsAdminAttention: React.FC<NeedsAdminAttentionProps> = ({
               </span>
               <Link
                 to={pendingReviewsHref}
-                className="text-xs font-semibold text-[#0077b6] hover:text-[#00b4d8] flex items-center gap-1 transition-colors"
+                className="text-xs font-semibold text-[#234d39] hover:text-[#2f664c] flex items-center gap-1 transition-colors"
               >
                 <span>Resolve</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -110,7 +110,7 @@ export const NeedsAdminAttention: React.FC<NeedsAdminAttentionProps> = ({
               </span>
               <Link
                 to={blockedProjectsHref}
-                className="text-xs font-semibold text-[#0077b6] hover:text-[#00b4d8] flex items-center gap-1 transition-colors"
+                className="text-xs font-semibold text-[#234d39] hover:text-[#2f664c] flex items-center gap-1 transition-colors"
               >
                 <span>Inspect</span>
                 <ArrowRight className="w-3.5 h-3.5" />

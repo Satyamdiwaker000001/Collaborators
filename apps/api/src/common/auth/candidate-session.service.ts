@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual, randomUUID } from 'node:crypto';
 import { AppError } from '../../utils/app-error.js';
+import { CryptoService } from '../security/crypto.service.js';
 
 export interface CandidateSessionPayload {
   sessionId: string;
@@ -13,6 +14,7 @@ export interface CandidateSessionPayload {
 export class CandidateSessionService {
   private readonly secret: string;
   private readonly tokenTtlSeconds: number;
+  private readonly cryptoService: CryptoService;
   private readonly revokedSessionIds = new Set<string>();
   private readonly revokedAssignmentIds = new Set<string>();
 
@@ -36,6 +38,7 @@ export class CandidateSessionService {
 
     this.secret = trimmedSecret;
     this.tokenTtlSeconds = tokenTtlSeconds;
+    this.cryptoService = new CryptoService(this.secret);
   }
 
   /**
@@ -66,7 +69,8 @@ export class CandidateSessionService {
       exp: Math.floor(Date.now() / 1000) + this.tokenTtlSeconds,
     };
 
-    const payloadB64 = Buffer.from(JSON.stringify(payload)).toString('base64url');
+    const encryptedPayload = this.cryptoService.encryptJson(payload);
+    const payloadB64 = Buffer.from(encryptedPayload, 'utf8').toString('base64url');
     const signature = createHmac('sha256', this.secret).update(payloadB64).digest('base64url');
 
     return `${payloadB64}.${signature}`;
@@ -100,7 +104,10 @@ export class CandidateSessionService {
 
     let payload: CandidateSessionPayload;
     try {
-      payload = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf-8'));
+      const decodedStr = Buffer.from(payloadB64, 'base64url').toString('utf-8');
+      payload = decodedStr.startsWith('enc:v1:')
+        ? this.cryptoService.decryptJson<CandidateSessionPayload>(decodedStr)
+        : JSON.parse(decodedStr);
     } catch {
       throw new AppError(401, 'Malformed candidate session token payload');
     }

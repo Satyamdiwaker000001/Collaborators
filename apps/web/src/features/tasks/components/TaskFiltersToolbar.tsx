@@ -44,7 +44,7 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
   isFiltered,
 }) => {
   return (
-    <div className="glass-surface rounded-2xl p-4 border border-[#caf0f8] shadow-xs space-y-3 font-sans">
+    <div className="glass-surface rounded-2xl p-4 border border-[#dbe3dc] shadow-xs space-y-3 font-sans">
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
         {/* Search */}
         <div className="relative flex-1 min-w-[240px]">
@@ -71,7 +71,7 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
             onClick={() => onViewModeChange('all')}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all ${
               viewMode === 'all'
-                ? 'bg-[#0077b6] text-white shadow-2xs'
+                ? 'bg-[#234d39] text-white shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -82,7 +82,7 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
             onClick={() => onViewModeChange('teams')}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all ${
               viewMode === 'teams'
-                ? 'bg-[#0077b6] text-white shadow-2xs'
+                ? 'bg-[#234d39] text-white shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -93,7 +93,7 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
             onClick={() => onViewModeChange('members')}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all ${
               viewMode === 'members'
-                ? 'bg-[#0077b6] text-white shadow-2xs'
+                ? 'bg-[#234d39] text-white shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -109,7 +109,7 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
         <select
           value={selectedProjectFilter}
           onChange={(e) => onProjectFilterChange(e.target.value)}
-          className="h-8.5 px-3 rounded-xl border border-slate-200 bg-white/90 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#0077b6] cursor-pointer"
+          className="h-8.5 px-3 rounded-xl border border-slate-200 bg-white/90 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#234d39] cursor-pointer"
         >
           <option value="ALL">All Projects</option>
           {projects.map((p) => (
@@ -123,7 +123,7 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
         <select
           value={selectedTeamFilter}
           onChange={(e) => onTeamFilterChange(e.target.value)}
-          className="h-8.5 px-3 rounded-xl border border-slate-200 bg-white/90 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#0077b6] cursor-pointer"
+          className="h-8.5 px-3 rounded-xl border border-slate-200 bg-white/90 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#234d39] cursor-pointer"
         >
           <option value="ALL">All Teams</option>
           {teams.map((t) => (
@@ -137,7 +137,7 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
         <select
           value={statusFilter}
           onChange={(e) => onStatusFilterChange(e.target.value as TaskStatus | '')}
-          className="h-8.5 px-3 rounded-xl border border-slate-200 bg-white/90 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#0077b6] cursor-pointer"
+          className="h-8.5 px-3 rounded-xl border border-slate-200 bg-white/90 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#234d39] cursor-pointer"
         >
           <option value="">All Statuses</option>
           <option value={TaskStatuses.TODO}>To Do</option>
@@ -151,7 +151,7 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
         <select
           value={priorityFilter}
           onChange={(e) => onPriorityFilterChange(e.target.value as TaskPriority | '')}
-          className="h-8.5 px-3 rounded-xl border border-slate-200 bg-white/90 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#0077b6] cursor-pointer"
+          className="h-8.5 px-3 rounded-xl border border-slate-200 bg-white/90 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#234d39] cursor-pointer"
         >
           <option value="">All Priorities</option>
           <option value={TaskPriorities.LOW}>Low</option>

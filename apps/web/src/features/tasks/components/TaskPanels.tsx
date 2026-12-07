@@ -42,9 +42,9 @@ export const TaskSubmissionPanel: React.FC<TaskSubmissionPanelProps> = ({
   };
 
   return (
-    <div className="glass-surface rounded-2xl p-6 border border-[#caf0f8] shadow-xs space-y-4">
-      <div className="flex items-center gap-2 pb-3 border-b border-[#caf0f8]/60">
-        <Send className="w-4 h-4 text-[#0077b6]" />
+    <div className="glass-surface rounded-2xl p-6 border border-[#dbe3dc] shadow-xs space-y-4">
+      <div className="flex items-center gap-2 pb-3 border-b border-[#dbe3dc]/60">
+        <Send className="w-4 h-4 text-[#234d39]" />
         <h3 className="text-sm font-bold text-slate-900">Submit Work for Review</h3>
       </div>
 
@@ -129,8 +129,8 @@ export const TaskReviewPanel: React.FC<TaskReviewPanelProps> = ({
   };
 
   return (
-    <div className="glass-surface rounded-2xl p-6 border border-[#caf0f8] shadow-xs space-y-4">
-      <div className="flex items-center gap-2 pb-3 border-b border-[#caf0f8]/60">
+    <div className="glass-surface rounded-2xl p-6 border border-[#dbe3dc] shadow-xs space-y-4">
+      <div className="flex items-center gap-2 pb-3 border-b border-[#dbe3dc]/60">
         <FileCheck className="w-4 h-4 text-emerald-600" />
         <h3 className="text-sm font-bold text-slate-900">Review & Quality Evaluation</h3>
       </div>

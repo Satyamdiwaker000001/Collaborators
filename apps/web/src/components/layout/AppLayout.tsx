@@ -9,7 +9,7 @@ export const AppLayout: React.FC = () => {
   const { user, logout } = useAuthStore();
 
   return (
-    <div className="flex min-h-screen h-screen w-full bg-[var(--app-bg)] text-slate-800 dark:text-slate-100 antialiased selection:bg-[#0077b6] selection:text-white overflow-hidden transition-colors duration-200">
+    <div className="flex min-h-screen h-screen w-full bg-[var(--app-bg)] text-[#141c18] dark:text-slate-100 antialiased selection:bg-[#234d39] selection:text-white overflow-hidden transition-colors duration-200">
       {/* Fixed Left Sidebar with Deep Twilight Palette */}
       <Sidebar
         isOpen={sidebarOpen}

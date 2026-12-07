@@ -43,13 +43,13 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
         : 'Your personal workspace, assigned tasks, and active deliverables';
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-2 border-b border-[#caf0f8]/50">
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-2 border-b border-[#dbe3dc]/50">
       <div className="space-y-1">
         <div className="flex items-center gap-2">
           <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
             {title || greeting}
           </h1>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#caf0f8] text-[#0077b6] uppercase tracking-wider">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#dbe3dc] text-[#234d39] uppercase tracking-wider">
             {roleDisplay}
           </span>
         </div>
@@ -59,8 +59,8 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
       </div>
 
       <div className="flex items-center gap-3 self-start sm:self-auto shrink-0">
-        <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium bg-white/70 px-3 py-1.5 rounded-xl border border-[#caf0f8]/70 shadow-2xs">
-          <Calendar className="w-3.5 h-3.5 text-[#0077b6]" />
+        <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium bg-white/70 px-3 py-1.5 rounded-xl border border-[#dbe3dc]/70 shadow-2xs">
+          <Calendar className="w-3.5 h-3.5 text-[#234d39]" />
           <span>{currentDate}</span>
         </div>
 

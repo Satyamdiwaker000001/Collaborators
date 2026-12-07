@@ -46,12 +46,33 @@ export const RecruitmentPage: React.FC = () => {
     ? (rawApplications as any).data
     : [];
 
-  // Ensure selectedDriveId defaults to first available drive if unset
-  React.useEffect(() => {
-    if (!selectedDriveId && drives.length > 0) {
-      setSelectedDriveId(drives[0].id);
+  // Partition drives: active pipeline vs expired/closed history
+  const { activePipelineDrives, historicalDrives } = useMemo(() => {
+    const now = Date.now();
+    const active: RecruitmentDrive[] = [];
+    const history: RecruitmentDrive[] = [];
+
+    for (const d of drives) {
+      const isExpired = Boolean(d.closes_at && new Date(d.closes_at).getTime() <= now);
+      if (d.status === 'CLOSED' || d.status === 'ARCHIVED' || isExpired) {
+        history.push(d);
+      } else {
+        active.push(d);
+      }
     }
-  }, [drives, selectedDriveId]);
+
+    return { activePipelineDrives: active, historicalDrives: history };
+  }, [drives]);
+
+  // Ensure selectedDriveId defaults to first active pipeline drive if unset or expired
+  React.useEffect(() => {
+    const isStillActive = activePipelineDrives.some((d) => d.id === selectedDriveId);
+    if ((!selectedDriveId || !isStillActive) && activePipelineDrives.length > 0) {
+      setSelectedDriveId(activePipelineDrives[0].id);
+    } else if (activePipelineDrives.length === 0 && selectedDriveId) {
+      setSelectedDriveId('');
+    }
+  }, [activePipelineDrives, selectedDriveId]);
 
   // Section badge counts
   const counts = useMemo(() => {
@@ -80,19 +101,23 @@ export const RecruitmentPage: React.FC = () => {
 
     const selectedCandidates = activeDriveApps.filter((a) => a.status === 'SELECTED').length;
 
+    const intakeCandidates = activeDriveApps.filter(
+      (a) => a.status === 'SUBMITTED' || a.status === 'UNDER_REVIEW'
+    ).length;
+
     return {
-      overview: drives.length,
-      drives: drives.length,
-      applications: activeDriveApps.length,
+      overview: activePipelineDrives.length,
+      drives: activePipelineDrives.length,
+      applications: intakeCandidates,
       screening: screeningCandidates,
       assessment: assessmentCandidates,
       evaluation: evaluationCandidates,
       merit: evaluationCandidates,
       selection: selectedCandidates,
       onboarding: selectedCandidates,
-      history: drives.length,
+      history: historicalDrives.length,
     };
-  }, [drives, applications, selectedDriveId]);
+  }, [activePipelineDrives, historicalDrives, applications, selectedDriveId]);
 
   return (
     <div className="flex flex-col lg:flex-row gap-6 items-start">
@@ -119,7 +144,7 @@ export const RecruitmentPage: React.FC = () => {
 
         {activeSection === 'drives' && (
           <DrivesSection
-            drives={drives}
+            drives={activePipelineDrives}
             isLoading={drivesLoading}
             onSelectDrive={setSelectedDriveId}
             onNavigateToApplications={(driveId) => {
@@ -132,7 +157,7 @@ export const RecruitmentPage: React.FC = () => {
 
         {activeSection === 'applications' && (
           <ApplicationsSection
-            drives={drives}
+            drives={activePipelineDrives}
             selectedDriveId={selectedDriveId}
             onSelectDrive={setSelectedDriveId}
             applications={applications}
@@ -149,7 +174,7 @@ export const RecruitmentPage: React.FC = () => {
 
         {activeSection === 'screening' && (
           <ScreeningSection
-            drives={drives}
+            drives={activePipelineDrives}
             selectedDriveId={selectedDriveId}
             onSelectDrive={setSelectedDriveId}
             applications={applications}
@@ -164,7 +189,7 @@ export const RecruitmentPage: React.FC = () => {
 
         {activeSection === 'assessment' && (
           <AssessmentSection
-            drives={drives}
+            drives={activePipelineDrives}
             selectedDriveId={selectedDriveId}
             onSelectDrive={setSelectedDriveId}
             applications={applications}
@@ -178,7 +203,7 @@ export const RecruitmentPage: React.FC = () => {
 
         {activeSection === 'evaluation' && (
           <EvaluationSection
-            drives={drives}
+            drives={activePipelineDrives}
             selectedDriveId={selectedDriveId}
             onSelectDrive={setSelectedDriveId}
             applications={applications}
@@ -193,7 +218,7 @@ export const RecruitmentPage: React.FC = () => {
 
         {activeSection === 'merit' && (
           <MeritListSection
-            drives={drives}
+            drives={activePipelineDrives}
             selectedDriveId={selectedDriveId}
             onSelectDrive={setSelectedDriveId}
             applications={applications}
@@ -208,7 +233,7 @@ export const RecruitmentPage: React.FC = () => {
 
         {activeSection === 'selection' && (
           <FinalSelectedSection
-            drives={drives}
+            drives={activePipelineDrives}
             selectedDriveId={selectedDriveId}
             onSelectDrive={setSelectedDriveId}
             applications={applications}
@@ -219,7 +244,7 @@ export const RecruitmentPage: React.FC = () => {
 
         {activeSection === 'onboarding' && (
           <OnboardingSection
-            drives={drives}
+            drives={activePipelineDrives}
             selectedDriveId={selectedDriveId}
             applications={applications}
             isAdmin={isAdmin}
@@ -228,7 +253,7 @@ export const RecruitmentPage: React.FC = () => {
 
         {activeSection === 'history' && (
           <HistorySection
-            drives={drives}
+            drives={historicalDrives}
             applications={applications}
             isLoading={drivesLoading}
             onSelectDrive={setSelectedDriveId}

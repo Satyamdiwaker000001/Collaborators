@@ -9,25 +9,25 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#f0f7ff',
-          100: '#e0effe',
-          200: '#b9ddfd',
-          300: '#7cc2fb',
-          400: '#36a3f7',
-          500: '#0c87eb',
-          600: '#026bc9',
-          700: '#0355a2',
-          800: '#074885',
-          900: '#0c3d6e',
-          950: '#082749',
+          50: '#f6f7f4',
+          100: '#eef1eb',
+          200: '#dbe3dc',
+          300: '#b7c9bd',
+          400: '#7aa08a',
+          500: '#2f664c',
+          600: '#234d39',
+          700: '#1a3b2c',
+          800: '#163326',
+          900: '#141c18',
+          950: '#0d1411',
         },
-        // Official Collaborators Brand Palette
+        // Official Collaborators Editorial Palette (Campus One inspired)
         palette: {
-          twilight: '#03045e',       /* Deep Twilight */
-          brightTeal: '#0077b6',     /* Bright Teal Blue */
-          turquoise: '#00b4d8',      /* Turquoise Surf */
-          frosted: '#90e0ef',        /* Frosted Blue */
-          lightCyan: '#caf0f8',      /* Light Cyan */
+          twilight: '#163326',       /* Deep Forest */
+          brightTeal: '#234d39',     /* Editorial Forest Green */
+          turquoise: '#2f664c',      /* Muted Sage Green */
+          frosted: '#dbe3dc',        /* Soft Sage Border */
+          lightCyan: '#eef1eb',      /* Warm Sage Panel */
         },
       },
     },

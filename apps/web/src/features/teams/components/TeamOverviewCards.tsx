@@ -22,8 +22,8 @@ export const TeamOverviewCards: React.FC<TeamOverviewCardsProps> = ({
       value: totalTeams,
       label: 'Registered Squads',
       icon: Users2,
-      color: 'text-[#0077b6]',
-      bg: 'bg-[#caf0f8]/40 border-[#caf0f8]',
+      color: 'text-[#234d39]',
+      bg: 'bg-[#dbe3dc]/40 border-[#dbe3dc]',
     },
     {
       title: 'Active Squads',

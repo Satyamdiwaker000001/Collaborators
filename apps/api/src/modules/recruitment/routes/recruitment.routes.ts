@@ -82,9 +82,21 @@ export function createRecruitmentRouter(): Router {
     }
   });
 
-  // 2. List Drives (Supports filter by status, search, and pagination)
+  // 2. List Drives (Auto-closes any OPEN drives past their closes_at deadline)
   router.get('/drives', async (req: Request, res: Response, next: NextFunction) => {
     try {
+      const now = new Date();
+      await prisma.recruitment_drives.updateMany({
+        where: {
+          status: 'OPEN',
+          closes_at: { lte: now },
+        },
+        data: {
+          status: 'CLOSED',
+          updated_at: now,
+        },
+      });
+
       const status = req.query.status as string | undefined;
       const search = req.query.search as string | undefined;
 
@@ -130,11 +142,30 @@ export function createRecruitmentRouter(): Router {
     }
   });
 
-  // 4. Update Drive (Admin)
+  // 4. Update Drive (Admin) - Closed/expired drives cannot be re-opened or reassigned
   router.patch('/drives/:driveId', requireAuth(), requireRoles(Roles.ADMIN), async (req: Request, res: Response, next: NextFunction) => {
     try {
+      const driveId = req.params.driveId as string;
+      const existing = await prisma.recruitment_drives.findUnique({ where: { id: driveId } });
+      if (!existing) {
+        return res.status(404).json({ success: false, error: { message: 'Recruitment drive not found' } });
+      }
+
+      const now = new Date();
+      const isExpired = Boolean(existing.closes_at && existing.closes_at <= now);
+      const isClosedOrArchived = existing.status === 'CLOSED' || existing.status === 'ARCHIVED' || isExpired;
+
       const parsed = updateDriveSchema.parse(req.body);
-      const updateData: any = { updated_at: new Date() };
+      if (isClosedOrArchived && (parsed.status === 'OPEN' || parsed.status === 'DRAFT' || parsed.closesAt !== undefined)) {
+        return res.status(400).json({
+          success: false,
+          error: {
+            message: 'Closed or expired recruitment drives cannot be re-opened or reassigned. They remain in History.',
+          },
+        });
+      }
+
+      const updateData: any = { updated_at: now };
       if (parsed.name) updateData.name = parsed.name;
       if (parsed.description !== undefined) updateData.description = parsed.description;
       if (parsed.status) updateData.status = parsed.status;
@@ -142,7 +173,7 @@ export function createRecruitmentRouter(): Router {
       if (parsed.closesAt !== undefined) updateData.closes_at = parsed.closesAt ? new Date(parsed.closesAt) : null;
 
       const drive = await prisma.recruitment_drives.update({
-        where: { id: req.params.driveId as string },
+        where: { id: driveId },
         data: updateData,
       });
       return res.status(200).json({ success: true, data: drive });

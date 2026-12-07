@@ -56,15 +56,15 @@ export const RecruitmentSidebar: React.FC<RecruitmentSidebarProps> = ({
 
   return (
     <aside className="w-full lg:w-64 shrink-0">
-      <div className="glass-surface rounded-2xl border border-[#caf0f8] dark:border-slate-800 p-4 shadow-xs">
+      <div className="glass-surface rounded-2xl border border-[#dbe3dc] dark:border-slate-800 p-4 shadow-xs">
         {/* Header Title */}
-        <div className="pb-3 border-b border-[#caf0f8] dark:border-slate-800">
+        <div className="pb-3 border-b border-[#dbe3dc] dark:border-slate-800">
           <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#0077b6] dark:bg-[#38bdf8] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#234d39] dark:bg-[#2f664c] animate-pulse" />
             Recruitment Management
           </h2>
           <div className="mt-1 flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0077b6] dark:text-[#38bdf8] bg-[#caf0f8]/60 dark:bg-sky-950/70 px-2 py-0.5 rounded-md">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#234d39] dark:text-[#2f664c] bg-[#dbe3dc]/60 dark:bg-sky-950/70 px-2 py-0.5 rounded-md">
               WORKSPACE
             </span>
             <span className="text-[10px] text-slate-400 dark:text-slate-500 font-semibold">10 Stages</span>
@@ -85,8 +85,8 @@ export const RecruitmentSidebar: React.FC<RecruitmentSidebarProps> = ({
                 onClick={() => onSelectSection(item.id)}
                 className={`w-full flex items-center justify-between px-3 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer text-left ${
                   isActive
-                    ? 'bg-[#0077b6] dark:bg-[#0284c7] text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-[#caf0f8]/30 dark:hover:bg-slate-800/60'
+                    ? 'bg-[#234d39] dark:bg-[#234d39] text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-[#dbe3dc]/30 dark:hover:bg-slate-800/60'
                 }`}
               >
                 <div className="flex items-center gap-2.5 truncate">

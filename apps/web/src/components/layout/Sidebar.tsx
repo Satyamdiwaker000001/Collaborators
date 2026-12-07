@@ -82,31 +82,31 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       {/* Fixed Left Sidebar Container with Clean Modern Light/Dark Theme */}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-60 flex-col bg-white/95 dark:bg-slate-900/95 backdrop-blur-md text-slate-800 dark:text-slate-100 transition-all lg:static lg:translate-x-0 shrink-0 select-none overflow-hidden border-r border-[#90e0ef]/60 dark:border-slate-800 shadow-xs',
+          'fixed inset-y-0 left-0 z-50 flex w-60 flex-col bg-[#eef1eb] dark:bg-slate-900/95 text-slate-800 dark:text-slate-100 transition-all lg:static lg:translate-x-0 shrink-0 select-none overflow-hidden border-r border-slate-200/80 dark:border-slate-800',
           isOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
         {/* Brand Header */}
-        <div className="flex h-16 items-center justify-between px-6 border-b border-[#caf0f8] dark:border-slate-800 shrink-0 bg-[#caf0f8]/20 dark:bg-slate-800/40">
+        <div className="flex h-16 items-center justify-between px-6 border-b border-slate-200/70 dark:border-slate-800 shrink-0 bg-[#e6ebe2]/70 dark:bg-slate-800/40">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-[#0077b6] to-[#00b4d8] text-white font-black text-xs shadow-md shadow-[#0077b6]/20 border border-white dark:border-slate-700">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#234d39] text-white font-display font-bold text-sm shadow-2xs">
               C
             </div>
-            <span className="font-extrabold tracking-tight text-slate-900 dark:text-white text-sm uppercase">
-              COLLABORATORS
+            <span className="font-bold tracking-tight text-slate-900 dark:text-white text-sm">
+              Collaborators
             </span>
           </div>
           <button
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-[#caf0f8]/60 dark:hover:bg-slate-800 hover:text-[#0077b6] dark:hover:text-[#38bdf8] lg:hidden transition-colors"
+            className="rounded-lg p-1.5 text-slate-500 hover:bg-white/70 dark:hover:bg-slate-800 hover:text-[#234d39] dark:hover:text-[#2f664c] lg:hidden transition-colors"
             aria-label="Close sidebar"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Navigation Items (Exactly 8 Items) */}
-        <nav className="flex-1 overflow-y-auto no-scrollbar px-3 py-4 space-y-1.5">
+        {/* Navigation Items */}
+        <nav className="flex-1 overflow-y-auto no-scrollbar px-3 py-4 space-y-1">
           {adminNavItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -116,10 +116,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                 onClick={onClose}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-semibold transition-all duration-150',
+                    'flex items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium transition-all duration-150',
                     isActive
-                      ? 'clay-sidebar-active'
-                      : 'text-slate-600 dark:text-slate-300 hover:bg-[#caf0f8]/50 dark:hover:bg-slate-800/70 hover:text-[#0077b6] dark:hover:text-[#38bdf8]',
+                      ? 'clay-sidebar-active font-semibold'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800/70 hover:text-[#234d39] dark:hover:text-[#2f664c]',
                   )
                 }
               >

@@ -58,6 +58,8 @@ export function createAuthMiddleware(
         role: user.role,
         isActive: true,
       });
+      req.sessionId = sessionResult.payload.sessionId;
+      req.sessionExpiresAt = sessionResult.payload.expiresAt;
       return next();
     }
 

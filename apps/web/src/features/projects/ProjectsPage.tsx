@@ -226,7 +226,7 @@ export function ProjectsPage() {
               ) : projects.length === 0 ? (
                 <EmptyTableState
                   colSpan={6}
-                  icon={<FolderKanban className="w-5 h-5 text-[#0077b6]" />}
+                  icon={<FolderKanban className="w-5 h-5 text-[#234d39]" />}
                   title="No projects found"
                   description="No projects match your active search or have been provisioned yet."
                   actionLabel={isAdmin ? 'Create New Project' : undefined}

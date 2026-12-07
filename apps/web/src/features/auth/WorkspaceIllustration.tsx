@@ -43,16 +43,16 @@ export const WorkspaceIllustration: React.FC<WorkspaceIllustrationProps> = ({ cl
           <defs>
             <linearGradient id="orbitPath1" x1="60" y1="210" x2="230" y2="70" gradientUnits="userSpaceOnUse">
               <stop stopColor="#0d9488" stopOpacity="0.8" />
-              <stop offset="0.5" stopColor="#0284c7" stopOpacity="0.9" />
-              <stop offset="1" stopColor="#38bdf8" stopOpacity="0.4" />
+              <stop offset="0.5" stopColor="#234d39" stopOpacity="0.9" />
+              <stop offset="1" stopColor="#2f664c" stopOpacity="0.4" />
             </linearGradient>
             <linearGradient id="orbitPath2" x1="230" y1="70" x2="390" y2="170" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#0284c7" stopOpacity="0.9" />
-              <stop offset="0.5" stopColor="#2563eb" stopOpacity="0.7" />
+              <stop stopColor="#234d39" stopOpacity="0.9" />
+              <stop offset="0.5" stopColor="#234d39" stopOpacity="0.7" />
               <stop offset="1" stopColor="#14b8a6" stopOpacity="0.8" />
             </linearGradient>
             <filter id="nodeGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#0284c7" floodOpacity="0.3" />
+              <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#234d39" floodOpacity="0.3" />
             </filter>
           </defs>
 
@@ -74,7 +74,7 @@ export const WorkspaceIllustration: React.FC<WorkspaceIllustrationProps> = ({ cl
 
           {/* Interactive Node Anchors with Pulsing Cores */}
           <circle cx="95" cy="225" r="5" fill="#0d9488" filter="url(#nodeGlow)" />
-          <circle cx="235" cy="80" r="6" fill="#0284c7" filter="url(#nodeGlow)" />
+          <circle cx="235" cy="80" r="6" fill="#234d39" filter="url(#nodeGlow)" />
           <circle cx="365" cy="175" r="5" fill="#14b8a6" filter="url(#nodeGlow)" />
         </svg>
 
@@ -122,7 +122,7 @@ export const WorkspaceIllustration: React.FC<WorkspaceIllustrationProps> = ({ cl
 
           {/* CARD B (Left Bottom): Team Collaboration & Ownership Pod */}
           <div
-            className="absolute bottom-10 sm:bottom-12 left-2 sm:left-4 xl:left-8 w-[115px] sm:w-[135px] xl:w-[150px] h-[82px] sm:h-[94px] xl:h-[104px] rounded-[22px] bg-gradient-to-b from-[#ffffff] to-[#f0f9ff] border-2 border-white/98 shadow-[0_16px_28px_-5px_rgba(14,116,144,0.16),0_5px_10px_-2px_rgba(0,0,0,0.03),inset_0_3px_4px_#ffffff,inset_0_-3px_5px_rgba(186,230,253,0.35)] p-2.5 sm:p-3 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
+            className="absolute bottom-10 sm:bottom-12 left-2 sm:left-4 xl:left-8 w-[115px] sm:w-[135px] xl:w-[150px] h-[82px] sm:h-[94px] xl:h-[104px] rounded-[22px] bg-gradient-to-b from-[#ffffff] to-[#eef1eb] border-2 border-white/98 shadow-[0_16px_28px_-5px_rgba(14,116,144,0.16),0_5px_10px_-2px_rgba(0,0,0,0.03),inset_0_3px_4px_#ffffff,inset_0_-3px_5px_rgba(186,230,253,0.35)] p-2.5 sm:p-3 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
             style={{ transform: 'rotate(-5deg)' }}
           >
             <div className="flex items-center space-x-1.5">

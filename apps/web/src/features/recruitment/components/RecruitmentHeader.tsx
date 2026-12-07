@@ -48,7 +48,7 @@ export const RecruitmentHeader: React.FC<RecruitmentHeaderProps> = ({
   ];
 
   return (
-    <div className="border-b border-[#caf0f8] glass-surface rounded-2xl px-3 pt-1.5 shadow-xs">
+    <div className="border-b border-[#dbe3dc] glass-surface rounded-2xl px-3 pt-1.5 shadow-xs">
       <div className="flex space-x-1 sm:space-x-2 overflow-x-auto no-scrollbar">
         {sections.map((sec) => {
           const Icon = sec.icon;
@@ -60,16 +60,16 @@ export const RecruitmentHeader: React.FC<RecruitmentHeaderProps> = ({
               type="button"
               className={`py-3 px-3.5 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
                 isActive
-                  ? 'border-[#0077b6] text-[#0077b6]'
-                  : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-[#90e0ef]'
+                  ? 'border-[#234d39] text-[#234d39]'
+                  : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-[#b7c9bd]'
               }`}
             >
-              <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#0077b6]' : 'text-slate-400'}`} />
+              <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#234d39]' : 'text-slate-400'}`} />
               <span>{sec.label}</span>
               <span
                 className={`px-1.5 py-0.2 rounded-full text-[10px] transition-colors ${
                   isActive
-                    ? 'bg-[#caf0f8] text-[#0077b6] font-extrabold'
+                    ? 'bg-[#dbe3dc] text-[#234d39] font-extrabold'
                     : 'bg-slate-100 text-slate-500'
                 }`}
               >

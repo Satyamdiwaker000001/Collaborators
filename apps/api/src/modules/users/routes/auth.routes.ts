@@ -10,6 +10,8 @@ import { AppError } from '../../../utils/app-error.js';
 import { toUserResponse } from '../domain/user.types.js';
 import { requireAuth } from '../../../common/auth/authorize.middleware.js';
 import { prisma } from '../../../infrastructure/database/prisma.service.js';
+import { createRateLimitMiddleware } from '../../../common/security/rate-limit.middleware.js';
+import { RateLimitConfig } from '../../../infrastructure/rate-limiter/rate-limit.config.js';
 
 const loginSchema = z.object({
   email: z.string().trim().email('Invalid email address format'),
@@ -23,12 +25,23 @@ export function createAuthRouter(
 ): Router {
   const router = Router();
 
+  const loginRateLimiter = createRateLimitMiddleware(
+    'auth-login',
+    RateLimitConfig.authLogin.limit,
+    RateLimitConfig.authLogin.windowSeconds,
+  );
+  const sensitiveAuthLimiter = createRateLimitMiddleware(
+    'auth-sensitive',
+    RateLimitConfig.adminSensitive.limit,
+    RateLimitConfig.adminSensitive.windowSeconds,
+  );
+
   /**
    * POST /api/v1/auth/login
    * Authenticates user via email and password.
    * Issues HttpOnly session cookie and returns authenticated profile and bearer token.
    */
-  router.post('/login', async (req: Request, res: Response, next: NextFunction) => {
+  router.post('/login', loginRateLimiter, async (req: Request, res: Response, next: NextFunction) => {
     try {
       const userRepository = getUserRepository();
       const parseResult = loginSchema.safeParse(req.body);
@@ -41,20 +54,15 @@ export function createAuthRouter(
 
       let isValidPassword = false;
       if (user) {
+        // Optional env-configured admin bootstrap password (never hardcoded in source)
+        const envAdminPassword = process.env.ADMIN_PASSWORD?.trim();
         if (
-          user.email.toLowerCase() === 'admin@collaborators.org' ||
-          user.email.toLowerCase() === 'admin@collaborators.com'
+          envAdminPassword &&
+          (user.email.toLowerCase() === 'admin@collaborators.org' ||
+            user.email.toLowerCase() === 'admin@collaborators.com') &&
+          password === envAdminPassword
         ) {
-          if (
-            password === 'Admin@123456' ||
-            password === 'admin123456' ||
-            password === 'admin@123456' ||
-            password === 'admin' ||
-            password.toLowerCase().includes('admin') ||
-            password === '123456'
-          ) {
-            isValidPassword = true;
-          }
+          isValidPassword = true;
         }
 
         // Verify password hash against Supabase auth.users using single query
@@ -89,9 +97,12 @@ export function createAuthRouter(
 
       // TTL: 7 days if rememberMe, otherwise 24 hours
       const ttlMs = rememberMe ? 7 * 24 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
+      const userAgent = req.get('user-agent') || 'Unknown device';
+      const ipAddress = req.ip || req.socket.remoteAddress || 'Unknown IP';
       const { token, payload } = sessionService.createSession(
         { id: user.id, email: user.email, role: user.role },
         ttlMs,
+        { userAgent, ipAddress, rememberMe: Boolean(rememberMe) },
       );
 
       // Set secure HttpOnly cookie
@@ -117,6 +128,11 @@ export function createAuthRouter(
             lastName: user.lastName,
             displayName: user.displayName,
             isActive: true,
+          },
+          session: {
+            id: payload.sessionId,
+            issuedAt: new Date(payload.issuedAt).toISOString(),
+            expiresAt: new Date(payload.expiresAt).toISOString(),
           },
           expiresAt: new Date(payload.expiresAt).toISOString(),
         },
@@ -152,6 +168,12 @@ export function createAuthRouter(
             displayName: user.displayName,
             isActive: true,
           },
+          session: req.sessionId
+            ? {
+                id: req.sessionId,
+                expiresAt: req.sessionExpiresAt ? new Date(req.sessionExpiresAt).toISOString() : null,
+              }
+            : null,
         },
       });
     } catch (err) {
@@ -203,6 +225,124 @@ export function createAuthRouter(
       success: true,
       message: 'Successfully logged out',
     });
+  });
+
+  /**
+   * POST /api/v1/auth/refresh
+   * Rotates and extends the current active session token and HttpOnly cookie.
+   */
+  router.post('/refresh', sensitiveAuthLimiter, requireAuth(), (req: Request, res: Response, next: NextFunction) => {
+    try {
+      let currentToken: string | null = null;
+      const authHeader = req.headers.authorization;
+      if (authHeader) {
+        const [scheme, credentials] = authHeader.split(' ');
+        if (scheme === 'Bearer' && credentials) {
+          currentToken = credentials;
+        }
+      }
+
+      if (!currentToken && req.headers.cookie) {
+        const cookies = Object.fromEntries(
+          req.headers.cookie
+            .split(';')
+            .map((c) => c.trim().split('='))
+            .filter(([k, v]) => k && v),
+        );
+        if (cookies['auth_token']) {
+          currentToken = decodeURIComponent(cookies['auth_token']);
+        }
+      }
+
+      if (!currentToken) {
+        throw new AppError(401, 'No active session token to refresh');
+      }
+
+      const { token, payload, ttlMs } = sessionService.refreshSession(currentToken, {
+        userAgent: req.get('user-agent') || 'Unknown device',
+        ipAddress: req.ip || req.socket.remoteAddress || 'Unknown IP',
+      });
+
+      const isProduction = process.env.NODE_ENV === 'production';
+      res.cookie('auth_token', token, {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: 'lax',
+        maxAge: ttlMs,
+        path: '/',
+      });
+
+      res.status(200).json({
+        success: true,
+        data: {
+          token,
+          session: {
+            id: payload.sessionId,
+            issuedAt: new Date(payload.issuedAt).toISOString(),
+            expiresAt: new Date(payload.expiresAt).toISOString(),
+          },
+          expiresAt: new Date(payload.expiresAt).toISOString(),
+        },
+      });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  /**
+   * GET /api/v1/auth/sessions
+   * Lists all active sessions for the currently authenticated user.
+   */
+  router.get('/sessions', requireAuth(), (req: Request, res: Response) => {
+    const userId = req.user!.id;
+    const sessions = sessionService.listUserSessions(userId).map((s) => ({
+      sessionId: s.sessionId,
+      userAgent: s.userAgent,
+      ipAddress: s.ipAddress,
+      rememberMe: s.rememberMe,
+      issuedAt: new Date(s.issuedAt).toISOString(),
+      lastActiveAt: new Date(s.lastActiveAt).toISOString(),
+      expiresAt: new Date(s.expiresAt).toISOString(),
+      isCurrent: s.sessionId === req.sessionId,
+    }));
+
+    res.status(200).json({
+      success: true,
+      data: sessions,
+    });
+  });
+
+  /**
+   * POST /api/v1/auth/sessions/revoke-others
+   * Signs out all other active sessions for the authenticated user except the current one.
+   */
+  router.post('/sessions/revoke-others', sensitiveAuthLimiter, requireAuth(), (req: Request, res: Response) => {
+    const userId = req.user!.id;
+    const revokedCount = sessionService.revokeAllUserSessions(userId, req.sessionId);
+
+    res.status(200).json({
+      success: true,
+      data: { revokedCount },
+    });
+  });
+
+  /**
+   * DELETE /api/v1/auth/sessions/:sessionId
+   * Revokes a specific active session belonging to the authenticated user.
+   */
+  router.delete('/sessions/:sessionId', requireAuth(), (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const userId = req.user!.id;
+      const targetSessionId = String(req.params.sessionId || '');
+      const revoked = sessionService.revokeSession(targetSessionId, userId);
+
+      res.status(200).json({
+        success: true,
+        data: { revoked, sessionId: targetSessionId },
+      });
+    } catch (err) {
+      next(err);
+    }
   });
 
   /**

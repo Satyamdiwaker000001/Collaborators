@@ -143,9 +143,9 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
       />
 
       {/* Toolbar: Heading, Search & Merit CTA */}
-      <div className="glass-surface rounded-2xl border border-[#caf0f8] p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="glass-surface rounded-2xl border border-[#dbe3dc] p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 border border-indigo-200">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#eef1eb] text-[#234d39] border border-[#dbe3dc]">
             <Award className="w-4 h-4" />
           </div>
           <div>
@@ -166,7 +166,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
               placeholder="Search candidate name or email..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:border-[#0077b6]"
+              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:border-[#234d39]"
             />
             {search && (
               <button
@@ -181,7 +181,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
           <button
             type="button"
             onClick={() => onNavigateToMerit(selectedDriveId)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white bg-[#234d39] hover:bg-[#234d39] rounded-xl shadow-xs transition-colors cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>View Merit List</span>
@@ -203,13 +203,13 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
         <EmptyState
           title="No candidates in evaluation stage"
           description="Candidates will appear here after shortlisting and completing their technical assessments or interview scheduling."
-          icon={<Award className="w-6 h-6 text-indigo-600" />}
+          icon={<Award className="w-6 h-6 text-[#234d39]" />}
         />
       ) : (
-        <div className="glass-surface rounded-2xl border border-[#caf0f8] overflow-hidden shadow-xs">
+        <div className="glass-surface rounded-2xl border border-[#dbe3dc] overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#caf0f8]/40 border-b border-[#caf0f8] text-slate-600 font-bold uppercase tracking-wider text-[10px]">
+              <thead className="bg-[#dbe3dc]/40 border-b border-[#dbe3dc] text-slate-600 font-bold uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="py-3 px-4">Candidate</th>
                   <th className="py-3 px-4">Assessment Score</th>
@@ -303,7 +303,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                       {/* Exam Status Badge */}
                       <td className="py-3 px-4">
                         {latestAssignment ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#eef1eb] text-[#234d39] border border-[#dbe3dc]">
                             {latestAssignment.status}
                           </span>
                         ) : (
@@ -350,7 +350,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
 
                       {/* Final Combined Marks */}
                       <td className="py-3 px-4">
-                        <span className="font-black text-indigo-700 text-sm bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200">
+                        <span className="font-black text-[#234d39] text-sm bg-[#eef1eb] px-2.5 py-1 rounded-lg border border-[#dbe3dc]">
                           {finalMarks}
                         </span>
                       </td>
@@ -362,7 +362,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                           <button
                             type="button"
                             onClick={() => setSelectedEvaluation(matchingEval)}
-                            className="px-2.5 py-1 text-xs font-bold text-[#0077b6] bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-lg transition-colors cursor-pointer"
+                            className="px-2.5 py-1 text-xs font-bold text-[#234d39] bg-[#eef1eb] hover:bg-[#dbe3dc] border border-[#dbe3dc] rounded-lg transition-colors cursor-pointer"
                           >
                             Scorecard
                           </button>
@@ -422,10 +422,10 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
       {/* Schedule Interview Modal */}
       {schedulingApp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl bg-white border border-[#caf0f8] shadow-2xl p-6 space-y-4">
+          <div className="w-full max-w-md rounded-2xl bg-white border border-[#dbe3dc] shadow-2xl p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-[#0077b6]" />
+                <Calendar className="w-5 h-5 text-[#234d39]" />
                 <h3 className="font-extrabold text-sm text-slate-900">Schedule Candidate Interview</h3>
               </div>
               <button
@@ -453,7 +453,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                   type="datetime-local"
                   value={interviewDate}
                   onChange={(e) => setInterviewDate(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0077b6]"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#234d39]"
                   required
                 />
               </div>
@@ -467,7 +467,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                     max="180"
                     value={interviewDuration}
                     onChange={(e) => setInterviewDuration(Number(e.target.value))}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0077b6]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#234d39]"
                   />
                 </div>
                 <div>
@@ -475,7 +475,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                   <select
                     value={interviewMode}
                     onChange={(e) => setInterviewMode(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0077b6]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#234d39]"
                   >
                     <option value="VIRTUAL">Virtual / Online Meeting</option>
                     <option value="IN_PERSON">In Person / On-site</option>
@@ -492,7 +492,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                   placeholder="e.g. https://meet.google.com/xyz-abc"
                   value={interviewUrl}
                   onChange={(e) => setInterviewUrl(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0077b6]"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#234d39]"
                 />
               </div>
 
@@ -507,7 +507,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                 <button
                   type="submit"
                   disabled={isScheduling}
-                  className="px-4 py-1.5 text-xs font-bold text-white bg-[#0077b6] hover:bg-[#0096c7] rounded-xl shadow-xs"
+                  className="px-4 py-1.5 text-xs font-bold text-white bg-[#234d39] hover:bg-[#2f664c] rounded-xl shadow-xs"
                 >
                   {isScheduling ? 'Scheduling...' : 'Save Schedule'}
                 </button>
@@ -520,7 +520,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
       {/* Interview Marking Modal */}
       {markingInterview && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl bg-white border border-[#caf0f8] shadow-2xl p-6 space-y-4">
+          <div className="w-full max-w-md rounded-2xl bg-white border border-[#dbe3dc] shadow-2xl p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
                 <Award className="w-5 h-5 text-emerald-600" />
@@ -561,7 +561,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                 <select
                   value={interviewRecommendation}
                   onChange={(e) => setInterviewRecommendation(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0077b6]"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#234d39]"
                 >
                   <option value="STRONG_HIRE">Strong Hire</option>
                   <option value="RECOMMENDED">Recommended</option>
@@ -579,7 +579,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                   value={interviewNotes}
                   onChange={(e) => setInterviewNotes(e.target.value)}
                   rows={3}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0077b6]"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#234d39]"
                 />
               </div>
 

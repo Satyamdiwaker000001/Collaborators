@@ -33,9 +33,9 @@ export const TaskStatusBadge: React.FC<TaskStatusBadgeProps> = ({ status, classN
     case TaskStatuses.IN_PROGRESS:
       return (
         <span
-          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#caf0f8] text-[#0077b6] border border-[#90e0ef] ${className}`}
+          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#dbe3dc] text-[#234d39] border border-[#b7c9bd] ${className}`}
         >
-          <Clock className="w-3 h-3 text-[#0077b6]" />
+          <Clock className="w-3 h-3 text-[#234d39]" />
           <span>In Progress</span>
         </span>
       );
@@ -104,7 +104,7 @@ export const TaskPriorityBadge: React.FC<TaskPriorityBadgeProps> = ({ priority, 
     case TaskPriorities.MEDIUM:
       return (
         <span
-          className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-[#caf0f8]/50 text-[#0077b6] border border-[#caf0f8] ${className}`}
+          className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-[#dbe3dc]/50 text-[#234d39] border border-[#dbe3dc] ${className}`}
         >
           Medium
         </span>

@@ -21,8 +21,8 @@ export const AdaptivePersonItem: React.FC<AdaptivePersonItemProps> = ({
 }) => {
   return (
     <div
-      className={`group w-full rounded-2xl border transition-all duration-200 bg-white/80 hover:bg-white hover:border-[#0077b6]/40 shadow-2xs hover:shadow-xs ${
-        isSelected ? 'border-[#0077b6] bg-[#caf0f8]/20 ring-1 ring-[#0077b6]' : 'border-slate-200/90'
+      className={`group w-full rounded-2xl border transition-all duration-200 bg-white/80 hover:bg-white hover:border-[#234d39]/40 shadow-2xs hover:shadow-xs ${
+        isSelected ? 'border-[#234d39] bg-[#dbe3dc]/20 ring-1 ring-[#234d39]' : 'border-slate-200/90'
       }`}
     >
       {/* ============================================================== */}
@@ -37,7 +37,7 @@ export const AdaptivePersonItem: React.FC<AdaptivePersonItemProps> = ({
               type="checkbox"
               checked={isSelected}
               onChange={(e) => onSelect(person.id, e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-[#0077b6] focus:ring-[#0077b6]/30 cursor-pointer"
+              className="h-4 w-4 rounded border-slate-300 text-[#234d39] focus:ring-[#234d39]/30 cursor-pointer"
             />
           )}
           <PersonIdentity
@@ -84,7 +84,7 @@ export const AdaptivePersonItem: React.FC<AdaptivePersonItemProps> = ({
                 type="checkbox"
                 checked={isSelected}
                 onChange={(e) => onSelect(person.id, e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-[#0077b6] focus:ring-[#0077b6]/30 cursor-pointer mt-1"
+                className="h-4 w-4 rounded border-slate-300 text-[#234d39] focus:ring-[#234d39]/30 cursor-pointer mt-1"
               />
             )}
             <PersonIdentity

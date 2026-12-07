@@ -4,6 +4,7 @@ import { Roles } from '../../../common/auth/roles.js';
 import { defaultCandidateSessionService } from '../../../common/auth/candidate-session.service.js';
 import { AssignmentStatuses } from '../domain/assessment.types.js';
 import type { AssessmentService } from '../services/assessment.service.js';
+import { prisma } from '../../../infrastructure/database/prisma.service.js';
 
 export function extractCandidateToken(req: Request): string | undefined {
   // 1. HttpOnly cookie
@@ -106,6 +107,7 @@ import {
   UpdateAssessmentSchema,
   UploadQuestionPaperSchema,
   AssignAssessmentSchema,
+  BulkAssignAssessmentSchema,
   CandidatePortalLoginSchema,
   InvigilationHeartbeatSchema,
   SubmitExamSchema,
@@ -263,6 +265,67 @@ export class AssessmentController {
     }
   };
 
+  closeAssessment = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const id = getParam(req.params.id);
+      const explicitDriveId = typeof req.body?.driveId === 'string' ? req.body.driveId : undefined;
+      const now = new Date();
+
+      const updatedAssessment = await prisma.assessments.update({
+        where: { id },
+        data: {
+          status: 'ARCHIVED',
+          closes_at: now,
+          updated_at: now,
+        },
+      });
+
+      const linkedAssignments = await prisma.assessment_assignments.findMany({
+        where: { assessment_id: id },
+        include: {
+          applications: {
+            select: { drive_id: true },
+          },
+        },
+      });
+
+      const driveIds = new Set<string>();
+      if (explicitDriveId) driveIds.add(explicitDriveId);
+      for (const asgn of linkedAssignments) {
+        if (asgn.applications?.drive_id) {
+          driveIds.add(asgn.applications.drive_id);
+        }
+      }
+
+      let closedDrivesCount = 0;
+      if (driveIds.size > 0) {
+        const driveResult = await prisma.recruitment_drives.updateMany({
+          where: {
+            id: { in: Array.from(driveIds) },
+            status: { in: ['OPEN', 'DRAFT'] },
+          },
+          data: {
+            status: 'CLOSED',
+            closes_at: now,
+            updated_at: now,
+          },
+        });
+        closedDrivesCount = driveResult.count;
+      }
+
+      res.status(200).json({
+        success: true,
+        data: {
+          assessment: updatedAssessment,
+          closedDriveIds: Array.from(driveIds),
+          closedDrivesCount,
+        },
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
   assignAssessment = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const parsed = AssignAssessmentSchema.parse(req.body);
@@ -272,6 +335,21 @@ export class AssessmentController {
       res.status(201).json({
         success: true,
         data: assignment,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  bulkAssignAssessment = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const parsed = BulkAssignAssessmentSchema.parse(req.body);
+      const adminId = req.user?.id || 'admin_sys';
+      const result = await this.assessmentService.bulkAssignAssessment(parsed, adminId);
+
+      res.status(201).json({
+        success: true,
+        data: result,
       });
     } catch (error) {
       next(error);
@@ -526,6 +604,35 @@ export class AssessmentController {
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       );
       res.setHeader('Content-Disposition', 'attachment; filename="collaborators-developer-accounts.xlsx"');
+      res.status(200).send(buffer);
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  exportPasskeysCsv = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const assessmentId = getParam(req.params.assessmentId);
+      const csv = await this.assessmentService.exportPasskeysCsv(assessmentId);
+
+      res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+      res.setHeader('Content-Disposition', `attachment; filename="candidate-passkeys-${assessmentId}.csv"`);
+      res.status(200).send(csv);
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  exportPasskeysXlsx = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const assessmentId = getParam(req.params.assessmentId);
+      const buffer = await this.assessmentService.exportPasskeysXlsx(assessmentId);
+
+      res.setHeader(
+        'Content-Type',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      );
+      res.setHeader('Content-Disposition', `attachment; filename="candidate-passkeys-${assessmentId}.xlsx"`);
       res.status(200).send(buffer);
     } catch (error) {
       next(error);
