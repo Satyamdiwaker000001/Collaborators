@@ -79,7 +79,7 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="relative w-full h-[100dvh] max-h-[100dvh] bg-[#f1f8fa] flex flex-col justify-between selection:bg-teal-100 selection:text-teal-900 font-sans overflow-hidden px-6 sm:px-10 lg:px-16 xl:px-20 py-4 sm:py-6">
+    <div className="relative w-full h-[100dvh] max-h-[100dvh] bg-[#eef1eb] flex flex-col justify-between selection:bg-teal-100 selection:text-teal-900 font-sans overflow-hidden px-6 sm:px-10 lg:px-16 xl:px-20 py-4 sm:py-6">
       
       {/* Background Soft Atmospheric Ambient Glows & Sweeping Waves */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -107,12 +107,12 @@ export const LoginPage: React.FC = () => {
           <defs>
             <linearGradient id="waveRefined1" x1="0" y1="0" x2="1440" y2="320" gradientUnits="userSpaceOnUse">
               <stop stopColor="#99f6e4" stopOpacity="0.45" />
-              <stop offset="0.5" stopColor="#bae6fd" stopOpacity="0.55" />
+              <stop offset="0.5" stopColor="#dbe3dc" stopOpacity="0.55" />
               <stop offset="1" stopColor="#a5f3fc" stopOpacity="0.4" />
             </linearGradient>
             <linearGradient id="waveRefined2" x1="1440" y1="120" x2="0" y2="320" gradientUnits="userSpaceOnUse">
               <stop stopColor="#5eead4" stopOpacity="0.35" />
-              <stop offset="0.6" stopColor="#38bdf8" stopOpacity="0.3" />
+              <stop offset="0.6" stopColor="#2f664c" stopOpacity="0.3" />
               <stop offset="1" stopColor="#e0f2fe" stopOpacity="0.5" />
             </linearGradient>
           </defs>
@@ -131,9 +131,9 @@ export const LoginPage: React.FC = () => {
             >
               <defs>
                 <linearGradient id="brandLogoGrad2" x1="4" y1="24" x2="44" y2="24" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#06b6d4" />
-                  <stop offset="0.5" stopColor="#0284c7" />
-                  <stop offset="1" stopColor="#2563eb" />
+                  <stop stopColor="#2f664c" />
+                  <stop offset="0.5" stopColor="#234d39" />
+                  <stop offset="1" stopColor="#234d39" />
                 </linearGradient>
               </defs>
               <path
@@ -161,14 +161,14 @@ export const LoginPage: React.FC = () => {
             <div className="space-y-3 flex-shrink-0">
               <div className="inline-flex items-center space-x-2">
                 <span className="w-5 h-0.5 bg-teal-500 rounded-full" />
-                <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
+                <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-slate-500">
                   The Workspace for Teams That Build
                 </span>
               </div>
-              <h1 className="text-4xl lg:text-[44px] xl:text-[52px] 2xl:text-[58px] font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+              <h1 className="font-display text-4xl lg:text-[46px] xl:text-[54px] 2xl:text-[60px] font-normal tracking-[-0.02em] text-slate-900 leading-[1.1]">
                 Great work happens
                 <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 via-sky-600 to-blue-600">
+                <span className="italic text-[#234d39]">
                   when teams move together.
                 </span>
               </h1>
@@ -184,8 +184,11 @@ export const LoginPage: React.FC = () => {
             <div className="w-full max-w-[440px] xl:max-w-[480px] 2xl:max-w-[490px] clay-auth-card p-7 sm:p-9 xl:p-11 flex flex-col justify-center min-h-0">
               
               {/* Card Heading */}
-              <div className="mb-6">
-                <h2 className="text-2xl sm:text-3xl xl:text-4xl font-extrabold text-slate-900 tracking-tight">
+              <div className="mb-6 space-y-1">
+                <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-slate-500 block">
+                  Your Workspace, Together
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl font-medium text-slate-900 tracking-tight">
                   Welcome back.
                 </h2>
               </div>

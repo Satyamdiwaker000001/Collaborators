@@ -63,10 +63,10 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in">
       <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
         {/* Modal Header */}
-        <div className="p-5 border-b border-slate-100 flex items-start justify-between bg-gradient-to-r from-slate-50 to-[#caf0f8]/20">
+        <div className="p-5 border-b border-slate-100 flex items-start justify-between bg-gradient-to-r from-slate-50 to-[#dbe3dc]/20">
           <div>
             <div className="flex items-center gap-2">
-              <Award className="w-5 h-5 text-[#0077b6]" />
+              <Award className="w-5 h-5 text-[#234d39]" />
               <h2 className="text-base font-bold text-slate-900 tracking-tight">
                 Candidate Assessment Scorecard
               </h2>
@@ -91,7 +91,7 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
               <h3 className="text-sm font-bold text-slate-900">{candidateName}</h3>
               <p className="text-xs text-slate-500 font-mono">{candidateEmail}</p>
               {driveTitle && (
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0077b6] mt-1">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#234d39] mt-1">
                   <Briefcase className="w-3.5 h-3.5" />
                   <span>Drive: {driveTitle}</span>
                 </div>
@@ -125,7 +125,7 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                 Percentage
               </span>
-              <div className="text-2xl font-black text-[#0077b6] mt-1">
+              <div className="text-2xl font-black text-[#234d39] mt-1">
                 {percentage}%
               </div>
             </div>
@@ -152,7 +152,7 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
           <div>
             <div className="flex items-center justify-between mb-3">
               <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                <FileCheck2 className="w-4 h-4 text-[#0077b6]" />
+                <FileCheck2 className="w-4 h-4 text-[#234d39]" />
                 Question-Wise Breakdown ({questionDetails.length > 0 ? questionDetails.length : 'Automated Objective Scoring'})
               </h4>
             </div>

@@ -92,6 +92,22 @@ export function useAssignAssessment() {
   });
 }
 
+export function useBulkAssignAssessment() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: {
+      assessmentId: string;
+      driveId?: string;
+      candidates?: Array<{ candidateEmail: string; candidateName: string }>;
+    }) => assessmentService.bulkAssignAssessment(data),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: assessmentQueryKeys.assignments(variables.assessmentId) });
+      queryClient.invalidateQueries({ queryKey: assessmentQueryKeys.assignments(undefined) });
+      queryClient.invalidateQueries({ queryKey: ['recruitment'] });
+    },
+  });
+}
+
 
 export function useCreateAssessment() {
   const queryClient = useQueryClient();
@@ -120,6 +136,19 @@ export function usePublishAssessment() {
     onSuccess: (_, id) => {
       queryClient.invalidateQueries({ queryKey: assessmentQueryKeys.lists() });
       queryClient.invalidateQueries({ queryKey: assessmentQueryKeys.detail(id) });
+    },
+  });
+}
+
+export function useCloseAssessment() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, driveId }: { id: string; driveId?: string }) =>
+      assessmentService.closeAssessment(id, driveId),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: assessmentQueryKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: assessmentQueryKeys.detail(id) });
+      queryClient.invalidateQueries({ queryKey: ['recruitment'] });
     },
   });
 }

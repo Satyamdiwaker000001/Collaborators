@@ -35,6 +35,10 @@ export const assessmentService = {
     return apiClient.post(`/assessments/${id}/publish`);
   },
 
+  async closeAssessment(id: string, driveId?: string): Promise<ApiSuccessResponse<any>> {
+    return apiClient.post(`/assessments/${id}/close`, driveId ? { driveId } : {});
+  },
+
   // Challenge 3: Assignment & Invigilation
   async assignAssessment(data: {
     assessmentId: string;
@@ -42,6 +46,38 @@ export const assessmentService = {
     candidateName: string;
   }): Promise<ApiSuccessResponse<AssessmentAssignmentItem>> {
     return apiClient.post('/assessments/assignments', data);
+  },
+
+  async bulkAssignAssessment(data: {
+    assessmentId: string;
+    driveId?: string;
+    candidates?: Array<{ candidateEmail: string; candidateName: string }>;
+  }): Promise<
+    ApiSuccessResponse<{
+      totalRequested: number;
+      assignedCount: number;
+      skippedCount: number;
+      assigned: AssessmentAssignmentItem[];
+      skipped: Array<{ candidateEmail: string; candidateName: string; reason: string }>;
+    }>
+  > {
+    return apiClient.post('/assessments/assignments/bulk', data);
+  },
+
+  async downloadPasskeysFile(assessmentId: string, format: 'csv' | 'xlsx'): Promise<void> {
+    const endpoint =
+      format === 'xlsx'
+        ? `/assessments/${assessmentId}/export-passkeys-xlsx`
+        : `/assessments/${assessmentId}/export-passkeys`;
+    const blob = (await apiClient.get(endpoint, { responseType: 'blob' })) as unknown as Blob;
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `candidate-passkeys-${assessmentId}.${format}`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
   },
 
   async listAssignments(assessmentId?: string): Promise<ApiSuccessResponse<AssessmentAssignmentItem[]>> {
@@ -66,8 +102,7 @@ export const assessmentService = {
     assignmentId: string,
     data: {
       cameraStatus: 'GRANTED' | 'DENIED' | 'DISCONNECTED';
-      violationDetected?: boolean;
-      violationReason?: string;
+      violationNote?: string;
     }
   ): Promise<ApiSuccessResponse<InvigilationSessionItem>> {
     return apiClient.post(`/assessments/portal/heartbeat/${assignmentId}`, data);

@@ -126,7 +126,7 @@ export function TeamsPage() {
 
       {/* 4. Adaptive Squads Collection */}
       {isError ? (
-        <div className="p-8 rounded-2xl bg-white border border-[#caf0f8] shadow-xs">
+        <div className="p-8 rounded-2xl bg-white border border-[#dbe3dc] shadow-xs">
           <ErrorState
             title="Failed to load team squads"
             message={error?.message || 'Error occurred while retrieving team workspaces.'}
@@ -154,8 +154,8 @@ export function TeamsPage() {
           ))}
         </div>
       ) : teams.length === 0 ? (
-        <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl border border-dashed border-[#caf0f8] bg-white shadow-xs">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#caf0f8]/50 text-[#0077b6] mb-3">
+        <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl border border-dashed border-[#dbe3dc] bg-white shadow-xs">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#dbe3dc]/50 text-[#234d39] mb-3">
             <Building2 className="w-6 h-6" />
           </div>
           <h3 className="text-sm font-bold text-slate-900">No teams found</h3>

@@ -23,20 +23,20 @@ export const SectionContainer: React.FC<SectionContainerProps> = ({
   return (
     <div
       className={cn(
-        'glass-surface rounded-2xl p-6 shadow-xs flex flex-col justify-between border border-[#caf0f8]',
+        'glass-surface rounded-2xl p-6 shadow-xs flex flex-col justify-between border border-[#dbe3dc]',
         fixedHeight && 'h-[300px]',
         className
       )}
     >
       <div>
         {(title || action) && (
-          <div className="flex items-center justify-between pb-3 border-b border-[#caf0f8]/60">
+          <div className="flex items-center justify-between pb-3 border-b border-[#dbe3dc]/70">
             <div className="flex items-center gap-2">
               {icon}
-              {title && <h3 className="text-sm font-bold text-slate-900">{title}</h3>}
+              {title && <h3 className="text-sm font-semibold text-[#141c18]">{title}</h3>}
             </div>
             {action || (subtitle && (
-              <span className="text-xs font-semibold text-slate-500">{subtitle}</span>
+              <span className="text-xs font-medium text-[#526058]">{subtitle}</span>
             ))}
           </div>
         )}

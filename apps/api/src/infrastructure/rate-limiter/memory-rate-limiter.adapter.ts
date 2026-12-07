@@ -12,10 +12,20 @@ interface RateLimitBucket {
  */
 export class MemoryRateLimiterAdapter implements IRateLimiter {
   private buckets: Map<string, RateLimitBucket> = new Map();
+  private readonly maxBuckets = 20_000;
 
   async consume(key: string, limit: number, windowSeconds: number): Promise<RateLimitResult> {
     const now = Date.now();
     const windowMs = windowSeconds * 1000;
+
+    if (this.buckets.size > this.maxBuckets) {
+      for (const [bKey, bVal] of this.buckets.entries()) {
+        if (now - bVal.lastRefillMs >= windowMs * 2) {
+          this.buckets.delete(bKey);
+        }
+      }
+    }
+
     let bucket = this.buckets.get(key);
 
     if (!bucket || now - bucket.lastRefillMs >= windowMs) {

@@ -9,6 +9,7 @@ import { logger } from './config/logger.js';
 import { createHealthRouter } from './modules/health/health.routes.js';
 import { createDocsRouter } from './infrastructure/docs/swagger.config.js';
 import { createRateLimitMiddleware } from './common/security/rate-limit.middleware.js';
+import { ddosProtectionMiddleware } from './common/security/ddos-protection.middleware.js';
 import { RateLimitConfig } from './infrastructure/rate-limiter/rate-limit.config.js';
 import { defaultUserRouter, defaultAuthRouter } from './modules/users/index.js';
 import { defaultTeamRouter } from './modules/teams/index.js';
@@ -34,22 +35,51 @@ const allowedOrigins = env.CORS_ORIGIN
   .filter(Boolean);
 
 app.disable('x-powered-by');
+app.set('trust proxy', 1);
 
 app.use(
   helmet({
     contentSecurityPolicy: false,
+    frameguard: { action: 'deny' },
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+    hsts: env.NODE_ENV === 'production' ? { maxAge: 31536000, includeSubDomains: true } : false,
   }),
 );
+
+// Security transport headers & anti-caching for sensitive auth/portal routes
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=()');
+  const reqId = req.headers['x-request-id'];
+  if (typeof reqId === 'string' && reqId.length <= 64) {
+    res.setHeader('X-Request-Id', reqId);
+  }
+  if (
+    req.path.startsWith('/api/v1/auth') ||
+    req.path.startsWith('/api/v1/assessments/portal')
+  ) {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.setHeader('Pragma', 'no-cache');
+  }
+  next();
+});
 
 app.use(
   cors({
     origin: allowedOrigins,
     credentials: true,
+    allowedHeaders: [
+      'Content-Type',
+      'Authorization',
+      'x-candidate-session',
+      'x-request-id',
+      'x-requested-with',
+    ],
   }),
 );
 
-app.use(express.json({ limit: '20mb' }));
-app.use(express.urlencoded({ extended: true, limit: '20mb' }));
+app.use(express.json({ limit: '5mb' }));
+app.use(express.urlencoded({ extended: true, limit: '5mb' }));
 
 app.use(
   pinoHttp({
@@ -67,7 +97,8 @@ app.use(
   }),
 );
 
-// Global API rate limiting
+// Anti-DDoS / DoS burst shield & global API rate limiting
+app.use(ddosProtectionMiddleware);
 app.use(
   createRateLimitMiddleware(
     'api',

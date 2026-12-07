@@ -18,10 +18,10 @@ export const AnalyticsPriorityBreakdown: React.FC<AnalyticsPriorityBreakdownProp
   priorities,
 }) => {
   return (
-    <div className="rounded-2xl border border-[#caf0f8] bg-white p-5 shadow-xs">
+    <div className="rounded-2xl border border-[#dbe3dc] bg-white p-5 shadow-xs">
       <div className="flex items-center justify-between pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-[#0077b6]" />
+          <AlertCircle className="w-4 h-4 text-[#234d39]" />
           <h3 className="text-sm font-bold text-slate-900">Priority Health & Resolution</h3>
         </div>
         <span className="text-xs text-slate-500 font-medium">SLAs by Priority Tier</span>

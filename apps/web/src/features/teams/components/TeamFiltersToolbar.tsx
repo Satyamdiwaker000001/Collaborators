@@ -22,7 +22,7 @@ export const TeamFiltersToolbar: React.FC<TeamFiltersToolbarProps> = ({
   isFiltered,
 }) => {
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-[#caf0f8] bg-white p-3.5 shadow-xs">
+    <div className="flex flex-col gap-3 rounded-2xl border border-[#dbe3dc] bg-white p-3.5 shadow-xs">
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         {/* Search */}
         <div className="relative flex-1 min-w-[200px]">
@@ -42,7 +42,7 @@ export const TeamFiltersToolbar: React.FC<TeamFiltersToolbarProps> = ({
             <select
               value={statusFilter}
               onChange={(e) => onStatusFilterChange(e.target.value as TeamStatus | '')}
-              className="w-full h-9 px-2.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#0077b6] cursor-pointer"
+              className="w-full h-9 px-2.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#234d39] cursor-pointer"
             >
               <option value="">All Statuses</option>
               <option value={TeamStatuses.ACTIVE}>Active</option>

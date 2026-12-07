@@ -1,5 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { AppError } from '../../utils/app-error.js';
+import { CryptoService } from '../security/crypto.service.js';
 import type { Role } from './roles.js';
 
 export interface UserSessionPayload {
@@ -11,6 +12,25 @@ export interface UserSessionPayload {
   expiresAt: number;
 }
 
+export interface SessionMetadata {
+  userAgent?: string | undefined;
+  ipAddress?: string | undefined;
+  rememberMe?: boolean | undefined;
+}
+
+export interface ActiveSessionRecord {
+  sessionId: string;
+  userId: string;
+  email: string;
+  role: Role;
+  issuedAt: number;
+  lastActiveAt: number;
+  expiresAt: number;
+  userAgent: string;
+  ipAddress: string;
+  rememberMe: boolean;
+}
+
 export interface SessionVerificationResult {
   valid: boolean;
   payload?: UserSessionPayload;
@@ -19,12 +39,14 @@ export interface SessionVerificationResult {
 
 /**
  * Service managing internal user authentication sessions with signed, tamper-proof
- * session tokens, HttpOnly cookie support, and server-side revocation tracking.
+ * session tokens, HttpOnly cookie support, active device tracking, refresh, and server-side revocation.
  */
 export class AuthSessionService {
   private readonly signingSecret: string;
   private readonly defaultTtlMs: number;
+  private readonly cryptoService: CryptoService;
   private readonly revokedSessionIds: Set<string> = new Set();
+  private readonly activeSessions: Map<string, ActiveSessionRecord> = new Map();
 
   constructor(options?: { secret?: string; ttlMs?: number }) {
     const rawSecret = options?.secret || process.env.SESSION_SIGNING_SECRET || process.env.SUPABASE_JWT_SECRET;
@@ -35,13 +57,19 @@ export class AuthSessionService {
       this.signingSecret = 'collaborators-secure-auth-signing-key-32-bytes-long!';
     }
     this.defaultTtlMs = options?.ttlMs ?? 24 * 60 * 60 * 1000; // 24 hours
+    this.cryptoService = new CryptoService(this.signingSecret);
   }
 
   /**
-   * Issues a cryptographically signed session token.
+   * Issues a cryptographically signed session token and registers the active session.
    * Format: base64(payload).signatureHex
    */
-  public createSession(user: { id: string; email: string; role: Role }, customTtlMs?: number): { token: string; payload: UserSessionPayload } {
+  public createSession(
+    user: { id: string; email: string; role: Role },
+    customTtlMs?: number,
+    metadata?: SessionMetadata,
+  ): { token: string; payload: UserSessionPayload } {
+    this.pruneExpiredSessions();
     const now = Date.now();
     const expiresAt = now + (customTtlMs ?? this.defaultTtlMs);
     const sessionId = randomBytes(16).toString('hex');
@@ -55,8 +83,16 @@ export class AuthSessionService {
       expiresAt,
     };
 
-    const payloadStr = JSON.stringify(payload);
-    const payloadB64 = Buffer.from(payloadStr, 'utf8').toString('base64url');
+    this.activeSessions.set(sessionId, {
+      ...payload,
+      lastActiveAt: now,
+      userAgent: metadata?.userAgent?.slice(0, 255) || 'Unknown device',
+      ipAddress: metadata?.ipAddress || 'Unknown IP',
+      rememberMe: Boolean(metadata?.rememberMe),
+    });
+
+    const encryptedPayload = this.cryptoService.encryptJson(payload);
+    const payloadB64 = Buffer.from(encryptedPayload, 'utf8').toString('base64url');
     const signature = this.sign(payloadB64);
 
     const token = `${payloadB64}.${signature}`;
@@ -90,8 +126,10 @@ export class AuthSessionService {
     }
 
     try {
-      const payloadStr = Buffer.from(payloadB64, 'base64url').toString('utf8');
-      const payload: UserSessionPayload = JSON.parse(payloadStr);
+      const decodedStr = Buffer.from(payloadB64, 'base64url').toString('utf8');
+      const payload: UserSessionPayload = decodedStr.startsWith('enc:v1:')
+        ? this.cryptoService.decryptJson<UserSessionPayload>(decodedStr)
+        : JSON.parse(decodedStr);
 
       if (!payload.userId || !payload.sessionId || !payload.expiresAt) {
         return { valid: false, reason: 'Invalid payload structure' };
@@ -105,6 +143,11 @@ export class AuthSessionService {
         return { valid: false, reason: 'Session has been revoked' };
       }
 
+      const active = this.activeSessions.get(payload.sessionId);
+      if (active) {
+        active.lastActiveAt = Date.now();
+      }
+
       return { valid: true, payload };
     } catch {
       return { valid: false, reason: 'Failed to parse payload' };
@@ -112,12 +155,77 @@ export class AuthSessionService {
   }
 
   /**
+   * Lists all active, non-expired sessions for a given user.
+   */
+  public listUserSessions(userId: string): ActiveSessionRecord[] {
+    this.pruneExpiredSessions();
+    const sessions: ActiveSessionRecord[] = [];
+    for (const session of this.activeSessions.values()) {
+      if (session.userId === userId && !this.revokedSessionIds.has(session.sessionId)) {
+        sessions.push({ ...session });
+      }
+    }
+    return sessions.sort((a, b) => b.lastActiveAt - a.lastActiveAt);
+  }
+
+  /**
+   * Refreshes an active session by issuing a rotated token with an extended expiration.
+   */
+  public refreshSession(
+    token: string,
+    metadata?: SessionMetadata,
+  ): { token: string; payload: UserSessionPayload; ttlMs: number } {
+    const verification = this.verifySession(token);
+    if (!verification.valid || !verification.payload) {
+      throw new AppError(401, verification.reason || 'Invalid or expired session');
+    }
+
+    const old = verification.payload;
+    const existingRecord = this.activeSessions.get(old.sessionId);
+    const rememberMe = metadata?.rememberMe ?? existingRecord?.rememberMe ?? false;
+    const ttlMs = rememberMe ? 7 * 24 * 60 * 60 * 1000 : this.defaultTtlMs;
+
+    this.revokeSession(old.sessionId);
+
+    const created = this.createSession(
+      { id: old.userId, email: old.email, role: old.role },
+      ttlMs,
+      {
+        userAgent: metadata?.userAgent || existingRecord?.userAgent,
+        ipAddress: metadata?.ipAddress || existingRecord?.ipAddress,
+        rememberMe,
+      },
+    );
+
+    return { ...created, ttlMs };
+  }
+
+  /**
    * Revokes an active session ID server-side.
    */
-  public revokeSession(sessionId: string): void {
-    if (sessionId) {
-      this.revokedSessionIds.add(sessionId);
+  public revokeSession(sessionId: string, requestingUserId?: string): boolean {
+    if (!sessionId) return false;
+    const existing = this.activeSessions.get(sessionId);
+    if (requestingUserId && existing && existing.userId !== requestingUserId) {
+      throw AppError.forbidden('You can only revoke your own sessions');
     }
+    this.revokedSessionIds.add(sessionId);
+    return this.activeSessions.delete(sessionId) || Boolean(existing);
+  }
+
+  /**
+   * Revokes all active sessions for a user, optionally keeping the current session.
+   */
+  public revokeAllUserSessions(userId: string, exceptSessionId?: string): number {
+    let revokedCount = 0;
+    for (const [sessionId, record] of this.activeSessions.entries()) {
+      if (record.userId === userId && sessionId !== exceptSessionId) {
+        this.revokedSessionIds.add(sessionId);
+        this.activeSessions.delete(sessionId);
+        revokedCount++;
+      }
+    }
+    return revokedCount;
   }
 
   /**
@@ -130,6 +238,15 @@ export class AuthSessionService {
       return true;
     }
     return false;
+  }
+
+  private pruneExpiredSessions(): void {
+    const now = Date.now();
+    for (const [sessionId, record] of this.activeSessions.entries()) {
+      if (now > record.expiresAt) {
+        this.activeSessions.delete(sessionId);
+      }
+    }
   }
 
   private sign(data: string): string {

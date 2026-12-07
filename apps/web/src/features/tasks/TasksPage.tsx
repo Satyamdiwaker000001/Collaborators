@@ -239,9 +239,9 @@ export function TasksPage() {
             ))}
           </div>
         ) : filteredTasks.length === 0 ? (
-          <div className="glass-surface rounded-2xl border border-[#caf0f8] p-10 text-center flex flex-col items-center justify-center">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#caf0f8]/50 text-[#0077b6] mb-2.5">
-              <Inbox className="w-5 h-5 text-[#0077b6]" />
+          <div className="glass-surface rounded-2xl border border-[#dbe3dc] p-10 text-center flex flex-col items-center justify-center">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#dbe3dc]/50 text-[#234d39] mb-2.5">
+              <Inbox className="w-5 h-5 text-[#234d39]" />
             </div>
             <h4 className="text-sm font-bold text-slate-800">No tasks found</h4>
             <p className="text-xs text-slate-500 max-w-sm mt-1">
@@ -252,7 +252,7 @@ export function TasksPage() {
             {isFiltered && (
               <button
                 onClick={handleResetFilters}
-                className="mt-4 px-3 py-1.5 rounded-lg bg-[#0077b6] hover:bg-[#0096c7] text-white text-xs font-semibold transition-colors"
+                className="mt-4 px-3 py-1.5 rounded-lg bg-[#234d39] hover:bg-[#2f664c] text-white text-xs font-semibold transition-colors"
               >
                 Reset Filters
               </button>
@@ -291,13 +291,13 @@ export function TasksPage() {
               return (
                 <div
                   key={team.id}
-                  className="glass-surface rounded-2xl border border-[#caf0f8] shadow-xs overflow-hidden"
+                  className="glass-surface rounded-2xl border border-[#dbe3dc] shadow-xs overflow-hidden"
                 >
-                  <div className="p-4 bg-white/60 border-b border-[#caf0f8]/60 flex items-center justify-between">
+                  <div className="p-4 bg-white/60 border-b border-[#dbe3dc]/60 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Users2 className="w-4 h-4 text-[#0077b6]" />
+                      <Users2 className="w-4 h-4 text-[#234d39]" />
                       <h3 className="text-sm font-bold text-slate-900">{team.name}</h3>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#caf0f8] text-[#0077b6]">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#dbe3dc] text-[#234d39]">
                         {teamTasks.length} {teamTasks.length === 1 ? 'task' : 'tasks'}
                       </span>
                     </div>
@@ -346,11 +346,11 @@ export function TasksPage() {
                 return (
                   <div
                     key={dev.id}
-                    className="glass-surface rounded-2xl border border-[#caf0f8] shadow-xs overflow-hidden"
+                    className="glass-surface rounded-2xl border border-[#dbe3dc] shadow-xs overflow-hidden"
                   >
-                    <div className="p-4 bg-white/60 border-b border-[#caf0f8]/60 flex items-center justify-between">
+                    <div className="p-4 bg-white/60 border-b border-[#dbe3dc]/60 flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
-                        <User className="w-4 h-4 text-[#0077b6]" />
+                        <User className="w-4 h-4 text-[#234d39]" />
                         <h3 className="text-sm font-bold text-slate-900">
                           {dev.fullName || dev.displayName || dev.email}
                         </h3>
@@ -436,7 +436,7 @@ export function TasksPage() {
             onChange={(e) => setDescription(e.target.value)}
           />
 
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#caf0f8]/60">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#dbe3dc]/60">
             <button
               type="button"
               onClick={() => setIsCreateOpen(false)}

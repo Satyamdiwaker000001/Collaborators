@@ -1,44 +1,121 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
-  ShieldAlert,
-  Camera,
-  CameraOff,
-  Clock,
-  CheckCircle,
   AlertTriangle,
-  Send,
-  Lock,
   ChevronRight,
-  UserCheck,
+  Clock,
   FileCheck2,
+  ShieldAlert,
+  User,
+  X,
 } from 'lucide-react';
 import { assessmentService } from '@/services/api/assessmentService';
 import type { CandidateExamViewData, CandidateResultViewData } from '@/types';
+import {
+  useExamProctoring,
+  detectSafeExamBrowser,
+} from './exam-portal/hooks/useExamProctoring';
+import { ExamTopBar } from './exam-portal/components/ExamTopBar';
+import { PreExamCheckStage } from './exam-portal/components/PreExamCheckStage';
+import { QuestionWorkspace } from './exam-portal/components/QuestionWorkspace';
+import { QuestionPaletteSidebar } from './exam-portal/components/QuestionPaletteSidebar';
+import { ConfirmSubmitModal } from './exam-portal/components/ConfirmSubmitModal';
+import { SystemCheckStage } from './exam-portal/components/SystemCheckStage';
+import { CollaboratorsLogo } from './exam-portal/components/CollaboratorsLogo';
+import type {
+  ExamQuestion,
+  ExamStage,
+  QuestionVisitStatus,
+  SystemCheckStatus,
+} from './exam-portal/types';
+
+function formatExamTiming(dateInput?: string | Date | null): string {
+  const d = dateInput ? new Date(dateInput) : new Date();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  let hours = d.getHours();
+  const minutes = String(d.getMinutes()).padStart(2, '0');
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12 || 12;
+  const hh = String(hours).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd} ${hh}:${minutes} ${ampm}`;
+}
 
 export const CandidatePortalPage: React.FC = () => {
-  // Step: 'LOGIN' | 'INSPECTION' | 'EXAM' | 'COMPLETED'
-  const [stage, setStage] = useState<'LOGIN' | 'INSPECTION' | 'EXAM' | 'COMPLETED'>('LOGIN');
+  const [stage, setStage] = useState<ExamStage>('LOGIN');
 
-  // Login credentials
+  // Login credentials & right panel tab
   const [email, setEmail] = useState('');
   const [passcode, setPasscode] = useState('');
   const [authError, setAuthError] = useState<string | null>(null);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [loginRightTab, setLoginRightTab] = useState<'instructions' | 'sections' | 'proctoring'>('instructions');
+  const [showLoginCompat, setShowLoginCompat] = useState(false);
 
-  // Exam Data
+  // Exam Data & Navigation State
   const [examData, setExamData] = useState<CandidateExamViewData | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
+  const [textAnswers, setTextAnswers] = useState<Record<string, string>>({});
+  const [markedIds, setMarkedIds] = useState<Record<string, boolean>>({});
+  const [visitedIds, setVisitedIds] = useState<Record<string, boolean>>({});
   const [timeRemainingSeconds, setTimeRemainingSeconds] = useState<number>(0);
 
-  // Surveillance & Camera
+  // Surveillance & System Check
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [cameraStream, setCameraStream] = useState<MediaStream | null>(null);
-  const [cameraState, setCameraState] = useState<'IDLE' | 'GRANTED' | 'DENIED'>('IDLE');
+  const [systemCheck, setSystemCheck] = useState<SystemCheckStatus>(() => ({
+    camera: 'IDLE',
+    microphone: 'IDLE',
+    fullscreenSupported:
+      typeof document !== 'undefined' && Boolean(document.documentElement.requestFullscreen),
+    networkOnline: typeof navigator !== 'undefined' ? navigator.onLine : true,
+    isSafeExamBrowser: detectSafeExamBrowser(),
+  }));
   const [heartbeatCount, setHeartbeatCount] = useState(0);
 
   // Submission & Result
+  const [showExamInstructions, setShowExamInstructions] = useState(false);
+  const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [result, setResult] = useState<CandidateResultViewData | null>(null);
+
+  // Proctoring Hook (active only during EXAM stage)
+  const isCameraTrackLive = Boolean(
+    cameraStream?.getVideoTracks().some((t) => t.readyState === 'live' && t.enabled)
+  );
+  const liveCameraStatus: 'GRANTED' | 'DENIED' | 'DISCONNECTED' =
+    systemCheck.camera === 'DENIED'
+      ? 'DENIED'
+      : isCameraTrackLive
+        ? 'GRANTED'
+        : 'DISCONNECTED';
+
+  const {
+    violations,
+    isFullscreen,
+    isSafeExamBrowser,
+    warningBanner,
+    dismissWarning,
+    enterFullscreen,
+  } = useExamProctoring({
+    active: stage === 'EXAM',
+    assignmentId: examData?.assignmentId,
+    attemptId: (examData as any)?.attemptId,
+    cameraStatus: liveCameraStatus,
+  });
+
+  // Track online/offline status
+  useEffect(() => {
+    const onOnline = () => setSystemCheck((s) => ({ ...s, networkOnline: true }));
+    const onOffline = () => setSystemCheck((s) => ({ ...s, networkOnline: false }));
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
 
   // Cleanup camera stream on unmount
   useEffect(() => {
@@ -49,33 +126,84 @@ export const CandidatePortalPage: React.FC = () => {
     };
   }, [cameraStream]);
 
-  // Request Camera Permission
-  const requestCamera = async () => {
-    try {
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { width: { ideal: 640 }, height: { ideal: 480 } },
-          audio: false,
-        });
-        setCameraStream(stream);
-        setCameraState('GRANTED');
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-        }
-      } else {
-        setCameraState('DENIED');
-      }
-    } catch {
-      setCameraState('DENIED');
-    }
-  };
-
-  // Attach stream when video element renders
+  // Attach stream whenever video element mounts
   useEffect(() => {
     if (cameraStream && videoRef.current) {
       videoRef.current.srcObject = cameraStream;
     }
-  }, [cameraStream, stage]);
+  }, [cameraStream, stage, showLoginCompat]);
+
+  // Automatic Camera + Hardware Check
+  const requestDevices = useCallback(async () => {
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        setSystemCheck((s) => ({ ...s, camera: 'DENIED', microphone: 'UNSUPPORTED' }));
+        return;
+      }
+
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { width: { ideal: 640 }, height: { ideal: 480 } },
+        audio: false,
+      });
+
+      let micState: SystemCheckStatus['microphone'] = 'IDLE';
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const hasMic = devices.some((d) => d.kind === 'audioinput');
+        micState = hasMic ? 'GRANTED' : 'UNSUPPORTED';
+      } catch {
+        micState = 'IDLE';
+      }
+
+      setCameraStream(stream);
+      setSystemCheck((s) => ({ ...s, camera: 'GRANTED', microphone: micState }));
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+      }
+    } catch {
+      setSystemCheck((s) => ({ ...s, camera: 'DENIED' }));
+    }
+  }, []);
+
+  // Auto-init camera on INSPECTION
+  useEffect(() => {
+    if (stage === 'INSPECTION' && systemCheck.camera === 'IDLE') {
+      requestDevices();
+    }
+  }, [stage, systemCheck.camera, requestDevices]);
+
+  // Restore saved draft
+  const restoreDraft = (assignmentId: string, firstQuestionId?: string) => {
+    try {
+      const raw = localStorage.getItem(`exam_draft_${assignmentId}`);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed.answers) setAnswers(parsed.answers);
+        if (parsed.textAnswers) setTextAnswers(parsed.textAnswers);
+        if (parsed.markedIds) setMarkedIds(parsed.markedIds);
+        if (parsed.visitedIds) setVisitedIds(parsed.visitedIds);
+        return;
+      }
+    } catch {
+      // ignore
+    }
+    if (firstQuestionId) {
+      setVisitedIds({ [firstQuestionId]: true });
+    }
+  };
+
+  // Auto-save draft during EXAM
+  useEffect(() => {
+    if (stage !== 'EXAM' || !examData?.assignmentId) return;
+    try {
+      localStorage.setItem(
+        `exam_draft_${examData.assignmentId}`,
+        JSON.stringify({ answers, textAnswers, markedIds, visitedIds })
+      );
+    } catch {
+      // ignore
+    }
+  }, [stage, examData?.assignmentId, answers, textAnswers, markedIds, visitedIds]);
 
   // Handle Candidate Login
   const handleLogin = async (e: React.FormEvent) => {
@@ -94,74 +222,123 @@ export const CandidatePortalPage: React.FC = () => {
         if (response.data.sessionToken) {
           localStorage.setItem('candidate_session_token', response.data.sessionToken);
         }
-        setTimeRemainingSeconds(response.data.durationMinutes * 60);
+        const totalSecs = response.data.durationMinutes * 60;
+        const startedAtMs = (response.data as any).startedAt
+          ? new Date((response.data as any).startedAt).getTime()
+          : Date.now();
+        const elapsedSecs = Math.max(0, Math.floor((Date.now() - startedAtMs) / 1000));
+        setTimeRemainingSeconds(Math.max(1, totalSecs - elapsedSecs));
+        setCurrentIndex(0);
+        restoreDraft(response.data.assignmentId, response.data.questions[0]?.id);
         setStage('INSPECTION');
       } else {
         setAuthError('Access verification failed. Check email and passcode.');
       }
     } catch (err: any) {
-      setAuthError(err.response?.data?.error?.message || 'Unable to connect to exam assessment server.');
+      const code = err.response?.data?.error?.code;
+      if (code === 'CONCURRENT_SCREEN_BLOCKED') {
+        setAuthError('Exam session blocked: this email is already active on another screen.');
+      } else {
+        setAuthError(err.response?.data?.error?.message || 'Unable to connect to exam assessment server.');
+      }
     } finally {
       setIsLoggingIn(false);
     }
   };
 
   // Start Exam
-  const handleStartExam = () => {
-    if (cameraState !== 'GRANTED') {
+  const handleStartExam = async () => {
+    if (systemCheck.camera !== 'GRANTED') {
       alert('Camera access is mandatory for proctored candidate examinations.');
       return;
+    }
+    if (!isSafeExamBrowser) {
+      await enterFullscreen();
+    }
+    if (examData?.questions[0]?.id) {
+      setVisitedIds((prev) => ({ ...prev, [examData.questions[0].id]: true }));
     }
     setStage('EXAM');
   };
 
-  // Exam Timer Countdown
+  // Final Submit
+  const submitExamForm = useCallback(async () => {
+    if (!examData?.assignmentId || isSubmitting) return;
+    setIsSubmitting(true);
+
+    try {
+      const questionIds = new Set([...Object.keys(answers), ...Object.keys(textAnswers)]);
+      const payloadAnswers = Array.from(questionIds).map((qId) => ({
+        questionId: qId,
+        selectedOptionIds: answers[qId] || [],
+        ...(textAnswers[qId]?.trim() ? { textAnswer: textAnswers[qId] } : {}),
+      }));
+
+      const res = await assessmentService.submitExam(examData.assignmentId, {
+        answers: payloadAnswers,
+      });
+
+      if (res.success && res.data) {
+        setResult(res.data);
+        setIsSubmitModalOpen(false);
+        setStage('COMPLETED');
+        localStorage.removeItem('candidate_session_token');
+        localStorage.removeItem(`exam_draft_${examData.assignmentId}`);
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+        if (cameraStream) {
+          cameraStream.getTracks().forEach((t) => t.stop());
+        }
+      }
+    } catch (err: any) {
+      alert(err?.error?.message || err?.message || 'Error occurred while submitting assessment.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  }, [examData?.assignmentId, isSubmitting, answers, textAnswers, cameraStream]);
+
+  const submitExamFormRef = useRef(submitExamForm);
+  useEffect(() => {
+    submitExamFormRef.current = submitExamForm;
+  }, [submitExamForm]);
+
+  // Countdown Timer
   useEffect(() => {
     if (stage !== 'EXAM') return;
-
     const timer = setInterval(() => {
       setTimeRemainingSeconds((prev) => {
         if (prev <= 1) {
           clearInterval(timer);
-          handleAutoSubmit();
+          submitExamFormRef.current();
           return 0;
         }
         return prev - 1;
       });
     }, 1000);
-
     return () => clearInterval(timer);
   }, [stage]);
 
-  // WebRTC PeerConnection State
+  // WebRTC Signaling
   const peerConnectionRef = useRef<RTCPeerConnection | null>(null);
   const [webrtcState, setWebrtcState] = useState<'DISCONNECTED' | 'CONNECTING' | 'LIVE_STREAMING'>('DISCONNECTED');
   const candidatePeerId = useRef(`cand_${Math.random().toString(36).slice(2, 9)}`);
 
-  // WebRTC Signaling and Stream Attachment (Starts during EXAM)
   useEffect(() => {
     if (stage !== 'EXAM' || !examData?.assignmentId || !cameraStream) return;
-
     let isSubscribed = true;
     let pollInterval: NodeJS.Timeout | null = null;
     let lastPollTimestamp = Date.now();
 
     const setupWebRtc = async () => {
       try {
-        // 1. Fetch ICE configuration from backend
         const iceRes = await assessmentService.getIceConfig();
         const iceServers = iceRes.data?.iceServers || [{ urls: ['stun:stun.l.google.com:19302'] }];
-
-        // 2. Initialize RTCPeerConnection
         const pc = new RTCPeerConnection({ iceServers });
         peerConnectionRef.current = pc;
 
-        // 3. Attach actual camera tracks to PeerConnection
-        cameraStream.getTracks().forEach((track) => {
-          pc.addTrack(track, cameraStream);
-        });
+        cameraStream.getTracks().forEach((track) => pc.addTrack(track, cameraStream));
 
-        // 4. Handle ICE Candidates generated by browser
         pc.onicecandidate = (event) => {
           if (event.candidate && isSubscribed) {
             assessmentService.postSignalingMessage(examData.assignmentId, {
@@ -173,29 +350,21 @@ export const CandidatePortalPage: React.FC = () => {
           }
         };
 
-        // 5. Track connection state
         pc.onconnectionstatechange = () => {
           if (!isSubscribed) return;
-          if (pc.connectionState === 'connected') {
-            setWebrtcState('LIVE_STREAMING');
-          } else if (pc.connectionState === 'connecting') {
-            setWebrtcState('CONNECTING');
-          } else {
-            setWebrtcState('DISCONNECTED');
-          }
+          if (pc.connectionState === 'connected') setWebrtcState('LIVE_STREAMING');
+          else if (pc.connectionState === 'connecting') setWebrtcState('CONNECTING');
+          else setWebrtcState('DISCONNECTED');
         };
 
-        // 6. Join invigilation room
         await assessmentService.joinSignaling(examData.assignmentId, {
           peerType: 'CANDIDATE',
           peerId: candidatePeerId.current,
           candidateEmail: examData.candidateEmail,
         });
 
-        // 7. Create and send OFFER to examiner
         const offer = await pc.createOffer();
         await pc.setLocalDescription(offer);
-
         await assessmentService.postSignalingMessage(examData.assignmentId, {
           senderType: 'CANDIDATE',
           senderId: candidatePeerId.current,
@@ -203,7 +372,6 @@ export const CandidatePortalPage: React.FC = () => {
           payload: offer,
         });
 
-        // 8. Poll for examiner ANSWER or ICE candidates
         pollInterval = setInterval(async () => {
           if (!isSubscribed) return;
           try {
@@ -211,17 +379,14 @@ export const CandidatePortalPage: React.FC = () => {
               recipientType: 'CANDIDATE',
               since: lastPollTimestamp,
             });
-
             const messages = messagesRes.data || [];
             for (const msg of messages) {
               lastPollTimestamp = Math.max(lastPollTimestamp, new Date(msg.createdAt).getTime());
-
               if (msg.type === 'ANSWER' && pc.signalingState === 'have-local-offer') {
                 await pc.setRemoteDescription(new RTCSessionDescription(msg.payload));
               } else if (msg.type === 'ICE_CANDIDATE' && msg.payload) {
                 await pc.addIceCandidate(new RTCIceCandidate(msg.payload));
               } else if (msg.type === 'EXAMINER_JOIN') {
-                // If examiner reconnected, re-send fresh offer
                 const freshOffer = await pc.createOffer();
                 await pc.setLocalDescription(freshOffer);
                 await assessmentService.postSignalingMessage(examData.assignmentId, {
@@ -233,7 +398,7 @@ export const CandidatePortalPage: React.FC = () => {
               }
             }
           } catch {
-            // Keep exam proceeding
+            // ignore
           }
         }, 2000);
       } catch (err) {
@@ -242,7 +407,6 @@ export const CandidatePortalPage: React.FC = () => {
     };
 
     setupWebRtc();
-
     return () => {
       isSubscribed = false;
       if (pollInterval) clearInterval(pollInterval);
@@ -251,414 +415,468 @@ export const CandidatePortalPage: React.FC = () => {
         peerConnectionRef.current = null;
       }
     };
-  }, [stage, examData?.assignmentId, cameraStream]);
+  }, [stage, examData?.assignmentId, examData?.candidateEmail, cameraStream]);
 
+  // Camera Heartbeat
   useEffect(() => {
     if (stage !== 'EXAM' || !examData?.assignmentId) return;
-
     const interval = setInterval(async () => {
       try {
         const isTrackLive = cameraStream?.getVideoTracks().some((t) => t.readyState === 'live' && t.enabled);
         const currentCameraStatus = isTrackLive ? 'GRANTED' : 'DISCONNECTED';
-
         await assessmentService.sendHeartbeat(examData.assignmentId, {
           cameraStatus: currentCameraStatus,
+          ...(currentCameraStatus === 'DISCONNECTED'
+            ? { violationNote: '[CAMERA_DISCONNECTED] Webcam feed became unavailable during exam.' }
+            : {}),
         });
         setHeartbeatCount((c) => c + 1);
       } catch {
-        // Continue exam, failure noted on server
+        // ignore
       }
     }, 10000);
-
     return () => clearInterval(interval);
   }, [stage, examData?.assignmentId, cameraStream]);
 
-  // Handle Option Selection
+  // Question Helpers
+  const selectQuestion = (index: number) => {
+    if (!examData) return;
+    const bounded = Math.max(0, Math.min(index, examData.questions.length - 1));
+    setCurrentIndex(bounded);
+    const targetQ = examData.questions[bounded];
+    if (targetQ) setVisitedIds((prev) => ({ ...prev, [targetQ.id]: true }));
+  };
+
   const toggleOption = (questionId: string, optionId: string, isMulti: boolean) => {
     setAnswers((prev) => {
       const current = prev[questionId] || [];
       if (isMulti) {
         const exists = current.includes(optionId);
-        const updated = exists ? current.filter((id) => id !== optionId) : [...current, optionId];
-        return { ...prev, [questionId]: updated };
+        return { ...prev, [questionId]: exists ? current.filter((id) => id !== optionId) : [...current, optionId] };
       }
       return { ...prev, [questionId]: [optionId] };
     });
   };
 
-  // Auto-submit on time expiry
-  const handleAutoSubmit = () => {
-    submitExamForm();
+  const changeTextAnswer = (questionId: string, value: string) => {
+    setTextAnswers((prev) => ({ ...prev, [questionId]: value }));
   };
 
-  // Final Submit
-  const submitExamForm = async () => {
-    if (!examData?.assignmentId) return;
-    setIsSubmitting(true);
-
-    try {
-      const payloadAnswers = Object.entries(answers).map(([qId, optIds]) => ({
-        questionId: qId,
-        selectedOptionIds: optIds,
-      }));
-
-      const res = await assessmentService.submitExam(examData.assignmentId, {
-        answers: payloadAnswers,
-      });
-
-      if (res.success && res.data) {
-        setResult(res.data);
-        setStage('COMPLETED');
-        localStorage.removeItem('candidate_session_token');
-        if (cameraStream) {
-          cameraStream.getTracks().forEach((t) => t.stop());
-        }
-      }
-    } catch (err: any) {
-      alert(err.response?.data?.error?.message || 'Error occurred while submitting assessment.');
-    } finally {
-      setIsSubmitting(false);
-    }
+  const clearResponse = (questionId: string) => {
+    setAnswers((prev) => {
+      const next = { ...prev };
+      delete next[questionId];
+      return next;
+    });
+    setTextAnswers((prev) => {
+      const next = { ...prev };
+      delete next[questionId];
+      return next;
+    });
   };
 
-  const formatTime = (secs: number) => {
-    const m = Math.floor(secs / 60);
-    const s = secs % 60;
-    return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  const getQuestionStatus = (q: ExamQuestion): QuestionVisitStatus => {
+    const hasAns = Boolean((answers[q.id]?.length || 0) > 0 || textAnswers[q.id]?.trim());
+    const isMarked = Boolean(markedIds[q.id]);
+    const isVisited = Boolean(visitedIds[q.id]);
+    if (hasAns && isMarked) return 'ANSWERED_AND_MARKED';
+    if (hasAns) return 'ANSWERED';
+    if (isMarked) return 'MARKED_FOR_REVIEW';
+    if (isVisited) return 'NOT_ANSWERED';
+    return 'UNVISITED';
   };
+
+  const questions = (examData?.questions || []) as ExamQuestion[];
+  const currentQuestion = questions[currentIndex];
+  const answeredCount = questions.filter(
+    (q) => (answers[q.id]?.length || 0) > 0 || Boolean(textAnswers[q.id]?.trim())
+  ).length;
+  const markedCount = questions.filter((q) => Boolean(markedIds[q.id])).length;
+
+  const displayDateLabel = new Date().toLocaleDateString('en-US', {
+    month: 'short',
+    day: '2-digit',
+    year: 'numeric',
+  });
+  const examTimingLabel = formatExamTiming((examData as any)?.startedAt);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
-      {/* Top Banner */}
-      <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="h-9 w-9 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white shadow-md">
-            C
+    <div className="min-h-screen w-full flex flex-col font-sans text-slate-900 antialiased bg-[#f6f7f4]">
+      {/* TOP HEADER BAR: Collaborators | Assessment Portal */}
+      {stage === 'EXAM' ? (
+        <ExamTopBar
+          candidateName={examData?.candidateName}
+          examTitle={examData?.title}
+          timeRemainingSeconds={timeRemainingSeconds}
+          webrtcState={webrtcState}
+          isFullscreen={isFullscreen}
+          isSafeExamBrowser={isSafeExamBrowser}
+          violationCount={violations.length}
+          onEnterFullscreen={enterFullscreen}
+          onOpenSubmitModal={() => setIsSubmitModalOpen(true)}
+        />
+      ) : (
+        <header className="h-14 w-full bg-white px-6 sm:px-10 flex items-center justify-between border-b border-slate-200/80 shrink-0">
+          <div className="flex items-center gap-3.5">
+            <CollaboratorsLogo compact theme="light" />
+            <span className="hidden sm:inline-block h-4 w-px bg-slate-200" />
+            <span className="hidden sm:inline-block text-xs font-medium text-slate-500">
+              Assessment Portal
+            </span>
           </div>
-          <div>
-            <h1 className="text-sm font-semibold tracking-wide text-white">COLLABORATORS CANDIDATE PORTAL</h1>
-            <p className="text-xs text-slate-400">Proctored Examination & Surveillance Environment</p>
-          </div>
-        </div>
 
-        {stage === 'EXAM' && (
-          <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2 bg-slate-800/80 border border-slate-700 px-3 py-1.5 rounded-lg">
-              <Clock className="w-4 h-4 text-amber-400 animate-pulse" />
-              <span className="text-xs text-slate-400">Time Left:</span>
-              <span className="text-sm font-mono font-bold text-amber-300">{formatTime(timeRemainingSeconds)}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                  webrtcState === 'LIVE_STREAMING' ? 'bg-emerald-400' : 'bg-amber-400'
-                }`}></span>
-                <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${
-                  webrtcState === 'LIVE_STREAMING' ? 'bg-emerald-500' : 'bg-amber-500'
-                }`}></span>
-              </span>
-              <span className={`text-xs font-medium ${
-                webrtcState === 'LIVE_STREAMING' ? 'text-emerald-400' : 'text-amber-300'
-              }`}>
-                {webrtcState === 'LIVE_STREAMING' ? 'WebRTC Live Surveillance Active' : 'Camera Active (Awaiting Examiner)'}
-              </span>
-            </div>
-          </div>
-        )}
-      </header>
-
-      {/* Main Content Area */}
-      <main className="flex-1 flex flex-col items-center justify-center p-6">
-        {/* STAGE 1: LOGIN */}
-        {stage === 'LOGIN' && (
-          <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-xl p-8 shadow-2xl">
-            <div className="text-center mb-6">
-              <div className="inline-flex items-center justify-center p-3 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-indigo-400 mb-3">
-                <Lock className="w-6 h-6" />
-              </div>
-              <h2 className="text-xl font-bold text-white">Candidate Assessment Access</h2>
-              <p className="text-xs text-slate-400 mt-1">
-                Enter your registered recruitment email and secure access passcode received in your invitation.
-              </p>
-            </div>
-
-            {authError && (
-              <div className="mb-4 p-3 bg-rose-500/10 border border-rose-500/30 rounded-lg flex items-center gap-2 text-rose-300 text-xs">
-                <AlertTriangle className="w-4 h-4 shrink-0" />
-                <span>{authError}</span>
+          <div className="flex items-center gap-4">
+            {stage !== 'LOGIN' && examData?.candidateName && (
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eef1eb] border border-[#234d39]/20 text-xs font-semibold text-slate-800">
+                <User className="w-3.5 h-3.5 text-[#234d39]" />
+                <span>{examData.candidateName}</span>
               </div>
             )}
-
-            <form onSubmit={handleLogin} className="space-y-4">
-              <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Registered Email Address</label>
-                <input
-                  type="email"
-                  required
-                  placeholder="candidate@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-sm text-white focus:outline-none focus:border-indigo-500 transition-colors"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Access Passcode</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="8-character passcode (e.g. A9B2X7K1)"
-                  value={passcode}
-                  onChange={(e) => setPasscode(e.target.value.toUpperCase())}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-sm font-mono tracking-wider text-white focus:outline-none focus:border-indigo-500 transition-colors uppercase"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={isLoggingIn}
-                className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white rounded-lg text-sm font-semibold flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20 transition-all cursor-pointer"
-              >
-                {isLoggingIn ? 'Verifying Access...' : 'Verify Access & Enter'}
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </form>
           </div>
-        )}
+        </header>
+      )}
 
-        {/* STAGE 2: PRE-EXAM SURVEILLANCE & SYSTEM CHECK */}
-        {stage === 'INSPECTION' && examData && (
-          <div className="w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-xl p-8 shadow-2xl">
-            <div className="border-b border-slate-800 pb-4 mb-6">
-              <span className="text-xs uppercase tracking-wider font-semibold text-indigo-400">Pre-Exam Checkpoint</span>
-              <h2 className="text-xl font-bold text-white mt-1">{examData.title}</h2>
-              <p className="text-xs text-slate-400 mt-1">Candidate: <span className="text-slate-200 font-medium">{examData.candidateName}</span> ({examData.candidateEmail})</p>
+      {/* Proctoring Violation Banner */}
+      {stage === 'EXAM' && warningBanner && (
+        <div className="bg-rose-50 border-b border-rose-200 px-6 py-2.5 flex items-center justify-between gap-3 text-xs text-rose-800 font-medium">
+          <div className="flex items-center gap-2">
+            <ShieldAlert className="w-4 h-4 text-rose-600 shrink-0" />
+            <span>{warningBanner}</span>
+          </div>
+          <button type="button" onClick={dismissWarning} className="text-rose-500 hover:text-rose-800 cursor-pointer">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {/* STAGE 1: EDITORIAL SPLIT-SCREEN PORTAL (Campus One Inspired) */}
+      {stage === 'LOGIN' && !showLoginCompat && (
+        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12">
+          {/* LEFT PANEL (#eef1eb): Editorial Serif Display + Calm Context */}
+          <section className="lg:col-span-5 bg-[#eef1eb] border-b lg:border-b-0 lg:border-r border-slate-200/70 px-8 py-12 sm:px-14 lg:px-16 flex flex-col justify-between">
+            <div className="my-auto max-w-md space-y-6">
+              <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-slate-500">
+                THE CONNECTED ASSESSMENT · {displayDateLabel}
+              </div>
+
+              <h1
+                style={{ fontFamily: "'Newsreader', Georgia, serif" }}
+                className="text-4xl sm:text-5xl font-normal text-[#141c18] tracking-[-0.02em] leading-[1.1]"
+              >
+                A fair, focused{' '}
+                <span className="block italic text-[#1a3b2c]">
+                  technical evaluation.
+                </span>
+              </h1>
+
+              <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
+                Technical Assessment Drive — {new Date().getFullYear()}. Sign in with your invited email and passkey to begin.
+              </p>
+
+              <div className="inline-flex items-center gap-2 text-xs text-slate-500 pt-1">
+                <Clock className="w-3.5 h-3.5 text-[#1a3b2c]" />
+                <span>Exam Window:</span>
+                <span className="font-mono text-slate-700">{examTimingLabel}</span>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              {/* Exam Info */}
-              <div className="space-y-3 bg-slate-950/50 p-4 rounded-lg border border-slate-800">
-                <h3 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Assessment Rules</h3>
-                <ul className="text-xs text-slate-400 space-y-2">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-3.5 h-3.5 text-indigo-400" />
-                    <span>Duration: <strong className="text-white">{examData.durationMinutes} Minutes</strong></span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-3.5 h-3.5 text-indigo-400" />
-                    <span>Questions: <strong className="text-white">{examData.questions.length} Items</strong></span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-3.5 h-3.5 text-indigo-400" />
-                    <span>Total Marks: <strong className="text-white">{examData.totalMarks} Marks</strong></span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Live webcam surveillance is enforced throughout.</span>
-                  </li>
-                </ul>
+            <div className="pt-8 text-[11px] tracking-wide text-slate-400">
+              Collaborators · Proctored Examination
+            </div>
+          </section>
+
+          {/* RIGHT PANEL (#fafaf9): Quiet, Uncluttered Sign-In & Concise Tabbed Rules */}
+          <section className="lg:col-span-7 bg-[#fafaf9] px-8 py-12 sm:px-14 lg:px-20 flex flex-col justify-between">
+            <div className="w-full max-w-[440px] mx-auto my-auto space-y-8">
+              <div className="space-y-2">
+                <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-slate-500">
+                  YOUR ASSESSMENT, SECURED
+                </div>
+                <h2
+                  style={{ fontFamily: "'Newsreader', Georgia, serif" }}
+                  className="text-3xl font-medium text-slate-900 tracking-tight"
+                >
+                  Welcome, candidate.
+                </h2>
               </div>
 
-              {/* Live Webcam Preview */}
-              <div className="flex flex-col items-center justify-center bg-slate-950 p-4 rounded-lg border border-slate-800 text-center">
-                <div className="w-48 h-36 bg-slate-900 rounded-lg overflow-hidden border border-slate-800 relative flex items-center justify-center mb-3">
-                  <video
-                    ref={videoRef}
-                    autoPlay
-                    playsInline
-                    muted
-                    className={`w-full h-full object-cover ${cameraState === 'GRANTED' ? 'block' : 'hidden'}`}
+              {authError && (
+                <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg flex items-start gap-2.5 text-rose-700 text-xs font-medium leading-relaxed">
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{authError}</span>
+                </div>
+              )}
+
+              <form onSubmit={handleLogin} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
+                    Email address
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="name@company.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-[#eef2f8] border border-transparent focus:border-[#1a3b2c]/40 focus:bg-white rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-all"
                   />
-                  {cameraState !== 'GRANTED' && (
-                    <div className="flex flex-col items-center text-slate-500">
-                      <CameraOff className="w-8 h-8 mb-1" />
-                      <span className="text-[10px]">Camera not enabled</span>
-                    </div>
-                  )}
                 </div>
 
-                {cameraState !== 'GRANTED' ? (
-                  <button
-                    onClick={requestCamera}
-                    type="button"
-                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 rounded-lg text-xs font-medium flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <Camera className="w-3.5 h-3.5" />
-                    Enable Web Camera
-                  </button>
-                ) : (
-                  <div className="flex items-center gap-1.5 text-emerald-400 text-xs font-medium">
-                    <UserCheck className="w-4 h-4" />
-                    Camera Verified & Active
-                  </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
+                    Access passkey
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="8-character passkey"
+                    value={passcode}
+                    onChange={(e) => setPasscode(e.target.value.toUpperCase())}
+                    className="w-full px-3.5 py-2.5 bg-[#eef2f8] border border-transparent focus:border-[#1a3b2c]/40 focus:bg-white rounded-lg text-sm font-mono tracking-widest text-slate-900 placeholder:text-slate-400 placeholder:tracking-normal placeholder:font-sans focus:outline-none transition-all uppercase"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isLoggingIn}
+                  className="w-full py-2.5 px-5 bg-[#234d39] hover:bg-[#1a3b2c] disabled:opacity-50 text-white rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer mt-2"
+                >
+                  <span>{isLoggingIn ? 'Verifying...' : 'Sign in to Exam'}</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </form>
+
+              <div className="text-center space-y-2">
+                <button
+                  type="button"
+                  onClick={() => setShowLoginCompat(true)}
+                  className="text-xs font-medium text-slate-500 hover:text-[#1a3b2c] transition-colors cursor-pointer"
+                >
+                  Check System Compatibility
+                </button>
+                <p className="text-[11px] text-slate-400">
+                  Single-screen lock · Mandatory webcam · Audited session
+                </p>
+              </div>
+
+              {/* Understated 3-Tab Rules Strip */}
+              <div className="pt-4 border-t border-slate-200/80 space-y-4">
+                <div className="flex items-center gap-6 text-xs font-medium">
+                  {(
+                    [
+                      { id: 'instructions', label: 'Instructions' },
+                      { id: 'sections', label: 'Section Wise Detail' },
+                      { id: 'proctoring', label: 'Proctoring Details' },
+                    ] as const
+                  ).map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setLoginRightTab(tab.id)}
+                      className={`pb-2 border-b-2 transition-colors cursor-pointer ${
+                        loginRightTab === tab.id
+                          ? 'border-[#1a3b2c] text-[#1a3b2c] font-semibold'
+                          : 'border-transparent text-slate-400 hover:text-slate-700'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+
+                {loginRightTab === 'instructions' && (
+                  <ul className="space-y-1.5 text-xs text-slate-600 leading-relaxed">
+                    <li>• Use your invited email &amp; 8-character passkey to enter.</li>
+                    <li>• Includes MCQ &amp; Coding/Subjective questions with a live server timer.</li>
+                    <li>• Fullscreen mode, live webcam &amp; single-screen lock are mandatory.</li>
+                  </ul>
+                )}
+
+                {loginRightTab === 'sections' && (
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Supports Single/Multi-select MCQ (automated scoring) and Coding/Subjective sections (examiner review). Exact section breakdown loads after sign in.
+                  </p>
+                )}
+
+                {loginRightTab === 'proctoring' && (
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Live webcam streams via WebRTC to the examiner console. Tab switches, focus loss, and fullscreen exits are logged for review.
+                  </p>
                 )}
               </div>
             </div>
+          </section>
+        </div>
+      )}
 
-            <button
-              onClick={handleStartExam}
-              disabled={cameraState !== 'GRANTED'}
-              className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-lg text-sm font-semibold flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition-all cursor-pointer"
-            >
-              Start Examination Now
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        )}
+      {/* STAGE 1B: 4-STEP SYSTEM COMPATIBILITY CHECK FROM FIRST PAGE */}
+      {stage === 'LOGIN' && showLoginCompat && (
+        <div className="flex-1 bg-[#f6f7f4]/50 p-4 sm:p-8 flex items-center justify-center">
+          <SystemCheckStage
+            title="System Compatibility Check"
+            videoRef={videoRef}
+            systemCheck={systemCheck}
+            onRequestDevices={requestDevices}
+            primaryActionLabel="Back to Exam Login"
+            onPrimaryAction={() => {
+              setShowLoginCompat(false);
+              if (cameraStream) {
+                cameraStream.getTracks().forEach((t) => t.stop());
+                setCameraStream(null);
+                setSystemCheck((s) => ({ ...s, camera: 'IDLE' }));
+              }
+            }}
+          />
+        </div>
+      )}
 
-        {/* STAGE 3: ACTIVE PROCTORED EXAM */}
-        {stage === 'EXAM' && examData && (
-          <div className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-4 gap-6">
-            {/* Question Panel */}
-            <div className="lg:col-span-3 space-y-6">
-              <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-6">
-                  <div>
-                    <h2 className="text-base font-bold text-white">{examData.title}</h2>
-                    <p className="text-xs text-slate-400">{examData.instructions || 'Answer all questions carefully.'}</p>
-                  </div>
-                  <span className="text-xs font-mono bg-slate-800 px-2.5 py-1 rounded text-slate-300">
-                    {Object.keys(answers).length} / {examData.questions.length} Answered
-                  </span>
-                </div>
+      {/* STAGE 2: AFTER-LOGIN PRE-EXAM INSTRUCTIONS (Matches Screenshot) */}
+      {stage === 'INSPECTION' && examData && (
+        <PreExamCheckStage
+          examData={examData}
+          videoRef={videoRef}
+          systemCheck={systemCheck}
+          onRequestDevices={requestDevices}
+          onStartExam={() => setStage('SYSTEM_CHECK')}
+          onLogout={() => {
+            localStorage.removeItem('candidate_session_token');
+            if (cameraStream) {
+              cameraStream.getTracks().forEach((t) => t.stop());
+              setCameraStream(null);
+            }
+            setSystemCheck((s) => ({ ...s, camera: 'IDLE' }));
+            setExamData(null);
+            setStage('LOGIN');
+          }}
+        />
+      )}
 
-                <div className="space-y-8">
-                  {examData.questions.map((q, idx) => {
-                    const isMulti = q.questionType === 'MULTIPLE_CHOICE';
-                    const selected = answers[q.id] || [];
+      {/* STAGE 2B: AUTOMATIC 4-STEP PROCTORING & SYSTEM CHECK BEFORE EXAM STARTS */}
+      {stage === 'SYSTEM_CHECK' && examData && (
+        <div className="flex-1 bg-[#f6f7f4] p-4 sm:p-8 flex items-center justify-center">
+          <SystemCheckStage
+            title={examData.title}
+            subtitle={examData.candidateName}
+            videoRef={videoRef}
+            systemCheck={systemCheck}
+            onRequestDevices={requestDevices}
+            primaryActionLabel="Proceed to Exam"
+            onPrimaryAction={handleStartExam}
+            secondaryActionLabel="Back to Instructions"
+            onSecondaryAction={() => setStage('INSPECTION')}
+          />
+        </div>
+      )}
 
-                    return (
-                      <div key={q.id} className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                        <div className="flex items-start justify-between gap-4 mb-3">
-                          <span className="text-xs font-bold text-indigo-400 uppercase tracking-wide">
-                            Question {idx + 1}
-                          </span>
-                          <span className="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">
-                            {q.weightage} marks
-                          </span>
-                        </div>
+      {/* STAGE 3: ACTIVE PROCTORED EXAM (Left Palette + Right Question Workspace) */}
+      {stage === 'EXAM' && examData && currentQuestion && (
+        <main className="flex-1 flex flex-col lg:flex-row">
+          <QuestionPaletteSidebar
+            videoRef={videoRef}
+            heartbeatCount={heartbeatCount}
+            violationCount={violations.length}
+            questions={questions}
+            currentIndex={currentIndex}
+            getStatus={getQuestionStatus}
+            onSelectQuestion={selectQuestion}
+            onOpenInstructions={() => setShowExamInstructions(true)}
+          />
 
-                        <p className="text-sm font-medium text-slate-100 mb-4 whitespace-pre-wrap">{q.questionText}</p>
+          <QuestionWorkspace
+            question={currentQuestion}
+            questionIndex={currentIndex}
+            totalQuestions={questions.length}
+            candidateWatermark={examData.candidateEmail}
+            selectedOptionIds={answers[currentQuestion.id] || []}
+            textAnswer={textAnswers[currentQuestion.id] || ''}
+            isMarked={Boolean(markedIds[currentQuestion.id])}
+            isSubmitting={isSubmitting}
+            onToggleOption={toggleOption}
+            onChangeTextAnswer={changeTextAnswer}
+            onClearResponse={clearResponse}
+            onToggleMarkAndNext={() => {
+              setMarkedIds((prev) => ({
+                ...prev,
+                [currentQuestion.id]: !prev[currentQuestion.id],
+              }));
+              if (currentIndex < questions.length - 1) {
+                selectQuestion(currentIndex + 1);
+              }
+            }}
+            onPrev={() => selectQuestion(currentIndex - 1)}
+            onNext={() => selectQuestion(currentIndex + 1)}
+            onOpenSubmitModal={() => setIsSubmitModalOpen(true)}
+          />
+        </main>
+      )}
 
-                        <div className="space-y-2">
-                          {q.options.map((opt) => {
-                            const isSelected = selected.includes(opt.id);
-                            return (
-                              <button
-                                key={opt.id}
-                                type="button"
-                                onClick={() => toggleOption(q.id, opt.id, isMulti)}
-                                className={`w-full text-left px-3.5 py-2.5 rounded-lg border text-xs flex items-center gap-3 transition-colors cursor-pointer ${
-                                  isSelected
-                                    ? 'bg-indigo-600/20 border-indigo-500 text-white font-medium'
-                                    : 'bg-slate-900 border-slate-800 text-slate-300 hover:bg-slate-800/60'
-                                }`}
-                              >
-                                <span
-                                  className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] border ${
-                                    isSelected
-                                      ? 'bg-indigo-600 border-indigo-400 text-white'
-                                      : 'border-slate-600 text-slate-400'
-                                  }`}
-                                >
-                                  {opt.id}
-                                </span>
-                                <span>{opt.text}</span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div className="mt-8 pt-6 border-t border-slate-800 flex justify-end">
-                  <button
-                    onClick={submitExamForm}
-                    disabled={isSubmitting}
-                    className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white rounded-lg text-sm font-semibold flex items-center gap-2 shadow-lg shadow-indigo-600/20 cursor-pointer"
-                  >
-                    <Send className="w-4 h-4" />
-                    {isSubmitting ? 'Submitting Answers...' : 'Submit Assessment'}
-                  </button>
-                </div>
-              </div>
+      {/* Exam Instructions Quick Modal */}
+      {showExamInstructions && examData && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+          <div className="w-full max-w-lg bg-white border border-slate-200 rounded-2xl p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 className="text-base font-bold text-slate-900">Assessment Instructions</h3>
+              <button
+                type="button"
+                onClick={() => setShowExamInstructions(false)}
+                className="text-slate-400 hover:text-slate-700 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
-
-            {/* Sidebar: Invigilator Camera Feed & Progress */}
-            <div className="space-y-4">
-              <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl text-center">
-                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-2">
-                  Proctor Camera Feed
-                </span>
-                <div className="w-full h-36 bg-black rounded-lg overflow-hidden border border-slate-800 relative mb-3">
-                  <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover" />
-                  <div className="absolute top-2 right-2 px-1.5 py-0.5 bg-rose-500/80 rounded text-[9px] font-bold text-white uppercase tracking-wider">
-                    REC
-                  </div>
-                </div>
-                <div className="text-[11px] text-slate-400">
-                  Heartbeat checks: <span className="font-mono text-emerald-400 font-bold">{heartbeatCount}</span>
-                </div>
-              </div>
-
-              <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
-                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-2">
-                  Overview
-                </span>
-                <div className="grid grid-cols-4 gap-1.5">
-                  {examData.questions.map((q, idx) => (
-                    <div
-                      key={q.id}
-                      className={`h-7 flex items-center justify-center text-xs font-mono font-medium rounded ${
-                        answers[q.id]?.length
-                          ? 'bg-indigo-600 text-white font-bold'
-                          : 'bg-slate-800 text-slate-400 border border-slate-700'
-                      }`}
-                    >
-                      {idx + 1}
-                    </div>
-                  ))}
-                </div>
-              </div>
+            <ul className="space-y-2 text-xs sm:text-sm text-slate-600 list-disc pl-5">
+              <li>Duration: <strong>{examData.durationMinutes} minutes</strong> · Total Questions: <strong>{questions.length}</strong></li>
+              <li>Do not exit fullscreen or switch browser tabs during the examination.</li>
+              <li>Live webcam proctoring remains active until submission.</li>
+              {examData.instructions && <li>{examData.instructions}</li>}
+            </ul>
+            <div className="flex justify-end pt-2">
+              <button
+                type="button"
+                onClick={() => setShowExamInstructions(false)}
+                className="px-4 py-2 rounded-lg bg-[#234d39] text-white text-xs font-semibold cursor-pointer"
+              >
+                Close
+              </button>
             </div>
           </div>
-        )}
+        </div>
+      )}
 
-        {/* STAGE 4: COMPLETED / SUBMITTED RESULT VIEW */}
-        {stage === 'COMPLETED' && result && (
-          <div className="w-full max-w-lg bg-slate-900 border border-slate-800 rounded-xl p-8 shadow-2xl text-center">
-            <div className="inline-flex items-center justify-center p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-emerald-400 mb-4">
+      {/* STAGE 4: COMPLETED / SUBMITTED RESULT VIEW */}
+      {stage === 'COMPLETED' && result && (
+        <main className="flex-1 bg-slate-50 p-6 flex items-center justify-center">
+          <div className="w-full max-w-lg bg-white border border-slate-200 rounded-2xl p-8 shadow-xl text-center">
+            <div className="inline-flex items-center justify-center p-3.5 bg-emerald-50 border border-emerald-200 rounded-full text-emerald-600 mb-4">
               <FileCheck2 className="w-8 h-8" />
             </div>
-            <h2 className="text-xl font-bold text-white">Assessment Submitted Successfully</h2>
-            <p className="text-xs text-slate-400 mt-1 mb-6">
-              Your assessment responses have been recorded and objectively evaluated.
+            <h2 className="text-xl font-bold text-slate-900">Assessment Submitted Successfully</h2>
+            <p className="text-xs text-slate-500 mt-1 mb-6">
+              Your responses have been recorded and objectively evaluated.
             </p>
 
-            <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 mb-6 text-left space-y-3">
+            <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 mb-6 text-left space-y-3">
               <div className="flex justify-between text-xs">
-                <span className="text-slate-400">Candidate:</span>
-                <span className="text-white font-medium">{result.candidateName}</span>
+                <span className="text-slate-500">Candidate</span>
+                <span className="text-slate-900 font-semibold">{result.candidateName}</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-slate-400">Total Marks:</span>
-                <span className="text-white font-mono">{result.totalMarks}</span>
+                <span className="text-slate-500">Total Marks</span>
+                <span className="text-slate-900 font-mono font-semibold">{result.totalMarks}</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-slate-400">Obtained Score:</span>
-                <span className="text-white font-mono font-bold">{result.obtainedMarks}</span>
+                <span className="text-slate-500">Obtained Score</span>
+                <span className="text-slate-900 font-mono font-bold">{result.obtainedMarks}</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-slate-400">Percentage:</span>
-                <span className="text-white font-mono">{result.percentage.toFixed(2)}%</span>
+                <span className="text-slate-500">Percentage</span>
+                <span className="text-slate-900 font-mono font-semibold">{result.percentage.toFixed(2)}%</span>
               </div>
-              <div className="flex justify-between text-xs pt-2 border-t border-slate-800">
-                <span className="text-slate-400">Evaluation Result:</span>
+              <div className="flex justify-between items-center text-xs pt-2.5 border-t border-slate-200">
+                <span className="text-slate-500">Evaluation Status</span>
                 <span
-                  className={`font-bold px-2 py-0.5 rounded text-xs ${
-                    result.passed ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'
+                  className={`font-bold px-2.5 py-0.5 rounded-full text-xs ${
+                    result.passed ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
                   }`}
                 >
                   {result.passed ? 'PASS' : 'FAIL'}
@@ -667,12 +885,60 @@ export const CandidatePortalPage: React.FC = () => {
             </div>
 
             <p className="text-[11px] text-slate-500">
-              The recruitment committee will review your submission and contact you regarding merit ranking and subsequent steps.
+              The recruitment committee will review your submission and contact you regarding merit ranking and next steps.
             </p>
           </div>
-        )}
-      </main>
+        </main>
+      )}
+
+      <ConfirmSubmitModal
+        open={isSubmitModalOpen}
+        totalQuestions={questions.length}
+        answeredCount={answeredCount}
+        markedCount={markedCount}
+        isSubmitting={isSubmitting}
+        onClose={() => setIsSubmitModalOpen(false)}
+        onConfirm={submitExamForm}
+      />
+
+      {/* Mandatory Proctoring Enforcement Overlay */}
+      {stage === 'EXAM' && ((!isSafeExamBrowser && !isFullscreen) || liveCameraStatus !== 'GRANTED') && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 backdrop-blur-md p-6">
+          <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-rose-500/40 p-6 text-center shadow-2xl space-y-4">
+            <div className="inline-flex items-center justify-center p-3 rounded-full bg-rose-500/15 text-rose-400">
+              <ShieldAlert className="w-7 h-7" />
+            </div>
+            <h3 className="text-lg font-bold text-white">Proctoring Enforcement Required</h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              {liveCameraStatus !== 'GRANTED'
+                ? 'Your webcam feed was disconnected. Live camera surveillance is mandatory throughout the exam.'
+                : 'Fullscreen mode is mandatory for this examination. Return to fullscreen to continue.'}
+            </p>
+            <div className="flex flex-col gap-2 pt-2">
+              {liveCameraStatus !== 'GRANTED' && (
+                <button
+                  type="button"
+                  onClick={requestDevices}
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#234d39] hover:bg-[#eef1eb]0 text-white text-xs font-semibold cursor-pointer"
+                >
+                  Reconnect Webcam
+                </button>
+              )}
+              {!isSafeExamBrowser && !isFullscreen && (
+                <button
+                  type="button"
+                  onClick={enterFullscreen}
+                  className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer"
+                >
+                  Return to Fullscreen
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
+
 export default CandidatePortalPage;

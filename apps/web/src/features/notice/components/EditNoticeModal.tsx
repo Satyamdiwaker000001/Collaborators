@@ -62,7 +62,7 @@ export const EditNoticeModal: React.FC<EditNoticeModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-[#0077b6]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-[#234d39]">
               <Edit3 className="h-5 w-5" />
             </div>
             <div>
@@ -97,7 +97,7 @@ export const EditNoticeModal: React.FC<EditNoticeModalProps> = ({
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#0077b6] focus:outline-hidden"
+              className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#234d39] focus:outline-hidden"
             >
               <option value="ANNOUNCEMENT">Official Announcement</option>
               <option value="RELEASE">Product & Release Milestone</option>
@@ -114,7 +114,7 @@ export const EditNoticeModal: React.FC<EditNoticeModalProps> = ({
               rows={6}
               value={body}
               onChange={(e) => setBody(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs font-medium text-slate-800 placeholder-slate-400 focus:border-[#0077b6] focus:outline-hidden"
+              className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs font-medium text-slate-800 placeholder-slate-400 focus:border-[#234d39] focus:outline-hidden"
             />
           </div>
 
@@ -126,7 +126,7 @@ export const EditNoticeModal: React.FC<EditNoticeModalProps> = ({
               type="submit"
               size="sm"
               disabled={isPending || !title.trim() || !body.trim()}
-              className="bg-[#0077b6] hover:bg-[#023e8a] text-white font-bold gap-2"
+              className="bg-[#234d39] hover:bg-[#1a3b2c] text-white font-bold gap-2"
             >
               {isPending ? (
                 <>

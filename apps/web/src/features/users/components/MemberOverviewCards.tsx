@@ -20,8 +20,8 @@ export const MemberOverviewCards: React.FC<MemberOverviewCardsProps> = ({
       value: total,
       label: 'Registered Colleagues',
       icon: Users,
-      color: 'text-[#0077b6]',
-      bg: 'bg-[#caf0f8]/40 border-[#caf0f8]',
+      color: 'text-[#234d39]',
+      bg: 'bg-[#dbe3dc]/40 border-[#dbe3dc]',
     },
     {
       title: 'Active Accounts',

@@ -29,15 +29,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary:
-        'bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800 focus:ring-brand-500 shadow-xs border border-transparent',
+        'bg-[#234d39] text-white hover:bg-[#1a3b2c] active:bg-[#142d22] focus:ring-[#234d39] shadow-2xs border border-transparent',
       secondary:
-        'bg-slate-100 text-slate-800 hover:bg-slate-200 active:bg-slate-300 focus:ring-slate-400 border border-transparent',
+        'bg-[#eef1eb] text-slate-800 hover:bg-[#e2e7dd] active:bg-[#d6ddd0] focus:ring-slate-400 border border-transparent',
       outline:
-        'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 active:bg-slate-100 focus:ring-brand-500 shadow-xs',
+        'border border-slate-300 bg-white text-slate-700 hover:bg-[#fafaf9] hover:text-slate-900 active:bg-slate-100 focus:ring-[#234d39] shadow-2xs',
       ghost:
-        'text-slate-600 hover:bg-slate-100 hover:text-slate-900 active:bg-slate-200 focus:ring-slate-400 border border-transparent',
+        'text-slate-600 hover:bg-[#eef1eb] hover:text-slate-900 active:bg-slate-200 focus:ring-slate-400 border border-transparent',
       danger:
-        'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 focus:ring-rose-500 shadow-xs border border-transparent',
+        'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 focus:ring-rose-500 shadow-2xs border border-transparent',
     };
 
     const sizes = {

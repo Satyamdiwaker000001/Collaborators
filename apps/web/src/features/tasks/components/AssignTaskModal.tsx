@@ -78,7 +78,7 @@ export const AssignTaskModal: React.FC<AssignTaskModalProps> = ({
                     onClick={() => setSelectedDevId(dev.id)}
                     className={`w-full flex items-center justify-between p-2.5 rounded-lg border text-left transition-all ${
                       isSelected
-                        ? 'border-[#0077b6] bg-[#caf0f8]/30 shadow-2xs'
+                        ? 'border-[#234d39] bg-[#dbe3dc]/30 shadow-2xs'
                         : 'border-transparent hover:bg-slate-50'
                     }`}
                   >
@@ -92,7 +92,7 @@ export const AssignTaskModal: React.FC<AssignTaskModalProps> = ({
                       </div>
                     </div>
                     {isSelected && (
-                      <span className="text-[10px] font-bold text-[#0077b6] bg-[#caf0f8] px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-bold text-[#234d39] bg-[#dbe3dc] px-2 py-0.5 rounded-full">
                         Assigned
                       </span>
                     )}

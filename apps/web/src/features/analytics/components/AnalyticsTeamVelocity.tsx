@@ -21,10 +21,10 @@ export const AnalyticsTeamVelocity: React.FC<AnalyticsTeamVelocityProps> = ({
   onSelectTeam,
 }) => {
   return (
-    <div className="rounded-2xl border border-[#caf0f8] bg-white p-5 shadow-xs">
+    <div className="rounded-2xl border border-[#dbe3dc] bg-white p-5 shadow-xs">
       <div className="flex items-center justify-between pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2">
-          <Users2 className="w-4 h-4 text-[#0077b6]" />
+          <Users2 className="w-4 h-4 text-[#234d39]" />
           <h3 className="text-sm font-bold text-slate-900">Squad Delivery & Velocity</h3>
         </div>
         <span className="text-xs text-slate-500 font-medium">{teams.length} Squads Active</span>
@@ -52,7 +52,7 @@ export const AnalyticsTeamVelocity: React.FC<AnalyticsTeamVelocityProps> = ({
                   <span className="text-slate-500">
                     <strong className="text-slate-900">{t.completedTasks}</strong> / {t.totalTasks} done
                   </span>
-                  <span className="font-black text-[#0077b6] w-12 text-right">
+                  <span className="font-black text-[#234d39] w-12 text-right">
                     {t.completionRate}%
                   </span>
                   {onSelectTeam && (
@@ -60,7 +60,7 @@ export const AnalyticsTeamVelocity: React.FC<AnalyticsTeamVelocityProps> = ({
                       variant="ghost"
                       size="sm"
                       onClick={() => onSelectTeam(t)}
-                      className="h-7 px-2 text-[11px] font-bold text-[#0077b6] hover:bg-[#caf0f8]/40"
+                      className="h-7 px-2 text-[11px] font-bold text-[#234d39] hover:bg-[#dbe3dc]/40"
                     >
                       Details
                       <ArrowRight className="w-3 h-3 ml-1" />
@@ -73,7 +73,7 @@ export const AnalyticsTeamVelocity: React.FC<AnalyticsTeamVelocityProps> = ({
               <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                 <div
                   style={{ width: `${t.completionRate}%` }}
-                  className="h-full rounded-full bg-gradient-to-r from-[#00b4d8] to-[#0077b6] transition-all duration-300"
+                  className="h-full rounded-full bg-gradient-to-r from-[#2f664c] to-[#234d39] transition-all duration-300"
                 />
               </div>
             </div>

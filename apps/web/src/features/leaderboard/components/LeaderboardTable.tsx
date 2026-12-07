@@ -14,8 +14,8 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({
   onSelectDeveloper,
 }) => {
   return (
-    <div className="rounded-2xl border border-[#caf0f8] bg-white shadow-xs overflow-hidden">
-      <div className="p-4 bg-[#caf0f8]/20 border-b border-[#caf0f8]/60 flex items-center justify-between">
+    <div className="rounded-2xl border border-[#dbe3dc] bg-white shadow-xs overflow-hidden">
+      <div className="p-4 bg-[#dbe3dc]/20 border-b border-[#dbe3dc]/60 flex items-center justify-between">
         <h3 className="text-sm font-bold text-slate-900">Ranked Contributor Standings</h3>
         <span className="text-xs text-slate-500 font-medium">
           {items.length} {items.length === 1 ? 'Engineer' : 'Engineers'} Evaluated
@@ -37,7 +37,7 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({
             <div
               key={item.userId}
               className={`flex items-center justify-between p-3.5 sm:p-4 transition-colors hover:bg-slate-50/70 ${
-                item.isCurrentUser ? 'bg-sky-50/40 border-l-4 border-l-[#0077b6]' : ''
+                item.isCurrentUser ? 'bg-sky-50/40 border-l-4 border-l-[#234d39]' : ''
               }`}
             >
               {/* Left: Rank & Contributor Info */}
@@ -56,7 +56,7 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({
                       {item.name}
                     </span>
                     {item.isCurrentUser && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#caf0f8] text-[#0077b6]">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#dbe3dc] text-[#234d39]">
                         YOU
                       </span>
                     )}
@@ -88,8 +88,8 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#caf0f8]/50 text-[#0077b6] font-black text-xs sm:text-sm border border-[#90e0ef]/60">
-                  <Award className="w-4 h-4 text-[#0077b6]" />
+                <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#dbe3dc]/50 text-[#234d39] font-black text-xs sm:text-sm border border-[#b7c9bd]/60">
+                  <Award className="w-4 h-4 text-[#234d39]" />
                   <span>{item.score} pts</span>
                 </div>
 
@@ -98,7 +98,7 @@ export const LeaderboardTable: React.FC<LeaderboardTableProps> = ({
                     variant="ghost"
                     size="sm"
                     onClick={() => onSelectDeveloper(item)}
-                    className="h-8 px-2 text-xs text-[#0077b6] hover:bg-[#caf0f8]/30"
+                    className="h-8 px-2 text-xs text-[#234d39] hover:bg-[#dbe3dc]/30"
                     title="View Performance Dossier"
                   >
                     <Eye className="w-3.5 h-3.5" />

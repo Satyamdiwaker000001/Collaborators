@@ -35,20 +35,20 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-[#90e0ef]/40">
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-[#b7c9bd]/40">
       {/* 1. NAVBAR */}
       <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-[#0077b6] to-[#00b4d8] flex items-center justify-center text-white font-black text-lg shadow-sm">
+            <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-[#234d39] to-[#2f664c] flex items-center justify-center text-white font-black text-lg shadow-sm">
               C
             </div>
             <div className="flex flex-col">
               <span className="text-base font-black tracking-tight text-slate-900 leading-none">
                 COLLABORATORS
               </span>
-              <span className="text-[10px] font-bold text-[#0077b6] tracking-wider uppercase">
+              <span className="text-[10px] font-bold text-[#234d39] tracking-wider uppercase">
                 Engineering Guild
               </span>
             </div>
@@ -56,13 +56,13 @@ export const LandingPage: React.FC = () => {
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8 text-xs font-bold text-slate-600">
-            <a href="#about" className="hover:text-[#0077b6] transition-colors">
+            <a href="#about" className="hover:text-[#234d39] transition-colors">
               About
             </a>
-            <a href="#pillars" className="hover:text-[#0077b6] transition-colors">
+            <a href="#pillars" className="hover:text-[#234d39] transition-colors">
               What We Do
             </a>
-            <a href="#opportunities" className="hover:text-[#0077b6] transition-colors">
+            <a href="#opportunities" className="hover:text-[#234d39] transition-colors">
               Opportunities
             </a>
             <Link to="/exam-portal" className="text-slate-500 hover:text-slate-800 transition-colors">
@@ -73,12 +73,12 @@ export const LandingPage: React.FC = () => {
           {/* Actions */}
           <div className="hidden md:flex items-center gap-3">
             <Link to="/login">
-              <Button variant="ghost" size="sm" className="text-xs font-bold text-slate-700 hover:text-[#0077b6]">
+              <Button variant="ghost" size="sm" className="text-xs font-bold text-slate-700 hover:text-[#234d39]">
                 Internal Login
               </Button>
             </Link>
             <a href="#opportunities">
-              <Button size="sm" className="bg-[#0077b6] hover:bg-[#023e8a] text-white text-xs font-bold shadow-xs">
+              <Button size="sm" className="bg-[#234d39] hover:bg-[#1a3b2c] text-white text-xs font-bold shadow-xs">
                 Apply Now
               </Button>
             </a>
@@ -99,21 +99,21 @@ export const LandingPage: React.FC = () => {
             <a
               href="#about"
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-slate-700 hover:text-[#0077b6]"
+              className="block text-sm font-bold text-slate-700 hover:text-[#234d39]"
             >
               About
             </a>
             <a
               href="#pillars"
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-slate-700 hover:text-[#0077b6]"
+              className="block text-sm font-bold text-slate-700 hover:text-[#234d39]"
             >
               What We Do
             </a>
             <a
               href="#opportunities"
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-slate-700 hover:text-[#0077b6]"
+              className="block text-sm font-bold text-slate-700 hover:text-[#234d39]"
             >
               Opportunities
             </a>
@@ -140,7 +140,7 @@ export const LandingPage: React.FC = () => {
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(45%_50%_at_50%_10%,rgba(144,224,239,0.25)_0%,rgba(255,255,255,0)_100%)]" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50/80 px-3 py-1 text-xs font-bold text-[#0077b6] shadow-xs">
+          <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50/80 px-3 py-1 text-xs font-bold text-[#234d39] shadow-xs">
             <Sparkles className="h-3.5 w-3.5 text-sky-500" />
             <span>Collaborative Software Engineering & Recruitment Platform</span>
           </div>
@@ -155,7 +155,7 @@ export const LandingPage: React.FC = () => {
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <a href="#opportunities">
-              <Button size="lg" className="bg-[#0077b6] hover:bg-[#023e8a] text-white font-bold gap-2 text-sm shadow-md">
+              <Button size="lg" className="bg-[#234d39] hover:bg-[#1a3b2c] text-white font-bold gap-2 text-sm shadow-md">
                 <span>Explore Open Opportunities</span>
                 <ArrowRight className="w-4 h-4" />
               </Button>
@@ -174,7 +174,7 @@ export const LandingPage: React.FC = () => {
               <div className="text-xs font-semibold text-slate-500 mt-0.5">Project-Based Learning</div>
             </div>
             <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-              <div className="text-2xl font-black text-[#0077b6]">1 : 1</div>
+              <div className="text-2xl font-black text-[#234d39]">1 : 1</div>
               <div className="text-xs font-semibold text-slate-500 mt-0.5">Mentor Architecture Reviews</div>
             </div>
             <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
@@ -194,7 +194,7 @@ export const LandingPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-5">
-              <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#0077b6]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#234d39]">
                 <Compass className="w-4 h-4" />
                 <span>Our Philosophy</span>
               </div>
@@ -212,7 +212,7 @@ export const LandingPage: React.FC = () => {
                   'Direct provisioning into engineering squads upon verified candidate selection',
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-3">
-                    <div className="p-1 rounded-lg bg-sky-100 text-[#0077b6] mt-0.5 shrink-0">
+                    <div className="p-1 rounded-lg bg-sky-100 text-[#234d39] mt-0.5 shrink-0">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                     </div>
                     <span className="text-xs font-semibold text-slate-700">{item}</span>
@@ -266,7 +266,7 @@ export const LandingPage: React.FC = () => {
                 title: 'Structured Squads',
                 desc: 'Developers operate in designated teams with Team Leaders and dedicated Mentors.',
                 icon: Users2,
-                color: 'text-[#0077b6] bg-sky-50 border-sky-100',
+                color: 'text-[#234d39] bg-sky-50 border-sky-100',
               },
               {
                 title: 'Task Milestones',
@@ -291,7 +291,7 @@ export const LandingPage: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs hover:border-[#0077b6] hover:shadow-md transition-all space-y-3"
+                  className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs hover:border-[#234d39] hover:shadow-md transition-all space-y-3"
                 >
                   <div className={`h-11 w-11 rounded-xl flex items-center justify-center border ${p.color}`}>
                     <Icon className="w-5 h-5" />
@@ -310,7 +310,7 @@ export const LandingPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#0077b6]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#234d39]">
                 <Rocket className="w-4 h-4" />
                 <span>Careers & Recruitment</span>
               </div>
@@ -357,7 +357,7 @@ export const LandingPage: React.FC = () => {
                 return (
                   <div
                     key={drive.id}
-                    className="flex flex-col justify-between rounded-2xl border border-sky-100 bg-white p-6 shadow-xs hover:border-[#0077b6] hover:shadow-md transition-all space-y-4"
+                    className="flex flex-col justify-between rounded-2xl border border-sky-100 bg-white p-6 shadow-xs hover:border-[#234d39] hover:shadow-md transition-all space-y-4"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
@@ -383,7 +383,7 @@ export const LandingPage: React.FC = () => {
                       <Button
                         size="sm"
                         onClick={() => handleOpenApply(drive)}
-                        className="bg-[#0077b6] hover:bg-[#023e8a] text-white text-xs font-bold gap-1.5 shadow-xs"
+                        className="bg-[#234d39] hover:bg-[#1a3b2c] text-white text-xs font-bold gap-1.5 shadow-xs"
                       >
                         <span>Apply For Position</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -402,7 +402,7 @@ export const LandingPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-lg bg-[#0077b6] flex items-center justify-center text-white font-black text-sm">
+              <div className="h-8 w-8 rounded-lg bg-[#234d39] flex items-center justify-center text-white font-black text-sm">
                 C
               </div>
               <span className="text-sm font-black tracking-tight text-white">COLLABORATORS</span>
@@ -421,7 +421,7 @@ export const LandingPage: React.FC = () => {
               <Link to="/exam-portal" className="hover:text-white transition-colors">
                 Exam Portal
               </Link>
-              <Link to="/login" className="text-[#90e0ef] hover:text-white transition-colors font-bold">
+              <Link to="/login" className="text-[#b7c9bd] hover:text-white transition-colors font-bold">
                 Internal Portal Login
               </Link>
             </div>

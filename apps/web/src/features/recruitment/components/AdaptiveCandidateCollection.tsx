@@ -93,7 +93,7 @@ export const AdaptiveCandidateCollection: React.FC<AdaptiveCandidateCollectionPr
                 {
                   label: 'Score',
                   value: `${score} pts`,
-                  icon: <Award className="w-3.5 h-3.5 text-[#0077b6]" />,
+                  icon: <Award className="w-3.5 h-3.5 text-[#234d39]" />,
                 },
               ]
             : []),

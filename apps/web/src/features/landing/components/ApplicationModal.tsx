@@ -160,7 +160,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
         <div className="flex items-start justify-between pb-4 border-b border-slate-100">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-50 text-[#0077b6] border border-sky-200">
+              <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-50 text-[#234d39] border border-sky-200">
                 Live Recruitment Drive
               </span>
             </div>
@@ -209,7 +209,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                 Our mentorship and engineering board reviews submissions continuously. If shortlisted, you will receive an invitation to the restricted Candidate Exam Portal.
               </p>
               <div className="pt-2">
-                <Button onClick={handleReset} className="bg-[#0077b6] hover:bg-[#023e8a] text-white font-bold">
+                <Button onClick={handleReset} className="bg-[#234d39] hover:bg-[#1a3b2c] text-white font-bold">
                   Done
                 </Button>
               </div>
@@ -345,7 +345,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                     placeholder="Briefly describe your programming experience, project interests, and what you aim to achieve..."
                     value={coverLetter}
                     onChange={(e) => setCoverLetter(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs font-medium text-slate-800 placeholder-slate-400 focus:border-[#0077b6] focus:outline-hidden"
+                    className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs font-medium text-slate-800 placeholder-slate-400 focus:border-[#234d39] focus:outline-hidden"
                   />
                 </div>
               </div>
@@ -367,7 +367,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                 {resumeFile ? (
                   <div className="flex items-center justify-between p-3.5 rounded-xl border border-sky-200 bg-sky-50/70">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="p-2 rounded-lg bg-sky-100 text-[#0077b6] shrink-0">
+                      <div className="p-2 rounded-lg bg-sky-100 text-[#234d39] shrink-0">
                         <FileText className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
@@ -392,9 +392,9 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                 ) : (
                   <div
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/80 hover:bg-slate-50 hover:border-[#0077b6] transition-all cursor-pointer group"
+                    className="flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/80 hover:bg-slate-50 hover:border-[#234d39] transition-all cursor-pointer group"
                   >
-                    <div className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-500 group-hover:text-[#0077b6] group-hover:border-[#90e0ef] transition-colors shadow-xs mb-2">
+                    <div className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-500 group-hover:text-[#234d39] group-hover:border-[#b7c9bd] transition-colors shadow-xs mb-2">
                       <UploadCloud className="w-6 h-6" />
                     </div>
                     <span className="text-xs font-bold text-slate-800">
@@ -421,7 +421,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                   type="submit"
                   size="sm"
                   disabled={isPending || !fullName.trim() || !email.trim()}
-                  className="bg-[#0077b6] hover:bg-[#023e8a] text-white font-bold gap-2"
+                  className="bg-[#234d39] hover:bg-[#1a3b2c] text-white font-bold gap-2"
                 >
                   {isPending ? (
                     <>

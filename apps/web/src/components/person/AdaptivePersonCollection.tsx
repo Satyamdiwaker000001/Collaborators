@@ -126,7 +126,7 @@ export const AdaptivePersonCollection: React.FC<AdaptivePersonCollectionProps> =
       )}
 
       {/* Toolbar: Search, Filters, Sorting & Bulk Selection */}
-      <div className="glass-surface rounded-2xl p-3.5 border border-[#caf0f8] shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div className="glass-surface rounded-2xl p-3.5 border border-[#dbe3dc] shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         {/* Search Input */}
         <div className="relative flex-1 min-w-[240px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
@@ -153,7 +153,7 @@ export const AdaptivePersonCollection: React.FC<AdaptivePersonCollectionProps> =
               key={filter.id}
               value={filter.value}
               onChange={(e) => filter.onChange(e.target.value)}
-              className="h-9 px-3 rounded-xl border border-slate-200 bg-white/80 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#0077b6] cursor-pointer"
+              className="h-9 px-3 rounded-xl border border-slate-200 bg-white/80 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#234d39] cursor-pointer"
             >
               <option value="">{filter.label}: All</option>
               {filter.options.map((opt) => (
@@ -169,7 +169,7 @@ export const AdaptivePersonCollection: React.FC<AdaptivePersonCollectionProps> =
             <select
               value={activeSortColumn || ''}
               onChange={(e) => onSortChange(e.target.value)}
-              className="h-9 px-3 rounded-xl border border-slate-200 bg-white/80 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#0077b6] cursor-pointer"
+              className="h-9 px-3 rounded-xl border border-slate-200 bg-white/80 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#234d39] cursor-pointer"
             >
               <option value="" disabled>
                 Sort By
@@ -197,9 +197,9 @@ export const AdaptivePersonCollection: React.FC<AdaptivePersonCollectionProps> =
 
       {/* Bulk Action Strip (When selection enabled and items selected) */}
       {enableSelection && selectedIds.length > 0 && (
-        <div className="px-4 py-2.5 rounded-xl bg-[#caf0f8]/40 border border-[#90e0ef] flex items-center justify-between text-xs font-semibold text-slate-800 animate-in fade-in-50">
+        <div className="px-4 py-2.5 rounded-xl bg-[#dbe3dc]/40 border border-[#b7c9bd] flex items-center justify-between text-xs font-semibold text-slate-800 animate-in fade-in-50">
           <div className="flex items-center gap-3">
-            <span className="text-[#0077b6] font-bold">
+            <span className="text-[#234d39] font-bold">
               {selectedIds.length} {selectedIds.length === 1 ? 'record' : 'records'} selected
             </span>
             <button
@@ -258,9 +258,9 @@ export const AdaptivePersonCollection: React.FC<AdaptivePersonCollectionProps> =
             )}
           </div>
         ) : items.length === 0 ? (
-          <div className="glass-surface rounded-2xl border border-[#caf0f8] p-10 text-center flex flex-col items-center justify-center">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#caf0f8]/50 text-[#0077b6] mb-2.5">
-              <Inbox className="w-5 h-5 text-[#0077b6]" />
+          <div className="glass-surface rounded-2xl border border-[#dbe3dc] p-10 text-center flex flex-col items-center justify-center">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#dbe3dc]/50 text-[#234d39] mb-2.5">
+              <Inbox className="w-5 h-5 text-[#234d39]" />
             </div>
             <h4 className="text-sm font-bold text-slate-800">{emptyTitle}</h4>
             <p className="text-xs text-slate-500 max-w-sm mt-1">{emptyDescription}</p>

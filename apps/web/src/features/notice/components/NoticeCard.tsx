@@ -54,11 +54,11 @@ export const NoticeCard: React.FC<NoticeCardProps> = ({
       });
 
   return (
-    <div className="group relative rounded-2xl border border-sky-100 bg-white p-5 shadow-xs transition-all hover:border-[#0077b6] hover:shadow-md">
+    <div className="group relative rounded-2xl border border-sky-100 bg-white p-5 shadow-xs transition-all hover:border-[#234d39] hover:shadow-md">
       <div className="flex items-start justify-between gap-4">
         {/* Left Side */}
         <div className="flex items-start gap-3.5 min-w-0">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-[#0077b6] border border-sky-200 mt-0.5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-[#234d39] border border-sky-200 mt-0.5">
             <Megaphone className="w-5 h-5" />
           </div>
 
@@ -68,7 +68,7 @@ export const NoticeCard: React.FC<NoticeCardProps> = ({
                 {notice.category || 'BULLETIN'}
               </span>
 
-              <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#caf0f8]/50 text-[#0077b6] border border-[#90e0ef]">
+              <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#dbe3dc]/50 text-[#234d39] border border-[#b7c9bd]">
                 <Radio className="w-3 h-3" />
                 {targetLabel}
               </span>
@@ -92,7 +92,7 @@ export const NoticeCard: React.FC<NoticeCardProps> = ({
 
             <h3
               onClick={() => onView(notice)}
-              className="text-base font-bold text-slate-900 group-hover:text-[#0077b6] cursor-pointer transition-colors line-clamp-1"
+              className="text-base font-bold text-slate-900 group-hover:text-[#234d39] cursor-pointer transition-colors line-clamp-1"
             >
               {notice.title}
             </h3>
@@ -118,7 +118,7 @@ export const NoticeCard: React.FC<NoticeCardProps> = ({
             variant="ghost"
             size="sm"
             onClick={() => onView(notice)}
-            className="text-xs font-bold text-[#0077b6] hover:bg-sky-50 gap-1"
+            className="text-xs font-bold text-[#234d39] hover:bg-sky-50 gap-1"
           >
             <span>Read</span>
             <ExternalLink className="w-3.5 h-3.5" />

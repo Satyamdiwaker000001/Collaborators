@@ -27,21 +27,21 @@ export const TeamItemCard: React.FC<TeamItemCardProps> = ({
   });
 
   return (
-    <div className="group relative rounded-xl border border-slate-200/80 bg-white p-4 transition-all duration-200 hover:border-[#90e0ef] hover:shadow-sm">
+    <div className="group relative rounded-xl border border-slate-200/80 bg-white p-4 transition-all duration-200 hover:border-[#b7c9bd] hover:shadow-sm">
       {/* =========================================================================
           DESKTOP PRESENTATION (Row Layout)
       ========================================================================== */}
       <div className="hidden lg:flex items-center justify-between gap-4">
         {/* Left: Identity & Info */}
         <div className="flex items-center gap-3.5 min-w-[320px] max-w-[420px]">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0077b6] to-[#03045e] text-white font-black text-sm shadow-xs">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#234d39] to-[#163326] text-white font-black text-sm shadow-xs">
             {team.name.charAt(0).toUpperCase()}
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <Link
                 to={`/teams/${team.id}`}
-                className="font-bold text-sm text-slate-900 group-hover:text-[#0077b6] transition-colors truncate block"
+                className="font-bold text-sm text-slate-900 group-hover:text-[#234d39] transition-colors truncate block"
               >
                 {team.name}
               </Link>
@@ -94,7 +94,7 @@ export const TeamItemCard: React.FC<TeamItemCardProps> = ({
             <Button
               variant="outline"
               size="sm"
-              className="h-8 px-2.5 text-xs font-semibold hover:border-[#0077b6] hover:text-[#0077b6]"
+              className="h-8 px-2.5 text-xs font-semibold hover:border-[#234d39] hover:text-[#234d39]"
             >
               <Eye className="w-3.5 h-3.5 mr-1" />
               Manage
@@ -124,13 +124,13 @@ export const TeamItemCard: React.FC<TeamItemCardProps> = ({
         {/* Top Header */}
         <div className="flex items-start justify-between gap-2.5">
           <div className="flex items-start gap-3 min-w-0">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0077b6] to-[#03045e] text-white font-black text-xs shadow-xs mt-0.5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#234d39] to-[#163326] text-white font-black text-xs shadow-xs mt-0.5">
               {team.name.charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0">
               <Link
                 to={`/teams/${team.id}`}
-                className="font-bold text-sm text-slate-900 group-hover:text-[#0077b6] transition-colors block truncate"
+                className="font-bold text-sm text-slate-900 group-hover:text-[#234d39] transition-colors block truncate"
               >
                 {team.name}
               </Link>
@@ -175,7 +175,7 @@ export const TeamItemCard: React.FC<TeamItemCardProps> = ({
             <Button
               variant="outline"
               size="sm"
-              className="w-full text-xs font-semibold hover:border-[#0077b6] hover:text-[#0077b6]"
+              className="w-full text-xs font-semibold hover:border-[#234d39] hover:text-[#234d39]"
             >
               <Eye className="w-3.5 h-3.5 mr-1" />
               Manage Squad

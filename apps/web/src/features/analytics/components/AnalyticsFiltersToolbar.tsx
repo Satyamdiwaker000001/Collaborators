@@ -31,7 +31,7 @@ export const AnalyticsFiltersToolbar: React.FC<AnalyticsFiltersToolbarProps> = (
   ];
 
   return (
-    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-2xl border border-[#caf0f8] bg-white shadow-xs">
+    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-2xl border border-[#dbe3dc] bg-white shadow-xs">
       {/* Time Window Tabs */}
       <div className="flex items-center p-0.5 rounded-xl bg-slate-100 border border-slate-200">
         {windows.map((w) => (
@@ -41,7 +41,7 @@ export const AnalyticsFiltersToolbar: React.FC<AnalyticsFiltersToolbarProps> = (
             onClick={() => onTimeWindowChange(w.id)}
             className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
               timeWindow === w.id
-                ? 'bg-white text-[#0077b6] shadow-xs'
+                ? 'bg-white text-[#234d39] shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -56,7 +56,7 @@ export const AnalyticsFiltersToolbar: React.FC<AnalyticsFiltersToolbarProps> = (
           <select
             value={selectedTeam}
             onChange={(e) => onTeamChange(e.target.value)}
-            className="w-full h-9 px-2.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#0077b6] cursor-pointer"
+            className="w-full h-9 px-2.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#234d39] cursor-pointer"
           >
             <option value="ALL">All Squads & Projects</option>
             {teams.map((t) => (

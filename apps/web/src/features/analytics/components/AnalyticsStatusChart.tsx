@@ -18,7 +18,7 @@ export const AnalyticsStatusChart: React.FC<AnalyticsStatusChartProps> = ({
   totalTasks,
 }) => {
   return (
-    <div className="rounded-2xl border border-[#caf0f8] bg-white p-5 shadow-xs flex flex-col justify-between">
+    <div className="rounded-2xl border border-[#dbe3dc] bg-white p-5 shadow-xs flex flex-col justify-between">
       <div>
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <h3 className="text-sm font-bold text-slate-900">Deliverable Status Distribution</h3>

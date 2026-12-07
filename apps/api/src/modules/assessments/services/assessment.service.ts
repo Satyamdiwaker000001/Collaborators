@@ -225,6 +225,41 @@ export class AssessmentService {
       throw new AppError(400, 'Cannot assign an unpublished or draft assessment');
     }
 
+    // 0a. Existing Member Rule: Existing system members cannot be assigned or take exams again
+    const existingMember = await prisma.public_users.findFirst({
+      where: {
+        email: { equals: dto.candidateEmail.trim(), mode: 'insensitive' },
+      },
+      select: { id: true, role: true },
+    });
+    if (existingMember) {
+      throw new AppError(
+        409,
+        `Existing member prohibited: ${dto.candidateEmail} is already a registered member (${existingMember.role}) and cannot take the exam again.`,
+      );
+    }
+
+    // 0b. Ended Drive Rule: Ended/closed drives cannot be repeated or assigned
+    const candidateLatestApp = await prisma.applications.findFirst({
+      where: {
+        candidates: {
+          email: { equals: dto.candidateEmail.trim(), mode: 'insensitive' },
+        },
+      },
+      include: { recruitment_drives: true },
+      orderBy: { submitted_at: 'desc' },
+    });
+    if (
+      candidateLatestApp?.recruitment_drives &&
+      (candidateLatestApp.recruitment_drives.status === 'CLOSED' ||
+        candidateLatestApp.recruitment_drives.status === 'ARCHIVED')
+    ) {
+      throw new AppError(
+        409,
+        `Ended drive prohibited: Recruitment drive "${candidateLatestApp.recruitment_drives.name}" has ended and cannot be repeated.`,
+      );
+    }
+
     // 1. Strict Exam Repeat Prevention: Candidate can never be assigned or repeat the same exam
     const existing = await this.assessmentRepository.findAssignmentByEmailAndAssessment(
       dto.candidateEmail,
@@ -343,6 +378,82 @@ export class AssessmentService {
     return assignment;
   }
 
+  async bulkAssignAssessment(
+    dto: {
+      assessmentId: string;
+      driveId?: string | undefined;
+      candidates?: Array<{ candidateEmail: string; candidateName: string }> | undefined;
+    },
+    adminId: string,
+  ): Promise<{
+    totalRequested: number;
+    assignedCount: number;
+    skippedCount: number;
+    assigned: AssessmentAssignment[];
+    skipped: Array<{ candidateEmail: string; candidateName: string; reason: string }>;
+  }> {
+    let targetCandidates = dto.candidates ? [...dto.candidates] : [];
+
+    if (targetCandidates.length === 0 && dto.driveId) {
+      const applications = await prisma.applications.findMany({
+        where: {
+          drive_id: dto.driveId,
+          status: { in: ['SHORTLISTED', 'ASSESSMENT_PENDING', 'ASSESSMENT_COMPLETED'] },
+        },
+        include: { candidates: true },
+        orderBy: { submitted_at: 'desc' },
+      });
+
+      targetCandidates = applications.map((app) => ({
+        candidateEmail: app.candidates.email,
+        candidateName: app.candidates.full_name,
+      }));
+    }
+
+    // Deduplicate by normalized email
+    const uniqueByEmail = new Map<string, { candidateEmail: string; candidateName: string }>();
+    for (const c of targetCandidates) {
+      const email = c.candidateEmail.toLowerCase().trim();
+      if (email && !uniqueByEmail.has(email)) {
+        uniqueByEmail.set(email, {
+          candidateEmail: email,
+          candidateName: c.candidateName.trim() || email.split('@')[0] || 'Candidate',
+        });
+      }
+    }
+
+    const assigned: AssessmentAssignment[] = [];
+    const skipped: Array<{ candidateEmail: string; candidateName: string; reason: string }> = [];
+
+    for (const candidate of uniqueByEmail.values()) {
+      try {
+        const res = await this.assignAssessment(
+          {
+            assessmentId: dto.assessmentId,
+            candidateEmail: candidate.candidateEmail,
+            candidateName: candidate.candidateName,
+          },
+          adminId,
+        );
+        assigned.push(res);
+      } catch (err: any) {
+        skipped.push({
+          candidateEmail: candidate.candidateEmail,
+          candidateName: candidate.candidateName,
+          reason: err?.message || 'Already assigned or ineligible',
+        });
+      }
+    }
+
+    return {
+      totalRequested: uniqueByEmail.size,
+      assignedCount: assigned.length,
+      skippedCount: skipped.length,
+      assigned,
+      skipped,
+    };
+  }
+
   async listAssignments(assessmentId?: string): Promise<AssessmentAssignment[]> {
     if (assessmentId) {
       return this.assessmentRepository.findAssignmentsByAssessment(assessmentId);
@@ -381,6 +492,19 @@ export class AssessmentService {
   // Challenge 3: Candidate Exam Portal & Identity Verification
   // -------------------------------------------------------------
   async verifyCandidateAccess(dto: CandidatePortalLoginDto): Promise<CandidateExamView> {
+    const existingMember = await prisma.public_users.findFirst({
+      where: {
+        email: { equals: dto.candidateEmail.trim(), mode: 'insensitive' },
+      },
+      select: { id: true, role: true },
+    });
+    if (existingMember) {
+      throw new AppError(
+        403,
+        `Access denied: ${dto.candidateEmail} is already a registered member (${existingMember.role}) and cannot take assessments.`,
+      );
+    }
+
     const assignments = await this.assessmentRepository.listAllAssignments();
     let assignment = assignments.find(
       (a) =>
@@ -496,11 +620,34 @@ export class AssessmentService {
       candidateName: assignment.candidateName,
     });
 
+    // Enrich with recruitment drive name & target role when linked to an application
+    let driveName: string | undefined;
+    let targetRole = 'Developer';
+    try {
+      const dbAssign = await prisma.assessment_assignments.findUnique({
+        where: { id: assignment.id },
+        include: {
+          applications: {
+            include: {
+              recruitment_drives: { select: { name: true, description: true } },
+            },
+          },
+        },
+      });
+      if (dbAssign?.applications?.recruitment_drives?.name) {
+        driveName = dbAssign.applications.recruitment_drives.name;
+      }
+    } catch {
+      // Fallback gracefully if running with in-memory repository
+    }
+
     return {
       ...candidateView,
       assignmentId: assignment.id,
       candidateEmail: assignment.candidateEmail,
       candidateName: assignment.candidateName,
+      ...(driveName ? { driveName } : {}),
+      targetRole,
       startedAt: assignment.startedAt ? assignment.startedAt.toISOString() : now.toISOString(),
       sessionToken,
     };
@@ -1317,6 +1464,71 @@ export class AssessmentService {
         { header: 'Account Status', key: 'accountStatus', width: 14 },
         { header: 'Recruitment Reference', key: 'recruitmentReference', width: 30 },
         { header: 'Selection Confirmation Ref', key: 'selectionConfirmationRef', width: 24 },
+      ],
+      rows,
+    );
+  }
+
+  private async getPasskeyExportRows(assessmentId?: string) {
+    const isAll = !assessmentId || assessmentId === 'all';
+    let assignments: AssessmentAssignment[];
+    const titleById = new Map<string, string>();
+
+    if (!isAll) {
+      const assessment = await this.assessmentRepository.findById(assessmentId);
+      if (!assessment) throw AppError.notFound('Assessment not found');
+      titleById.set(assessment.id, assessment.title);
+      assignments = await this.assessmentRepository.findAssignmentsByAssessment(assessmentId);
+    } else {
+      const allAssessments = await this.assessmentRepository.findMany();
+      for (const a of allAssessments) {
+        titleById.set(a.id, a.title);
+      }
+      assignments = await this.assessmentRepository.listAllAssignments();
+    }
+
+    return assignments.map((asgn, idx) => ({
+      seq: idx + 1,
+      candidateName: asgn.candidateName,
+      candidateEmail: asgn.candidateEmail,
+      accessPasscode: asgn.accessPasscode,
+      assessmentTitle: titleById.get(asgn.assessmentId) || asgn.assessmentId,
+      status: asgn.status,
+      assignedAt: asgn.assignedAt instanceof Date ? asgn.assignedAt.toISOString() : String(asgn.assignedAt),
+      portalUrl: '/exam-portal',
+    }));
+  }
+
+  async exportPasskeysCsv(assessmentId?: string): Promise<string> {
+    const rows = await this.getPasskeyExportRows(assessmentId);
+    return SpreadsheetExporter.generateCsv(
+      [
+        { header: 'S.No', key: 'seq' },
+        { header: 'Candidate Name', key: 'candidateName' },
+        { header: 'Candidate Email', key: 'candidateEmail' },
+        { header: 'Exam Access Passkey', key: 'accessPasscode' },
+        { header: 'Assessment Title', key: 'assessmentTitle' },
+        { header: 'Status', key: 'status' },
+        { header: 'Assigned At', key: 'assignedAt' },
+        { header: 'Exam Portal URL', key: 'portalUrl' },
+      ],
+      rows,
+    );
+  }
+
+  async exportPasskeysXlsx(assessmentId?: string): Promise<Buffer> {
+    const rows = await this.getPasskeyExportRows(assessmentId);
+    return NativeXlsxBuilder.buildWorkbook(
+      'Candidate Passkeys',
+      [
+        { header: 'S.No', key: 'seq', width: 8 },
+        { header: 'Candidate Name', key: 'candidateName', width: 24 },
+        { header: 'Candidate Email', key: 'candidateEmail', width: 32 },
+        { header: 'Exam Access Passkey', key: 'accessPasscode', width: 20 },
+        { header: 'Assessment Title', key: 'assessmentTitle', width: 30 },
+        { header: 'Status', key: 'status', width: 14 },
+        { header: 'Assigned At', key: 'assignedAt', width: 24 },
+        { header: 'Exam Portal URL', key: 'portalUrl', width: 18 },
       ],
       rows,
     );

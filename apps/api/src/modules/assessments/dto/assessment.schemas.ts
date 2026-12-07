@@ -78,6 +78,19 @@ export const AssignAssessmentSchema = z.object({
   candidateName: z.string().trim().min(1, 'Candidate name is required').max(100),
 });
 
+export const BulkAssignAssessmentSchema = z.object({
+  assessmentId: z.string().min(1, 'Assessment ID is required'),
+  driveId: z.string().min(1).optional(),
+  candidates: z
+    .array(
+      z.object({
+        candidateEmail: z.string().trim().email('Valid candidate email is required').max(255),
+        candidateName: z.string().trim().min(1, 'Candidate name is required').max(100),
+      }),
+    )
+    .optional(),
+});
+
 export const CandidatePortalLoginSchema = z.object({
   candidateEmail: z.string().trim().email('Valid email is required'),
   accessPasscode: z.string().trim().min(4, 'Passcode is required'),
@@ -123,6 +136,7 @@ export type UpdateAssessmentDto = z.infer<typeof UpdateAssessmentSchema>;
 export type UploadQuestionPaperDto = z.infer<typeof UploadQuestionPaperSchema>;
 export type AssessmentQuestionInputDto = z.infer<typeof AssessmentQuestionInputSchema>;
 export type AssignAssessmentDto = z.infer<typeof AssignAssessmentSchema>;
+export type BulkAssignAssessmentDto = z.infer<typeof BulkAssignAssessmentSchema>;
 export type CandidatePortalLoginDto = z.infer<typeof CandidatePortalLoginSchema>;
 export type InvigilationHeartbeatDto = z.infer<typeof InvigilationHeartbeatSchema>;
 export type CandidateAnswerSubmissionDto = z.infer<typeof CandidateAnswerSubmissionSchema>;

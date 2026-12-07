@@ -66,7 +66,7 @@ export const CreateNoticeModal: React.FC<CreateNoticeModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-[#0077b6]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-[#234d39]">
               <Megaphone className="h-5 w-5" />
             </div>
             <div>
@@ -102,7 +102,7 @@ export const CreateNoticeModal: React.FC<CreateNoticeModalProps> = ({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#0077b6] focus:outline-hidden"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#234d39] focus:outline-hidden"
               >
                 <option value="ANNOUNCEMENT">Official Announcement</option>
                 <option value="RELEASE">Product & Release Milestone</option>
@@ -117,7 +117,7 @@ export const CreateNoticeModal: React.FC<CreateNoticeModalProps> = ({
               <select
                 value={targetType}
                 onChange={(e) => setTargetType(e.target.value as any)}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#0077b6] focus:outline-hidden"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#234d39] focus:outline-hidden"
               >
                 <option value="ALL">Entire Organization (All Members)</option>
                 <option value="ROLE">Specific Role Cohort</option>
@@ -137,7 +137,7 @@ export const CreateNoticeModal: React.FC<CreateNoticeModalProps> = ({
                     onClick={() => setTargetRole(r)}
                     className={`flex-1 py-1.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                       targetRole === r
-                        ? 'border-[#0077b6] bg-sky-50 text-[#0077b6]'
+                        ? 'border-[#234d39] bg-sky-50 text-[#234d39]'
                         : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                     }`}
                   >
@@ -155,7 +155,7 @@ export const CreateNoticeModal: React.FC<CreateNoticeModalProps> = ({
               <select
                 value={targetTeamId}
                 onChange={(e) => setTargetTeamId(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#0077b6] focus:outline-hidden"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#234d39] focus:outline-hidden"
               >
                 <option value="">Select a squad...</option>
                 {teams.map((t) => (
@@ -175,7 +175,7 @@ export const CreateNoticeModal: React.FC<CreateNoticeModalProps> = ({
               placeholder="Provide comprehensive details, timelines, expectations, and actionable items..."
               value={body}
               onChange={(e) => setBody(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs font-medium text-slate-800 placeholder-slate-400 focus:border-[#0077b6] focus:outline-hidden"
+              className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs font-medium text-slate-800 placeholder-slate-400 focus:border-[#234d39] focus:outline-hidden"
             />
           </div>
 
@@ -185,7 +185,7 @@ export const CreateNoticeModal: React.FC<CreateNoticeModalProps> = ({
               id="publishImmediately"
               checked={publishImmediately}
               onChange={(e) => setPublishImmediately(e.target.checked)}
-              className="h-4 w-4 rounded-sm border-slate-300 text-[#0077b6] focus:ring-[#0077b6]"
+              className="h-4 w-4 rounded-sm border-slate-300 text-[#234d39] focus:ring-[#234d39]"
             />
             <label htmlFor="publishImmediately" className="text-xs font-bold text-slate-700 cursor-pointer">
               Publish immediately to bulletin feeds (uncheck to save as draft)
@@ -200,7 +200,7 @@ export const CreateNoticeModal: React.FC<CreateNoticeModalProps> = ({
               type="submit"
               size="sm"
               disabled={isPending || !title.trim() || !body.trim()}
-              className="bg-[#0077b6] hover:bg-[#023e8a] text-white font-bold gap-2"
+              className="bg-[#234d39] hover:bg-[#1a3b2c] text-white font-bold gap-2"
             >
               {isPending ? (
                 <>

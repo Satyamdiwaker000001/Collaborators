@@ -13,7 +13,7 @@ export const tokens = {
       300: '#7cc2fb',
       400: '#36a3f7',
       500: '#0c87eb',
-      600: '#026bc9', // Primary interactive accent
+      600: '#234d39', // Primary interactive accent
       700: '#0355a2',
       800: '#074885',
       900: '#0c3d6e',
@@ -29,7 +29,7 @@ export const tokens = {
     border: {
       default: '#e2e8f0',   // slate-200
       strong: '#cbd5e1',    // slate-300
-      focus: '#026bc9',     // brand-600
+      focus: '#234d39',     // brand-600
     },
     text: {
       primary: '#0f172a',   // slate-900 (High contrast headlines, primary content)
@@ -54,8 +54,8 @@ export const tokens = {
         text: '#be123c',    // rose-700
       },
       info: {
-        bg: '#f0f9ff',      // sky-50
-        border: '#bae6fd',  // sky-200
+        bg: '#eef1eb',      // sky-50
+        border: '#dbe3dc',  // sky-200
         text: '#0369a1',    // sky-700
       },
     },

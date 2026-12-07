@@ -99,7 +99,7 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
   return (
     <div className="space-y-5">
       {/* Historical Reporting Header */}
-      <div className="glass-surface rounded-2xl border border-[#caf0f8] p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="glass-surface rounded-2xl border border-[#dbe3dc] p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-800 text-white shadow-2xs">
@@ -122,7 +122,7 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
               placeholder="Search historical drives..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:border-[#0077b6]"
+              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:border-[#234d39]"
             />
           </div>
 
@@ -148,10 +148,10 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
           icon={<Clock className="w-6 h-6 text-slate-700" />}
         />
       ) : (
-        <div className="glass-surface rounded-2xl border border-[#caf0f8] overflow-hidden shadow-xs">
+        <div className="glass-surface rounded-2xl border border-[#dbe3dc] overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#caf0f8]/40 border-b border-[#caf0f8] text-slate-600 font-bold uppercase tracking-wider text-[10px]">
+              <thead className="bg-[#dbe3dc]/40 border-b border-[#dbe3dc] text-slate-600 font-bold uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="py-3 px-4">Drive Name</th>
                   <th className="py-3 px-4">Status</th>
@@ -189,8 +189,8 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
 
                     {/* Funnel Columns */}
                     <td className="py-3 px-4 font-bold text-slate-900">{m.totalApplications}</td>
-                    <td className="py-3 px-4 font-bold text-[#0077b6]">{m.totalScreened}</td>
-                    <td className="py-3 px-4 font-bold text-indigo-700">{m.totalAssessment}</td>
+                    <td className="py-3 px-4 font-bold text-[#234d39]">{m.totalScreened}</td>
+                    <td className="py-3 px-4 font-bold text-[#234d39]">{m.totalAssessment}</td>
                     <td className="py-3 px-4 font-black text-emerald-700">{m.totalRecruited}</td>
 
                     {/* Selection % */}
@@ -205,7 +205,7 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
                       <button
                         type="button"
                         onClick={() => setSelectedReportDrive(m)}
-                        className="inline-flex items-center gap-1 px-3 py-1 text-xs font-bold text-[#0077b6] bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-lg transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 py-1 text-xs font-bold text-[#234d39] bg-[#eef1eb] hover:bg-[#dbe3dc] border border-[#dbe3dc] rounded-lg transition-colors cursor-pointer"
                       >
                         <span>View Report</span>
                       </button>
@@ -221,7 +221,7 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
       {/* Read-Only Historical Drive Report Modal */}
       {selectedReportDrive && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl rounded-2xl bg-white border border-[#caf0f8] shadow-2xl p-6 space-y-5">
+          <div className="w-full max-w-2xl rounded-2xl bg-white border border-[#dbe3dc] shadow-2xl p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white">
@@ -257,15 +257,15 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
                     {selectedReportDrive.totalApplications}
                   </div>
                 </div>
-                <div className="p-2.5 rounded-lg bg-sky-50 border border-sky-200">
-                  <span className="text-[10px] text-sky-700 uppercase font-bold">2. Screened</span>
-                  <div className="text-base font-black text-[#0077b6] mt-0.5">
+                <div className="p-2.5 rounded-lg bg-[#eef1eb] border border-[#dbe3dc]">
+                  <span className="text-[10px] text-[#234d39] uppercase font-bold">2. Screened</span>
+                  <div className="text-base font-black text-[#234d39] mt-0.5">
                     {selectedReportDrive.totalScreened}
                   </div>
                 </div>
-                <div className="p-2.5 rounded-lg bg-indigo-50 border border-indigo-200">
-                  <span className="text-[10px] text-indigo-700 uppercase font-bold">3. Assessed</span>
-                  <div className="text-base font-black text-indigo-800 mt-0.5">
+                <div className="p-2.5 rounded-lg bg-[#eef1eb] border border-[#dbe3dc]">
+                  <span className="text-[10px] text-[#234d39] uppercase font-bold">3. Assessed</span>
+                  <div className="text-base font-black text-[#234d39] mt-0.5">
                     {selectedReportDrive.totalAssessment}
                   </div>
                 </div>
@@ -310,7 +310,7 @@ export const HistorySection: React.FC<HistorySectionProps> = ({
                   onSelectDrive(driveId);
                   onNavigateToApplications(driveId);
                 }}
-                className="px-4 py-2 text-xs font-bold text-white bg-[#0077b6] hover:bg-[#0096c7] rounded-xl shadow-xs transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-bold text-white bg-[#234d39] hover:bg-[#2f664c] rounded-xl shadow-xs transition-colors cursor-pointer"
               >
                 Inspect Live Drive Candidates
               </button>

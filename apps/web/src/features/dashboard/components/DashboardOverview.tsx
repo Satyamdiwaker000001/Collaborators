@@ -46,19 +46,19 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ cards, isL
           }
 
           const content = (
-            <div className="clay-stat-card p-5 flex flex-col justify-between h-full group hover:border-[#0077b6]/30 transition-all duration-200">
+            <div className="clay-stat-card p-5 flex flex-col justify-between h-full group hover:border-[#234d39]/30 transition-all duration-200">
               {/* Row 1: Icon and Label horizontally aligned in same row */}
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#caf0f8]/60 text-[#0077b6] clay-icon-bubble shrink-0">
-                    <Icon className="w-4 h-4 text-[#0077b6]" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#dbe3dc]/60 text-[#234d39] clay-icon-bubble shrink-0">
+                    <Icon className="w-4 h-4 text-[#234d39]" />
                   </div>
                   <span className="text-xs font-semibold text-slate-600 tracking-wide truncate">
                     {card.label}
                   </span>
                 </div>
                 {card.href && (
-                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0077b6] transition-colors shrink-0" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#234d39] transition-colors shrink-0" />
                 )}
               </div>
 

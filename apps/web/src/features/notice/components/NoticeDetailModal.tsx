@@ -51,12 +51,12 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({
         {/* Header */}
         <div className="flex items-start justify-between pb-4 border-b border-slate-100 gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sky-100 text-[#0077b6] mt-0.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sky-100 text-[#234d39] mt-0.5">
               <Megaphone className="h-5 w-5" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-50 text-[#0077b6] border border-sky-200">
+                <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-50 text-[#234d39] border border-sky-200">
                   {notice.category || 'GENERAL'}
                 </span>
 
@@ -109,10 +109,10 @@ export const NoticeDetailModal: React.FC<NoticeDetailModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2 text-slate-600">
-            <Radio className="w-4 h-4 text-[#0077b6]" />
+            <Radio className="w-4 h-4 text-[#234d39]" />
             <div>
               <span className="text-slate-400 text-[10px] block font-bold uppercase">Target Audience</span>
-              <span className="font-semibold text-[#0077b6]">
+              <span className="font-semibold text-[#234d39]">
                 {target?.target_type === 'ALL'
                   ? 'All Organization Members'
                   : target?.target_type === 'ROLE'
