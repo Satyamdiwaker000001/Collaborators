@@ -1,6 +1,7 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { AppError } from '../../utils/app-error.js';
 import { CryptoService } from '../security/crypto.service.js';
+import { SESSION_POLICY, isSessionManagedRole } from './session-rules.js';
 import type { Role } from './roles.js';
 
 export interface UserSessionPayload {
@@ -70,6 +71,10 @@ export class AuthSessionService {
     metadata?: SessionMetadata,
   ): { token: string; payload: UserSessionPayload } {
     this.pruneExpiredSessions();
+    if (SESSION_POLICY.SINGLE_SESSION_PER_USER && isSessionManagedRole(user.role)) {
+      // Enforce single active session per Admin/Mentor/Developer user
+      this.revokeAllUserSessions(user.id);
+    }
     const now = Date.now();
     const expiresAt = now + (customTtlMs ?? this.defaultTtlMs);
     const sessionId = randomBytes(16).toString('hex');
@@ -145,6 +150,13 @@ export class AuthSessionService {
 
       const active = this.activeSessions.get(payload.sessionId);
       if (active) {
+        if (
+          isSessionManagedRole(active.role) &&
+          Date.now() - active.lastActiveAt > SESSION_POLICY.IDLE_TIMEOUT_MS
+        ) {
+          this.revokeSession(payload.sessionId);
+          return { valid: false, reason: 'Session expired due to inactivity' };
+        }
         active.lastActiveAt = Date.now();
       }
 

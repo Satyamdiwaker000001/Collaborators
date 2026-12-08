@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   Award,
@@ -37,14 +37,59 @@ export interface ScorecardModalProps {
   } | null;
   onClose: () => void;
   onShortlistSelection?: (candidateEmail: string) => void;
+  interviewId?: string;
+  initialInterviewMarks?: {
+    rating?: number;
+    recommendation?: string;
+    notes?: string;
+  };
+  onSaveInterviewMarks?: (payload: {
+    interviewId: string;
+    rating: number;
+    recommendation: string;
+    comments?: string;
+  }) => Promise<void> | void;
 }
 
 export const ScorecardModal: React.FC<ScorecardModalProps> = ({
   evaluation,
   onClose,
   onShortlistSelection,
+  interviewId,
+  initialInterviewMarks,
+  onSaveInterviewMarks,
 }) => {
+  const [techScore, setTechScore] = useState(20);
+  const [problemScore, setProblemScore] = useState(20);
+  const [commScore, setCommScore] = useState(20);
+  const [domainScore, setDomainScore] = useState(20);
+  const [recommendation, setRecommendation] = useState('RECOMMENDED');
+  const [notes, setNotes] = useState('');
+  const [isSavingMarks, setIsSavingMarks] = useState(false);
+  const [marksSavedMsg, setMarksSavedMsg] = useState('');
+
+  useEffect(() => {
+    if (initialInterviewMarks?.rating !== undefined) {
+      const base = Math.round(initialInterviewMarks.rating / 4);
+      const rem = initialInterviewMarks.rating - base * 4;
+      setTechScore(Math.min(25, Math.max(0, base + rem)));
+      setProblemScore(Math.min(25, Math.max(0, base)));
+      setCommScore(Math.min(25, Math.max(0, base)));
+      setDomainScore(Math.min(25, Math.max(0, base)));
+    }
+    if (initialInterviewMarks?.recommendation) {
+      setRecommendation(initialInterviewMarks.recommendation);
+    }
+    if (initialInterviewMarks?.notes) {
+      setNotes(initialInterviewMarks.notes);
+    }
+    setMarksSavedMsg('');
+  }, [evaluation?.candidateEmail, initialInterviewMarks]);
+
   if (!evaluation) return null;
+
+  const totalInterviewScore = techScore + problemScore + commScore + domainScore;
+  const combinedScore = Math.round((evaluation.percentage + totalInterviewScore) / 2);
 
   const {
     candidateName,
@@ -214,6 +259,119 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
                 ))}
               </div>
             )}
+          </div>
+
+          {/* Per-Candidate Interview & Final Marksheet Input */}
+          <div className="p-5 rounded-2xl bg-[#eef1eb]/70 border border-[#dbe3dc] space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#dbe3dc] pb-3">
+              <div>
+                <h3 className="text-sm font-bold text-[#141c18] flex items-center gap-2">
+                  <Award className="w-4 h-4 text-[#234d39]" />
+                  Per-Candidate Interview &amp; Final Marksheet
+                </h3>
+                <p className="text-[11px] text-[#526058]">
+                  Enter rubric marks (0–25 each) for {candidateName}. Combined score averages Assessment ({Math.round(percentage)}%) &amp; Interview ({totalInterviewScore}%).
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-1 rounded-lg bg-white border border-[#dbe3dc] text-xs font-bold text-[#234d39]">
+                  Interview: {totalInterviewScore}/100
+                </span>
+                <span className="px-2.5 py-1 rounded-lg bg-[#234d39] text-white text-xs font-bold">
+                  Combined: {combinedScore}%
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {[
+                { label: 'Technical & Coding', value: techScore, setter: setTechScore },
+                { label: 'Problem Solving', value: problemScore, setter: setProblemScore },
+                { label: 'Communication', value: commScore, setter: setCommScore },
+                { label: 'System / Domain', value: domainScore, setter: setDomainScore },
+              ].map((item) => (
+                <div key={item.label} className="bg-white p-3 rounded-xl border border-[#dbe3dc] space-y-1.5">
+                  <label className="text-[11px] font-semibold text-[#526058] block">
+                    {item.label} (0–25)
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={25}
+                    value={item.value}
+                    onChange={(e) => item.setter(Math.min(25, Math.max(0, Number(e.target.value) || 0)))}
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#eef2f7] text-sm font-bold text-[#141c18] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#234d39]/20"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="text-[11px] font-semibold text-[#526058] block mb-1">
+                  Recommendation
+                </label>
+                <select
+                  value={recommendation}
+                  onChange={(e) => setRecommendation(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg bg-white border border-[#dbe3dc] text-xs font-semibold text-[#141c18] focus:outline-none focus:ring-2 focus:ring-[#234d39]/20"
+                >
+                  <option value="RECOMMENDED">RECOMMENDED</option>
+                  <option value="HOLD">HOLD</option>
+                  <option value="REJECTED">REJECTED</option>
+                </select>
+              </div>
+              <div className="sm:col-span-2">
+                <label className="text-[11px] font-semibold text-[#526058] block mb-1">
+                  Evaluator Notes
+                </label>
+                <input
+                  type="text"
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Key strengths, coding clarity, or interview remarks..."
+                  className="w-full px-3 py-2 rounded-lg bg-white border border-[#dbe3dc] text-xs text-[#141c18] focus:outline-none focus:ring-2 focus:ring-[#234d39]/20"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-1">
+              <div className="text-xs">
+                {marksSavedMsg && (
+                  <span className="text-emerald-700 font-semibold">{marksSavedMsg}</span>
+                )}
+                {!interviewId && (
+                  <span className="text-amber-700">
+                    Schedule an interview for this candidate first to persist interview marks.
+                  </span>
+                )}
+              </div>
+              {interviewId && onSaveInterviewMarks && (
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="sm"
+                  disabled={isSavingMarks}
+                  onClick={async () => {
+                    setIsSavingMarks(true);
+                    setMarksSavedMsg('');
+                    try {
+                      await onSaveInterviewMarks({
+                        interviewId,
+                        rating: totalInterviewScore,
+                        recommendation,
+                        comments: notes.trim() || undefined,
+                      });
+                      setMarksSavedMsg('Marksheet saved!');
+                    } finally {
+                      setIsSavingMarks(false);
+                    }
+                  }}
+                >
+                  {isSavingMarks ? 'Saving...' : 'Save Marksheet'}
+                </Button>
+              )}
+            </div>
           </div>
         </div>
 
