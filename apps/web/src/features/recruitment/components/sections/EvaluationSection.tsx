@@ -408,16 +408,44 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
       )}
 
       {/* Scorecard Modal */}
-      {selectedEvaluation && (
-        <ScorecardModal
-          evaluation={selectedEvaluation}
-          onClose={() => setSelectedEvaluation(null)}
-          onShortlistSelection={() => {
-            setSelectedEvaluation(null);
-            onNavigateToMerit(selectedDriveId);
-          }}
-        />
-      )}
+      {selectedEvaluation && (() => {
+        const matchedApp = applications.find(
+          (a) =>
+            a.candidates?.email?.toLowerCase() ===
+            selectedEvaluation.candidateEmail?.toLowerCase()
+        ) as any;
+        const latestInterview = matchedApp?.interviews?.[0];
+        const latestFeedback = latestInterview?.interview_feedback?.[0];
+
+        return (
+          <ScorecardModal
+            evaluation={selectedEvaluation}
+            interviewId={latestInterview?.id}
+            initialInterviewMarks={
+              latestFeedback
+                ? {
+                    rating: latestFeedback.overall_rating,
+                    recommendation: latestFeedback.recommendation,
+                    notes: latestFeedback.comments,
+                  }
+                : undefined
+            }
+            onSaveInterviewMarks={async (payload) => {
+              await new Promise<void>((resolve, reject) => {
+                submitInterviewMarks(payload, {
+                  onSuccess: () => resolve(),
+                  onError: (err) => reject(err),
+                });
+              });
+            }}
+            onClose={() => setSelectedEvaluation(null)}
+            onShortlistSelection={() => {
+              setSelectedEvaluation(null);
+              onNavigateToMerit(selectedDriveId);
+            }}
+          />
+        );
+      })()}
 
       {/* Schedule Interview Modal */}
       {schedulingApp && (

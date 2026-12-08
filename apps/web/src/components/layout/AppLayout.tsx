@@ -3,10 +3,12 @@ import { Outlet } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
 import { useAuthStore } from '@/features/auth/authStore';
+import { useIdleSessionManager } from '@/features/auth/sessionManager';
 
 export const AppLayout: React.FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { user, logout } = useAuthStore();
+  useIdleSessionManager();
 
   return (
     <div className="flex min-h-screen h-screen w-full bg-[var(--app-bg)] text-[#141c18] dark:text-slate-100 antialiased selection:bg-[#234d39] selection:text-white overflow-hidden transition-colors duration-200">
