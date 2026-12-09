@@ -51,6 +51,18 @@ export const LandingPage: React.FC = () => {
       }}
       className="min-h-dvh bg-[#16171b] text-[#f3f4f6] antialiased selection:bg-[#c93b31] selection:text-white overflow-x-hidden [&_.font-mono]:[font-family:'Space_Mono',monospace]"
     >
+      <style>{`
+        @keyframes cwFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-8px); }
+        }
+        @keyframes cwShimmer {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(200%); }
+        }
+        .cw-float { animation: cwFloat 5.5s ease-in-out infinite; }
+        .cw-shimmer { animation: cwShimmer 4.5s ease-in-out infinite; }
+      `}</style>
       {/* 1. NAVBAR */}
       <header className="sticky top-0 z-40 border-b border-[#2a2d35] bg-[#16171b]/95 backdrop-blur-md">
         <div className="max-w-[1440px] mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
@@ -181,7 +193,7 @@ export const LandingPage: React.FC = () => {
                   transform: `translate3d(${dx}px, ${dy}px, 0)`,
                   transition: 'transform 180ms cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
-                className={`absolute ${b.pos} px-2.5 py-1 rounded bg-[#1c1e23]/85 border border-[#2a2d35] font-mono text-[11px] text-[#a1a7b3]/80`}
+                className={`absolute ${b.pos} px-2.5 py-1 rounded bg-[#1c1e23]/85 border border-[#2a2d35] font-mono text-[11px] text-[#a1a7b3]/80 cw-float`}
               >
                 {b.label}
               </span>
@@ -354,11 +366,15 @@ export const LandingPage: React.FC = () => {
               An engaged software development community
             </h2>
             <div
-              className="rounded-xl p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-white"
+              className="relative overflow-hidden rounded-xl p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-white"
               style={{
                 background: 'linear-gradient(90deg, #9c4237 0%, #c93b31 50%, #a8443a 100%)',
               }}
             >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/10 to-transparent cw-shimmer"
+              />
               <div>
                 <div className="text-2xl sm:text-3xl font-bold font-mono">75K+</div>
                 <div className="text-[11px] text-[#ffdad5] mt-1">Community members added</div>
