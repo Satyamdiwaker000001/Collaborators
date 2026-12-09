@@ -30,7 +30,10 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh bg-[#16171b] text-[#f3f4f6] font-sans antialiased selection:bg-[#c93b31] selection:text-white overflow-x-hidden">
+    <div
+      style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}
+      className="min-h-dvh bg-[#16171b] text-[#f3f4f6] antialiased selection:bg-[#c93b31] selection:text-white overflow-x-hidden"
+    >
       {/* 1. NAVBAR */}
       <header className="sticky top-0 z-40 border-b border-[#2a2d35] bg-[#16171b]/95 backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
