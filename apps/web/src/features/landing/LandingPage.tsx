@@ -132,14 +132,45 @@ export const LandingPage: React.FC = () => {
         </div>
       )}
 
-      {/* 2. HERO WITH WARM CRIMSON RADIAL GLOW */}
+      {/* 2. HERO WITH ANIMATED GRID, FLOATING BADGES & WARM CRIMSON RADIAL GLOW */}
       <section className="relative overflow-hidden bg-[#111215] border-b border-[#2a2d35]">
+        {/* Subtle Animated Grid */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 opacity-[0.18]"
           style={{
+            backgroundImage:
+              'linear-gradient(to right, #2a2d35 1px, transparent 1px), linear-gradient(to bottom, #2a2d35 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }}
+        />
+        {/* Floating Language Badges */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          {[
+            { label: 'TS', pos: 'top-10 left-[8%]', delay: '0s' },
+            { label: 'PY', pos: 'top-16 right-[10%]', delay: '1.2s' },
+            { label: '{ }', pos: 'bottom-14 left-[14%]', delay: '0.6s' },
+            { label: 'SQL', pos: 'bottom-12 right-[15%]', delay: '1.8s' },
+            { label: 'GO', pos: 'top-1/2 left-[4%]', delay: '2.4s' },
+            { label: '</>', pos: 'top-1/3 right-[5%]', delay: '0.9s' },
+          ].map((b) => (
+            <span
+              key={b.label}
+              style={{ animationDelay: b.delay, animationDuration: '6s' }}
+              className={`absolute ${b.pos} px-2.5 py-1 rounded bg-[#1c1e23]/80 border border-[#2a2d35] font-mono text-[11px] text-[#a1a7b3]/70 animate-bounce`}
+            >
+              {b.label}
+            </span>
+          ))}
+        </div>
+        {/* Crimson Radial Glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 animate-pulse"
+          style={{
+            animationDuration: '5s',
             background:
-              'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(201, 59, 49, 0.22) 0%, rgba(17, 18, 21, 0) 70%)',
+              'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(201, 59, 49, 0.24) 0%, rgba(17, 18, 21, 0) 70%)',
           }}
         />
         <div className="relative max-w-[1440px] mx-auto px-3 sm:px-4 py-20 sm:py-28 text-center space-y-5">
