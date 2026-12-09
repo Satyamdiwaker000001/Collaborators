@@ -46,12 +46,12 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh bg-[#131417] text-[#e6e8ec] font-sans antialiased selection:bg-[#234d39] selection:text-white overflow-x-hidden">
+    <div className="min-h-dvh bg-[#16171b] text-[#e6e8ec] font-sans antialiased selection:bg-[#c93b31] selection:text-white overflow-x-hidden">
       {/* 1. DARK DEVELOPER NAVBAR */}
-      <header className="sticky top-0 z-40 border-b border-[#2a2c32] bg-[#131417]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#2a2d35] bg-[#16171b]/95 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-md bg-[#234d39] border border-[#2f664c] flex items-center justify-center text-white font-mono font-bold text-sm">
+            <div className="h-8 w-8 rounded-md bg-[#c93b31] border border-[#b84a3e] flex items-center justify-center text-white font-mono font-bold text-sm">
               &lt;/&gt;
             </div>
             <span className="font-mono text-base font-bold tracking-tight text-white">
@@ -80,7 +80,7 @@ export const LandingPage: React.FC = () => {
             </Link>
             <a
               href="#opportunities"
-              className="px-4 py-2 rounded-md bg-[#234d39] hover:bg-[#2f664c] text-white text-xs font-semibold transition-colors"
+              className="px-4 py-2 rounded-md bg-[#c93b31] hover:bg-[#b84a3e] text-white text-xs font-semibold transition-colors"
             >
               Join Guild
             </a>
@@ -97,7 +97,7 @@ export const LandingPage: React.FC = () => {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[#2a2c32] bg-[#18191d] px-5 py-4 space-y-3 text-xs font-medium">
+          <div className="md:hidden border-t border-[#2a2d35] bg-[#1c1e23] px-5 py-4 space-y-3 text-xs font-medium">
             <a href="#workflow" onClick={() => setMobileMenuOpen(false)} className="block text-[#cbd5e1]">
               Workflow
             </a>
@@ -107,17 +107,17 @@ export const LandingPage: React.FC = () => {
             <Link to="/exam-portal" className="block text-[#cbd5e1]">
               Exam Portal
             </Link>
-            <div className="pt-3 flex items-center gap-2 border-t border-[#2a2c32]">
+            <div className="pt-3 flex items-center gap-2 border-t border-[#2a2d35]">
               <Link
                 to="/login"
-                className="flex-1 text-center py-2 rounded-md border border-[#2a2c32] text-[#cbd5e1]"
+                className="flex-1 text-center py-2 rounded-md border border-[#2a2d35] text-[#cbd5e1]"
               >
                 Log In
               </Link>
               <a
                 href="#opportunities"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 text-center py-2 rounded-md bg-[#234d39] text-white font-semibold"
+                className="flex-1 text-center py-2 rounded-md bg-[#c93b31] text-white font-semibold"
               >
                 Join Guild
               </a>
@@ -127,12 +127,12 @@ export const LandingPage: React.FC = () => {
       </header>
 
       {/* 2. CODEWARS-STYLE SPLIT HERO + LIVE CODE SANDBOX */}
-      <section className="border-b border-[#2a2c32] bg-[#131417]">
+      <section className="border-b border-[#2a2d35] bg-[#16171b]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Punchy Developer Copy */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#1c1d21] border border-[#2a2c32] font-mono text-[11px] text-[#9ca3af]">
-              <Terminal className="w-3.5 h-3.5 text-[#4ade80]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#212329] border border-[#2a2d35] font-mono text-[11px] text-[#9ca3af]">
+              <Terminal className="w-3.5 h-3.5 text-[#2e8540]" />
               <span>{isLoadingDrives ? 'syncing drives...' : `${drives.length} active recruitment drives`}</span>
             </div>
 
@@ -141,7 +141,7 @@ export const LandingPage: React.FC = () => {
               className="font-bold text-white tracking-[-0.03em] leading-[1.08]"
             >
               Prove your craft.
-              <span className="block text-[#4ade80] mt-1">
+              <span className="block text-[#2e8540] mt-1">
                 Ship with real squads.
               </span>
             </h1>
@@ -154,14 +154,14 @@ export const LandingPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#opportunities"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#234d39] hover:bg-[#2f664c] text-white text-sm font-semibold transition-colors group"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#c93b31] hover:bg-[#b84a3e] text-white text-sm font-semibold transition-colors group"
               >
                 <span>Start Recruitment</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
               <Link
                 to="/exam-portal"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#1c1d21] hover:bg-[#25272d] border border-[#2a2c32] text-[#e6e8ec] text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#212329] hover:bg-[#25272d] border border-[#2a2d35] text-[#e6e8ec] text-sm font-medium transition-colors"
               >
                 Open Exam Portal
               </Link>
@@ -170,9 +170,9 @@ export const LandingPage: React.FC = () => {
 
           {/* Right: Interactive Kata / Assessment Preview */}
           <div className="lg:col-span-6">
-            <div className="rounded-lg border border-[#2a2c32] bg-[#18191d] overflow-hidden shadow-2xl">
+            <div className="rounded-lg border border-[#2a2d35] bg-[#1c1e23] overflow-hidden shadow-2xl">
               {/* Editor Tab Bar */}
-              <div className="px-4 py-2.5 bg-[#1c1d21] border-b border-[#2a2c32] flex items-center justify-between">
+              <div className="px-4 py-2.5 bg-[#212329] border-b border-[#2a2d35] flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   {(['TypeScript', 'Python'] as const).map((lang) => (
                     <button
@@ -184,7 +184,7 @@ export const LandingPage: React.FC = () => {
                       }}
                       className={`px-2.5 py-1 rounded text-[11px] font-mono transition-colors cursor-pointer ${
                         activeLang === lang
-                          ? 'bg-[#234d39] text-white font-semibold'
+                          ? 'bg-[#c93b31] text-white font-semibold'
                           : 'text-[#9ca3af] hover:text-white'
                       }`}
                     >
@@ -195,7 +195,7 @@ export const LandingPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTestOutput('✓ 3/3 sample assertions passed (14ms)')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#234d39] hover:bg-[#2f664c] text-white text-[11px] font-mono font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#c93b31] hover:bg-[#b84a3e] text-white text-[11px] font-mono font-semibold transition-colors cursor-pointer"
                 >
                   <Play className="w-3 h-3" />
                   Run Sample
@@ -215,8 +215,8 @@ export const LandingPage: React.FC = () => {
               </div>
 
               {/* Output Console */}
-              <div className="px-4 py-3 bg-[#111215] border-t border-[#2a2c32] font-mono text-[11px] flex items-center justify-between">
-                <span className={testOutput ? 'text-[#4ade80]' : 'text-[#6b7280]'}>
+              <div className="px-4 py-3 bg-[#111215] border-t border-[#2a2d35] font-mono text-[11px] flex items-center justify-between">
+                <span className={testOutput ? 'text-[#2e8540]' : 'text-[#6b7280]'}>
                   {testOutput || '// Click "Run Sample" to verify assessment runner'}
                 </span>
                 <span className="text-[#6b7280]">proctored-env</span>
@@ -227,11 +227,11 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* 3. DEVELOPER PROGRESSION STRIP */}
-      <section id="workflow" className="border-b border-[#2a2c32] bg-[#18191d]">
+      <section id="workflow" className="border-b border-[#2a2d35] bg-[#1c1e23]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#4ade80]">
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2e8540]">
                 // PIPELINE
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
@@ -268,10 +268,10 @@ export const LandingPage: React.FC = () => {
               return (
                 <div
                   key={item.tag}
-                  className="rounded-lg border border-[#2a2c32] bg-[#131417] p-6 space-y-3"
+                  className="rounded-lg border border-[#2a2d35] bg-[#16171b] p-6 space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-semibold text-[#4ade80]">
+                    <span className="font-mono text-[11px] font-semibold text-[#2e8540]">
                       {item.tag}
                     </span>
                     <Icon className="w-4 h-4 text-[#9ca3af]" />
@@ -286,11 +286,11 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* 4. OPEN RECRUITMENT DRIVES */}
-      <section id="opportunities" className="bg-[#131417]">
+      <section id="opportunities" className="bg-[#16171b]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#4ade80]">
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2e8540]">
                 // OPEN DRIVES
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
@@ -303,18 +303,18 @@ export const LandingPage: React.FC = () => {
           </div>
 
           {isLoadingDrives ? (
-            <div className="rounded-lg border border-[#2a2c32] bg-[#18191d] p-8 text-center font-mono text-xs text-[#9ca3af]">
+            <div className="rounded-lg border border-[#2a2d35] bg-[#1c1e23] p-8 text-center font-mono text-xs text-[#9ca3af]">
               Loading active drives...
             </div>
           ) : drives.length === 0 ? (
-            <div className="rounded-lg border border-[#2a2c32] bg-[#18191d] p-8 text-center space-y-2">
+            <div className="rounded-lg border border-[#2a2d35] bg-[#1c1e23] p-8 text-center space-y-2">
               <p className="text-sm font-semibold text-white">No open drives right now.</p>
               <p className="text-xs text-[#9ca3af]">
                 Already invited? Head to the Exam Portal with your email and passkey.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-[#2a2c32] border border-[#2a2c32] rounded-lg bg-[#18191d] overflow-hidden">
+            <div className="divide-y divide-[#2a2d35] border border-[#2a2d35] rounded-lg bg-[#1c1e23] overflow-hidden">
               {drives.map((drive) => (
                 <div
                   key={drive.id}
@@ -322,7 +322,7 @@ export const LandingPage: React.FC = () => {
                 >
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono">
-                      <span className="inline-flex items-center gap-1 text-[#4ade80]">
+                      <span className="inline-flex items-center gap-1 text-[#2e8540]">
                         <CheckCircle2 className="w-3 h-3" />
                         OPEN
                       </span>
@@ -346,7 +346,7 @@ export const LandingPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleOpenApply(drive)}
-                    className="shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#234d39] hover:bg-[#2f664c] text-white text-xs font-semibold transition-colors cursor-pointer"
+                    className="shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#c93b31] hover:bg-[#b84a3e] text-white text-xs font-semibold transition-colors cursor-pointer"
                   >
                     <span>Apply</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
@@ -359,7 +359,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* 5. MINIMAL DARK FOOTER */}
-      <footer className="border-t border-[#2a2c32] bg-[#131417]">
+      <footer className="border-t border-[#2a2d35] bg-[#16171b]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6b7280] font-mono">
           <span>collaborators · engineering guild</span>
           <div className="flex items-center gap-6">
