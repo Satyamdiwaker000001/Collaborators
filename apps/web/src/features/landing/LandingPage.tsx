@@ -20,6 +20,20 @@ export const LandingPage: React.FC = () => {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [showBanner, setShowBanner] = useState(true);
   const [selectedLang, setSelectedLang] = useState<'TypeScript' | 'Python'>('TypeScript');
+  const [cursor, setCursor] = useState<{ x: number; y: number; active: boolean }>({
+    x: 0,
+    y: 0,
+    active: false,
+  });
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setCursor({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      active: true,
+    });
+  };
 
   const { data: openDrives, isLoading: isLoadingDrives } = usePublicOpenDrives();
   const drives = openDrives || [];
@@ -132,9 +146,13 @@ export const LandingPage: React.FC = () => {
         </div>
       )}
 
-      {/* 2. HERO WITH ANIMATED GRID, FLOATING BADGES & WARM CRIMSON RADIAL GLOW */}
-      <section className="relative overflow-hidden bg-[#111215] border-b border-[#2a2d35]">
-        {/* Subtle Animated Grid */}
+      {/* 2. HERO WITH CURSOR-SENSITIVE SPOTLIGHT, PARALLAX BADGES & GRID */}
+      <section
+        onMouseMove={handleHeroMouseMove}
+        onMouseLeave={() => setCursor((c) => ({ ...c, active: false }))}
+        className="relative overflow-hidden bg-[#111215] border-b border-[#2a2d35]"
+      >
+        {/* Subtle Dark Grid */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.18]"
@@ -144,33 +162,40 @@ export const LandingPage: React.FC = () => {
             backgroundSize: '48px 48px',
           }}
         />
-        {/* Floating Language Badges */}
+        {/* Cursor-Reactive Parallax Language Badges */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           {[
-            { label: 'TS', pos: 'top-10 left-[8%]', delay: '0s' },
-            { label: 'PY', pos: 'top-16 right-[10%]', delay: '1.2s' },
-            { label: '{ }', pos: 'bottom-14 left-[14%]', delay: '0.6s' },
-            { label: 'SQL', pos: 'bottom-12 right-[15%]', delay: '1.8s' },
-            { label: 'GO', pos: 'top-1/2 left-[4%]', delay: '2.4s' },
-            { label: '</>', pos: 'top-1/3 right-[5%]', delay: '0.9s' },
-          ].map((b) => (
-            <span
-              key={b.label}
-              style={{ animationDelay: b.delay, animationDuration: '6s' }}
-              className={`absolute ${b.pos} px-2.5 py-1 rounded bg-[#1c1e23]/80 border border-[#2a2d35] font-mono text-[11px] text-[#a1a7b3]/70 animate-bounce`}
-            >
-              {b.label}
-            </span>
-          ))}
+            { label: 'TS', pos: 'top-10 left-[8%]', factor: 0.025 },
+            { label: 'PY', pos: 'top-16 right-[10%]', factor: -0.02 },
+            { label: '{ }', pos: 'bottom-14 left-[14%]', factor: -0.03 },
+            { label: 'SQL', pos: 'bottom-12 right-[15%]', factor: 0.025 },
+            { label: 'GO', pos: 'top-1/2 left-[4%]', factor: 0.018 },
+            { label: '</>', pos: 'top-1/3 right-[5%]', factor: -0.022 },
+          ].map((b) => {
+            const dx = cursor.active ? (cursor.x - 500) * b.factor : 0;
+            const dy = cursor.active ? (cursor.y - 200) * b.factor : 0;
+            return (
+              <span
+                key={b.label}
+                style={{
+                  transform: `translate3d(${dx}px, ${dy}px, 0)`,
+                  transition: 'transform 180ms cubic-bezier(0.16, 1, 0.3, 1)',
+                }}
+                className={`absolute ${b.pos} px-2.5 py-1 rounded bg-[#1c1e23]/85 border border-[#2a2d35] font-mono text-[11px] text-[#a1a7b3]/80`}
+              >
+                {b.label}
+              </span>
+            );
+          })}
         </div>
-        {/* Crimson Radial Glow */}
+        {/* Cursor-Following Crimson Spotlight + Base Radial Glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 animate-pulse"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
-            animationDuration: '5s',
-            background:
-              'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(201, 59, 49, 0.24) 0%, rgba(17, 18, 21, 0) 70%)',
+            background: cursor.active
+              ? `radial-gradient(460px circle at ${cursor.x}px ${cursor.y}px, rgba(201, 59, 49, 0.28), transparent 70%), radial-gradient(ellipse 60% 55% at 50% 45%, rgba(201, 59, 49, 0.16) 0%, rgba(17, 18, 21, 0) 70%)`
+              : 'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(201, 59, 49, 0.22) 0%, rgba(17, 18, 21, 0) 70%)',
           }}
         />
         <div className="relative max-w-[1440px] mx-auto px-3 sm:px-4 py-20 sm:py-28 text-center space-y-5">
