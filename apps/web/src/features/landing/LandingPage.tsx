@@ -262,13 +262,14 @@ export const LandingPage: React.FC = () => {
             style={{ fontSize: 'clamp(2.4rem, 5vw, 3.75rem)' }}
             className="font-bold tracking-[-0.03em] leading-[1.08]"
           >
-            <span className="text-[#f0564a] block">Achieve mastery</span>
-            <span className="text-white block">through challenge</span>
+            <span className="text-[#f0564a] block">Software Development Cell</span>
+            <span className="text-white block">Built by Collaborators</span>
           </h1>
 
-          <p className="text-xs sm:text-sm text-[#a1a7b3] max-w-md mx-auto leading-relaxed">
-            Improve your development skills by training with your peers on code kata that
-            continuously challenge and push your craft.
+          <p className="text-xs sm:text-sm text-[#a1a7b3] max-w-lg mx-auto leading-relaxed">
+            Collaborators is the official Software Development Cell (SDC) — where selected
+            developers, mentors, and leads engineer production-grade software through structured
+            sprints and merit-based evaluations.
           </p>
 
           <div className="pt-2">
@@ -297,11 +298,12 @@ export const LandingPage: React.FC = () => {
                 <Code2 className="w-4 h-4" />
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-white">
-                Sharpen your coding skills
+                Inside the SDC Engineering Cell
               </h2>
               <p className="text-xs sm:text-sm text-[#d1d5db] leading-relaxed">
-                Challenge yourself on small coding exercises called kata. Each kata is crafted by
-                the community to help you strengthen different coding techniques.
+                At Collaborators (SDC), candidates prove their fundamentals in proctored technical
+                assessments, pass mentor-led interviews, and ship real campus &amp; enterprise
+                software inside dedicated squads.
               </p>
               <Link
                 to="/exam-portal"
@@ -410,7 +412,7 @@ export const LandingPage: React.FC = () => {
           {/* Community Heading + Terracotta Stats Bar */}
           <div className="pt-8 space-y-6 text-center">
             <h2 className="text-2xl sm:text-3xl font-bold text-white">
-              An engaged software development community
+              Collaborators · Software Development Cell (SDC)
             </h2>
             <div
               className="relative overflow-hidden rounded-xl p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-white"
@@ -423,16 +425,16 @@ export const LandingPage: React.FC = () => {
                 className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/10 to-transparent cw-shimmer"
               />
               <div>
-                <div className="text-2xl sm:text-3xl font-bold font-mono">75K+</div>
-                <div className="text-[11px] text-[#ffdad5] mt-1">Community members added</div>
+                <div className="text-2xl sm:text-3xl font-bold font-mono">SDC</div>
+                <div className="text-[11px] text-[#ffdad5] mt-1">Official Software Development Cell</div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-bold font-mono">1M+</div>
-                <div className="text-[11px] text-[#ffdad5] mt-1">Kata completed</div>
+                <div className="text-2xl sm:text-3xl font-bold font-mono">100%</div>
+                <div className="text-[11px] text-[#ffdad5] mt-1">Merit &amp; Rubric-Based Selection</div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-bold font-mono">12K+</div>
-                <div className="text-[11px] text-[#ffdad5] mt-1">Community-created kata</div>
+                <div className="text-2xl sm:text-3xl font-bold font-mono">4-Stage</div>
+                <div className="text-[11px] text-[#ffdad5] mt-1">Screen · Exam · Interview · Squad</div>
               </div>
             </div>
           </div>
@@ -441,9 +443,9 @@ export const LandingPage: React.FC = () => {
           <div className="pt-10 space-y-6">
             <div className="text-center space-y-1">
               <h2 className="text-2xl sm:text-3xl font-bold text-white">
-                What can I use Collaborators for?
+                Why join Collaborators (SDC)?
               </h2>
-              <p className="text-xs text-[#a1a7b3]">From beginner to expert and beyond...</p>
+              <p className="text-xs text-[#a1a7b3]">From candidate assessment to production engineering...</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -577,7 +579,7 @@ export const LandingPage: React.FC = () => {
       {/* 5. FOOTER */}
       <footer className="border-t border-[#2a2d35] bg-[#16171b]">
         <div className="max-w-[1440px] mx-auto px-3 sm:px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#a1a7b3] font-mono">
-          <span>collaborators · engineering guild</span>
+          <span>collaborators · software development cell (SDC)</span>
           <div className="flex items-center gap-6">
             <Link to="/exam-portal" className="hover:text-white transition-colors">
               /exam-portal
