@@ -1,20 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Users2,
-  FolderKanban,
-  Award,
   ArrowRight,
-  CheckCircle2,
   Clock,
-  Sparkles,
-  ChevronRight,
   Menu,
   X,
-  Code2,
-  Rocket,
-  Compass,
-  FileCheck2,
+  CheckCircle2,
+  ShieldCheck,
+  Users,
+  FolderGit2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { usePublicOpenDrives } from './hooks/usePublicRecruitment';
@@ -35,269 +29,228 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-[#b7c9bd]/40">
-      {/* 1. NAVBAR */}
-      <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-[#234d39] to-[#2f664c] flex items-center justify-center text-white font-black text-lg shadow-sm">
+    <div className="min-h-screen bg-[#fafaf9] font-sans text-[#141c18] antialiased selection:bg-[#234d39] selection:text-white">
+      {/* 1. EDITORIAL NAVBAR */}
+      <header className="sticky top-0 z-40 w-full border-b border-[#dbe3dc] bg-[#fafaf9]/95 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-3">
+            <div className="h-8 w-8 rounded-lg bg-[#234d39] flex items-center justify-center text-white font-display text-lg">
               C
             </div>
             <div className="flex flex-col">
-              <span className="text-base font-black tracking-tight text-slate-900 leading-none">
-                COLLABORATORS
+              <span className="font-display text-lg tracking-tight text-[#141c18] leading-none">
+                Collaborators
               </span>
-              <span className="text-[10px] font-bold text-[#234d39] tracking-wider uppercase">
+              <span className="text-[10px] font-medium text-[#526058] tracking-[0.16em] uppercase mt-0.5">
                 Engineering Guild
               </span>
             </div>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8 text-xs font-bold text-slate-600">
-            <a href="#about" className="hover:text-[#234d39] transition-colors">
+          <nav className="hidden md:flex items-center gap-8 text-xs font-medium text-[#526058]">
+            <a href="#about" className="hover:text-[#141c18] transition-colors">
               About
             </a>
-            <a href="#pillars" className="hover:text-[#234d39] transition-colors">
-              What We Do
+            <a href="#pillars" className="hover:text-[#141c18] transition-colors">
+              How We Work
             </a>
-            <a href="#opportunities" className="hover:text-[#234d39] transition-colors">
-              Opportunities
+            <a href="#opportunities" className="hover:text-[#141c18] transition-colors">
+              Open Drives
             </a>
-            <Link to="/exam-portal" className="text-slate-500 hover:text-slate-800 transition-colors">
+            <Link to="/exam-portal" className="hover:text-[#234d39] transition-colors">
               Exam Portal
             </Link>
           </nav>
 
-          {/* Actions */}
           <div className="hidden md:flex items-center gap-3">
             <Link to="/login">
-              <Button variant="ghost" size="sm" className="text-xs font-bold text-slate-700 hover:text-[#234d39]">
-                Internal Login
+              <Button variant="ghost" size="sm" className="text-xs font-medium text-[#526058] hover:text-[#141c18]">
+                Sign in
               </Button>
             </Link>
             <a href="#opportunities">
-              <Button size="sm" className="bg-[#234d39] hover:bg-[#1a3b2c] text-white text-xs font-bold shadow-xs">
+              <Button variant="primary" size="sm" className="text-xs">
                 Apply Now
               </Button>
             </a>
           </div>
 
-          {/* Mobile menu button */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-slate-600 hover:text-slate-900"
+            className="md:hidden p-2 text-[#526058] hover:text-[#141c18] cursor-pointer"
+            aria-label="Toggle navigation"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
-        {/* Mobile menu dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-b border-slate-200 bg-white px-4 py-4 space-y-3">
-            <a
-              href="#about"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-slate-700 hover:text-[#234d39]"
-            >
+          <div className="md:hidden border-t border-[#dbe3dc] bg-[#fafaf9] px-5 py-4 space-y-3 text-xs font-medium">
+            <a href="#about" onClick={() => setMobileMenuOpen(false)} className="block text-[#526058]">
               About
             </a>
-            <a
-              href="#pillars"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-slate-700 hover:text-[#234d39]"
-            >
-              What We Do
+            <a href="#pillars" onClick={() => setMobileMenuOpen(false)} className="block text-[#526058]">
+              How We Work
             </a>
-            <a
-              href="#opportunities"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-slate-700 hover:text-[#234d39]"
-            >
-              Opportunities
+            <a href="#opportunities" onClick={() => setMobileMenuOpen(false)} className="block text-[#526058]">
+              Open Drives
             </a>
-            <Link
-              to="/exam-portal"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-slate-500 hover:text-slate-900"
-            >
-              Candidate Exam Portal
+            <Link to="/exam-portal" className="block text-[#234d39]">
+              Exam Portal
             </Link>
-            <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
-              <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
-                <Button variant="outline" size="sm" className="w-full text-xs font-bold">
-                  Internal Workspace Login
+            <div className="pt-2 flex items-center gap-2 border-t border-[#dbe3dc]">
+              <Link to="/login" className="flex-1">
+                <Button variant="outline" size="sm" className="w-full">
+                  Sign in
                 </Button>
               </Link>
+              <a href="#opportunities" onClick={() => setMobileMenuOpen(false)} className="flex-1">
+                <Button variant="primary" size="sm" className="w-full">
+                  Apply Now
+                </Button>
+              </a>
             </div>
           </div>
         )}
       </header>
 
-      {/* 2. HERO SECTION */}
-      <section className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(45%_50%_at_50%_10%,rgba(144,224,239,0.25)_0%,rgba(255,255,255,0)_100%)]" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50/80 px-3 py-1 text-xs font-bold text-[#234d39] shadow-xs">
-            <Sparkles className="h-3.5 w-3.5 text-sky-500" />
-            <span>Collaborative Software Engineering & Recruitment Platform</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 max-w-4xl mx-auto leading-[1.1]">
-            Build Production Software in Autonomous Squads.
-          </h1>
-
-          <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Collaborators is an enterprise engineering accelerator connecting aspiring developers with industry mentors. Complete real-world project milestones, peer-reviewed pull requests, and certified technical assessments.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <a href="#opportunities">
-              <Button size="lg" className="bg-[#234d39] hover:bg-[#1a3b2c] text-white font-bold gap-2 text-sm shadow-md">
-                <span>Explore Open Opportunities</span>
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </a>
-            <a href="#about">
-              <Button variant="outline" size="lg" className="border-slate-300 text-slate-700 font-bold text-sm">
-                Learn About Our Process
-              </Button>
-            </a>
-          </div>
-
-          {/* Social Proof Stats Banner */}
-          <div className="pt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto">
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-              <div className="text-2xl font-black text-slate-900">100%</div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">Project-Based Learning</div>
-            </div>
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-              <div className="text-2xl font-black text-[#234d39]">1 : 1</div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">Mentor Architecture Reviews</div>
-            </div>
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-              <div className="text-2xl font-black text-slate-900">Standard</div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">Clean Code & Git Workflows</div>
-            </div>
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-              <div className="text-2xl font-black text-emerald-600">Strict</div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">Merit-Based Provisioning</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. ABOUT SECTION */}
-      <section id="about" className="py-20 bg-white border-y border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-5">
-              <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#234d39]">
-                <Compass className="w-4 h-4" />
-                <span>Our Philosophy</span>
-              </div>
-              <h2 className="text-3xl font-black text-slate-900 tracking-tight leading-tight">
-                Not a Bootcamp. An Engineering Ecosystem Built on Actual Deliverables.
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Traditional hiring processes rely on static resumes and artificial coding puzzles. Collaborators replaces this with authentic software development environments. Candidates solve real architectural problems, work in cross-functional agile squads, and submit production-ready code.
-              </p>
-              <div className="space-y-3 pt-2">
-                {[
-                  'Rigorous technical assessment portals with automated test evaluation',
-                  'Dedicated mentorship feedback on every pull request and architecture submission',
-                  'Transparent developer leaderboards measuring real velocity and code health',
-                  'Direct provisioning into engineering squads upon verified candidate selection',
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-3">
-                    <div className="p-1 rounded-lg bg-sky-100 text-[#234d39] mt-0.5 shrink-0">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                    </div>
-                    <span className="text-xs font-semibold text-slate-700">{item}</span>
-                  </div>
-                ))}
-              </div>
+      {/* 2. ASYMMETRIC EDITORIAL HERO */}
+      <section id="about" className="border-b border-[#dbe3dc] bg-[#f6f7f4]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#526058]">
+              THE CONNECTED ENGINEERING GUILD
             </div>
 
-            <div className="relative">
-              <div className="rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50/50 to-white p-6 shadow-sm space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-200/60">
-                  <div className="flex items-center gap-2">
-                    <div className="h-3 w-3 rounded-full bg-rose-400" />
-                    <div className="h-3 w-3 rounded-full bg-amber-400" />
-                    <div className="h-3 w-3 rounded-full bg-emerald-400" />
-                  </div>
-                  <span className="text-[11px] font-mono text-slate-400">collaborators-workspace</span>
-                </div>
-                <div className="space-y-2.5 font-mono text-xs">
-                  <div className="p-3 rounded-xl bg-slate-900 text-slate-100 space-y-1">
-                    <div className="text-emerald-400">✓ Assessment completed: 100/100</div>
-                    <div className="text-slate-400">→ Code review approved by Lead Mentor</div>
-                    <div className="text-sky-300">→ Role provisioned: DEVELOPER (Squad Alpha)</div>
-                  </div>
-                  <div className="p-3 rounded-xl bg-white border border-slate-200 space-y-1 text-slate-700">
-                    <div className="font-bold text-slate-900">Sprint Backlog: High-Throughput Ingestion Engine</div>
-                    <div className="text-xs text-slate-500">Assigned Deliverables: 4/4 Verified</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-normal text-[#141c18] tracking-[-0.02em] leading-[1.08]">
+              Build real systems.
+              <span className="block italic text-[#234d39] mt-1">
+                Grow with proven mentors.
+              </span>
+            </h1>
 
-      {/* 4. PILLARS / WHAT WE DO */}
-      <section id="pillars" className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <h2 className="text-3xl font-black text-slate-900 tracking-tight">
-              The Four Pillars of Collaborators
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
-              How our internal workspace bridges the gap between learning and enterprise delivery.
+            <p className="text-sm sm:text-base text-[#526058] leading-relaxed max-w-xl">
+              Collaborators is an organized engineering workspace where developers, mentors, and
+              technical leads ship production software through structured teams, transparent
+              evaluations, and merit-based recruitment.
             </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#opportunities">
+                <Button variant="primary" size="md" className="px-5">
+                  Explore Open Drives
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </a>
+              <Link to="/exam-portal">
+                <Button variant="outline" size="md" className="px-5 bg-white">
+                  Candidate Exam Portal
+                </Button>
+              </Link>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Right: Structured Pipeline Ledger */}
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-[#dbe3dc] bg-[#eef1eb] p-6 sm:p-7 space-y-5">
+              <div className="flex items-center justify-between border-b border-[#dbe3dc] pb-3.5">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#526058]">
+                  Selection Pipeline
+                </span>
+                <span className="text-xs font-semibold text-[#234d39] bg-white px-2.5 py-0.5 rounded-full border border-[#dbe3dc]">
+                  {isLoadingDrives ? 'Checking...' : `${drives.length} Active Drives`}
+                </span>
+              </div>
+
+              <ol className="space-y-4">
+                {[
+                  {
+                    step: '01',
+                    title: 'Application & Screening',
+                    desc: 'Submit your profile to an open drive for skill and resume review.',
+                  },
+                  {
+                    step: '02',
+                    title: 'Proctored Technical Exam',
+                    desc: 'Complete timed objective & coding rounds using your passkey.',
+                  },
+                  {
+                    step: '03',
+                    title: 'Interview & Marksheet',
+                    desc: 'Structured rubric evaluation with mentors before final merit ranking.',
+                  },
+                  {
+                    step: '04',
+                    title: 'Squad Onboarding',
+                    desc: 'Selected candidates join active teams, projects, and weekly sprints.',
+                  },
+                ].map((item) => (
+                  <li key={item.step} className="flex items-start gap-3.5">
+                    <span className="font-mono text-xs font-bold text-[#234d39] bg-white border border-[#dbe3dc] rounded-md px-2 py-1 shrink-0">
+                      {item.step}
+                    </span>
+                    <div>
+                      <div className="text-xs font-semibold text-[#141c18]">{item.title}</div>
+                      <div className="text-[11px] text-[#526058] leading-relaxed mt-0.5">
+                        {item.desc}
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. CORE PILLARS */}
+      <section id="pillars" className="border-b border-[#dbe3dc] bg-[#fafaf9]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+          <div className="max-w-xl mb-12 space-y-2">
+            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#526058]">
+              HOW WE WORK
+            </div>
+            <h2 className="font-display text-3xl font-normal text-[#141c18] tracking-tight">
+              Built for accountable engineering teams.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
-                title: 'Structured Squads',
-                desc: 'Developers operate in designated teams with Team Leaders and dedicated Mentors.',
-                icon: Users2,
-                color: 'text-[#234d39] bg-sky-50 border-sky-100',
+                icon: Users,
+                num: '01',
+                title: 'Mentor-Led Squads',
+                desc: 'Every developer works inside a focused squad guided by an experienced mentor with clear ownership.',
               },
               {
-                title: 'Task Milestones',
-                desc: 'Features broken down into scoped deliverables with priority SLAs and deadlines.',
-                icon: FolderKanban,
-                color: 'text-indigo-600 bg-indigo-50 border-indigo-100',
+                icon: FolderGit2,
+                num: '02',
+                title: 'Real Project Delivery',
+                desc: 'Milestones, task dependencies, code reviews, and weekly velocity are tracked in one unified workspace.',
               },
               {
-                title: 'Code Review Rigor',
-                desc: 'Mentor evaluation and automated test scoring with self-review prevention rules.',
-                icon: Code2,
-                color: 'text-emerald-600 bg-emerald-50 border-emerald-100',
+                icon: ShieldCheck,
+                num: '03',
+                title: 'Meritocratic Evaluation',
+                desc: 'Objective assessments, proctored exams, and rubric-based interview marksheets ensure fair selection.',
               },
-              {
-                title: 'Merit Recognition',
-                desc: 'Transparent leaderboards and velocity metrics recognizing genuine quality contribution.',
-                icon: Award,
-                color: 'text-amber-600 bg-amber-50 border-amber-100',
-              },
-            ].map((p, idx) => {
-              const Icon = p.icon;
+            ].map((pillar) => {
+              const Icon = pillar.icon;
               return (
                 <div
-                  key={idx}
-                  className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs hover:border-[#234d39] hover:shadow-md transition-all space-y-3"
+                  key={pillar.num}
+                  className="rounded-2xl border border-[#dbe3dc] bg-white p-6 space-y-4"
                 >
-                  <div className={`h-11 w-11 rounded-xl flex items-center justify-center border ${p.color}`}>
-                    <Icon className="w-5 h-5" />
+                  <div className="flex items-center justify-between">
+                    <div className="h-9 w-9 rounded-lg bg-[#eef1eb] text-[#234d39] flex items-center justify-center">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <span className="font-mono text-xs text-[#526058]">{pillar.num}</span>
                   </div>
-                  <h3 className="text-base font-bold text-slate-900">{p.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{p.desc}</p>
+                  <h3 className="text-base font-semibold text-[#141c18]">{pillar.title}</h3>
+                  <p className="text-xs text-[#526058] leading-relaxed">{pillar.desc}</p>
                 </div>
               );
             })}
@@ -305,151 +258,110 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. OPEN RECRUITMENT OPPORTUNITIES */}
-      <section id="opportunities" className="py-20 bg-white border-t border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#234d39]">
-                <Rocket className="w-4 h-4" />
-                <span>Careers & Recruitment</span>
+      {/* 4. OPEN RECRUITMENT DRIVES */}
+      <section id="opportunities" className="bg-[#f6f7f4]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="space-y-2">
+              <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#526058]">
+                OPPORTUNITIES
               </div>
-              <h2 className="text-3xl font-black text-slate-900 tracking-tight mt-1">
-                Active Recruitment Drives
+              <h2 className="font-display text-3xl font-normal text-[#141c18] tracking-tight">
+                Open Recruitment Drives
               </h2>
-              <p className="text-xs text-slate-500 font-medium mt-1">
-                Explore currently open cohort drives published by the Collaborators Administration.
-              </p>
             </div>
-            <div className="text-xs font-bold text-slate-500">
-              {drives.length} Open Position{drives.length === 1 ? '' : 's'} Available
-            </div>
+            <p className="text-xs text-[#526058] max-w-sm">
+              Select an active drive below to submit your application. Shortlisted candidates receive
+              exam passkeys directly.
+            </p>
           </div>
 
-          {/* Drives List */}
           {isLoadingDrives ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {[1, 2].map((i) => (
-                <div key={i} className="p-6 rounded-2xl border border-slate-200 bg-slate-50 animate-pulse h-48" />
-              ))}
+            <div className="rounded-2xl border border-[#dbe3dc] bg-white p-10 text-center text-xs text-[#526058]">
+              Loading open recruitment drives...
             </div>
           ) : drives.length === 0 ? (
-            <div className="p-12 text-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center space-y-3">
-              <div className="p-3 rounded-full bg-slate-100 text-slate-400">
-                <FileCheck2 className="w-8 h-8" />
-              </div>
-              <h3 className="text-base font-bold text-slate-700">No Open Recruitment Drives</h3>
-              <p className="text-xs text-slate-500 max-w-sm">
-                There are no published drives accepting applications at this moment. New cohorts are published periodically by the Admin team.
+            <div className="rounded-2xl border border-[#dbe3dc] bg-white p-10 text-center space-y-2">
+              <p className="text-sm font-medium text-[#141c18]">
+                No open recruitment drives at the moment.
+              </p>
+              <p className="text-xs text-[#526058]">
+                Check back soon or sign in to the Exam Portal if you already have an invite passkey.
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {drives.map((drive) => {
-                const closesDate = drive.closes_at
-                  ? new Date(drive.closes_at).toLocaleDateString(undefined, {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })
-                  : 'Open Rolling Admission';
-
-                return (
-                  <div
-                    key={drive.id}
-                    className="flex flex-col justify-between rounded-2xl border border-sky-100 bg-white p-6 shadow-xs hover:border-[#234d39] hover:shadow-md transition-all space-y-4"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
-                          <CheckCircle2 className="w-3 h-3" /> Accepting Applications
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {drives.map((drive) => (
+                <div
+                  key={drive.id}
+                  className="rounded-2xl border border-[#dbe3dc] bg-white p-6 flex flex-col justify-between gap-5 hover:border-[#234d39]/40 transition-colors"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#234d39] bg-[#eef1eb] px-2.5 py-0.5 rounded-full">
+                        <CheckCircle2 className="w-3 h-3" />
+                        Open Drive
+                      </span>
+                      {drive.closes_at && (
+                        <span className="inline-flex items-center gap-1 text-[11px] text-[#526058]">
+                          <Clock className="w-3 h-3" />
+                          Closes {new Date(drive.closes_at).toLocaleDateString()}
                         </span>
-                        <div className="flex items-center gap-1 text-[11px] text-slate-500 font-medium">
-                          <Clock className="w-3.5 h-3.5 text-slate-400" />
-                          <span>Deadline: {closesDate}</span>
-                        </div>
-                      </div>
-
-                      <h3 className="text-xl font-bold text-slate-900">{drive.name}</h3>
-                      <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
-                        {drive.description || 'Full-stack collaborative engineering cohort focusing on enterprise architecture, system design, and verified team milestones.'}
+                      )}
+                    </div>
+                    <h3 className="font-display text-xl text-[#141c18]">{drive.name}</h3>
+                    {drive.description && (
+                      <p className="text-xs text-[#526058] leading-relaxed line-clamp-2">
+                        {drive.description}
                       </p>
-                    </div>
-
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
-                      <div className="text-[11px] text-slate-400 font-medium">
-                        Drive ID: <code className="text-slate-600 font-mono">{drive.id.substring(0, 8)}</code>
-                      </div>
-                      <Button
-                        size="sm"
-                        onClick={() => handleOpenApply(drive)}
-                        className="bg-[#234d39] hover:bg-[#1a3b2c] text-white text-xs font-bold gap-1.5 shadow-xs"
-                      >
-                        <span>Apply For Position</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </Button>
-                    </div>
+                    )}
                   </div>
-                );
-              })}
+
+                  <div className="flex items-center justify-between pt-3 border-t border-[#dbe3dc]/70">
+                    <span className="text-[11px] font-mono text-[#526058]">
+                      Role: DEVELOPER
+                    </span>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      onClick={() => handleOpenApply(drive)}
+                    >
+                      Apply Now
+                      <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
             </div>
           )}
         </div>
       </section>
 
-      {/* 6. FOOTER */}
-      <footer className="border-t border-slate-200 bg-slate-900 text-slate-400 py-12 text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-lg bg-[#234d39] flex items-center justify-center text-white font-black text-sm">
-                C
-              </div>
-              <span className="text-sm font-black tracking-tight text-white">COLLABORATORS</span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-6 font-semibold">
-              <a href="#about" className="hover:text-white transition-colors">
-                About
-              </a>
-              <a href="#pillars" className="hover:text-white transition-colors">
-                What We Do
-              </a>
-              <a href="#opportunities" className="hover:text-white transition-colors">
-                Recruitment
-              </a>
-              <Link to="/exam-portal" className="hover:text-white transition-colors">
-                Exam Portal
-              </Link>
-              <Link to="/login" className="text-[#b7c9bd] hover:text-white transition-colors font-bold">
-                Internal Portal Login
-              </Link>
-            </div>
-          </div>
-
-          <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]">
-            <div>
-              &copy; {new Date().getFullYear()} Collaborators Platform. All rights reserved. Strict RBAC enforced.
-            </div>
-            <div className="flex items-center gap-4 text-slate-500">
-              <span>Candidate Security Isolation Active</span>
-              <span>•</span>
-              <span>Production Infrastructure</span>
-            </div>
+      {/* 5. MINIMAL EDITORIAL FOOTER */}
+      <footer className="border-t border-[#dbe3dc] bg-[#fafaf9]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#526058]">
+          <span>Collaborators · Engineering Guild &amp; Assessment Platform</span>
+          <div className="flex items-center gap-6">
+            <Link to="/exam-portal" className="hover:text-[#141c18] transition-colors">
+              Exam Portal
+            </Link>
+            <Link to="/login" className="hover:text-[#141c18] transition-colors">
+              Member Sign In
+            </Link>
           </div>
         </div>
       </footer>
 
-      {/* Application Modal */}
-      <ApplicationModal
-        drive={selectedDrive}
-        isOpen={isApplyModalOpen}
-        onClose={() => {
-          setIsApplyModalOpen(false);
-          setSelectedDrive(null);
-        }}
-      />
+      {selectedDrive && (
+        <ApplicationModal
+          isOpen={isApplyModalOpen}
+          onClose={() => {
+            setIsApplyModalOpen(false);
+            setSelectedDrive(null);
+          }}
+          drive={selectedDrive}
+        />
+      )}
     </div>
   );
 };
-export default LandingPage;
