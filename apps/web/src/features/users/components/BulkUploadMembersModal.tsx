@@ -46,6 +46,7 @@ export const BulkUploadMembersModal: React.FC<BulkUploadMembersModalProps> = ({
   const [csvText, setCsvText] = useState(
     'email,firstName,lastName,role\ndev1@example.com,Aarav,Sharma,DEVELOPER\nmentor1@example.com,Priya,Verma,MENTOR',
   );
+  const [selectedFile, setSelectedFile] = useState<{ name: string; base64: string } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState<{
@@ -58,30 +59,47 @@ export const BulkUploadMembersModal: React.FC<BulkUploadMembersModalProps> = ({
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setCsvText(reader.result);
-        setResult(null);
-        setError('');
-      }
-    };
-    reader.readAsText(file);
+    const ext = file.name.toLowerCase().split('.').pop() || '';
+    setResult(null);
+    setError('');
+
+    if (ext === 'csv' || ext === 'txt') {
+      setSelectedFile(null);
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') {
+          setCsvText(reader.result);
+        }
+      };
+      reader.readAsText(file);
+    } else {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') {
+          setSelectedFile({ name: file.name, base64: reader.result });
+        }
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   const handleSubmit = async () => {
-    if (parsedRows.length === 0) {
+    if (!selectedFile && parsedRows.length === 0) {
       setError('No valid member rows found. Format: email,firstName,lastName,role');
       return;
     }
     setIsSubmitting(true);
     setError('');
     try {
-      const res: any = await apiClient.post('/users/bulk', { members: parsedRows });
+      const payload = selectedFile
+        ? { fileName: selectedFile.name, fileBase64: selectedFile.base64 }
+        : { members: parsedRows };
+      const res: any = await apiClient.post('/users/bulk', payload);
       setResult({
         createdCount: res?.data?.createdCount ?? 0,
         skippedCount: res?.data?.skippedCount ?? 0,
       });
+      setSelectedFile(null);
       queryClient.invalidateQueries({ queryKey: ['users'] });
     } catch (err: any) {
       setError(err?.error?.message || err?.message || 'Bulk upload failed.');
@@ -134,15 +152,28 @@ export const BulkUploadMembersModal: React.FC<BulkUploadMembersModalProps> = ({
 
             <div className="flex items-center justify-between gap-2">
               <label className="text-xs font-semibold text-[#141c18]">
-                Upload CSV File
+                Upload File (CSV, Excel, PDF, Word, TXT, JSON)
               </label>
               <input
                 type="file"
-                accept=".csv,text/csv"
+                accept=".csv,.xlsx,.pdf,.docx,.txt,.json"
                 onChange={handleFileUpload}
                 className="text-xs text-[#526058] file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#eef1eb] file:text-[#234d39] hover:file:bg-[#dbe3dc] cursor-pointer"
               />
             </div>
+
+            {selectedFile && (
+              <div className="p-2.5 rounded-lg bg-[#eef1eb] border border-[#dbe3dc] text-xs text-[#234d39] flex items-center justify-between">
+                <span>Selected file: <strong>{selectedFile.name}</strong></span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedFile(null)}
+                  className="text-[11px] underline cursor-pointer"
+                >
+                  Clear
+                </button>
+              </div>
+            )}
 
             <div>
               <label className="text-xs font-semibold text-[#141c18] block mb-1">
@@ -165,11 +196,15 @@ export const BulkUploadMembersModal: React.FC<BulkUploadMembersModalProps> = ({
               </Button>
               <Button
                 variant="primary"
-                disabled={isSubmitting || parsedRows.length === 0}
+                disabled={isSubmitting || (!selectedFile && parsedRows.length === 0)}
                 onClick={handleSubmit}
               >
                 <Upload className="w-3.5 h-3.5 mr-1.5" />
-                {isSubmitting ? 'Uploading...' : `Upload ${parsedRows.length} Members`}
+                {isSubmitting
+                  ? 'Uploading...'
+                  : selectedFile
+                  ? `Upload ${selectedFile.name}`
+                  : `Upload ${parsedRows.length} Members`}
               </Button>
             </div>
           </>
