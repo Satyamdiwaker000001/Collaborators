@@ -63,78 +63,99 @@ export const LandingPage: React.FC = () => {
         .cw-float { animation: cwFloat 5.5s ease-in-out infinite; }
         .cw-shimmer { animation: cwShimmer 4.5s ease-in-out infinite; }
       `}</style>
-      {/* 1. NAVBAR */}
-      <header className="sticky top-0 z-40 border-b border-[#2a2d35] bg-[#16171b]/95 backdrop-blur-md">
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="h-7 w-7 rounded bg-[#c93b31] flex items-center justify-center text-white font-mono font-bold text-xs">
-              &lt;/&gt;
-            </div>
-            <span className="font-mono text-sm font-bold tracking-tight text-white uppercase">
-              collaborators
-            </span>
-          </Link>
-
-          <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-[#a1a7b3]">
-            <a href="#dojo" className="hover:text-white transition-colors">
-              Dojo
-            </a>
-            <a href="#opportunities" className="hover:text-white transition-colors">
-              Open Drives
-            </a>
-            <Link to="/exam-portal" className="hover:text-white transition-colors">
-              Exam Portal
+      {/* 1. CUSTOM FLOATING COMMAND-PILL NAVBAR */}
+      <div className="sticky top-0 z-40 pt-3 px-3 sm:px-4 pointer-events-none">
+        <header className="pointer-events-auto max-w-[1440px] mx-auto rounded-2xl border border-[#2a2d35] bg-[#16171b]/85 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
+          <div className="px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+            <Link to="/" className="flex items-center gap-2.5 group">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#c93b31] to-[#8f241d] flex items-center justify-center text-white font-mono font-bold text-xs shadow-inner transition-transform duration-200 group-hover:scale-105">
+                &lt;/&gt;
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-sm font-bold tracking-tight text-white uppercase">
+                  collaborators
+                </span>
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#183320] border border-[#2e8540]/40 font-mono text-[10px] text-[#4ade80]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#4ade80] animate-pulse" />
+                  {isLoadingDrives ? '...' : `${drives.length} LIVE`}
+                </span>
+              </div>
             </Link>
-          </nav>
 
-          <div className="hidden md:flex items-center gap-3">
-            <Link to="/login" className="px-3 py-1.5 text-xs font-medium text-[#f3f4f6] hover:text-white">
-              Log in
-            </Link>
-            <a
-              href="#opportunities"
-              className="px-3.5 py-1.5 rounded bg-[#c93b31] hover:bg-[#b84a3e] text-white text-xs font-semibold transition-colors"
-            >
-              Join
-            </a>
-          </div>
+            <nav className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-[#111215] border border-[#2a2d35] text-xs font-medium">
+              <a
+                href="#dojo"
+                className="px-3.5 py-1.5 rounded-lg text-[#a1a7b3] hover:text-white hover:bg-[#1c1e23] transition-colors"
+              >
+                Dojo
+              </a>
+              <a
+                href="#opportunities"
+                className="px-3.5 py-1.5 rounded-lg text-[#a1a7b3] hover:text-white hover:bg-[#1c1e23] transition-colors"
+              >
+                Open Drives
+              </a>
+              <Link
+                to="/exam-portal"
+                className="px-3.5 py-1.5 rounded-lg text-[#a1a7b3] hover:text-white hover:bg-[#1c1e23] transition-colors"
+              >
+                Exam Portal
+              </Link>
+            </nav>
 
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-[#a1a7b3] hover:text-white cursor-pointer"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-
-        {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[#2a2d35] bg-[#1c1e23] px-5 py-4 space-y-3 text-xs font-medium">
-            <a href="#dojo" onClick={() => setMobileMenuOpen(false)} className="block text-[#f3f4f6]">
-              Dojo
-            </a>
-            <a href="#opportunities" onClick={() => setMobileMenuOpen(false)} className="block text-[#f3f4f6]">
-              Open Drives
-            </a>
-            <Link to="/exam-portal" className="block text-[#f3f4f6]">
-              Exam Portal
-            </Link>
-            <div className="pt-3 flex items-center gap-2 border-t border-[#2a2d35]">
-              <Link to="/login" className="flex-1 text-center py-2 rounded border border-[#343842] text-[#f3f4f6]">
+            <div className="hidden md:flex items-center gap-2">
+              <Link
+                to="/login"
+                className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#f3f4f6] hover:bg-[#212329] transition-colors"
+              >
                 Log in
               </Link>
               <a
                 href="#opportunities"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 text-center py-2 rounded bg-[#c93b31] text-white font-semibold"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#c93b31] hover:bg-[#b84a3e] text-white text-xs font-semibold transition-colors"
               >
-                Join
+                <span>Join Guild</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-[#a1a7b3] hover:text-white cursor-pointer"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
-        )}
-      </header>
+
+          {mobileMenuOpen && (
+            <div className="md:hidden border-t border-[#2a2d35] bg-[#1c1e23] rounded-b-2xl px-5 py-4 space-y-3 text-xs font-medium">
+              <a href="#dojo" onClick={() => setMobileMenuOpen(false)} className="block text-[#f3f4f6]">
+                Dojo
+              </a>
+              <a href="#opportunities" onClick={() => setMobileMenuOpen(false)} className="block text-[#f3f4f6]">
+                Open Drives
+              </a>
+              <Link to="/exam-portal" className="block text-[#f3f4f6]">
+                Exam Portal
+              </Link>
+              <div className="pt-3 flex items-center gap-2 border-t border-[#2a2d35]">
+                <Link to="/login" className="flex-1 text-center py-2 rounded-lg border border-[#343842] text-[#f3f4f6]">
+                  Log in
+                </Link>
+                <a
+                  href="#opportunities"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex-1 text-center py-2 rounded-lg bg-[#c93b31] text-white font-semibold"
+                >
+                  Join Guild
+                </a>
+              </div>
+            </div>
+          )}
+        </header>
+      </div>
 
       {/* ANNOUNCEMENT STRIP */}
       {showBanner && (
