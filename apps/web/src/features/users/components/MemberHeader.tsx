@@ -1,17 +1,19 @@
 import React from 'react';
-import { UserPlus, Users } from 'lucide-react';
+import { UserPlus, Users, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 interface MemberHeaderProps {
   totalCount: number;
   canInvite: boolean;
   onInviteOpen: () => void;
+  onBulkUploadOpen?: () => void;
 }
 
 export const MemberHeader: React.FC<MemberHeaderProps> = ({
   totalCount,
   canInvite,
   onInviteOpen,
+  onBulkUploadOpen,
 }) => {
   return (
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#dbe3dc]/50">
@@ -33,7 +35,17 @@ export const MemberHeader: React.FC<MemberHeaderProps> = ({
       </div>
 
       {canInvite && (
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {onBulkUploadOpen && (
+            <Button
+              variant="secondary"
+              onClick={onBulkUploadOpen}
+              className="w-full sm:w-auto"
+            >
+              <Upload className="mr-1.5 h-4 w-4" />
+              Bulk Upload
+            </Button>
+          )}
           <Button
             variant="primary"
             onClick={onInviteOpen}

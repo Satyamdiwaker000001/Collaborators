@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useUsers } from './hooks/useUsers';
 import { InviteUserModal } from './components/InviteUserModal';
+import { BulkUploadMembersModal } from './components/BulkUploadMembersModal';
 import { EditUserModal } from './components/EditUserModal';
 import { UserStatusModal } from './components/UserStatusModal';
 import { MemberDetailModal } from './components/MemberDetailModal';
@@ -34,6 +35,7 @@ export function UsersPage() {
 
   // Modal states
   const [isInviteOpen, setIsInviteOpen] = useState(false);
+  const [isBulkUploadOpen, setIsBulkUploadOpen] = useState(false);
   const [inspectUser, setInspectUser] = useState<UserItem | null>(null);
   const [editingUser, setEditingUser] = useState<UserItem | null>(null);
   const [statusUser, setStatusUser] = useState<UserItem | null>(null);
@@ -228,6 +230,7 @@ export function UsersPage() {
         totalCount={stats.total}
         canInvite={isAdmin}
         onInviteOpen={() => setIsInviteOpen(true)}
+        onBulkUploadOpen={() => setIsBulkUploadOpen(true)}
       />
 
       {/* 2. Overview KPI Summary Cards */}
@@ -286,6 +289,11 @@ export function UsersPage() {
       <InviteUserModal
         isOpen={isInviteOpen}
         onClose={() => setIsInviteOpen(false)}
+      />
+
+      <BulkUploadMembersModal
+        isOpen={isBulkUploadOpen}
+        onClose={() => setIsBulkUploadOpen(false)}
       />
 
       <EditUserModal

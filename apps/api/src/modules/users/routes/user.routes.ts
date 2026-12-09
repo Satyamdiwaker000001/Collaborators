@@ -55,6 +55,18 @@ export function createUserRouter(userController: UserController): Router {
   );
 
   /**
+   * POST /api/v1/users/bulk
+   * Admin bulk-creates/invites multiple members (Developer / Mentor).
+   */
+  router.post(
+    '/bulk',
+    requirePermission({
+      permission: Permissions.USERS_CREATE,
+    }),
+    userController.bulkCreateUsers,
+  );
+
+  /**
    * GET /api/v1/users/:userId
    * View user profile.
    * Allowed for Admin (all) or Developer/Mentor (own profile or scoped assignment).
