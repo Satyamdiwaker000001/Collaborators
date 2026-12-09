@@ -39,7 +39,7 @@ export const LandingPage: React.FC = () => {
     >
       {/* 1. NAVBAR */}
       <header className="sticky top-0 z-40 border-b border-[#2a2d35] bg-[#16171b]/95 backdrop-blur-md">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
             <div className="h-7 w-7 rounded bg-[#c93b31] flex items-center justify-center text-white font-mono font-bold text-xs">
               &lt;/&gt;
@@ -142,7 +142,7 @@ export const LandingPage: React.FC = () => {
               'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(201, 59, 49, 0.22) 0%, rgba(17, 18, 21, 0) 70%)',
           }}
         />
-        <div className="relative max-w-4xl mx-auto px-5 sm:px-8 py-20 sm:py-28 text-center space-y-5">
+        <div className="relative max-w-[1440px] mx-auto px-3 sm:px-4 py-20 sm:py-28 text-center space-y-5">
           <h1
             style={{ fontSize: 'clamp(2.4rem, 5vw, 3.75rem)' }}
             className="font-bold tracking-[-0.03em] leading-[1.08]"
@@ -169,7 +169,7 @@ export const LandingPage: React.FC = () => {
 
       {/* 3. BENTO SHOWCASE (Exact Screenshot Structure) */}
       <section id="dojo" className="bg-[#16171b] py-14 sm:py-20">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-6">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-4 space-y-6">
           {/* Card 1: Warm Terracotta/Crimson Gradient Card */}
           <div
             className="rounded-2xl border border-[#c93b31]/30 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
@@ -322,7 +322,7 @@ export const LandingPage: React.FC = () => {
 
       {/* 4. OPEN RECRUITMENT DRIVES */}
       <section id="opportunities" className="bg-[#111215] border-t border-[#2a2d35] py-14 sm:py-20">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-6">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-4 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-white">Open Recruitment Drives</h2>
@@ -395,7 +395,7 @@ export const LandingPage: React.FC = () => {
 
       {/* 5. FOOTER */}
       <footer className="border-t border-[#2a2d35] bg-[#16171b]">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#a1a7b3] font-mono">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#a1a7b3] font-mono">
           <span>collaborators · engineering guild</span>
           <div className="flex items-center gap-6">
             <Link to="/exam-portal" className="hover:text-white transition-colors">
