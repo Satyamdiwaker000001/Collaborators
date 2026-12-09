@@ -59,6 +59,53 @@ export class UserController {
   };
 
   /**
+   * POST /api/v1/users/bulk
+   * Admin bulk-creates/invites multiple members (Developer / Mentor).
+   */
+  public bulkCreateUsers = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const members: unknown[] = Array.isArray(req.body?.members) ? req.body.members : [];
+      if (members.length === 0) {
+        throw new AppError(400, 'members array is required and cannot be empty');
+      }
+
+      const created: any[] = [];
+      const skipped: Array<{ email: string; reason: string }> = [];
+
+      for (const item of members) {
+        const parsed = CreateUserSchema.safeParse(item);
+        if (!parsed.success) {
+          const email = typeof (item as any)?.email === 'string' ? (item as any).email : 'unknown';
+          skipped.push({ email, reason: parsed.error.issues[0]?.message || 'Validation failed' });
+          continue;
+        }
+        try {
+          const user = await this.userService.createUser(parsed.data);
+          created.push(user);
+        } catch (err: any) {
+          skipped.push({
+            email: parsed.data.email,
+            reason: err?.message || 'Could not create user',
+          });
+        }
+      }
+
+      res.status(201).json({
+        success: true,
+        data: {
+          totalRequested: members.length,
+          createdCount: created.length,
+          skippedCount: skipped.length,
+          created,
+          skipped,
+        },
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  /**
    * GET /api/v1/users/me
    * Get current authenticated user's profile.
    */
