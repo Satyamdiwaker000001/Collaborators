@@ -317,6 +317,68 @@ export const LandingPage: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {/* What can I use Collaborators for? (3-col + 2-col Bento from video) */}
+          <div className="pt-10 space-y-6">
+            <div className="text-center space-y-1">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white">
+                What can I use Collaborators for?
+              </h2>
+              <p className="text-xs text-[#a1a7b3]">From beginner to expert and beyond...</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {[
+                {
+                  title: 'Get new perspectives',
+                  desc: 'Solve challenges then view how others solved the same problem. Pick up new techniques from experienced developers.',
+                },
+                {
+                  title: 'Learn new languages',
+                  desc: 'Solve challenges in a language you are comfortable with, then level up across TypeScript, Python, Go, and more.',
+                },
+                {
+                  title: 'Compete with peers',
+                  desc: 'Track your sprint velocity, code reviews, and leaderboard rank alongside your squad.',
+                },
+              ].map((card) => (
+                <div
+                  key={card.title}
+                  className="rounded-2xl border border-[#2a2d35] bg-[#1c1e23] p-6 space-y-2.5"
+                >
+                  <div className="h-7 w-7 rounded bg-[#c93b31]/20 border border-[#c93b31]/40 flex items-center justify-center text-[#f0564a] font-mono text-xs font-bold">
+                    &gt;_
+                  </div>
+                  <h3 className="text-base font-bold text-white">{card.title}</h3>
+                  <p className="text-xs text-[#a1a7b3] leading-relaxed">{card.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {[
+                {
+                  title: 'Build self-confidence',
+                  desc: 'Push yourself to your limits in proctored assessments and prove your engineering readiness.',
+                },
+                {
+                  title: 'Become a mentor',
+                  desc: 'Lend your expertise to others by reviewing code, grading interview rubrics, and guiding squads.',
+                },
+              ].map((card) => (
+                <div
+                  key={card.title}
+                  className="rounded-2xl border border-[#2a2d35] bg-[#1c1e23] p-6 space-y-2.5"
+                >
+                  <div className="h-7 w-7 rounded bg-[#c93b31]/20 border border-[#c93b31]/40 flex items-center justify-center text-[#f0564a] font-mono text-xs font-bold">
+                    #
+                  </div>
+                  <h3 className="text-base font-bold text-white">{card.title}</h3>
+                  <p className="text-xs text-[#a1a7b3] leading-relaxed">{card.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
