@@ -31,8 +31,11 @@ export const LandingPage: React.FC = () => {
 
   return (
     <div
-      style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}
-      className="min-h-dvh bg-[#16171b] text-[#f3f4f6] antialiased selection:bg-[#c93b31] selection:text-white overflow-x-hidden"
+      style={{
+        fontFamily: "'Space Grotesk', sans-serif",
+        ['--font-mono' as string]: "'Space Mono', monospace",
+      }}
+      className="min-h-dvh bg-[#16171b] text-[#f3f4f6] antialiased selection:bg-[#c93b31] selection:text-white overflow-x-hidden [&_.font-mono]:[font-family:'Space_Mono',monospace]"
     >
       {/* 1. NAVBAR */}
       <header className="sticky top-0 z-40 border-b border-[#2a2d35] bg-[#16171b]/95 backdrop-blur-md">
