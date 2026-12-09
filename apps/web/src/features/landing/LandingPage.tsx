@@ -51,7 +51,7 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#fafaf9] font-sans text-[#141c18] antialiased selection:bg-[#234d39] selection:text-white">
+    <div className="min-h-dvh bg-[#fafaf9] font-sans text-[#141c18] antialiased selection:bg-[#234d39] selection:text-white overflow-x-hidden">
       {/* 1. HAIRLINE NAVBAR */}
       <header className="sticky top-0 z-40 w-full border-b border-[#141c18]/[0.08] bg-[#fafaf9]/90 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
@@ -92,7 +92,7 @@ export const LandingPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-[#526058] hover:text-[#141c18] cursor-pointer"
+            className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-[#526058] hover:text-[#141c18] cursor-pointer"
             aria-label="Toggle navigation"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
