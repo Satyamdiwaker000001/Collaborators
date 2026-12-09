@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Terminal,
@@ -25,6 +25,20 @@ export const LandingPage: React.FC = () => {
     y: 0,
     active: false,
   });
+  const [scrollY, setScrollY] = useState(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrollY(y);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(1, y / docHeight) : 0);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -63,29 +77,39 @@ export const LandingPage: React.FC = () => {
         .cw-float { animation: cwFloat 5.5s ease-in-out infinite; }
         .cw-shimmer { animation: cwShimmer 4.5s ease-in-out infinite; }
       `}</style>
-      {/* 1. AAA GAMES TACTICAL NAVBAR */}
-      <header className="sticky top-0 z-40 w-full border-t-2 border-t-[#c93b31] border-b border-b-[#2a2d35] bg-[#0d0e11]/95 backdrop-blur-md">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      {/* 1. GTA VI-STYLE CINEMATIC SCROLL-REACTIVE NAVBAR */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+          scrollY > 36
+            ? 'bg-[#0b0b0e]/85 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.6)]'
+            : 'bg-transparent border-b border-transparent'
+        }`}
+      >
+        {/* Scroll Progress Line */}
+        <div
+          aria-hidden="true"
+          className="h-[2px] w-full bg-gradient-to-r from-[#c93b31] via-[#f0564a] to-[#ffdad5] origin-left transition-transform duration-100"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="h-9 w-9 bg-[#c93b31] flex items-center justify-center text-white font-mono font-bold text-sm tracking-tighter [clip-path:polygon(15%_0%,100%_0%,85%_100%,0%_100%)] transition-transform duration-200 group-hover:scale-105">
-              &lt;/&gt;
-            </div>
-            <span className="text-base font-bold tracking-[0.18em] text-white uppercase">
+            <span className="h-2 w-2 rounded-full bg-[#c93b31] group-hover:scale-150 transition-transform duration-300" />
+            <span className="text-sm sm:text-base font-bold tracking-[0.22em] text-white uppercase">
               COLLABORATORS
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8 text-[11px] font-bold tracking-[0.2em] uppercase text-[#a1a7b3]">
+          <nav className="hidden md:flex items-center gap-8 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#a1a7b3]">
             {[
-              { label: 'DOJO', href: '#dojo', isLink: false },
-              { label: 'OPEN DRIVES', href: '#opportunities', isLink: false },
-              { label: 'EXAM PORTAL', href: '/exam-portal', isLink: true },
+              { label: 'Dojo', href: '#dojo', isLink: false },
+              { label: 'Drives', href: '#opportunities', isLink: false },
+              { label: 'Exam Portal', href: '/exam-portal', isLink: true },
             ].map((item) =>
               item.isLink ? (
                 <Link
                   key={item.label}
                   to={item.href}
-                  className="relative py-2 hover:text-white transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#c93b31] hover:after:w-full after:transition-all after:duration-200"
+                  className="hover:text-white transition-colors duration-200"
                 >
                   {item.label}
                 </Link>
@@ -93,7 +117,7 @@ export const LandingPage: React.FC = () => {
                 <a
                   key={item.label}
                   href={item.href}
-                  className="relative py-2 hover:text-white transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#c93b31] hover:after:w-full after:transition-all after:duration-200"
+                  className="hover:text-white transition-colors duration-200"
                 >
                   {item.label}
                 </a>
@@ -101,19 +125,18 @@ export const LandingPage: React.FC = () => {
             )}
           </nav>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-4">
             <Link
               to="/login"
-              className="px-4 py-2 text-[11px] font-bold tracking-[0.16em] uppercase text-[#e6e8ec] hover:text-white transition-colors"
+              className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#cbd5e1] hover:text-white transition-colors"
             >
-              LOG IN
+              Log in
             </Link>
             <a
               href="#opportunities"
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#c93b31] hover:bg-[#e0453a] text-white text-[11px] font-bold tracking-[0.18em] uppercase [clip-path:polygon(8%_0%,100%_0%,92%_100%,0%_100%)] transition-colors"
+              className="px-5 py-2 rounded-full bg-white text-[#111215] hover:bg-[#c93b31] hover:text-white text-[11px] font-bold tracking-[0.14em] uppercase transition-all duration-300"
             >
-              <span>JOIN GUILD</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              Join Guild
             </a>
           </div>
 
@@ -128,26 +151,26 @@ export const LandingPage: React.FC = () => {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[#2a2d35] bg-[#14151a] px-5 py-4 space-y-3 text-xs font-bold tracking-[0.16em] uppercase">
+          <div className="md:hidden border-t border-white/10 bg-[#0b0b0e]/95 backdrop-blur-xl px-5 py-4 space-y-3 text-xs font-semibold tracking-[0.16em] uppercase">
             <a href="#dojo" onClick={() => setMobileMenuOpen(false)} className="block text-[#f3f4f6]">
-              DOJO
+              Dojo
             </a>
             <a href="#opportunities" onClick={() => setMobileMenuOpen(false)} className="block text-[#f3f4f6]">
-              OPEN DRIVES
+              Drives
             </a>
             <Link to="/exam-portal" className="block text-[#f3f4f6]">
-              EXAM PORTAL
+              Exam Portal
             </Link>
-            <div className="pt-3 flex items-center gap-2 border-t border-[#2a2d35]">
-              <Link to="/login" className="flex-1 text-center py-2 border border-[#343842] text-[#f3f4f6]">
-                LOG IN
+            <div className="pt-3 flex items-center gap-2 border-t border-white/10">
+              <Link to="/login" className="flex-1 text-center py-2 rounded-full border border-white/20 text-[#f3f4f6]">
+                Log in
               </Link>
               <a
                 href="#opportunities"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 text-center py-2 bg-[#c93b31] text-white"
+                className="flex-1 text-center py-2 rounded-full bg-white text-[#111215] font-bold"
               >
-                JOIN GUILD
+                Join Guild
               </a>
             </div>
           </div>
@@ -228,7 +251,13 @@ export const LandingPage: React.FC = () => {
               : 'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(201, 59, 49, 0.22) 0%, rgba(17, 18, 21, 0) 70%)',
           }}
         />
-        <div className="relative max-w-[1440px] mx-auto px-3 sm:px-4 py-20 sm:py-28 text-center space-y-5">
+        <div
+          style={{
+            transform: `translate3d(0, ${Math.min(scrollY * 0.2, 80)}px, 0)`,
+            opacity: Math.max(0.25, 1 - scrollY / 520),
+          }}
+          className="relative max-w-[1440px] mx-auto px-3 sm:px-4 pt-28 pb-20 sm:pt-36 sm:pb-28 text-center space-y-5 will-change-transform"
+        >
           <h1
             style={{ fontSize: 'clamp(2.4rem, 5vw, 3.75rem)' }}
             className="font-bold tracking-[-0.03em] leading-[1.08]"
