@@ -33,17 +33,17 @@ export const LandingPage: React.FC = () => {
     <div className="min-h-dvh bg-[#16171b] text-[#f3f4f6] font-sans antialiased selection:bg-[#c93b31] selection:text-white overflow-x-hidden">
       {/* 1. NAVBAR */}
       <header className="sticky top-0 z-40 border-b border-[#2a2d35] bg-[#16171b]/95 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-md bg-[#c93b31] flex items-center justify-center text-white font-mono font-bold text-sm">
+            <div className="h-7 w-7 rounded bg-[#c93b31] flex items-center justify-center text-white font-mono font-bold text-xs">
               &lt;/&gt;
             </div>
-            <span className="font-mono text-base font-bold tracking-tight text-white">
+            <span className="font-mono text-sm font-bold tracking-tight text-white uppercase">
               collaborators
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-7 text-xs font-medium text-[#a1a7b3]">
+          <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-[#a1a7b3]">
             <a href="#dojo" className="hover:text-white transition-colors">
               Dojo
             </a>
@@ -56,15 +56,12 @@ export const LandingPage: React.FC = () => {
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
-            <Link
-              to="/login"
-              className="px-3.5 py-2 text-xs font-medium text-[#f3f4f6] hover:text-white transition-colors"
-            >
+            <Link to="/login" className="px-3 py-1.5 text-xs font-medium text-[#f3f4f6] hover:text-white">
               Log in
             </Link>
             <a
               href="#opportunities"
-              className="px-4 py-2 rounded-md bg-[#c93b31] hover:bg-[#b84a3e] text-white text-xs font-semibold transition-colors"
+              className="px-3.5 py-1.5 rounded bg-[#c93b31] hover:bg-[#b84a3e] text-white text-xs font-semibold transition-colors"
             >
               Join
             </a>
@@ -92,13 +89,13 @@ export const LandingPage: React.FC = () => {
               Exam Portal
             </Link>
             <div className="pt-3 flex items-center gap-2 border-t border-[#2a2d35]">
-              <Link to="/login" className="flex-1 text-center py-2 rounded-md border border-[#343842] text-[#f3f4f6]">
+              <Link to="/login" className="flex-1 text-center py-2 rounded border border-[#343842] text-[#f3f4f6]">
                 Log in
               </Link>
               <a
                 href="#opportunities"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 text-center py-2 rounded-md bg-[#c93b31] text-white font-semibold"
+                className="flex-1 text-center py-2 rounded bg-[#c93b31] text-white font-semibold"
               >
                 Join
               </a>
@@ -107,21 +104,21 @@ export const LandingPage: React.FC = () => {
         )}
       </header>
 
-      {/* ANNOUNCEMENT BAR (Matches Stitch) */}
+      {/* ANNOUNCEMENT STRIP */}
       {showBanner && (
-        <div className="bg-[#3b1e1e] border-b border-[#c93b31]/30 px-4 py-2 text-center text-xs text-[#ffdad5] flex items-center justify-center gap-3">
+        <div className="bg-[#212329] border-b border-[#2a2d35] px-4 py-2 text-center text-[11px] text-[#a1a7b3] flex items-center justify-center gap-3">
           <span>
             {isLoadingDrives
-              ? 'Checking active recruitment drives...'
+              ? 'Syncing active recruitment drives...'
               : `${drives.length} active recruitment drive${drives.length === 1 ? '' : 's'} open now.`}
           </span>
-          <a href="#opportunities" className="underline font-semibold text-white">
+          <a href="#opportunities" className="text-white underline font-medium">
             Apply now
           </a>
           <button
             type="button"
             onClick={() => setShowBanner(false)}
-            className="text-[#ffdad5]/70 hover:text-white cursor-pointer ml-2"
+            className="text-[#a1a7b3] hover:text-white cursor-pointer ml-1"
             aria-label="Close banner"
           >
             <X className="w-3.5 h-3.5" />
@@ -129,84 +126,81 @@ export const LandingPage: React.FC = () => {
         </div>
       )}
 
-      {/* 2. CENTERED HERO (Matches Stitch Codewars Hero) */}
-      <section className="border-b border-[#2a2d35] bg-[#111215]">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 py-20 sm:py-28 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1c1e23] border border-[#2a2d35] font-mono text-[11px] text-[#a1a7b3]">
-            <span>TypeScript</span>
-            <span className="text-[#3e434e]">•</span>
-            <span>Python</span>
-            <span className="text-[#3e434e]">•</span>
-            <span>System Design</span>
-          </div>
-
+      {/* 2. HERO WITH WARM CRIMSON RADIAL GLOW */}
+      <section className="relative overflow-hidden bg-[#111215] border-b border-[#2a2d35]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(201, 59, 49, 0.22) 0%, rgba(17, 18, 21, 0) 70%)',
+          }}
+        />
+        <div className="relative max-w-4xl mx-auto px-5 sm:px-8 py-20 sm:py-28 text-center space-y-5">
           <h1
-            style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)' }}
-            className="font-bold text-white tracking-[-0.03em] leading-[1.06]"
+            style={{ fontSize: 'clamp(2.4rem, 5vw, 3.75rem)' }}
+            className="font-bold tracking-[-0.03em] leading-[1.08]"
           >
-            Achieve mastery
-            <span className="block text-[#f0564a]">through challenge</span>
+            <span className="text-[#f0564a] block">Achieve mastery</span>
+            <span className="text-white block">through challenge</span>
           </h1>
 
-          <p className="text-sm sm:text-base text-[#a1a7b3] max-w-xl mx-auto leading-relaxed">
-            Sharpen your engineering craft on real-world assessments, clear mentor interviews, and
-            ship production software with high-performing squads.
+          <p className="text-xs sm:text-sm text-[#a1a7b3] max-w-md mx-auto leading-relaxed">
+            Improve your development skills by training with your peers on code kata that
+            continuously challenge and push your craft.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <div className="pt-2">
             <a
               href="#opportunities"
-              className="px-6 py-3 rounded-md bg-[#c93b31] hover:bg-[#b84a3e] text-white text-sm font-semibold transition-colors"
+              className="inline-block px-6 py-2.5 rounded bg-[#c93b31] hover:bg-[#b84a3e] text-white text-xs font-semibold transition-colors"
             >
               Get Started
             </a>
-            <Link
-              to="/exam-portal"
-              className="px-6 py-3 rounded-md bg-[#1c1e23] hover:bg-[#2a2d35] border border-[#343842] text-[#f3f4f6] text-sm font-medium transition-colors"
-            >
-              Exam Portal
-            </Link>
           </div>
         </div>
       </section>
 
-      {/* 3. STITCH 3-PART DOJO SHOWCASE */}
-      <section id="dojo" className="border-b border-[#2a2d35] bg-[#16171b]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-12">
-          {/* Card 1: Your Next Challenge */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      {/* 3. BENTO SHOWCASE (Exact Screenshot Structure) */}
+      <section id="dojo" className="bg-[#16171b] py-14 sm:py-20">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-6">
+          {/* Card 1: Warm Terracotta/Crimson Gradient Card */}
+          <div
+            className="rounded-2xl border border-[#c93b31]/30 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+            style={{
+              background: 'linear-gradient(135deg, #3b1e1e 0%, #241618 55%, #1c1e23 100%)',
+            }}
+          >
             <div className="lg:col-span-5 space-y-3">
-              <div className="inline-flex items-center gap-2 text-[#f0564a] font-mono text-xs font-semibold">
+              <div className="h-8 w-8 rounded bg-[#c93b31] flex items-center justify-center text-white">
                 <Code2 className="w-4 h-4" />
-                <span>SHARPEN YOUR CODING SKILLS</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white">
-                Join the Dojo
+              <h2 className="text-xl sm:text-2xl font-bold text-white">
+                Sharpen your coding skills
               </h2>
-              <p className="text-sm text-[#a1a7b3] leading-relaxed">
-                Tackle timed objective and coding rounds in our proctored exam environment with
-                real-time test cases and clean rubric evaluation.
+              <p className="text-xs sm:text-sm text-[#d1d5db] leading-relaxed">
+                Challenge yourself on small coding exercises called kata. Each kata is crafted by
+                the community to help you strengthen different coding techniques.
               </p>
+              <Link
+                to="/exam-portal"
+                className="inline-block mt-1 px-4 py-2 rounded bg-[#16171b]/70 hover:bg-[#16171b] border border-[#343842] text-xs font-semibold text-white transition-colors"
+              >
+                Open Exam Portal
+              </Link>
             </div>
 
-            <div className="lg:col-span-7 rounded-xl border border-[#2a2d35] bg-[#1c1e23] p-5 sm:p-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2a2d35] pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-white">Your Next Challenge</span>
-                  <span className="px-2 py-0.5 rounded bg-[#212329] border border-[#343842] font-mono text-[10px] text-[#a1a7b3]">
-                    8 kyu
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
+            <div className="lg:col-span-7 rounded-xl border border-[#343842] bg-[#16171b]/90 p-4 sm:p-5 space-y-3">
+              <div className="flex items-center justify-between border-b border-[#2a2d35] pb-2.5">
+                <span className="text-xs font-semibold text-white">Your Next Challenge</span>
+                <div className="flex gap-1.5">
                   {(['TypeScript', 'Python'] as const).map((lang) => (
                     <button
                       key={lang}
                       type="button"
                       onClick={() => setSelectedLang(lang)}
-                      className={`px-2.5 py-1 rounded text-[11px] font-mono cursor-pointer ${
-                        selectedLang === lang
-                          ? 'bg-[#c93b31] text-white font-semibold'
-                          : 'bg-[#212329] text-[#a1a7b3]'
+                      className={`px-2 py-0.5 rounded text-[10px] font-mono cursor-pointer ${
+                        selectedLang === lang ? 'bg-[#c93b31] text-white' : 'bg-[#212329] text-[#a1a7b3]'
                       }`}
                     >
                       {lang}
@@ -214,27 +208,16 @@ export const LandingPage: React.FC = () => {
                   ))}
                 </div>
               </div>
-
-              <div className="space-y-2">
-                <div className="text-base font-bold text-white">Reversed Strings</div>
-                <p className="text-xs text-[#a1a7b3]">
-                  Complete the solution so that it reverses the string passed into it.
-                </p>
-                <div className="p-3 rounded-lg bg-[#111215] border border-[#2a2d35] font-mono text-xs text-[#d1fae5]">
-                  {selectedLang === 'TypeScript'
-                    ? `'world' => 'dlrow'   |   'word' => 'drow'`
-                    : `reverse("world") == "dlrow"   |   reverse("word") == "drow"`}
-                </div>
+              <div className="text-sm font-bold text-white">Reversed Strings</div>
+              <div className="p-2.5 rounded bg-[#111215] border border-[#2a2d35] font-mono text-[11px] text-[#d1fae5]">
+                {selectedLang === 'TypeScript'
+                  ? `'world' => 'dlrow'  ·  'word' => 'drow'`
+                  : `reverse("world") == "dlrow"`}
               </div>
-
-              <div className="flex items-center justify-between pt-2">
-                <div className="flex gap-2 text-[10px] font-mono text-[#a1a7b3]">
-                  <span className="px-2 py-0.5 rounded bg-[#212329]">STRINGS</span>
-                  <span className="px-2 py-0.5 rounded bg-[#212329]">FUNDAMENTALS</span>
-                </div>
+              <div className="flex justify-end">
                 <Link
                   to="/exam-portal"
-                  className="px-4 py-1.5 rounded bg-[#c93b31] hover:bg-[#b84a3e] text-white text-xs font-mono font-bold transition-colors"
+                  className="px-3 py-1 rounded bg-[#c93b31] text-white text-[11px] font-mono font-bold"
                 >
                   TRAIN
                 </Link>
@@ -242,46 +225,89 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Card 2 & 3: Instant Feedback + Ranks */}
+          {/* 2-Column Bento Row: Instant Feedback + Diagonal Rank Pills */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-xl border border-[#2a2d35] bg-[#1c1e23] p-6 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#2e8540]">
+            <div className="rounded-2xl border border-[#2a2d35] bg-[#1c1e23] p-6 sm:p-7 flex flex-col justify-between gap-6">
+              <div className="space-y-2.5">
+                <div className="h-8 w-8 rounded bg-[#212329] border border-[#343842] flex items-center justify-center text-[#a1a7b3]">
                   <Terminal className="w-4 h-4" />
-                  Get instant feedback
-                </span>
-                <span className="font-mono text-[11px] text-[#a1a7b3]">Time: 412ms</span>
+                </div>
+                <h3 className="text-lg font-bold text-white">Get instant feedback</h3>
+                <p className="text-xs text-[#a1a7b3] leading-relaxed">
+                  Solve kata with your coding style right in the browser and use test cases to check
+                  it as you progress.
+                </p>
               </div>
-              <div className="p-4 rounded-lg bg-[#111215] border border-[#2a2d35] font-mono text-xs space-y-2">
-                <div className="text-[#d1fae5] font-semibold">Passed: 4 · Failed: 0</div>
-                <div className="text-[#2e8540] flex items-center gap-2">
+              <div className="p-4 rounded-xl bg-[#111215] border border-[#2a2d35] font-mono text-[11px] space-y-1.5">
+                <div className="text-[#a1a7b3]">Time: 412ms · Passed: 4 · Failed: 0</div>
+                <div className="text-[#2e8540] flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Test Passed: Value == &apos;dlrow&apos;</span>
                 </div>
-                <div className="text-[#2e8540] flex items-center gap-2">
+                <div className="text-[#2e8540] flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Test Passed: Value == &apos;olleh&apos;</span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#2a2d35] bg-[#1c1e23] p-6 space-y-4">
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#f0564a]">
-                <Award className="w-4 h-4" />
-                Earn ranks and honor
+            <div className="rounded-2xl border border-[#2a2d35] bg-[#1c1e23] p-6 sm:p-7 flex flex-col justify-between gap-6 overflow-hidden">
+              <div className="space-y-2.5">
+                <div className="h-8 w-8 rounded bg-[#212329] border border-[#343842] flex items-center justify-center text-[#a1a7b3]">
+                  <Award className="w-4 h-4" />
+                </div>
+                <h3 className="text-lg font-bold text-white">Earn ranks and honor</h3>
+                <p className="text-xs text-[#a1a7b3] leading-relaxed">
+                  Kata code challenges are ranked from beginner to expert level. As you complete
+                  higher-ranked kata, you level up your rank.
+                </p>
               </div>
-              <p className="text-xs text-[#a1a7b3]">
-                Progress from candidate assessment to verified squad developer and mentor.
-              </p>
-              <div className="flex flex-wrap gap-2 pt-1">
-                {['8 kyu', '7 kyu', '6 kyu', '5 kyu', '4 kyu', '3 kyu', '2 kyu', '1 dan'].map((rank) => (
-                  <span
-                    key={rank}
-                    className="px-2.5 py-1 rounded bg-[#111215] border border-[#2a2d35] font-mono text-xs text-[#f3f4f6]"
-                  >
-                    {rank}
-                  </span>
-                ))}
+              {/* Staggered Colored Rank Grid (Matches Screenshot) */}
+              <div className="grid grid-cols-3 gap-2 pt-2">
+                <span className="py-1.5 text-center rounded bg-[#eab308] text-[#111215] font-mono text-xs font-bold">
+                  6 kyu
+                </span>
+                <span className="py-1.5 text-center rounded bg-[#3b82f6] text-white font-mono text-xs font-bold">
+                  4 kyu
+                </span>
+                <span className="py-1.5 text-center rounded bg-[#8b5cf6] text-white font-mono text-xs font-bold">
+                  2 kyu
+                </span>
+                <span className="py-1.5 text-center rounded bg-[#f3f4f6] text-[#111215] font-mono text-xs font-bold">
+                  7 kyu
+                </span>
+                <span className="py-1.5 text-center rounded bg-[#2563eb] text-white font-mono text-xs font-bold">
+                  3 kyu
+                </span>
+                <span className="py-1.5 text-center rounded bg-[#343842] text-[#f3f4f6] font-mono text-xs font-bold">
+                  1 dan
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Community Heading + Terracotta Stats Bar */}
+          <div className="pt-8 space-y-6 text-center">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              An engaged software development community
+            </h2>
+            <div
+              className="rounded-xl p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-white"
+              style={{
+                background: 'linear-gradient(90deg, #9c4237 0%, #c93b31 50%, #a8443a 100%)',
+              }}
+            >
+              <div>
+                <div className="text-2xl sm:text-3xl font-bold font-mono">75K+</div>
+                <div className="text-[11px] text-[#ffdad5] mt-1">Community members added</div>
+              </div>
+              <div>
+                <div className="text-2xl sm:text-3xl font-bold font-mono">1M+</div>
+                <div className="text-[11px] text-[#ffdad5] mt-1">Kata completed</div>
+              </div>
+              <div>
+                <div className="text-2xl sm:text-3xl font-bold font-mono">12K+</div>
+                <div className="text-[11px] text-[#ffdad5] mt-1">Community-created kata</div>
               </div>
             </div>
           </div>
@@ -289,81 +315,81 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* 4. OPEN RECRUITMENT DRIVES */}
-      <section id="opportunities" className="bg-[#111215]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <section id="opportunities" className="bg-[#111215] border-t border-[#2a2d35] py-14 sm:py-20">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#f0564a]">
-                // OPEN DRIVES
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
-                Active Recruitment Drives
-              </h2>
+              <h2 className="text-xl sm:text-2xl font-bold text-white">Open Recruitment Drives</h2>
+              <p className="text-xs text-[#a1a7b3] mt-1">
+                Apply to an active drive to receive your exam passkey.
+              </p>
             </div>
-            <p className="text-xs text-[#a1a7b3]">
-              Pick an active drive below to submit your application.
-            </p>
           </div>
 
           {isLoadingDrives ? (
-            <div className="rounded-lg border border-[#2a2d35] bg-[#1c1e23] p-8 text-center font-mono text-xs text-[#a1a7b3]">
+            <div className="rounded-xl border border-[#2a2d35] bg-[#1c1e23] p-8 text-center font-mono text-xs text-[#a1a7b3]">
               Loading active drives...
             </div>
           ) : drives.length === 0 ? (
-            <div className="rounded-lg border border-[#2a2d35] bg-[#1c1e23] p-8 text-center space-y-2">
-              <p className="text-sm font-semibold text-white">No open drives right now.</p>
-              <p className="text-xs text-[#a1a7b3]">
-                Already invited? Head to the Exam Portal with your email and passkey.
-              </p>
+            <div className="rounded-xl border border-[#2a2d35] bg-[#1c1e23] p-8 text-center text-xs text-[#a1a7b3]">
+              No open drives right now. Already invited? Open the Exam Portal.
             </div>
           ) : (
-            <div className="divide-y divide-[#2a2d35] border border-[#2a2d35] rounded-lg bg-[#1c1e23] overflow-hidden">
+            <div className="divide-y divide-[#2a2d35] border border-[#2a2d35] rounded-xl bg-[#1c1e23] overflow-hidden">
               {drives.map((drive) => (
                 <div
                   key={drive.id}
-                  className="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#212329] transition-colors group"
+                  className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#212329] transition-colors"
                 >
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono">
-                      <span className="inline-flex items-center gap-1 text-[#2e8540]">
-                        <CheckCircle2 className="w-3 h-3" />
-                        OPEN
-                      </span>
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-3 text-[11px] font-mono">
+                      <span className="text-[#2e8540] font-semibold">OPEN</span>
                       {drive.closes_at && (
-                        <span className="inline-flex items-center gap-1 text-[#a1a7b3] tabular-nums">
+                        <span className="text-[#a1a7b3] inline-flex items-center gap-1">
                           <Clock className="w-3 h-3" />
                           Closes {new Date(drive.closes_at).toLocaleDateString()}
                         </span>
                       )}
                     </div>
-                    <h3 className="text-base sm:text-lg font-semibold text-white">
-                      {drive.name}
-                    </h3>
+                    <h3 className="text-base font-semibold text-white">{drive.name}</h3>
                     {drive.description && (
-                      <p className="text-xs text-[#a1a7b3] line-clamp-2 max-w-2xl">
-                        {drive.description}
-                      </p>
+                      <p className="text-xs text-[#a1a7b3] line-clamp-1">{drive.description}</p>
                     )}
                   </div>
 
                   <button
                     type="button"
                     onClick={() => handleOpenApply(drive)}
-                    className="shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#c93b31] hover:bg-[#b84a3e] text-white text-xs font-semibold transition-colors cursor-pointer"
+                    className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#c93b31] hover:bg-[#b84a3e] text-white text-xs font-semibold cursor-pointer"
                   >
                     <span>Apply</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               ))}
             </div>
           )}
+
+          {/* Green Qualified-Style Bottom Banner (Matches Screenshot) */}
+          <div className="rounded-2xl border border-[#2e8540]/30 bg-gradient-to-r from-[#183320] to-[#13291a] p-8 text-center space-y-3 mt-8">
+            <div className="text-lg font-bold text-white">Ready for your assessment?</div>
+            <p className="text-xs text-[#d1fae5]/80 max-w-md mx-auto">
+              Sign in with your invited email and 8-character passkey to enter the proctored exam
+              environment.
+            </p>
+            <Link
+              to="/exam-portal"
+              className="inline-block px-5 py-2 rounded bg-[#2e8540] hover:bg-[#256f34] text-white text-xs font-semibold transition-colors"
+            >
+              Launch Exam Portal
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* 5. FOOTER */}
       <footer className="border-t border-[#2a2d35] bg-[#16171b]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#a1a7b3] font-mono">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#a1a7b3] font-mono">
           <span>collaborators · engineering guild</span>
           <div className="flex items-center gap-6">
             <Link to="/exam-portal" className="hover:text-white transition-colors">
