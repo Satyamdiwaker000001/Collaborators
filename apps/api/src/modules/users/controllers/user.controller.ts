@@ -9,6 +9,7 @@ import {
 } from '../dto/user.schemas.js';
 import { AppError } from '../../../utils/app-error.js';
 import { Roles } from '../../../common/auth/roles.js';
+import { parseMembersFromUploadedFile } from '../utils/member-file-parser.js';
 
 export class UserController {
   constructor(private readonly userService: UserService) {}
@@ -64,9 +65,14 @@ export class UserController {
    */
   public bulkCreateUsers = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const members: unknown[] = Array.isArray(req.body?.members) ? req.body.members : [];
+      let members: unknown[] = Array.isArray(req.body?.members) ? req.body.members : [];
+
+      if (members.length === 0 && typeof req.body?.fileBase64 === 'string' && typeof req.body?.fileName === 'string') {
+        members = await parseMembersFromUploadedFile(req.body.fileName, req.body.fileBase64);
+      }
+
       if (members.length === 0) {
-        throw new AppError(400, 'members array is required and cannot be empty');
+        throw new AppError(400, 'Either members array or a valid uploaded file (CSV, XLSX, PDF, DOCX, TXT, JSON) is required');
       }
 
       const created: any[] = [];
