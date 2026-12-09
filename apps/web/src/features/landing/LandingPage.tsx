@@ -1,30 +1,41 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Users2,
-  FolderKanban,
-  Award,
+  Terminal,
   ArrowRight,
-  CheckCircle2,
   Clock,
-  Sparkles,
-  ChevronRight,
   Menu,
   X,
+  Play,
+  CheckCircle2,
+  Shield,
+  Users,
   Code2,
-  Rocket,
-  Compass,
-  FileCheck2,
 } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
 import { usePublicOpenDrives } from './hooks/usePublicRecruitment';
 import { ApplicationModal } from './components/ApplicationModal';
 import type { PublicRecruitmentDrive } from '@/services/api/publicRecruitmentService';
+
+const SAMPLE_SNIPPETS: Record<'TypeScript' | 'Python', string[]> = {
+  TypeScript: [
+    'export function evaluateCandidate(score: number, interview: number) {',
+    '  const combined = Math.round((score + interview) / 2);',
+    '  return combined >= 75 ? "MERIT_QUALIFIED" : "REVIEW";',
+    '}',
+  ],
+  Python: [
+    'def evaluate_candidate(score: int, interview: int) -> str:',
+    '    combined = round((score + interview) / 2)',
+    '    return "MERIT_QUALIFIED" if combined >= 75 else "REVIEW"',
+  ],
+};
 
 export const LandingPage: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedDrive, setSelectedDrive] = useState<PublicRecruitmentDrive | null>(null);
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
+  const [activeLang, setActiveLang] = useState<'TypeScript' | 'Python'>('TypeScript');
+  const [testOutput, setTestOutput] = useState<string | null>(null);
 
   const { data: openDrives, isLoading: isLoadingDrives } = usePublicOpenDrives();
   const drives = openDrives || [];
@@ -35,269 +46,238 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-[#b7c9bd]/40">
-      {/* 1. NAVBAR */}
-      <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          {/* Logo */}
+    <div className="min-h-dvh bg-[#131417] text-[#e6e8ec] font-sans antialiased selection:bg-[#234d39] selection:text-white overflow-x-hidden">
+      {/* 1. DARK DEVELOPER NAVBAR */}
+      <header className="sticky top-0 z-40 border-b border-[#2a2c32] bg-[#131417]/95 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-[#234d39] to-[#2f664c] flex items-center justify-center text-white font-black text-lg shadow-sm">
-              C
+            <div className="h-8 w-8 rounded-md bg-[#234d39] border border-[#2f664c] flex items-center justify-center text-white font-mono font-bold text-sm">
+              &lt;/&gt;
             </div>
-            <div className="flex flex-col">
-              <span className="text-base font-black tracking-tight text-slate-900 leading-none">
-                COLLABORATORS
-              </span>
-              <span className="text-[10px] font-bold text-[#234d39] tracking-wider uppercase">
-                Engineering Guild
-              </span>
-            </div>
+            <span className="font-mono text-base font-bold tracking-tight text-white">
+              collaborators
+            </span>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8 text-xs font-bold text-slate-600">
-            <a href="#about" className="hover:text-[#234d39] transition-colors">
-              About
+          <nav className="hidden md:flex items-center gap-7 text-xs font-medium text-[#9ca3af]">
+            <a href="#workflow" className="hover:text-white transition-colors">
+              Workflow
             </a>
-            <a href="#pillars" className="hover:text-[#234d39] transition-colors">
-              What We Do
+            <a href="#opportunities" className="hover:text-white transition-colors">
+              Open Drives
             </a>
-            <a href="#opportunities" className="hover:text-[#234d39] transition-colors">
-              Opportunities
-            </a>
-            <Link to="/exam-portal" className="text-slate-500 hover:text-slate-800 transition-colors">
+            <Link to="/exam-portal" className="hover:text-white transition-colors">
               Exam Portal
             </Link>
           </nav>
 
-          {/* Actions */}
           <div className="hidden md:flex items-center gap-3">
-            <Link to="/login">
-              <Button variant="ghost" size="sm" className="text-xs font-bold text-slate-700 hover:text-[#234d39]">
-                Internal Login
-              </Button>
+            <Link
+              to="/login"
+              className="px-3.5 py-2 text-xs font-medium text-[#cbd5e1] hover:text-white transition-colors"
+            >
+              Log In
             </Link>
-            <a href="#opportunities">
-              <Button size="sm" className="bg-[#234d39] hover:bg-[#1a3b2c] text-white text-xs font-bold shadow-xs">
-                Apply Now
-              </Button>
+            <a
+              href="#opportunities"
+              className="px-4 py-2 rounded-md bg-[#234d39] hover:bg-[#2f664c] text-white text-xs font-semibold transition-colors"
+            >
+              Join Guild
             </a>
           </div>
 
-          {/* Mobile menu button */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-slate-600 hover:text-slate-900"
+            className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-[#9ca3af] hover:text-white cursor-pointer"
+            aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
-        {/* Mobile menu dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-b border-slate-200 bg-white px-4 py-4 space-y-3">
-            <a
-              href="#about"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-slate-700 hover:text-[#234d39]"
-            >
-              About
+          <div className="md:hidden border-t border-[#2a2c32] bg-[#18191d] px-5 py-4 space-y-3 text-xs font-medium">
+            <a href="#workflow" onClick={() => setMobileMenuOpen(false)} className="block text-[#cbd5e1]">
+              Workflow
             </a>
-            <a
-              href="#pillars"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-slate-700 hover:text-[#234d39]"
-            >
-              What We Do
+            <a href="#opportunities" onClick={() => setMobileMenuOpen(false)} className="block text-[#cbd5e1]">
+              Open Drives
             </a>
-            <a
-              href="#opportunities"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-slate-700 hover:text-[#234d39]"
-            >
-              Opportunities
-            </a>
-            <Link
-              to="/exam-portal"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-bold text-slate-500 hover:text-slate-900"
-            >
-              Candidate Exam Portal
+            <Link to="/exam-portal" className="block text-[#cbd5e1]">
+              Exam Portal
             </Link>
-            <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
-              <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
-                <Button variant="outline" size="sm" className="w-full text-xs font-bold">
-                  Internal Workspace Login
-                </Button>
+            <div className="pt-3 flex items-center gap-2 border-t border-[#2a2c32]">
+              <Link
+                to="/login"
+                className="flex-1 text-center py-2 rounded-md border border-[#2a2c32] text-[#cbd5e1]"
+              >
+                Log In
               </Link>
+              <a
+                href="#opportunities"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex-1 text-center py-2 rounded-md bg-[#234d39] text-white font-semibold"
+              >
+                Join Guild
+              </a>
             </div>
           </div>
         )}
       </header>
 
-      {/* 2. HERO SECTION */}
-      <section className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(45%_50%_at_50%_10%,rgba(144,224,239,0.25)_0%,rgba(255,255,255,0)_100%)]" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50/80 px-3 py-1 text-xs font-bold text-[#234d39] shadow-xs">
-            <Sparkles className="h-3.5 w-3.5 text-sky-500" />
-            <span>Collaborative Software Engineering & Recruitment Platform</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 max-w-4xl mx-auto leading-[1.1]">
-            Build Production Software in Autonomous Squads.
-          </h1>
-
-          <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Collaborators is an enterprise engineering accelerator connecting aspiring developers with industry mentors. Complete real-world project milestones, peer-reviewed pull requests, and certified technical assessments.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <a href="#opportunities">
-              <Button size="lg" className="bg-[#234d39] hover:bg-[#1a3b2c] text-white font-bold gap-2 text-sm shadow-md">
-                <span>Explore Open Opportunities</span>
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </a>
-            <a href="#about">
-              <Button variant="outline" size="lg" className="border-slate-300 text-slate-700 font-bold text-sm">
-                Learn About Our Process
-              </Button>
-            </a>
-          </div>
-
-          {/* Social Proof Stats Banner */}
-          <div className="pt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto">
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-              <div className="text-2xl font-black text-slate-900">100%</div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">Project-Based Learning</div>
+      {/* 2. CODEWARS-STYLE SPLIT HERO + LIVE CODE SANDBOX */}
+      <section className="border-b border-[#2a2c32] bg-[#131417]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left: Punchy Developer Copy */}
+          <div className="lg:col-span-6 space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#1c1d21] border border-[#2a2c32] font-mono text-[11px] text-[#9ca3af]">
+              <Terminal className="w-3.5 h-3.5 text-[#4ade80]" />
+              <span>{isLoadingDrives ? 'syncing drives...' : `${drives.length} active recruitment drives`}</span>
             </div>
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-              <div className="text-2xl font-black text-[#234d39]">1 : 1</div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">Mentor Architecture Reviews</div>
-            </div>
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-              <div className="text-2xl font-black text-slate-900">Standard</div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">Clean Code & Git Workflows</div>
-            </div>
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-              <div className="text-2xl font-black text-emerald-600">Strict</div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">Merit-Based Provisioning</div>
+
+            <h1
+              style={{ fontSize: 'clamp(2.25rem, 4.5vw, 3.6rem)' }}
+              className="font-bold text-white tracking-[-0.03em] leading-[1.08]"
+            >
+              Prove your craft.
+              <span className="block text-[#4ade80] mt-1">
+                Ship with real squads.
+              </span>
+            </h1>
+
+            <p className="text-sm sm:text-[15px] text-[#9ca3af] leading-[1.65] max-w-[50ch]">
+              Collaborators is a developer-first engineering platform. Pass proctored coding &amp;
+              objective assessments, clear mentor interviews, and join production teams.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#opportunities"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#234d39] hover:bg-[#2f664c] text-white text-sm font-semibold transition-colors group"
+              >
+                <span>Start Recruitment</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </a>
+              <Link
+                to="/exam-portal"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#1c1d21] hover:bg-[#25272d] border border-[#2a2c32] text-[#e6e8ec] text-sm font-medium transition-colors"
+              >
+                Open Exam Portal
+              </Link>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 3. ABOUT SECTION */}
-      <section id="about" className="py-20 bg-white border-y border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-5">
-              <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#234d39]">
-                <Compass className="w-4 h-4" />
-                <span>Our Philosophy</span>
+          {/* Right: Interactive Kata / Assessment Preview */}
+          <div className="lg:col-span-6">
+            <div className="rounded-lg border border-[#2a2c32] bg-[#18191d] overflow-hidden shadow-2xl">
+              {/* Editor Tab Bar */}
+              <div className="px-4 py-2.5 bg-[#1c1d21] border-b border-[#2a2c32] flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  {(['TypeScript', 'Python'] as const).map((lang) => (
+                    <button
+                      key={lang}
+                      type="button"
+                      onClick={() => {
+                        setActiveLang(lang);
+                        setTestOutput(null);
+                      }}
+                      className={`px-2.5 py-1 rounded text-[11px] font-mono transition-colors cursor-pointer ${
+                        activeLang === lang
+                          ? 'bg-[#234d39] text-white font-semibold'
+                          : 'text-[#9ca3af] hover:text-white'
+                      }`}
+                    >
+                      {lang}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setTestOutput('✓ 3/3 sample assertions passed (14ms)')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#234d39] hover:bg-[#2f664c] text-white text-[11px] font-mono font-semibold transition-colors cursor-pointer"
+                >
+                  <Play className="w-3 h-3" />
+                  Run Sample
+                </button>
               </div>
-              <h2 className="text-3xl font-black text-slate-900 tracking-tight leading-tight">
-                Not a Bootcamp. An Engineering Ecosystem Built on Actual Deliverables.
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Traditional hiring processes rely on static resumes and artificial coding puzzles. Collaborators replaces this with authentic software development environments. Candidates solve real architectural problems, work in cross-functional agile squads, and submit production-ready code.
-              </p>
-              <div className="space-y-3 pt-2">
-                {[
-                  'Rigorous technical assessment portals with automated test evaluation',
-                  'Dedicated mentorship feedback on every pull request and architecture submission',
-                  'Transparent developer leaderboards measuring real velocity and code health',
-                  'Direct provisioning into engineering squads upon verified candidate selection',
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-3">
-                    <div className="p-1 rounded-lg bg-sky-100 text-[#234d39] mt-0.5 shrink-0">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                    </div>
-                    <span className="text-xs font-semibold text-slate-700">{item}</span>
+
+              {/* Code Lines */}
+              <div className="p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-6 overflow-x-auto">
+                {SAMPLE_SNIPPETS[activeLang].map((line, idx) => (
+                  <div key={idx} className="flex gap-4">
+                    <span className="text-[#4b5563] select-none w-4 text-right tabular-nums">
+                      {idx + 1}
+                    </span>
+                    <span className="text-[#e6e8ec] whitespace-pre">{line}</span>
                   </div>
                 ))}
               </div>
-            </div>
 
-            <div className="relative">
-              <div className="rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50/50 to-white p-6 shadow-sm space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-200/60">
-                  <div className="flex items-center gap-2">
-                    <div className="h-3 w-3 rounded-full bg-rose-400" />
-                    <div className="h-3 w-3 rounded-full bg-amber-400" />
-                    <div className="h-3 w-3 rounded-full bg-emerald-400" />
-                  </div>
-                  <span className="text-[11px] font-mono text-slate-400">collaborators-workspace</span>
-                </div>
-                <div className="space-y-2.5 font-mono text-xs">
-                  <div className="p-3 rounded-xl bg-slate-900 text-slate-100 space-y-1">
-                    <div className="text-emerald-400">✓ Assessment completed: 100/100</div>
-                    <div className="text-slate-400">→ Code review approved by Lead Mentor</div>
-                    <div className="text-sky-300">→ Role provisioned: DEVELOPER (Squad Alpha)</div>
-                  </div>
-                  <div className="p-3 rounded-xl bg-white border border-slate-200 space-y-1 text-slate-700">
-                    <div className="font-bold text-slate-900">Sprint Backlog: High-Throughput Ingestion Engine</div>
-                    <div className="text-xs text-slate-500">Assigned Deliverables: 4/4 Verified</div>
-                  </div>
-                </div>
+              {/* Output Console */}
+              <div className="px-4 py-3 bg-[#111215] border-t border-[#2a2c32] font-mono text-[11px] flex items-center justify-between">
+                <span className={testOutput ? 'text-[#4ade80]' : 'text-[#6b7280]'}>
+                  {testOutput || '// Click "Run Sample" to verify assessment runner'}
+                </span>
+                <span className="text-[#6b7280]">proctored-env</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. PILLARS / WHAT WE DO */}
-      <section id="pillars" className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <h2 className="text-3xl font-black text-slate-900 tracking-tight">
-              The Four Pillars of Collaborators
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
-              How our internal workspace bridges the gap between learning and enterprise delivery.
+      {/* 3. DEVELOPER PROGRESSION STRIP */}
+      <section id="workflow" className="border-b border-[#2a2c32] bg-[#18191d]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+          <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#4ade80]">
+                // PIPELINE
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
+                From candidate to squad developer.
+              </h2>
+            </div>
+            <p className="text-xs text-[#9ca3af] max-w-sm">
+              Every stage is tracked, proctored, and evaluated on real engineering output.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               {
-                title: 'Structured Squads',
-                desc: 'Developers operate in designated teams with Team Leaders and dedicated Mentors.',
-                icon: Users2,
-                color: 'text-[#234d39] bg-sky-50 border-sky-100',
-              },
-              {
-                title: 'Task Milestones',
-                desc: 'Features broken down into scoped deliverables with priority SLAs and deadlines.',
-                icon: FolderKanban,
-                color: 'text-indigo-600 bg-indigo-50 border-indigo-100',
-              },
-              {
-                title: 'Code Review Rigor',
-                desc: 'Mentor evaluation and automated test scoring with self-review prevention rules.',
                 icon: Code2,
-                color: 'text-emerald-600 bg-emerald-50 border-emerald-100',
+                tag: 'STAGE 01',
+                title: 'Proctored Coding & MCQ',
+                desc: 'Receive an 8-character passkey and complete timed objective & coding challenges.',
               },
               {
-                title: 'Merit Recognition',
-                desc: 'Transparent leaderboards and velocity metrics recognizing genuine quality contribution.',
-                icon: Award,
-                color: 'text-amber-600 bg-amber-50 border-amber-100',
+                icon: Shield,
+                tag: 'STAGE 02',
+                title: 'Interview & Marksheet',
+                desc: 'Mentors grade your technical, problem-solving, and communication rubrics live.',
               },
-            ].map((p, idx) => {
-              const Icon = p.icon;
+              {
+                icon: Users,
+                tag: 'STAGE 03',
+                title: 'Squad & Sprint Delivery',
+                desc: 'Join active teams, ship project milestones, and climb the engineering leaderboard.',
+              },
+            ].map((item) => {
+              const Icon = item.icon;
               return (
                 <div
-                  key={idx}
-                  className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs hover:border-[#234d39] hover:shadow-md transition-all space-y-3"
+                  key={item.tag}
+                  className="rounded-lg border border-[#2a2c32] bg-[#131417] p-6 space-y-3"
                 >
-                  <div className={`h-11 w-11 rounded-xl flex items-center justify-center border ${p.color}`}>
-                    <Icon className="w-5 h-5" />
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[11px] font-semibold text-[#4ade80]">
+                      {item.tag}
+                    </span>
+                    <Icon className="w-4 h-4 text-[#9ca3af]" />
                   </div>
-                  <h3 className="text-base font-bold text-slate-900">{p.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{p.desc}</p>
+                  <h3 className="text-base font-semibold text-white">{item.title}</h3>
+                  <p className="text-xs text-[#9ca3af] leading-relaxed">{item.desc}</p>
                 </div>
               );
             })}
@@ -305,151 +285,104 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. OPEN RECRUITMENT OPPORTUNITIES */}
-      <section id="opportunities" className="py-20 bg-white border-t border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      {/* 4. OPEN RECRUITMENT DRIVES */}
+      <section id="opportunities" className="bg-[#131417]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#234d39]">
-                <Rocket className="w-4 h-4" />
-                <span>Careers & Recruitment</span>
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#4ade80]">
+                // OPEN DRIVES
               </div>
-              <h2 className="text-3xl font-black text-slate-900 tracking-tight mt-1">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
                 Active Recruitment Drives
               </h2>
-              <p className="text-xs text-slate-500 font-medium mt-1">
-                Explore currently open cohort drives published by the Collaborators Administration.
-              </p>
             </div>
-            <div className="text-xs font-bold text-slate-500">
-              {drives.length} Open Position{drives.length === 1 ? '' : 's'} Available
-            </div>
+            <p className="text-xs text-[#9ca3af]">
+              Pick an active drive below to submit your application.
+            </p>
           </div>
 
-          {/* Drives List */}
           {isLoadingDrives ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {[1, 2].map((i) => (
-                <div key={i} className="p-6 rounded-2xl border border-slate-200 bg-slate-50 animate-pulse h-48" />
-              ))}
+            <div className="rounded-lg border border-[#2a2c32] bg-[#18191d] p-8 text-center font-mono text-xs text-[#9ca3af]">
+              Loading active drives...
             </div>
           ) : drives.length === 0 ? (
-            <div className="p-12 text-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center space-y-3">
-              <div className="p-3 rounded-full bg-slate-100 text-slate-400">
-                <FileCheck2 className="w-8 h-8" />
-              </div>
-              <h3 className="text-base font-bold text-slate-700">No Open Recruitment Drives</h3>
-              <p className="text-xs text-slate-500 max-w-sm">
-                There are no published drives accepting applications at this moment. New cohorts are published periodically by the Admin team.
+            <div className="rounded-lg border border-[#2a2c32] bg-[#18191d] p-8 text-center space-y-2">
+              <p className="text-sm font-semibold text-white">No open drives right now.</p>
+              <p className="text-xs text-[#9ca3af]">
+                Already invited? Head to the Exam Portal with your email and passkey.
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {drives.map((drive) => {
-                const closesDate = drive.closes_at
-                  ? new Date(drive.closes_at).toLocaleDateString(undefined, {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })
-                  : 'Open Rolling Admission';
-
-                return (
-                  <div
-                    key={drive.id}
-                    className="flex flex-col justify-between rounded-2xl border border-sky-100 bg-white p-6 shadow-xs hover:border-[#234d39] hover:shadow-md transition-all space-y-4"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
-                          <CheckCircle2 className="w-3 h-3" /> Accepting Applications
+            <div className="divide-y divide-[#2a2c32] border border-[#2a2c32] rounded-lg bg-[#18191d] overflow-hidden">
+              {drives.map((drive) => (
+                <div
+                  key={drive.id}
+                  className="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#1f2127] transition-colors group"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono">
+                      <span className="inline-flex items-center gap-1 text-[#4ade80]">
+                        <CheckCircle2 className="w-3 h-3" />
+                        OPEN
+                      </span>
+                      {drive.closes_at && (
+                        <span className="inline-flex items-center gap-1 text-[#9ca3af] tabular-nums">
+                          <Clock className="w-3 h-3" />
+                          Closes {new Date(drive.closes_at).toLocaleDateString()}
                         </span>
-                        <div className="flex items-center gap-1 text-[11px] text-slate-500 font-medium">
-                          <Clock className="w-3.5 h-3.5 text-slate-400" />
-                          <span>Deadline: {closesDate}</span>
-                        </div>
-                      </div>
-
-                      <h3 className="text-xl font-bold text-slate-900">{drive.name}</h3>
-                      <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
-                        {drive.description || 'Full-stack collaborative engineering cohort focusing on enterprise architecture, system design, and verified team milestones.'}
+                      )}
+                    </div>
+                    <h3 className="text-base sm:text-lg font-semibold text-white">
+                      {drive.name}
+                    </h3>
+                    {drive.description && (
+                      <p className="text-xs text-[#9ca3af] line-clamp-2 max-w-2xl">
+                        {drive.description}
                       </p>
-                    </div>
-
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
-                      <div className="text-[11px] text-slate-400 font-medium">
-                        Drive ID: <code className="text-slate-600 font-mono">{drive.id.substring(0, 8)}</code>
-                      </div>
-                      <Button
-                        size="sm"
-                        onClick={() => handleOpenApply(drive)}
-                        className="bg-[#234d39] hover:bg-[#1a3b2c] text-white text-xs font-bold gap-1.5 shadow-xs"
-                      >
-                        <span>Apply For Position</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </Button>
-                    </div>
+                    )}
                   </div>
-                );
-              })}
+
+                  <button
+                    type="button"
+                    onClick={() => handleOpenApply(drive)}
+                    className="shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#234d39] hover:bg-[#2f664c] text-white text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    <span>Apply</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </button>
+                </div>
+              ))}
             </div>
           )}
         </div>
       </section>
 
-      {/* 6. FOOTER */}
-      <footer className="border-t border-slate-200 bg-slate-900 text-slate-400 py-12 text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-lg bg-[#234d39] flex items-center justify-center text-white font-black text-sm">
-                C
-              </div>
-              <span className="text-sm font-black tracking-tight text-white">COLLABORATORS</span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-6 font-semibold">
-              <a href="#about" className="hover:text-white transition-colors">
-                About
-              </a>
-              <a href="#pillars" className="hover:text-white transition-colors">
-                What We Do
-              </a>
-              <a href="#opportunities" className="hover:text-white transition-colors">
-                Recruitment
-              </a>
-              <Link to="/exam-portal" className="hover:text-white transition-colors">
-                Exam Portal
-              </Link>
-              <Link to="/login" className="text-[#b7c9bd] hover:text-white transition-colors font-bold">
-                Internal Portal Login
-              </Link>
-            </div>
-          </div>
-
-          <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]">
-            <div>
-              &copy; {new Date().getFullYear()} Collaborators Platform. All rights reserved. Strict RBAC enforced.
-            </div>
-            <div className="flex items-center gap-4 text-slate-500">
-              <span>Candidate Security Isolation Active</span>
-              <span>•</span>
-              <span>Production Infrastructure</span>
-            </div>
+      {/* 5. MINIMAL DARK FOOTER */}
+      <footer className="border-t border-[#2a2c32] bg-[#131417]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6b7280] font-mono">
+          <span>collaborators · engineering guild</span>
+          <div className="flex items-center gap-6">
+            <Link to="/exam-portal" className="hover:text-white transition-colors">
+              /exam-portal
+            </Link>
+            <Link to="/login" className="hover:text-white transition-colors">
+              /login
+            </Link>
           </div>
         </div>
       </footer>
 
-      {/* Application Modal */}
-      <ApplicationModal
-        drive={selectedDrive}
-        isOpen={isApplyModalOpen}
-        onClose={() => {
-          setIsApplyModalOpen(false);
-          setSelectedDrive(null);
-        }}
-      />
+      {selectedDrive && (
+        <ApplicationModal
+          isOpen={isApplyModalOpen}
+          onClose={() => {
+            setIsApplyModalOpen(false);
+            setSelectedDrive(null);
+          }}
+          drive={selectedDrive}
+        />
+      )}
     </div>
   );
 };
-export default LandingPage;
