@@ -63,99 +63,96 @@ export const LandingPage: React.FC = () => {
         .cw-float { animation: cwFloat 5.5s ease-in-out infinite; }
         .cw-shimmer { animation: cwShimmer 4.5s ease-in-out infinite; }
       `}</style>
-      {/* 1. CUSTOM FLOATING COMMAND-PILL NAVBAR */}
-      <div className="sticky top-0 z-40 pt-3 px-3 sm:px-4 pointer-events-none">
-        <header className="pointer-events-auto max-w-[1440px] mx-auto rounded-2xl border border-[#2a2d35] bg-[#16171b]/85 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
-          <div className="px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-            <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#c93b31] to-[#8f241d] flex items-center justify-center text-white font-mono font-bold text-xs shadow-inner transition-transform duration-200 group-hover:scale-105">
-                &lt;/&gt;
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-sm font-bold tracking-tight text-white uppercase">
-                  collaborators
-                </span>
-                <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#183320] border border-[#2e8540]/40 font-mono text-[10px] text-[#4ade80]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#4ade80] animate-pulse" />
-                  {isLoadingDrives ? '...' : `${drives.length} LIVE`}
-                </span>
-              </div>
-            </Link>
-
-            <nav className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-[#111215] border border-[#2a2d35] text-xs font-medium">
-              <a
-                href="#dojo"
-                className="px-3.5 py-1.5 rounded-lg text-[#a1a7b3] hover:text-white hover:bg-[#1c1e23] transition-colors"
-              >
-                Dojo
-              </a>
-              <a
-                href="#opportunities"
-                className="px-3.5 py-1.5 rounded-lg text-[#a1a7b3] hover:text-white hover:bg-[#1c1e23] transition-colors"
-              >
-                Open Drives
-              </a>
-              <Link
-                to="/exam-portal"
-                className="px-3.5 py-1.5 rounded-lg text-[#a1a7b3] hover:text-white hover:bg-[#1c1e23] transition-colors"
-              >
-                Exam Portal
-              </Link>
-            </nav>
-
-            <div className="hidden md:flex items-center gap-2">
-              <Link
-                to="/login"
-                className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#f3f4f6] hover:bg-[#212329] transition-colors"
-              >
-                Log in
-              </Link>
-              <a
-                href="#opportunities"
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#c93b31] hover:bg-[#b84a3e] text-white text-xs font-semibold transition-colors"
-              >
-                <span>Join Guild</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
+      {/* 1. AAA GAMES TACTICAL NAVBAR */}
+      <header className="sticky top-0 z-40 w-full border-t-2 border-t-[#c93b31] border-b border-b-[#2a2d35] bg-[#0d0e11]/95 backdrop-blur-md">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="h-9 w-9 bg-[#c93b31] flex items-center justify-center text-white font-mono font-bold text-sm tracking-tighter [clip-path:polygon(15%_0%,100%_0%,85%_100%,0%_100%)] transition-transform duration-200 group-hover:scale-105">
+              &lt;/&gt;
             </div>
+            <span className="text-base font-bold tracking-[0.18em] text-white uppercase">
+              COLLABORATORS
+            </span>
+          </Link>
 
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-[#a1a7b3] hover:text-white cursor-pointer"
-              aria-label="Toggle menu"
+          <nav className="hidden md:flex items-center gap-8 text-[11px] font-bold tracking-[0.2em] uppercase text-[#a1a7b3]">
+            {[
+              { label: 'DOJO', href: '#dojo', isLink: false },
+              { label: 'OPEN DRIVES', href: '#opportunities', isLink: false },
+              { label: 'EXAM PORTAL', href: '/exam-portal', isLink: true },
+            ].map((item) =>
+              item.isLink ? (
+                <Link
+                  key={item.label}
+                  to={item.href}
+                  className="relative py-2 hover:text-white transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#c93b31] hover:after:w-full after:transition-all after:duration-200"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="relative py-2 hover:text-white transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#c93b31] hover:after:w-full after:transition-all after:duration-200"
+                >
+                  {item.label}
+                </a>
+              ),
+            )}
+          </nav>
+
+          <div className="hidden md:flex items-center gap-3">
+            <Link
+              to="/login"
+              className="px-4 py-2 text-[11px] font-bold tracking-[0.16em] uppercase text-[#e6e8ec] hover:text-white transition-colors"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+              LOG IN
+            </Link>
+            <a
+              href="#opportunities"
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#c93b31] hover:bg-[#e0453a] text-white text-[11px] font-bold tracking-[0.18em] uppercase [clip-path:polygon(8%_0%,100%_0%,92%_100%,0%_100%)] transition-colors"
+            >
+              <span>JOIN GUILD</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
           </div>
 
-          {mobileMenuOpen && (
-            <div className="md:hidden border-t border-[#2a2d35] bg-[#1c1e23] rounded-b-2xl px-5 py-4 space-y-3 text-xs font-medium">
-              <a href="#dojo" onClick={() => setMobileMenuOpen(false)} className="block text-[#f3f4f6]">
-                Dojo
-              </a>
-              <a href="#opportunities" onClick={() => setMobileMenuOpen(false)} className="block text-[#f3f4f6]">
-                Open Drives
-              </a>
-              <Link to="/exam-portal" className="block text-[#f3f4f6]">
-                Exam Portal
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-[#a1a7b3] hover:text-white cursor-pointer"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-[#2a2d35] bg-[#14151a] px-5 py-4 space-y-3 text-xs font-bold tracking-[0.16em] uppercase">
+            <a href="#dojo" onClick={() => setMobileMenuOpen(false)} className="block text-[#f3f4f6]">
+              DOJO
+            </a>
+            <a href="#opportunities" onClick={() => setMobileMenuOpen(false)} className="block text-[#f3f4f6]">
+              OPEN DRIVES
+            </a>
+            <Link to="/exam-portal" className="block text-[#f3f4f6]">
+              EXAM PORTAL
+            </Link>
+            <div className="pt-3 flex items-center gap-2 border-t border-[#2a2d35]">
+              <Link to="/login" className="flex-1 text-center py-2 border border-[#343842] text-[#f3f4f6]">
+                LOG IN
               </Link>
-              <div className="pt-3 flex items-center gap-2 border-t border-[#2a2d35]">
-                <Link to="/login" className="flex-1 text-center py-2 rounded-lg border border-[#343842] text-[#f3f4f6]">
-                  Log in
-                </Link>
-                <a
-                  href="#opportunities"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex-1 text-center py-2 rounded-lg bg-[#c93b31] text-white font-semibold"
-                >
-                  Join Guild
-                </a>
-              </div>
+              <a
+                href="#opportunities"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex-1 text-center py-2 bg-[#c93b31] text-white"
+              >
+                JOIN GUILD
+              </a>
             </div>
-          )}
-        </header>
-      </div>
+          </div>
+        )}
+      </header>
 
       {/* ANNOUNCEMENT STRIP */}
       {showBanner && (
