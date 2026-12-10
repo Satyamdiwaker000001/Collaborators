@@ -19,6 +19,11 @@ export const LandingPage: React.FC = () => {
   const [selectedLang, setSelectedLang] = useState<'TypeScript' | 'Python'>('TypeScript');
   const [scrollY, setScrollY] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [runnerSpot, setRunnerSpot] = useState<{ x: number; y: number; active: boolean }>({
+    x: 0,
+    y: 0,
+    active: false,
+  });
 
   const { data: openDrives, isLoading: isLoadingDrives } = usePublicOpenDrives();
   const drives = openDrives || [];
@@ -222,7 +227,22 @@ export const LandingPage: React.FC = () => {
             </ol>
           </div>
 
-          <div className="lg:col-span-7 rounded-xl border border-white/[0.08] bg-[#16171c] overflow-hidden">
+          <div
+            onMouseMove={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              setRunnerSpot({ x: e.clientX - r.left, y: e.clientY - r.top, active: true });
+            }}
+            onMouseLeave={() => setRunnerSpot((s) => ({ ...s, active: false }))}
+            className="relative lg:col-span-7 rounded-xl border border-white/[0.08] bg-[#16171c] overflow-hidden"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+              style={{
+                opacity: runnerSpot.active ? 1 : 0,
+                background: `radial-gradient(320px circle at ${runnerSpot.x}px ${runnerSpot.y}px, rgba(201, 59, 49, 0.14), transparent 70%)`,
+              }}
+            />
             <div className="px-5 py-3 bg-[#1c1e24] border-b border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-2 font-mono text-xs text-[#cbd5e1]">
                 <Terminal className="w-3.5 h-3.5 text-[#f0564a]" />
