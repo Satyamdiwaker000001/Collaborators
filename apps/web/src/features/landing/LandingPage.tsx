@@ -52,60 +52,77 @@ export const LandingPage: React.FC = () => {
       }}
       className="min-h-dvh bg-[#0d0e11] text-[#f3f4f6] antialiased selection:bg-[#c93b31] selection:text-white overflow-x-hidden [&_.font-mono]:[font-family:'Space_Mono',monospace]"
     >
-      {/* 1. CLEAN ALIGNED NAVBAR */}
+      {/* 1. CINEMATIC RETRO-COMPUTING ("HER" MOVIE) NAVBAR */}
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
           scrollY > 24
-            ? 'bg-[#0d0e11]/90 backdrop-blur-xl border-b border-white/[0.08]'
-            : 'bg-transparent border-b border-transparent'
+            ? 'bg-[#141112]/88 backdrop-blur-xl border-b border-[#d9534f]/25 shadow-[0_12px_40px_rgba(0,0,0,0.55)]'
+            : 'bg-gradient-to-b from-[#141112]/70 to-transparent border-b border-transparent'
         }`}
       >
         <div
           aria-hidden="true"
-          className="h-[2px] w-full bg-[#c93b31] origin-left transition-transform duration-100"
+          className="h-[2px] w-full bg-gradient-to-r from-[#d9534f] via-[#e88d72] to-[#f4e8d8] origin-left transition-transform duration-150"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-baseline gap-2.5">
-            <span className="text-base font-bold tracking-tight text-white">
+          <Link to="/" className="flex items-center gap-3 group">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#d9534f] shadow-[0_0_12px_rgba(217,83,79,0.8)] group-hover:scale-125 transition-transform duration-300" />
+            <span className="text-base font-semibold tracking-[-0.01em] text-[#f4e8d8]">
               Collaborators
             </span>
-            <span className="hidden sm:inline font-mono text-[11px] text-[#9ca3af]">
-              by SDC
+            <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-[#241818] border border-[#d9534f]/30 font-mono text-[10px] tracking-[0.12em] text-[#e8a898]">
+              OS·SDC
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8 text-xs font-medium text-[#9ca3af]">
-            <a href="#process" className="hover:text-white transition-colors">
-              Process
-            </a>
-            <a href="#opportunities" className="hover:text-white transition-colors">
-              Open Drives
-            </a>
-            <Link to="/exam-portal" className="hover:text-white transition-colors">
-              Exam Portal
-            </Link>
+          <nav className="hidden md:flex items-center gap-8 font-mono text-[11px] tracking-[0.14em] text-[#cbb8ad]">
+            {[
+              { idx: '01', label: 'PROCESS', href: '#process', isLink: false },
+              { idx: '02', label: 'DRIVES', href: '#opportunities', isLink: false },
+              { idx: '03', label: 'PORTAL', href: '/exam-portal', isLink: true },
+            ].map((item) =>
+              item.isLink ? (
+                <Link
+                  key={item.label}
+                  to={item.href}
+                  className="hover:text-[#f4e8d8] transition-colors flex items-center gap-1.5"
+                >
+                  <span className="text-[#d9534f]">{item.idx}.</span>
+                  <span>{item.label}</span>
+                </Link>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="hover:text-[#f4e8d8] transition-colors flex items-center gap-1.5"
+                >
+                  <span className="text-[#d9534f]">{item.idx}.</span>
+                  <span>{item.label}</span>
+                </a>
+              ),
+            )}
           </nav>
 
           <div className="hidden md:flex items-center gap-4">
             <Link
               to="/login"
-              className="text-xs font-medium text-[#cbd5e1] hover:text-white transition-colors"
+              className="font-mono text-[11px] tracking-[0.12em] text-[#cbb8ad] hover:text-[#f4e8d8] transition-colors"
             >
-              Log in
+              LOG_IN
             </Link>
             <a
               href="#opportunities"
-              className="px-4 py-2 rounded-md bg-[#c93b31] hover:bg-[#b84a3e] text-white text-xs font-semibold transition-colors"
+              className="px-5 py-2 rounded-full bg-[#d9534f] hover:bg-[#c93b31] text-[#fff8f0] font-mono text-[11px] font-bold tracking-[0.12em] shadow-[0_0_22px_rgba(217,83,79,0.28)] transition-all duration-300"
             >
-              Apply
+              APPLY()
             </a>
           </div>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-[#9ca3af] hover:text-white cursor-pointer"
+            className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-[#cbb8ad] hover:text-[#f4e8d8] cursor-pointer"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -113,26 +130,26 @@ export const LandingPage: React.FC = () => {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-white/[0.08] bg-[#131418] px-6 py-4 space-y-3 text-xs font-medium">
-            <a href="#process" onClick={() => setMobileMenuOpen(false)} className="block text-[#f3f4f6]">
-              Process
+          <div className="md:hidden border-t border-[#d9534f]/20 bg-[#141112]/95 backdrop-blur-xl px-6 py-4 space-y-3 font-mono text-xs tracking-[0.12em]">
+            <a href="#process" onClick={() => setMobileMenuOpen(false)} className="block text-[#f4e8d8]">
+              01.PROCESS
             </a>
-            <a href="#opportunities" onClick={() => setMobileMenuOpen(false)} className="block text-[#f3f4f6]">
-              Open Drives
+            <a href="#opportunities" onClick={() => setMobileMenuOpen(false)} className="block text-[#f4e8d8]">
+              02.DRIVES
             </a>
-            <Link to="/exam-portal" className="block text-[#f3f4f6]">
-              Exam Portal
+            <Link to="/exam-portal" className="block text-[#f4e8d8]">
+              03.PORTAL
             </Link>
-            <div className="pt-3 flex items-center gap-2 border-t border-white/[0.08]">
-              <Link to="/login" className="flex-1 text-center py-2 rounded-md border border-white/15 text-[#f3f4f6]">
-                Log in
+            <div className="pt-3 flex items-center gap-2 border-t border-[#d9534f]/20">
+              <Link to="/login" className="flex-1 text-center py-2 rounded-full border border-[#d9534f]/30 text-[#f4e8d8]">
+                LOG_IN
               </Link>
               <a
                 href="#opportunities"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 text-center py-2 rounded-md bg-[#c93b31] text-white font-semibold"
+                className="flex-1 text-center py-2 rounded-full bg-[#d9534f] text-[#fff8f0] font-bold"
               >
-                Apply
+                APPLY()
               </a>
             </div>
           </div>
