@@ -24,3 +24,6 @@ apps/api/.data/*.db
 
 #test folder
 test
+
+#folders
+.agent
