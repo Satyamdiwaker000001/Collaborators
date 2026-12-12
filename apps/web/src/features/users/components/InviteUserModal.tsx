@@ -1,7 +1,7 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Dialog, Input, Select, Textarea, Button } from '@/components/ui';
+import { Dialog, Input, Textarea, Button } from '@/components/ui';
 import { inviteUserSchema, type InviteUserFormData } from '../schemas/userSchemas';
 import { useCreateUser } from '../hooks/useUsers';
 import { Roles } from '@/types';
@@ -29,6 +29,7 @@ export const InviteUserModal: React.FC<InviteUserModalProps> = ({ isOpen, onClos
       displayName: '',
       phone: '',
       bio: '',
+      joiningDate: new Date().toISOString().split('T')[0],
     },
   });
 
@@ -40,6 +41,7 @@ export const InviteUserModal: React.FC<InviteUserModalProps> = ({ isOpen, onClos
         displayName: data.displayName || null,
         phone: data.phone || null,
         bio: data.bio || null,
+        joiningDate: data.joiningDate,
       });
       reset();
       onClose();
@@ -94,28 +96,53 @@ export const InviteUserModal: React.FC<InviteUserModalProps> = ({ isOpen, onClos
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <Input
-            label="Display Name"
-            placeholder="Jane D."
-            {...register('displayName')}
-            error={errors.displayName?.message}
-          />
-          <Select
-            label="Role"
-            options={roleOptions}
-            required
-            {...register('role')}
-            error={errors.role?.message}
-          />
+        <Input
+          label="Display Name"
+          placeholder="Jane D."
+          {...register('displayName')}
+          error={errors.displayName?.message}
+        />
+
+        <div>
+          <label className="block text-xs font-medium text-slate-700 mb-1.5">
+            Role <span className="text-rose-500">*</span>
+          </label>
+          <div className="grid grid-cols-2 gap-3">
+            {roleOptions.map((option) => (
+              <label
+                key={option.value}
+                className="flex items-center gap-2.5 rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-700 cursor-pointer hover:bg-slate-50 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:text-brand-700"
+              >
+                <input
+                  type="radio"
+                  value={option.value}
+                  {...register('role')}
+                  className="h-4 w-4 text-brand-600 border-slate-300 focus:ring-brand-500"
+                />
+                <span className="font-medium">{option.label}</span>
+              </label>
+            ))}
+          </div>
+          {errors.role?.message && (
+            <p className="mt-1 text-xs text-rose-600">{errors.role.message}</p>
+          )}
         </div>
 
-        <Input
-          label="Phone Number"
-          placeholder="+1 (555) 000-0000"
-          {...register('phone')}
-          error={errors.phone?.message}
-        />
+        <div className="grid grid-cols-2 gap-3">
+          <Input
+            label="Phone Number"
+            placeholder="+1 (555) 000-0000"
+            {...register('phone')}
+            error={errors.phone?.message}
+          />
+          <Input
+            label="Joining Date"
+            type="date"
+            required
+            {...register('joiningDate')}
+            error={errors.joiningDate?.message}
+          />
+        </div>
 
         <Textarea
           label="Bio / Notes"

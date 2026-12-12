@@ -53,9 +53,11 @@ export class AuthSessionService {
     const rawSecret = options?.secret || process.env.SESSION_SIGNING_SECRET || process.env.SUPABASE_JWT_SECRET;
     if (rawSecret && rawSecret.length >= 32) {
       this.signingSecret = rawSecret;
+    } else if (process.env.NODE_ENV === 'production') {
+      throw new Error('SESSION_SIGNING_SECRET or SUPABASE_JWT_SECRET (min 32 chars) must be set in production');
     } else {
-      // Deterministic fallback for dev/test environments with 32+ bytes
-      this.signingSecret = 'collaborators-secure-auth-signing-key-32-bytes-long!';
+      // Ephemeral random key for dev/test when no env secret is provided (never hardcoded)
+      this.signingSecret = randomBytes(32).toString('hex');
     }
     this.defaultTtlMs = options?.ttlMs ?? 24 * 60 * 60 * 1000; // 24 hours
     this.cryptoService = new CryptoService(this.signingSecret);

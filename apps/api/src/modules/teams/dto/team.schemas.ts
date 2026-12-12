@@ -11,7 +11,13 @@ export const CreateTeamSchema = z.object({
     .optional()
     .nullable(),
   description: z.string().trim().max(1000).optional().nullable(),
-  mentorIds: z.array(z.string().uuid('Invalid mentor UUID')).optional(),
+  mentorIds: z.array(z.string().uuid('Invalid mentor UUID')).min(1, 'Mentor is required'),
+  memberIds: z.array(z.string().uuid('Invalid developer UUID')).min(1, 'At least one developer is required'),
+  leaderId: z.string().uuid('Team leader is required'),
+  projectId: z.string().uuid('Invalid project UUID').optional().nullable(),
+}).refine((data) => data.memberIds.includes(data.leaderId), {
+  message: 'Team leader must be one of the selected team members',
+  path: ['leaderId'],
 });
 
 export type CreateTeamDto = z.infer<typeof CreateTeamSchema>;

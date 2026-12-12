@@ -59,6 +59,20 @@ export class TeamService {
       }
     }
 
+    // Verify all specified developers exist and have the DEVELOPER role
+    for (const developerId of dto.memberIds) {
+      const user = await this.userRepository.findById(developerId);
+      if (!user) {
+        throw new AppError(404, `User not found for team member: ${developerId}`);
+      }
+      if (user.role !== Roles.DEVELOPER) {
+        throw new AppError(400, `User ${developerId} does not have the DEVELOPER role`);
+      }
+      if (user.accountStatus !== 'ACTIVE') {
+        throw new AppError(400, `Cannot add inactive or suspended developer: ${developerId}`);
+      }
+    }
+
     const teamId = randomUUID();
     const createdTeam = await this.teamRepository.create({
       id: teamId,
@@ -81,6 +95,18 @@ export class TeamService {
           isActive: true,
         });
       }
+    }
+
+    // Assign initial developers
+    for (const developerId of dto.memberIds) {
+      await this.teamRepository.createMembership({
+        userId: developerId,
+        teamId,
+        joinedBy: currentUser.id,
+        joinedAt: new Date(),
+        leftAt: null,
+        isActive: true,
+      });
     }
 
     return this.getTeamById(teamId, currentUser);

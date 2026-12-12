@@ -136,8 +136,8 @@ export function UsersPage() {
         metadata: [
           {
             label: 'Joined',
-            value: user.createdAt
-              ? new Date(user.createdAt).toLocaleDateString('en-US', {
+            value: (user.joiningDate || user.createdAt)
+              ? new Date(user.joiningDate || user.createdAt).toLocaleDateString('en-US', {
                   month: 'short',
                   day: 'numeric',
                   year: 'numeric',

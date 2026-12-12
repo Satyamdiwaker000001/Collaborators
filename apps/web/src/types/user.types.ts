@@ -27,6 +27,7 @@ export interface UserItem {
   bio: string | null;
   role: Role;
   accountStatus: AccountStatus;
+  joiningDate?: string | null;
   createdAt: string;
   updatedAt: string;
   lastActiveAt: string | null;
@@ -50,6 +51,7 @@ export interface CreateUserInput {
   phone?: string | null;
   bio?: string | null;
   role: Role;
+  joiningDate?: string | null;
 }
 
 export interface UpdateUserInput {

@@ -184,9 +184,10 @@ export class ProvisioningRecoveryService {
         if (existingAuth.length > 0) {
           authUserId = existingAuth[0]!.id;
         } else {
+          const tempPassword = `${crypto.randomUUID()}-${crypto.randomUUID()}`;
           const createdAuth = await tx.$queryRaw<[{ id: string }]>`
             INSERT INTO auth.users (id, email, raw_user_meta_data, encrypted_password)
-            VALUES (gen_random_uuid(), ${targetEmail}, '{"role": "DEVELOPER"}'::jsonb, crypt('ChangeMe@123', gen_salt('bf')))
+            VALUES (gen_random_uuid(), ${targetEmail}, '{"role": "DEVELOPER"}'::jsonb, crypt(${tempPassword}, gen_salt('bf')))
             RETURNING id;
           `;
           authUserId = createdAuth[0]!.id;

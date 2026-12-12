@@ -20,6 +20,7 @@ export class PostgresUserRepository implements IUserRepository {
       bio: u.user_profiles?.bio || null,
       role: u.role as Role,
       accountStatus: u.account_status,
+      joiningDate: u.joined_at || u.created_at,
       createdAt: u.created_at,
       updatedAt: u.updated_at,
       lastActiveAt: u.updated_at,
@@ -119,6 +120,7 @@ export class PostgresUserRepository implements IUserRepository {
         account_status: user.accountStatus as any,
         phone: user.phone,
         avatar_path: user.profileImageRef,
+        joined_at: user.joiningDate ? new Date(user.joiningDate) : new Date(),
       },
       include: { user_profiles: true },
     });

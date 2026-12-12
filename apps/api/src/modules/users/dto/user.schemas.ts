@@ -14,6 +14,7 @@ export const CreateUserSchema = z.object({
   phone: z.string().trim().max(25).optional().nullable(),
   bio: z.string().trim().max(1000).optional().nullable(),
   profileImageRef: z.string().trim().max(500).optional().nullable(),
+  joiningDate: z.string().min(1, 'Joining date is required'),
   role: z
     .enum(ALL_ROLES as unknown as [Role, ...Role[]])
     .refine((val) => val !== 'ADMIN', {

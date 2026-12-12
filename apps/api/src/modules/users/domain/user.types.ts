@@ -32,6 +32,7 @@ export interface User {
   bio: string | null;
   role: Role;
   accountStatus: AccountStatus;
+  joiningDate?: Date | string | null;
   createdAt: Date;
   updatedAt: Date;
   lastActiveAt: Date | null;

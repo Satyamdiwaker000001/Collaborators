@@ -1,5 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useTeams, useCreateTeam, useArchiveTeam } from './hooks/useTeams';
+import { useUsers } from '@/features/users/hooks/useUsers';
+import { useProjects } from '@/features/projects/hooks/useProjects';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Dialog } from '@/components/ui/Dialog';
@@ -28,7 +30,19 @@ export function TeamsPage() {
   const [name, setName] = useState('');
   const [code, setCode] = useState('');
   const [description, setDescription] = useState('');
+  const [selectedMentorId, setSelectedMentorId] = useState('');
+  const [selectedMemberIds, setSelectedMemberIds] = useState<string[]>([]);
+  const [selectedLeaderId, setSelectedLeaderId] = useState('');
+  const [selectedProjectId, setSelectedProjectId] = useState('');
   const [formError, setFormError] = useState('');
+
+  const { data: mentorsData } = useUsers({ role: Roles.MENTOR, limit: 100 });
+  const { data: developersData } = useUsers({ role: Roles.DEVELOPER, limit: 100 });
+  const { data: projectsData } = useProjects({ limit: 100 });
+
+  const mentors: any[] = Array.isArray((mentorsData as any)?.data) ? (mentorsData as any).data : [];
+  const developers: any[] = Array.isArray((developersData as any)?.data) ? (developersData as any).data : [];
+  const projects: any[] = Array.isArray((projectsData as any)?.data) ? (projectsData as any).data : [];
 
   const { data, isLoading, isError, error, refetch } = useTeams({
     search: search.trim() || undefined,
@@ -57,10 +71,38 @@ export function TeamsPage() {
     return { totalTeams, activeTeams, archivedTeams, totalMembers, totalMentors };
   }, [teams]);
 
+  const handleAutoGenerateName = () => {
+    const suffix = Math.random().toString(36).substring(2, 6).toUpperCase();
+    setName(`Squad ${suffix}`);
+    setCode(`SQD-${suffix}`);
+  };
+
+  const toggleMember = (devId: string) => {
+    setSelectedMemberIds((prev) => {
+      const next = prev.includes(devId) ? prev.filter((id) => id !== devId) : [...prev, devId];
+      if (!next.includes(selectedLeaderId)) {
+        setSelectedLeaderId(next[0] || '');
+      }
+      return next;
+    });
+  };
+
   const handleCreateSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !code.trim()) {
       setFormError('Team name and unique code are required.');
+      return;
+    }
+    if (!selectedMentorId) {
+      setFormError('A mentor must be assigned to the team.');
+      return;
+    }
+    if (selectedMemberIds.length === 0) {
+      setFormError('At least one developer must be added to the team.');
+      return;
+    }
+    if (!selectedLeaderId || !selectedMemberIds.includes(selectedLeaderId)) {
+      setFormError('A team leader must be selected from the team members.');
       return;
     }
     setFormError('');
@@ -70,16 +112,24 @@ export function TeamsPage() {
         name: name.trim(),
         code: code.trim().toUpperCase(),
         description: description.trim() || undefined,
-      },
+        mentorIds: [selectedMentorId],
+        memberIds: selectedMemberIds,
+        leaderId: selectedLeaderId,
+        projectId: selectedProjectId || null,
+      } as any,
       {
         onSuccess: () => {
           setIsCreateOpen(false);
           setName('');
           setCode('');
           setDescription('');
+          setSelectedMentorId('');
+          setSelectedMemberIds([]);
+          setSelectedLeaderId('');
+          setSelectedProjectId('');
         },
         onError: (err: any) => {
-          setFormError(err.message || 'Failed to create team. Ensure code is unique.');
+          setFormError(err.message || 'Failed to create team. Ensure name and code are unique.');
         },
       }
     );
@@ -204,13 +254,26 @@ export function TeamsPage() {
             </div>
           )}
 
-          <Input
-            label="Team Squad Name"
-            placeholder="e.g. Core Engine Team"
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
+          <div>
+            <div className="flex items-center justify-between mb-1">
+              <label className="text-xs font-medium text-slate-700">
+                Team Squad Name <span className="text-rose-500">*</span>
+              </label>
+              <button
+                type="button"
+                onClick={handleAutoGenerateName}
+                className="text-xs font-medium text-brand-600 hover:text-brand-700"
+              >
+                Auto-generate
+              </button>
+            </div>
+            <Input
+              placeholder="e.g. Core Engine Team"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </div>
 
           <Input
             label="Unique Squad Code"
@@ -220,6 +283,90 @@ export function TeamsPage() {
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
           />
+
+          <div>
+            <label className="block text-xs font-medium text-slate-700 mb-1">
+              Mentor <span className="text-rose-500">*</span>
+            </label>
+            <select
+              required
+              value={selectedMentorId}
+              onChange={(e) => setSelectedMentorId(e.target.value)}
+              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand-500 focus:outline-none"
+            >
+              <option value="">Select a mentor...</option>
+              {mentors.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.displayName || `${m.firstName} ${m.lastName || ''}`.trim() || m.email}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-700 mb-1">
+              Team Members (Developers) <span className="text-rose-500">*</span>
+            </label>
+            <div className="max-h-32 overflow-y-auto rounded-md border border-slate-200 p-2 space-y-1.5">
+              {developers.length === 0 ? (
+                <p className="text-xs text-slate-500">No developers available.</p>
+              ) : (
+                developers.map((dev) => (
+                  <label key={dev.id} className="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={selectedMemberIds.includes(dev.id)}
+                      onChange={() => toggleMember(dev.id)}
+                      className="rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+                    />
+                    <span>{dev.displayName || `${dev.firstName} ${dev.lastName || ''}`.trim() || dev.email}</span>
+                  </label>
+                ))
+              )}
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-700 mb-1">
+              Team Leader <span className="text-rose-500">*</span>
+            </label>
+            <select
+              required
+              value={selectedLeaderId}
+              onChange={(e) => setSelectedLeaderId(e.target.value)}
+              disabled={selectedMemberIds.length === 0}
+              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand-500 focus:outline-none disabled:bg-slate-50"
+            >
+              <option value="">
+                {selectedMemberIds.length === 0 ? 'Select team members first...' : 'Select team leader...'}
+              </option>
+              {developers
+                .filter((d) => selectedMemberIds.includes(d.id))
+                .map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.displayName || `${d.firstName} ${d.lastName || ''}`.trim() || d.email}
+                  </option>
+                ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-700 mb-1">
+              Assign Project (Optional)
+            </label>
+            <select
+              value={selectedProjectId}
+              onChange={(e) => setSelectedProjectId(e.target.value)}
+              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand-500 focus:outline-none"
+            >
+              <option value="">No project assigned</option>
+              {projects.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </div>
 
           <Textarea
             label="Charter & Purpose"
