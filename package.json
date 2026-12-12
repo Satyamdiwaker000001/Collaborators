@@ -3,5 +3,12 @@
     "@supabase/supabase-js": "^2.119.1",
     "@types/three": "^0.187.0",
     "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@prisma/prisma7": "^7.10.1"
+  },
+  "allowScripts": {
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true
   }
 }
