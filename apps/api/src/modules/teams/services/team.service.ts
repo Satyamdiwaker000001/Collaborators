@@ -100,12 +100,12 @@ export class TeamService {
     // Assign initial developers
     for (const developerId of dto.memberIds) {
       await this.teamRepository.createMembership({
+        id: randomUUID(),
         userId: developerId,
         teamId,
-        joinedBy: currentUser.id,
+        assignedBy: currentUser.id,
         joinedAt: new Date(),
         leftAt: null,
-        isActive: true,
       });
     }
 
