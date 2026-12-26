@@ -9,6 +9,8 @@ export const projectQueryKeys = {
   my: () => [...projectQueryKeys.all, 'my'] as const,
   details: () => [...projectQueryKeys.all, 'detail'] as const,
   detail: (id: string) => [...projectQueryKeys.details(), id] as const,
+  documents: (id: string) => [...projectQueryKeys.all, 'documents', id] as const,
+  tracker: () => [...projectQueryKeys.all, 'tracker'] as const,
 };
 
 export function useProjects(params?: ListProjectsParams) {
@@ -62,6 +64,37 @@ export function useArchiveProject() {
     onSuccess: (_, projectId) => {
       queryClient.invalidateQueries({ queryKey: projectQueryKeys.lists() });
       queryClient.invalidateQueries({ queryKey: projectQueryKeys.detail(projectId) });
+    },
+  });
+}
+
+export function useProgressTracker() {
+  return useQuery({
+    queryKey: projectQueryKeys.tracker(),
+    queryFn: () => projectService.getProgressTracker(),
+  });
+}
+
+export function useProjectDocuments(projectId: string) {
+  return useQuery({
+    queryKey: projectQueryKeys.documents(projectId),
+    queryFn: () => projectService.listDocuments(projectId),
+    enabled: Boolean(projectId),
+  });
+}
+
+export function useUploadProjectDocument(projectId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: {
+      category: string;
+      title: string;
+      filename: string;
+      contentBase64: string;
+      contentType: string;
+    }) => projectService.uploadDocument(projectId, payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: projectQueryKeys.documents(projectId) });
     },
   });
 }

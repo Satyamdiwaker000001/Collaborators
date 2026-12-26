@@ -20,6 +20,7 @@ export const StorageConfig = {
     'application/pdf',
     'application/msword',
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'application/json',
     'image/png',
     'image/jpeg',
     'image/webp',

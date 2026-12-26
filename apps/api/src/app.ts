@@ -12,6 +12,7 @@ import { createRateLimitMiddleware } from './common/security/rate-limit.middlewa
 import { ddosProtectionMiddleware } from './common/security/ddos-protection.middleware.js';
 import { RateLimitConfig } from './infrastructure/rate-limiter/rate-limit.config.js';
 import { defaultUserRouter, defaultAuthRouter } from './modules/users/index.js';
+import { defaultPersonalFilesRouter } from './modules/users/routes/personal-files.routes.js';
 import { defaultTeamRouter } from './modules/teams/index.js';
 import { defaultProjectRouter } from './modules/projects/index.js';
 import { defaultTaskRouter, defaultProjectMilestonesRouter } from './modules/tasks/index.js';
@@ -120,6 +121,7 @@ app.use(createDocsRouter());
 app.use('/api/v1', createHealthRouter());
 app.use('/api/v1/auth', defaultAuthRouter);
 app.use('/api/v1/users', defaultUserRouter);
+app.use('/api/v1/personal-files', defaultPersonalFilesRouter);
 app.use('/api/v1/teams', defaultTeamRouter);
 app.use('/api/v1/projects', defaultProjectRouter);
 app.use('/api/v1/projects/:projectId/milestones', defaultProjectMilestonesRouter);

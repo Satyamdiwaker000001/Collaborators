@@ -12,6 +12,7 @@ import { TeamsPage } from '@/features/teams/TeamsPage';
 import { TeamDetailPage } from '@/features/teams/TeamDetailPage';
 import { ProjectsPage } from '@/features/projects/ProjectsPage';
 import { ProjectDetailPage } from '@/features/projects/ProjectDetailPage';
+import { ProgressTrackerPage } from '@/features/projects/ProgressTrackerPage';
 import { MilestonesPage } from '@/features/milestones/MilestonesPage';
 import { TasksPage } from '@/features/tasks/TasksPage';
 import { TaskDetailPage } from '@/features/tasks/TaskDetailPage';
@@ -90,6 +91,17 @@ export const router = createBrowserRouter([
               {
                 path: 'projects/:projectId',
                 element: <ProjectDetailPage />,
+              },
+            ],
+          },
+
+          // WORKSPACE: Shared Progress Tracker (All authenticated roles)
+          {
+            element: <ProtectedRoute allowedRoles={[Roles.ADMIN, Roles.MENTOR, Roles.DEVELOPER]} />,
+            children: [
+              {
+                path: 'tracker',
+                element: <ProgressTrackerPage />,
               },
             ],
           },

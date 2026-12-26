@@ -48,5 +48,56 @@ export const projectService = {
   async getMemberHistory(projectId: string): Promise<ApiSuccessResponse<any>> {
     return apiClient.get(`/projects/${projectId}/members/history`);
   },
+
+  async getProgressTracker(): Promise<ApiSuccessResponse<ProjectTrackerItem[]>> {
+    return apiClient.get('/projects/tracker');
+  },
+
+  async listDocuments(projectId: string): Promise<ApiSuccessResponse<ProjectDocumentItem[]>> {
+    return apiClient.get(`/projects/${projectId}/documents`);
+  },
+
+  async uploadDocument(
+    projectId: string,
+    payload: {
+      category: string;
+      title: string;
+      filename: string;
+      contentBase64: string;
+      contentType: string;
+    },
+  ): Promise<ApiSuccessResponse<ProjectDocumentItem>> {
+    return apiClient.post(`/projects/${projectId}/documents`, payload);
+  },
+
+  async downloadDocument(projectId: string, documentId: string): Promise<Blob> {
+    return apiClient.get(`/projects/${projectId}/documents/${documentId}/download`, {
+      responseType: 'blob',
+    }) as unknown as Promise<Blob>;
+  },
 };
+
+export interface ProjectTrackerItem {
+  projectId: string;
+  projectName: string;
+  status: string;
+  team: { id: string; name: string } | null;
+  currentPhase: string | null;
+  targetEndDate: string | null;
+  totalTasks: number;
+  completedTasks: number;
+  inProgressTasks: number;
+  remainingTasks: number;
+  progressPercent: number;
+}
+
+export interface ProjectDocumentItem {
+  id: string;
+  project_id: string;
+  category: string;
+  title: string;
+  version_no: number;
+  uploaded_by: string;
+  uploaded_at: string;
+}
 
