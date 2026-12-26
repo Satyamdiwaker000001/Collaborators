@@ -27,6 +27,33 @@ const updateTaskStatusSchema = z.object({
   status: z.enum(['PENDING', 'IN_PROGRESS', 'SUBMITTED', 'REJECTED', 'VERIFIED', 'CANCELLED']),
 });
 
+const updateTaskSchema = z.object({
+  title: z.string().min(2).max(200).optional(),
+  description: z.string().optional().nullable(),
+  priority: z.enum(['LOW', 'MEDIUM', 'HIGH', 'URGENT']).optional(),
+  dueAt: z.string().datetime().or(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)).optional().nullable(),
+});
+
+const submitWorkSchema = z.object({
+  content: z.string().min(1).optional(),
+  description: z.string().min(1).optional(),
+  artifactsUrl: z.string().url().optional().nullable(),
+  repositoryUrl: z.string().url().optional().nullable(),
+  commitSha: z.string().max(64).optional().nullable(),
+});
+
+const reviewSubmissionSchema = z.object({
+  submissionId: z.string().uuid(),
+  verdict: z.enum(['APPROVED', 'CHANGES_REQUESTED', 'REJECTED']),
+  feedback: z.string().max(2000).optional().nullable(),
+});
+
+const addCommentSchema = z.object({
+  content: z.string().min(1).max(2000).optional(),
+  body: z.string().min(1).max(2000).optional(),
+  parentCommentId: z.string().uuid().optional().nullable(),
+});
+
 export function createTaskRouter(): Router {
   const router = Router();
   router.use(requireAuth());
@@ -149,8 +176,175 @@ export function createTaskRouter(): Router {
     }
   });
 
+  // Update Task details (Admin or assigned Mentor)
+  router.patch('/:id', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const taskId = req.params.id as string;
+      const existing = await postgresTaskRepository.findById(taskId);
+      if (!existing) return res.status(404).json({ success: false, error: { message: 'Task not found' } });
+      await assertProjectAccess(req.user!, existing.project_id);
+
+      const parsed = updateTaskSchema.parse(req.body);
+      const updated = await prisma.tasks.update({
+        where: { id: taskId },
+        data: {
+          ...(parsed.title !== undefined ? { title: parsed.title } : {}),
+          ...(parsed.description !== undefined ? { description: parsed.description } : {}),
+          ...(parsed.priority !== undefined ? { priority: parsed.priority } : {}),
+          ...(parsed.dueAt !== undefined ? { due_at: parsed.dueAt ? new Date(parsed.dueAt) : null } : {}),
+          updated_at: new Date(),
+        },
+      });
+      return res.status(200).json({ success: true, data: updated });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  // Delete Task (Admin or assigned Mentor)
+  router.delete('/:id', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const taskId = req.params.id as string;
+      const existing = await postgresTaskRepository.findById(taskId);
+      if (!existing) return res.status(404).json({ success: false, error: { message: 'Task not found' } });
+      await assertProjectAccess(req.user!, existing.project_id);
+
+      await prisma.tasks.delete({ where: { id: taskId } });
+      return res.status(200).json({ success: true, data: { success: true } });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  // Submit work for a task
+  router.post('/:id/submissions', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const taskId = req.params.id as string;
+      const existing = await postgresTaskRepository.findById(taskId);
+      if (!existing) return res.status(404).json({ success: false, error: { message: 'Task not found' } });
+      await assertProjectAccess(req.user!, existing.project_id);
+
+      const parsed = submitWorkSchema.parse(req.body);
+      const last = await prisma.task_submissions.findFirst({
+        where: { task_id: taskId },
+        orderBy: { submission_no: 'desc' },
+        select: { submission_no: true },
+      });
+
+      const submission = await prisma.task_submissions.create({
+        data: {
+          task_id: taskId,
+          submitted_by: req.user!.id,
+          submission_no: last ? last.submission_no + 1 : 1,
+          description: parsed.description ?? parsed.content ?? null,
+          repository_url: parsed.repositoryUrl ?? parsed.artifactsUrl ?? null,
+          commit_sha: parsed.commitSha ?? null,
+        },
+      });
+
+      await postgresTaskRepository.updateStatus(taskId, 'SUBMITTED');
+      return res.status(201).json({ success: true, data: submission });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  // Review a task submission (Admin or assigned Mentor; self-review blocked)
+  router.post('/:id/reviews', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const taskId = req.params.id as string;
+      const existing = await postgresTaskRepository.findById(taskId);
+      if (!existing) return res.status(404).json({ success: false, error: { message: 'Task not found' } });
+      await assertProjectAccess(req.user!, existing.project_id);
+
+      const parsed = reviewSubmissionSchema.parse(req.body);
+      const submission = await prisma.task_submissions.findFirst({
+        where: { id: parsed.submissionId, task_id: taskId },
+      });
+      if (!submission) {
+        return res.status(404).json({ success: false, error: { message: 'Submission not found' } });
+      }
+      if (submission.submitted_by === req.user!.id) {
+        return res.status(403).json({
+          success: false,
+          error: { message: 'Self-review is not allowed' },
+        });
+      }
+
+      const decision = parsed.verdict === 'APPROVED' ? 'APPROVED' : 'REJECTED';
+      const review = await prisma.task_reviews.create({
+        data: {
+          submission_id: submission.id,
+          reviewer_user_id: req.user!.id,
+          decision,
+          feedback: parsed.feedback ?? null,
+        },
+      });
+
+      await postgresTaskRepository.updateStatus(
+        taskId,
+        decision === 'APPROVED' ? 'VERIFIED' : 'REJECTED',
+      );
+      return res.status(201).json({ success: true, data: review });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  // List task comments
+  router.get('/:id/comments', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const taskId = req.params.id as string;
+      const existing = await postgresTaskRepository.findById(taskId);
+      if (!existing) return res.status(404).json({ success: false, error: { message: 'Task not found' } });
+      await assertProjectAccess(req.user!, existing.project_id);
+
+      const comments = await prisma.task_comments.findMany({
+        where: { task_id: taskId },
+        orderBy: { created_at: 'asc' },
+        include: {
+          users: { select: { id: true, full_name: true, email: true, role: true } },
+        },
+      });
+      return res.status(200).json({ success: true, data: comments });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  // Add a comment to a task
+  router.post('/:id/comments', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const taskId = req.params.id as string;
+      const existing = await postgresTaskRepository.findById(taskId);
+      if (!existing) return res.status(404).json({ success: false, error: { message: 'Task not found' } });
+      await assertProjectAccess(req.user!, existing.project_id);
+
+      const parsed = addCommentSchema.parse(req.body);
+      const body = (parsed.body ?? parsed.content ?? '').trim();
+      if (!body) {
+        return res.status(400).json({ success: false, error: { message: 'Comment body is required' } });
+      }
+
+      const comment = await prisma.task_comments.create({
+        data: {
+          task_id: taskId,
+          author_user_id: req.user!.id,
+          parent_comment_id: parsed.parentCommentId ?? null,
+          body,
+        },
+        include: {
+          users: { select: { id: true, full_name: true, email: true, role: true } },
+        },
+      });
+      return res.status(201).json({ success: true, data: comment });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
   return router;
 }
 
 export const defaultTaskRouter = createTaskRouter();
-export const defaultProjectMilestonesRouter = Router();
+export { defaultProjectMilestonesRouter } from './milestone.routes.js';

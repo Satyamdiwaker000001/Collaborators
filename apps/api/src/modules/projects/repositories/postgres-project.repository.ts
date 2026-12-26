@@ -182,6 +182,44 @@ export class PostgresProjectRepository {
       orderBy: { sequence_no: 'asc' },
     });
   }
+
+  async update(
+    id: string,
+    data: {
+      name?: string | undefined;
+      description?: string | null | undefined;
+      githubRepositoryUrl?: string | null | undefined;
+      status?: 'PLANNING' | 'ACTIVE' | 'ON_HOLD' | 'COMPLETED' | 'ARCHIVED' | undefined;
+      startDate?: Date | null | undefined;
+      targetEndDate?: Date | null | undefined;
+    },
+  ) {
+    return prisma.projects.update({
+      where: { id },
+      data: {
+        ...(data.name !== undefined ? { name: data.name } : {}),
+        ...(data.description !== undefined ? { description: data.description } : {}),
+        ...(data.githubRepositoryUrl !== undefined
+          ? { github_repository_url: data.githubRepositoryUrl }
+          : {}),
+        ...(data.status !== undefined ? { status: data.status } : {}),
+        ...(data.startDate !== undefined ? { start_date: data.startDate } : {}),
+        ...(data.targetEndDate !== undefined ? { target_end_date: data.targetEndDate } : {}),
+        updated_at: new Date(),
+      },
+    });
+  }
+
+  async archive(id: string) {
+    return prisma.projects.update({
+      where: { id },
+      data: { status: 'ARCHIVED', updated_at: new Date() },
+    });
+  }
+
+  async delete(id: string) {
+    return prisma.projects.delete({ where: { id } });
+  }
 }
 
 export const postgresProjectRepository = new PostgresProjectRepository();

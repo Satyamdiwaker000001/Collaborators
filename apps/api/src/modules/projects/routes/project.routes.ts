@@ -19,6 +19,15 @@ const assignTeamSchema = z.object({
   teamId: z.string().uuid(),
 });
 
+const updateProjectSchema = z.object({
+  name: z.string().min(2).max(100).optional(),
+  description: z.string().optional().nullable(),
+  githubRepositoryUrl: z.string().url().optional().nullable(),
+  status: z.enum(['PLANNING', 'ACTIVE', 'ON_HOLD', 'COMPLETED', 'ARCHIVED']).optional(),
+  startDate: z.string().datetime().or(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)).optional().nullable(),
+  targetEndDate: z.string().datetime().or(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)).optional().nullable(),
+});
+
 export function createProjectRouter(): Router {
   const router = Router();
   router.use(requireAuth());
@@ -29,6 +38,17 @@ export function createProjectRouter(): Router {
     try {
       const tracker = await postgresProjectRepository.getProgressTracker();
       return res.status(200).json({ success: true, data: tracker });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  // Current user's accessible projects
+  router.get('/my', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const allowedProjectIds = await getAccessibleProjectIds(req.user!);
+      const result = await postgresProjectRepository.list(1, 100, allowedProjectIds);
+      return res.status(200).json({ success: true, data: result.data });
     } catch (err) {
       return next(err);
     }
@@ -87,6 +107,47 @@ export function createProjectRouter(): Router {
         assignedBy: req.user!.id,
       });
       return res.status(201).json({ success: true, data: assignment });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  // Update project (Admin or assigned Mentor)
+  router.patch('/:id', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const projectId = req.params.id as string;
+      await assertProjectAccess(req.user!, projectId);
+      const parsed = updateProjectSchema.parse(req.body);
+      const updated = await postgresProjectRepository.update(projectId, {
+        name: parsed.name,
+        description: parsed.description,
+        githubRepositoryUrl: parsed.githubRepositoryUrl,
+        status: parsed.status,
+        startDate: parsed.startDate === undefined ? undefined : parsed.startDate ? new Date(parsed.startDate) : null,
+        targetEndDate:
+          parsed.targetEndDate === undefined ? undefined : parsed.targetEndDate ? new Date(parsed.targetEndDate) : null,
+      });
+      return res.status(200).json({ success: true, data: updated });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  // Archive project (ADMIN only)
+  router.post('/:id/archive', requireRoles(Roles.ADMIN), async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const archived = await postgresProjectRepository.archive(req.params.id as string);
+      return res.status(200).json({ success: true, data: archived });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  // Delete project (ADMIN only)
+  router.delete('/:id', requireRoles(Roles.ADMIN), async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      await postgresProjectRepository.delete(req.params.id as string);
+      return res.status(200).json({ success: true, data: { success: true } });
     } catch (err) {
       return next(err);
     }

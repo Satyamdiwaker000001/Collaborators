@@ -10,11 +10,12 @@ import { Table, TableHead, TableRow, TableHeader, TableBody, TableCell } from '@
 import { Skeleton } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { ProjectStatuses, ProjectPriorities, type ProjectItem, type MilestoneItem, type TaskItem } from '@/types';
+import { ProjectDocumentsTab } from './ProjectDocumentsTab';
 import { ArrowLeft, Flag, Users } from 'lucide-react';
 
 export function ProjectDetailPage() {
   const { projectId } = useParams<{ projectId: string }>();
-  const [activeTab, setActiveTab] = useState<'overview' | 'milestones' | 'tasks' | 'team'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'milestones' | 'tasks' | 'documents' | 'team'>('overview');
 
   const { data, isLoading, isError, error, refetch } = useProject(projectId || '');
   const { data: milestonesData } = useProjectMilestones(projectId || '');
@@ -128,6 +129,16 @@ export function ProjectDetailPage() {
           }`}
         >
           Tasks ({tasks.length})
+        </button>
+        <button
+          onClick={() => setActiveTab('documents')}
+          className={`px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors ${
+            activeTab === 'documents'
+              ? 'border-brand-600 text-brand-600'
+              : 'border-transparent text-slate-500 hover:text-slate-800'
+          }`}
+        >
+          Documents
         </button>
         <button
           onClick={() => setActiveTab('team')}
@@ -288,6 +299,10 @@ export function ProjectDetailPage() {
             </Table>
           )}
         </Card>
+      )}
+
+      {activeTab === 'documents' && (
+        <ProjectDocumentsTab projectId={projectId || ''} />
       )}
 
       {activeTab === 'team' && (
