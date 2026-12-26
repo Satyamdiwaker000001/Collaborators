@@ -41,11 +41,17 @@ export class PostgresProjectRepository {
     });
   }
 
-  async list(page: number = 1, limit: number = 20) {
+  async list(page: number = 1, limit: number = 20, allowedProjectIds: string[] | null = null) {
     const skip = (page - 1) * limit;
+    const where =
+      allowedProjectIds === null
+        ? {}
+        : { id: { in: allowedProjectIds } };
+
     const [total, items] = await Promise.all([
-      prisma.projects.count(),
+      prisma.projects.count({ where }),
       prisma.projects.findMany({
+        where,
         skip,
         take: limit,
         orderBy: { created_at: 'desc' },
@@ -70,6 +76,63 @@ export class PostgresProjectRepository {
         totalPages: Math.ceil(total / limit) || 1,
       },
     };
+  }
+
+  /** Returns high-level project progress metrics for authenticated users. */
+  async getProgressTracker() {
+    const projects = await prisma.projects.findMany({
+      orderBy: { updated_at: 'desc' },
+      select: {
+        id: true,
+        name: true,
+        status: true,
+        target_end_date: true,
+        project_team_assignments: {
+          where: { ended_at: null },
+          take: 1,
+          select: {
+            teams: {
+              select: { id: true, name: true },
+            },
+          },
+        },
+        project_phases: {
+          where: { status: 'UNLOCKED' },
+          take: 1,
+          select: { name: true, sequence_no: true },
+        },
+        tasks: {
+          where: { status: { not: 'CANCELLED' } },
+          select: { status: true },
+        },
+      },
+    });
+
+    return projects.map((p) => {
+      const totalTasks = p.tasks.length;
+      const completedTasks = p.tasks.filter((t) => t.status === 'VERIFIED').length;
+      const inProgressTasks = p.tasks.filter(
+        (t) => t.status === 'IN_PROGRESS' || t.status === 'SUBMITTED',
+      ).length;
+      const progressPercent =
+        totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+      const currentTeam = p.project_team_assignments[0]?.teams ?? null;
+      const currentPhase = p.project_phases[0]?.name ?? null;
+
+      return {
+        projectId: p.id,
+        projectName: p.name,
+        status: p.status,
+        team: currentTeam,
+        currentPhase,
+        targetEndDate: p.target_end_date,
+        totalTasks,
+        completedTasks,
+        inProgressTasks,
+        remainingTasks: Math.max(totalTasks - completedTasks, 0),
+        progressPercent,
+      };
+    });
   }
 
   async create(data: CreateProjectDto) {

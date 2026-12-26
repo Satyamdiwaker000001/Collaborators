@@ -1,4 +1,3 @@
-import { z } from 'zod';
 import type { StorageBucket } from './storage.types.js';
 import { StorageConfig } from './storage.config.js';
 
@@ -19,6 +18,13 @@ export function validateUploadMetadata(
       return { valid: false, error: 'File exceeds 50MB limit for project documents' };
     }
     if (!StorageConfig.allowedDocumentMimeTypes.includes(mimeType as any)) {
+      return { valid: false, error: `Invalid MIME type: ${mimeType}` };
+    }
+  } else if (bucket === 'personal-private') {
+    if (sizeBytes > StorageConfig.maxPersonalFileSizeBytes) {
+      return { valid: false, error: 'File exceeds 25MB limit for personal files' };
+    }
+    if (!StorageConfig.allowedPersonalMimeTypes.includes(mimeType as any)) {
       return { valid: false, error: `Invalid MIME type: ${mimeType}` };
     }
   }

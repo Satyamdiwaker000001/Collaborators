@@ -22,6 +22,10 @@ dist/
 *.db
 apps/api/.data/*.db
 
+# Local encrypted blob storage (never commit uploaded files or resumes)
+apps/api/data/.blobs/
+apps/api/.data/storage/
+
 #test folder
 test
 

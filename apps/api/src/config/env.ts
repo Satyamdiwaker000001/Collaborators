@@ -52,6 +52,11 @@ const envSchema = z.object({
     .string()
     .optional(),
 
+  STORAGE_ENCRYPTION_KEY: z
+    .string()
+    .min(32)
+    .optional(),
+
   // WebRTC STUN / TURN credentials
   STUN_SERVER_URL: z
     .string()
