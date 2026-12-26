@@ -9,6 +9,7 @@ import {
   Trophy,
   BarChart3,
   Bell,
+  Target,
   X,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -39,6 +40,11 @@ export const adminNavItems: NavItem[] = [
     label: 'Teams',
     href: '/teams',
     icon: Users2,
+  },
+  {
+    label: 'Tracker',
+    href: '/tracker',
+    icon: Target,
   },
   {
     label: 'Members',
