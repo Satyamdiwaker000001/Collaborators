@@ -3,6 +3,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, Input, Badge
 import { useAuthStore } from '@/features/auth/authStore';
 import { apiClient } from '@/services/api/client';
 import { Shield, User, Monitor, RefreshCw, LogOut, Clock } from 'lucide-react';
+import { PersonalFilesSection } from './PersonalFilesSection';
 
 interface ActiveSessionItem {
   sessionId: string;
@@ -262,6 +263,8 @@ export const SettingsPage: React.FC = () => {
           )}
         </CardContent>
       </Card>
+
+      <PersonalFilesSection />
     </div>
   );
 };
