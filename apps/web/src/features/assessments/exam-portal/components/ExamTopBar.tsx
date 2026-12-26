@@ -89,7 +89,7 @@ export const ExamTopBar: React.FC<ExamTopBarProps> = ({
         <button
           type="button"
           onClick={onOpenSubmitModal}
-          className="px-3.5 py-1.5 rounded-lg bg-[#234d39] hover:bg-[#1a3b2c] text-white text-xs font-semibold cursor-pointer shadow-2xs transition-colors"
+          className="px-3.5 py-1.5 rounded-lg bg-[#0b2545] hover:bg-[#133863] text-white text-xs font-semibold cursor-pointer shadow-2xs transition-colors"
         >
           Finish Test
         </button>

@@ -109,7 +109,7 @@ export const QuestionPaletteSidebar: React.FC<QuestionPaletteSidebarProps> = ({
           onClick={onOpenInstructions}
           className="w-full py-2 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center justify-center gap-2 cursor-pointer transition-colors"
         >
-          <FileText className="w-3.5 h-3.5 text-[#234d39]" />
+          <FileText className="w-3.5 h-3.5 text-[#0b2545]" />
           Instructions
         </button>
 
@@ -129,9 +129,9 @@ export const QuestionPaletteSidebar: React.FC<QuestionPaletteSidebarProps> = ({
                   onClick={() => onSelectQuestion(idx)}
                   className={`relative w-10 h-10 mx-auto rounded-full text-xs font-semibold flex items-center justify-center border transition-all cursor-pointer ${
                     isCurrent
-                      ? 'border-2 border-[#234d39] bg-[#eef1eb] text-[#234d39] font-bold'
+                      ? 'border-2 border-[#0b2545] bg-[#f5f4f0] text-[#0b2545] font-bold'
                       : isMarked
-                        ? 'border-[#dbe3dc] bg-[#eef1eb] text-[#234d39]'
+                        ? 'border-[#d6d3cc] bg-[#f5f4f0] text-[#0b2545]'
                         : isAnswered
                           ? 'border-slate-300 bg-white text-slate-800'
                           : 'border-slate-200 bg-slate-50 text-slate-500 hover:border-slate-300'
@@ -160,7 +160,7 @@ export const QuestionPaletteSidebar: React.FC<QuestionPaletteSidebarProps> = ({
                   onClick={() => onSelectQuestion(idx)}
                   className={`w-full text-left px-3 py-2 rounded-lg border text-xs flex items-center justify-between gap-2 cursor-pointer ${
                     isCurrent
-                      ? 'border-[#234d39] bg-[#eef1eb] text-[#234d39] font-semibold'
+                      ? 'border-[#0b2545] bg-[#f5f4f0] text-[#0b2545] font-semibold'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                 >
@@ -193,7 +193,7 @@ export const QuestionPaletteSidebar: React.FC<QuestionPaletteSidebarProps> = ({
             className="inline-flex items-center gap-1.5 hover:text-slate-800 font-medium cursor-pointer"
           >
             <span>{hideVideoPreview ? 'Click here to show video' : 'Click here to hide video'}</span>
-            {hideVideoPreview ? <ChevronUp className="w-3.5 h-3.5 text-[#234d39]" /> : <ChevronDown className="w-3.5 h-3.5 text-[#234d39]" />}
+            {hideVideoPreview ? <ChevronUp className="w-3.5 h-3.5 text-[#0b2545]" /> : <ChevronDown className="w-3.5 h-3.5 text-[#0b2545]" />}
           </button>
 
           <span className="inline-flex items-center gap-1 font-mono text-[10px]">

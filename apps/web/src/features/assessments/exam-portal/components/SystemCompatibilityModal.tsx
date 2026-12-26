@@ -123,7 +123,7 @@ export const SystemCompatibilityModal: React.FC<SystemCompatibilityModalProps> =
         <div className="grid grid-cols-2 gap-2.5 text-xs">
           <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-slate-700">
-              <Camera className="w-3.5 h-3.5 text-[#234d39]" /> Webcam
+              <Camera className="w-3.5 h-3.5 text-[#0b2545]" /> Webcam
             </span>
             <strong className={systemCheck.camera === 'GRANTED' ? 'text-emerald-600' : 'text-rose-600'}>
               {systemCheck.camera === 'GRANTED' ? 'Working' : systemCheck.camera === 'DENIED' ? 'Blocked' : 'Pending'}
@@ -131,7 +131,7 @@ export const SystemCompatibilityModal: React.FC<SystemCompatibilityModalProps> =
           </div>
           <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-slate-700">
-              <Radio className="w-3.5 h-3.5 text-[#234d39]" /> WebRTC Proctor
+              <Radio className="w-3.5 h-3.5 text-[#0b2545]" /> WebRTC Proctor
             </span>
             <strong className={webrtcSupported ? 'text-emerald-600' : 'text-rose-600'}>
               {webrtcSupported ? 'Supported' : 'Unsupported'}
@@ -139,13 +139,13 @@ export const SystemCompatibilityModal: React.FC<SystemCompatibilityModalProps> =
           </div>
           <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-slate-700">
-              <Mic className="w-3.5 h-3.5 text-[#234d39]" /> Audio Input
+              <Mic className="w-3.5 h-3.5 text-[#0b2545]" /> Audio Input
             </span>
             <strong className="text-slate-700">{systemCheck.microphone === 'GRANTED' ? 'Detected' : 'Checked'}</strong>
           </div>
           <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-slate-700">
-              <Maximize2 className="w-3.5 h-3.5 text-[#234d39]" /> Fullscreen / SEB
+              <Maximize2 className="w-3.5 h-3.5 text-[#0b2545]" /> Fullscreen / SEB
             </span>
             <strong className="text-emerald-600">
               {systemCheck.isSafeExamBrowser ? 'SEB Active' : systemCheck.fullscreenSupported ? 'Supported' : 'Limited'}
@@ -153,7 +153,7 @@ export const SystemCompatibilityModal: React.FC<SystemCompatibilityModalProps> =
           </div>
           <div className="col-span-2 p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-slate-700">
-              <Wifi className="w-3.5 h-3.5 text-[#234d39]" /> Network Connectivity
+              <Wifi className="w-3.5 h-3.5 text-[#0b2545]" /> Network Connectivity
             </span>
             <strong className={systemCheck.networkOnline ? 'text-emerald-600' : 'text-rose-600'}>
               {systemCheck.networkOnline ? 'Online' : 'Offline'}
@@ -178,7 +178,7 @@ export const SystemCompatibilityModal: React.FC<SystemCompatibilityModalProps> =
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg bg-[#234d39] hover:bg-[#234d39] text-white text-xs font-semibold flex items-center gap-1 cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-[#0b2545] hover:bg-[#0b2545] text-white text-xs font-semibold flex items-center gap-1 cursor-pointer"
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
               Done

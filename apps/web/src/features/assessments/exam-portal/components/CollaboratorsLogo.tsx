@@ -3,13 +3,17 @@ import React from 'react';
 interface CollaboratorsLogoProps {
   compact?: boolean;
   theme?: 'light' | 'dark';
+  showSubtitle?: boolean;
+  subtitle?: string;
 }
 
 export const CollaboratorsLogo: React.FC<CollaboratorsLogoProps> = ({
   compact = false,
   theme = 'light',
 }) => {
-  const textColor = theme === 'dark' ? 'text-white' : 'text-slate-900';
+  const isDark = theme === 'dark';
+  const textColor = isDark ? 'text-white' : 'text-[#0b2545]';
+  const gradId = isDark ? 'collabLogoGradDark' : 'collabLogoGradLight';
 
   return (
     <div className="inline-flex items-center space-x-2.5 select-none">
@@ -20,15 +24,15 @@ export const CollaboratorsLogo: React.FC<CollaboratorsLogoProps> = ({
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <linearGradient id="examPortalLogoGrad" x1="4" y1="24" x2="44" y2="24" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#2f664c" />
-            <stop offset="0.5" stopColor="#234d39" />
-            <stop offset="1" stopColor="#234d39" />
+          <linearGradient id={gradId} x1="4" y1="24" x2="44" y2="24" gradientUnits="userSpaceOnUse">
+            <stop stopColor={isDark ? '#e2c28c' : '#9a7b4f'} />
+            <stop offset="0.5" stopColor={isDark ? '#c8a45e' : '#0b2545'} />
+            <stop offset="1" stopColor={isDark ? '#9a7b4f' : '#0b2545'} />
           </linearGradient>
         </defs>
         <path
           d="M15 15C10.0294 15 6 19.0294 6 24C6 28.9706 10.0294 33 15 33C19.9706 33 24 24 24 24C24 24 28.0294 15 33 15C37.9706 15 42 19.0294 42 24C42 28.9706 37.9706 33 33 33C28.0294 33 24 24 24 24C24 24 19.9706 15 15 15Z"
-          stroke="url(#examPortalLogoGrad)"
+          stroke={`url(#${gradId})`}
           strokeWidth="5.5"
           strokeLinecap="round"
           strokeLinejoin="round"
