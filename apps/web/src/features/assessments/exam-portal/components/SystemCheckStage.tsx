@@ -148,10 +148,10 @@ export const SystemCheckStage: React.FC<SystemCheckStageProps> = ({
     <div className="w-full max-w-6xl bg-white border border-slate-200 rounded-2xl shadow-lg overflow-hidden flex flex-col min-h-[600px]">
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12">
         {/* LEFT PANEL (~42%): Active Check Info + Live Camera Preview */}
-        <div className="lg:col-span-5 bg-[#dfe3f0]/55 border-b lg:border-b-0 lg:border-r border-slate-200/80 p-8 sm:p-10 flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-[#cbd5e1]/55 border-b lg:border-b-0 lg:border-r border-slate-200/80 p-8 sm:p-10 flex flex-col justify-between">
           <div className="my-auto space-y-5">
             {title && (
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#234d39]">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#0b2545]">
                 {title}
                 {subtitle ? <span className="text-slate-500 font-normal"> · {subtitle}</span> : null}
               </div>
@@ -171,9 +171,9 @@ export const SystemCheckStage: React.FC<SystemCheckStageProps> = ({
             {/* Animated Progress Dots */}
             {!allPassed && (
               <div className="flex items-center gap-1.5 pt-1">
-                <span className="w-2 h-2 rounded-full bg-[#234d39] animate-bounce" />
+                <span className="w-2 h-2 rounded-full bg-[#0b2545] animate-bounce" />
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-bounce [animation-delay:150ms]" />
-                <span className="w-2 h-2 rounded-full bg-[#eef1eb]0 animate-bounce [animation-delay:300ms]" />
+                <span className="w-2 h-2 rounded-full bg-[#f5f4f0]0 animate-bounce [animation-delay:300ms]" />
               </div>
             )}
 
@@ -203,7 +203,7 @@ export const SystemCheckStage: React.FC<SystemCheckStageProps> = ({
                 type="button"
                 disabled={!allPassed}
                 onClick={onPrimaryAction}
-                className="px-6 py-2.5 rounded-lg bg-[#234d39] hover:bg-[#234d39] disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-lg bg-[#0b2545] hover:bg-[#0b2545] disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer"
               >
                 {primaryActionLabel}
                 <ChevronRight className="w-4 h-4" />
@@ -237,7 +237,7 @@ export const SystemCheckStage: React.FC<SystemCheckStageProps> = ({
             <button
               type="button"
               onClick={() => setShowGuide((v) => !v)}
-              className="text-[#234d39] hover:underline font-medium inline-flex items-center gap-1 cursor-pointer"
+              className="text-[#0b2545] hover:underline font-medium inline-flex items-center gap-1 cursor-pointer"
             >
               <HelpCircle className="w-3.5 h-3.5" />
               Click here to view Troubleshooting Guide
@@ -261,7 +261,7 @@ export const SystemCheckStage: React.FC<SystemCheckStageProps> = ({
                 <div
                   className="w-20 h-20 rounded-full flex items-center justify-center p-1.5 transition-all duration-300"
                   style={{
-                    background: `conic-gradient(${allPassed ? '#10b981' : '#234d39'} ${progressDeg}deg, #e2e8f0 ${progressDeg}deg)`,
+                    background: `conic-gradient(${allPassed ? '#10b981' : '#0b2545'} ${progressDeg}deg, #e2e8f0 ${progressDeg}deg)`,
                   }}
                 >
                   <div className="w-full h-full rounded-full bg-white flex flex-col items-center justify-center">
@@ -301,7 +301,7 @@ export const SystemCheckStage: React.FC<SystemCheckStageProps> = ({
                       </div>
 
                       <div className="shrink-0 flex items-center gap-1.5 text-xs font-semibold">
-                        {isChecking && <Loader2 className="w-4 h-4 text-[#234d39] animate-spin" />}
+                        {isChecking && <Loader2 className="w-4 h-4 text-[#0b2545] animate-spin" />}
                         {isPassed && (
                           <span className="inline-flex items-center gap-1 text-emerald-600 text-[11px]">
                             <CheckCircle2 className="w-4 h-4" />
@@ -381,7 +381,7 @@ export const SystemCheckStage: React.FC<SystemCheckStageProps> = ({
             onClick={() => setBottomTab(tab.id)}
             className={`pb-0.5 border-b-2 transition-colors cursor-pointer ${
               bottomTab === tab.id
-                ? 'text-white border-[#234d39] font-semibold'
+                ? 'text-white border-[#0b2545] font-semibold'
                 : 'text-slate-400 border-transparent hover:text-white'
             }`}
           >

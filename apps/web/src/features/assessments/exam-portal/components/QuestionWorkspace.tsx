@@ -44,15 +44,15 @@ export const QuestionWorkspace: React.FC<QuestionWorkspaceProps> = ({
   const codeLines = (textAnswer || ' ').split('\n').length;
 
   return (
-    <div className="flex-1 flex flex-col justify-between bg-[#f6f7f4] min-h-[calc(100vh-3.5rem)] antialiased">
+    <div className="flex-1 flex flex-col justify-between bg-[#faf9f6] min-h-[calc(100vh-3.5rem)] antialiased">
       {/* Main Scrollable Question + Answer Area */}
       <div className="p-6 sm:p-8 lg:p-10 space-y-6 flex-1 max-w-5xl w-full mx-auto">
         {/* Question Prompt Card with Crisp Diagonal Watermark */}
-        <div className="relative rounded-2xl border border-[#dbe3dc] bg-white p-6 sm:p-8 overflow-hidden shadow-xs">
+        <div className="relative rounded-2xl border border-[#d6d3cc] bg-white p-6 sm:p-8 overflow-hidden shadow-xs">
           {candidateWatermark && (
             <div
               aria-hidden="true"
-              className="pointer-events-none select-none absolute -inset-10 grid grid-cols-3 gap-x-10 gap-y-12 -rotate-12 opacity-[0.085] text-sm font-semibold tracking-wide text-[#141c18] overflow-hidden"
+              className="pointer-events-none select-none absolute -inset-10 grid grid-cols-3 gap-x-10 gap-y-12 -rotate-12 opacity-[0.085] text-sm font-semibold tracking-wide text-[#08192e] overflow-hidden"
             >
               {Array.from({ length: 18 }).map((_, i) => (
                 <span key={i} className="whitespace-nowrap text-center">
@@ -64,11 +64,11 @@ export const QuestionWorkspace: React.FC<QuestionWorkspaceProps> = ({
 
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-[#234d39] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#0b2545] uppercase tracking-wider">
                 Question {questionIndex + 1} of {totalQuestions}
               </span>
               {isMulti && (
-                <span className="px-2 py-0.5 rounded bg-[#eef1eb] border border-[#dbe3dc] text-[10px] font-semibold text-[#234d39]">
+                <span className="px-2 py-0.5 rounded bg-[#f5f4f0] border border-[#d6d3cc] text-[10px] font-semibold text-[#0b2545]">
                   Multiple Select (Select all that apply)
                 </span>
               )}
@@ -97,11 +97,11 @@ export const QuestionWorkspace: React.FC<QuestionWorkspaceProps> = ({
         </div>
 
         {/* Answer Area */}
-        <div className="relative rounded-2xl border border-[#dbe3dc] bg-white p-6 sm:p-8 shadow-xs overflow-hidden">
+        <div className="relative rounded-2xl border border-[#d6d3cc] bg-white p-6 sm:p-8 shadow-xs overflow-hidden">
           {candidateWatermark && (
             <div
               aria-hidden="true"
-              className="pointer-events-none select-none absolute -inset-10 grid grid-cols-3 gap-x-10 gap-y-12 -rotate-12 opacity-[0.06] text-sm font-semibold tracking-wide text-[#141c18] overflow-hidden"
+              className="pointer-events-none select-none absolute -inset-10 grid grid-cols-3 gap-x-10 gap-y-12 -rotate-12 opacity-[0.06] text-sm font-semibold tracking-wide text-[#08192e] overflow-hidden"
             >
               {Array.from({ length: 18 }).map((_, i) => (
                 <span key={i} className="whitespace-nowrap text-center">
@@ -110,7 +110,7 @@ export const QuestionWorkspace: React.FC<QuestionWorkspaceProps> = ({
               ))}
             </div>
           )}
-          <div className="relative z-10 text-xs font-semibold text-[#526058] uppercase tracking-[0.14em] mb-4">
+          <div className="relative z-10 text-xs font-semibold text-[#5c5a55] uppercase tracking-[0.14em] mb-4">
             {isTextOrCode ? 'Code / Written Answer:' : 'Answer:'}
           </div>
 
@@ -118,7 +118,7 @@ export const QuestionWorkspace: React.FC<QuestionWorkspaceProps> = ({
             <div className="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
               <div className="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-xs text-slate-600">
                 <span className="inline-flex items-center gap-1.5 font-semibold">
-                  <Code2 className="w-3.5 h-3.5 text-[#234d39]" />
+                  <Code2 className="w-3.5 h-3.5 text-[#0b2545]" />
                   Solution Editor
                 </span>
                 <span className="font-mono">{textAnswer.length} chars</span>
@@ -150,8 +150,8 @@ export const QuestionWorkspace: React.FC<QuestionWorkspaceProps> = ({
                     onClick={() => onToggleOption(question.id, opt.id, isMulti)}
                     className={`relative z-10 w-full py-2.5 text-[15px] leading-relaxed flex items-center gap-3.5 cursor-pointer transition-colors ${
                       isSelected
-                        ? 'text-[#141c18] font-semibold'
-                        : 'text-[#3a4a41] hover:text-[#141c18]'
+                        ? 'text-[#08192e] font-semibold'
+                        : 'text-[#3d3b37] hover:text-[#08192e]'
                     }`}
                   >
                     {/* Radio for SINGLE_CHOICE (including statement-combination a/b/c/d), Checkbox for MULTIPLE_CHOICE */}
@@ -159,7 +159,7 @@ export const QuestionWorkspace: React.FC<QuestionWorkspaceProps> = ({
                       <span
                         className={`w-4 h-4 rounded flex items-center justify-center border shrink-0 ${
                           isSelected
-                            ? 'bg-[#234d39] border-[#234d39] text-white'
+                            ? 'bg-[#0b2545] border-[#0b2545] text-white'
                             : 'border-slate-400 bg-white'
                         }`}
                       >
@@ -168,10 +168,10 @@ export const QuestionWorkspace: React.FC<QuestionWorkspaceProps> = ({
                     ) : (
                       <span
                         className={`w-4 h-4 rounded-full flex items-center justify-center border shrink-0 ${
-                          isSelected ? 'border-[#234d39]' : 'border-slate-400'
+                          isSelected ? 'border-[#0b2545]' : 'border-slate-400'
                         }`}
                       >
-                        {isSelected && <span className="w-2 h-2 rounded-full bg-[#234d39]" />}
+                        {isSelected && <span className="w-2 h-2 rounded-full bg-[#0b2545]" />}
                       </span>
                     )}
 
@@ -200,7 +200,7 @@ export const QuestionWorkspace: React.FC<QuestionWorkspaceProps> = ({
           <button
             type="button"
             onClick={() => onClearResponse(question.id)}
-            className="text-xs sm:text-sm font-medium text-[#234d39] hover:underline cursor-pointer"
+            className="text-xs sm:text-sm font-medium text-[#0b2545] hover:underline cursor-pointer"
           >
             Clear Answer
           </button>
@@ -210,7 +210,7 @@ export const QuestionWorkspace: React.FC<QuestionWorkspaceProps> = ({
             onClick={onToggleMarkAndNext}
             className={`px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 cursor-pointer ${
               isMarked
-                ? 'bg-[#234d39] border-purple-600 text-white'
+                ? 'bg-[#0b2545] border-purple-600 text-white'
                 : 'border-slate-200 text-slate-600 hover:bg-slate-50'
             }`}
           >
@@ -224,7 +224,7 @@ export const QuestionWorkspace: React.FC<QuestionWorkspaceProps> = ({
             <button
               type="button"
               onClick={onNext}
-              className="px-5 py-2 rounded-lg bg-[#234d39] hover:bg-[#1a3b2c] text-white text-xs sm:text-sm font-semibold flex items-center gap-1 cursor-pointer shadow-2xs"
+              className="px-5 py-2 rounded-lg bg-[#0b2545] hover:bg-[#133863] text-white text-xs sm:text-sm font-semibold flex items-center gap-1 cursor-pointer shadow-2xs"
             >
               Next
               <ChevronRight className="w-4 h-4" />

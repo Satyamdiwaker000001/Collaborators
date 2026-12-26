@@ -501,7 +501,7 @@ export const CandidatePortalPage: React.FC = () => {
   const examTimingLabel = formatExamTiming((examData as any)?.startedAt);
 
   return (
-    <div className="min-h-screen w-full flex flex-col font-sans text-slate-900 antialiased bg-[#f6f7f4]">
+    <div className="min-h-screen w-full flex flex-col font-sans text-slate-900 antialiased bg-[#faf9f6]">
       {/* TOP HEADER BAR: Collaborators | Assessment Portal */}
       {stage === 'EXAM' ? (
         <ExamTopBar
@@ -527,8 +527,8 @@ export const CandidatePortalPage: React.FC = () => {
 
           <div className="flex items-center gap-4">
             {stage !== 'LOGIN' && examData?.candidateName && (
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eef1eb] border border-[#234d39]/20 text-xs font-semibold text-slate-800">
-                <User className="w-3.5 h-3.5 text-[#234d39]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5f4f0] border border-[#0b2545]/20 text-xs font-semibold text-slate-800">
+                <User className="w-3.5 h-3.5 text-[#0b2545]" />
                 <span>{examData.candidateName}</span>
               </div>
             )}
@@ -552,8 +552,8 @@ export const CandidatePortalPage: React.FC = () => {
       {/* STAGE 1: EDITORIAL SPLIT-SCREEN PORTAL (Campus One Inspired) */}
       {stage === 'LOGIN' && !showLoginCompat && (
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-12">
-          {/* LEFT PANEL (#eef1eb): Editorial Serif Display + Calm Context */}
-          <section className="lg:col-span-5 bg-[#eef1eb] border-b lg:border-b-0 lg:border-r border-slate-200/70 px-8 py-12 sm:px-14 lg:px-16 flex flex-col justify-between">
+          {/* LEFT PANEL (#f5f4f0): Editorial Serif Display + Calm Context */}
+          <section className="lg:col-span-5 bg-[#f5f4f0] border-b lg:border-b-0 lg:border-r border-slate-200/70 px-8 py-12 sm:px-14 lg:px-16 flex flex-col justify-between">
             <div className="my-auto max-w-md space-y-6">
               <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-slate-500">
                 THE CONNECTED ASSESSMENT · {displayDateLabel}
@@ -561,10 +561,10 @@ export const CandidatePortalPage: React.FC = () => {
 
               <h1
                 style={{ fontFamily: "'Newsreader', Georgia, serif" }}
-                className="text-4xl sm:text-5xl font-normal text-[#141c18] tracking-[-0.02em] leading-[1.1]"
+                className="text-4xl sm:text-5xl font-normal text-[#08192e] tracking-[-0.02em] leading-[1.1]"
               >
                 A fair, focused{' '}
-                <span className="block italic text-[#1a3b2c]">
+                <span className="block italic text-[#133863]">
                   technical evaluation.
                 </span>
               </h1>
@@ -574,7 +574,7 @@ export const CandidatePortalPage: React.FC = () => {
               </p>
 
               <div className="inline-flex items-center gap-2 text-xs text-slate-500 pt-1">
-                <Clock className="w-3.5 h-3.5 text-[#1a3b2c]" />
+                <Clock className="w-3.5 h-3.5 text-[#133863]" />
                 <span>Exam Window:</span>
                 <span className="font-mono text-slate-700">{examTimingLabel}</span>
               </div>
@@ -585,8 +585,8 @@ export const CandidatePortalPage: React.FC = () => {
             </div>
           </section>
 
-          {/* RIGHT PANEL (#fafaf9): Quiet, Uncluttered Sign-In & Concise Tabbed Rules */}
-          <section className="lg:col-span-7 bg-[#fafaf9] px-8 py-12 sm:px-14 lg:px-20 flex flex-col justify-between">
+          {/* RIGHT PANEL (#faf9f6): Quiet, Uncluttered Sign-In & Concise Tabbed Rules */}
+          <section className="lg:col-span-7 bg-[#faf9f6] px-8 py-12 sm:px-14 lg:px-20 flex flex-col justify-between">
             <div className="w-full max-w-[440px] mx-auto my-auto space-y-8">
               <div className="space-y-2">
                 <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-slate-500">
@@ -618,7 +618,7 @@ export const CandidatePortalPage: React.FC = () => {
                     placeholder="name@company.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#eef2f8] border border-transparent focus:border-[#1a3b2c]/40 focus:bg-white rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-all"
+                    className="w-full px-3.5 py-2.5 bg-[#f0f3f7] border border-transparent focus:border-[#133863]/40 focus:bg-white rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-all"
                   />
                 </div>
 
@@ -632,14 +632,14 @@ export const CandidatePortalPage: React.FC = () => {
                     placeholder="8-character passkey"
                     value={passcode}
                     onChange={(e) => setPasscode(e.target.value.toUpperCase())}
-                    className="w-full px-3.5 py-2.5 bg-[#eef2f8] border border-transparent focus:border-[#1a3b2c]/40 focus:bg-white rounded-lg text-sm font-mono tracking-widest text-slate-900 placeholder:text-slate-400 placeholder:tracking-normal placeholder:font-sans focus:outline-none transition-all uppercase"
+                    className="w-full px-3.5 py-2.5 bg-[#f0f3f7] border border-transparent focus:border-[#133863]/40 focus:bg-white rounded-lg text-sm font-mono tracking-widest text-slate-900 placeholder:text-slate-400 placeholder:tracking-normal placeholder:font-sans focus:outline-none transition-all uppercase"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isLoggingIn}
-                  className="w-full py-2.5 px-5 bg-[#234d39] hover:bg-[#1a3b2c] disabled:opacity-50 text-white rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer mt-2"
+                  className="w-full py-2.5 px-5 bg-[#0b2545] hover:bg-[#133863] disabled:opacity-50 text-white rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer mt-2"
                 >
                   <span>{isLoggingIn ? 'Verifying...' : 'Sign in to Exam'}</span>
                   <ChevronRight className="w-4 h-4" />
@@ -650,7 +650,7 @@ export const CandidatePortalPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowLoginCompat(true)}
-                  className="text-xs font-medium text-slate-500 hover:text-[#1a3b2c] transition-colors cursor-pointer"
+                  className="text-xs font-medium text-slate-500 hover:text-[#133863] transition-colors cursor-pointer"
                 >
                   Check System Compatibility
                 </button>
@@ -675,7 +675,7 @@ export const CandidatePortalPage: React.FC = () => {
                       onClick={() => setLoginRightTab(tab.id)}
                       className={`pb-2 border-b-2 transition-colors cursor-pointer ${
                         loginRightTab === tab.id
-                          ? 'border-[#1a3b2c] text-[#1a3b2c] font-semibold'
+                          ? 'border-[#133863] text-[#133863] font-semibold'
                           : 'border-transparent text-slate-400 hover:text-slate-700'
                       }`}
                     >
@@ -711,7 +711,7 @@ export const CandidatePortalPage: React.FC = () => {
 
       {/* STAGE 1B: 4-STEP SYSTEM COMPATIBILITY CHECK FROM FIRST PAGE */}
       {stage === 'LOGIN' && showLoginCompat && (
-        <div className="flex-1 bg-[#f6f7f4]/50 p-4 sm:p-8 flex items-center justify-center">
+        <div className="flex-1 bg-[#faf9f6]/50 p-4 sm:p-8 flex items-center justify-center">
           <SystemCheckStage
             title="System Compatibility Check"
             videoRef={videoRef}
@@ -753,7 +753,7 @@ export const CandidatePortalPage: React.FC = () => {
 
       {/* STAGE 2B: AUTOMATIC 4-STEP PROCTORING & SYSTEM CHECK BEFORE EXAM STARTS */}
       {stage === 'SYSTEM_CHECK' && examData && (
-        <div className="flex-1 bg-[#f6f7f4] p-4 sm:p-8 flex items-center justify-center">
+        <div className="flex-1 bg-[#faf9f6] p-4 sm:p-8 flex items-center justify-center">
           <SystemCheckStage
             title={examData.title}
             subtitle={examData.candidateName}
@@ -834,7 +834,7 @@ export const CandidatePortalPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowExamInstructions(false)}
-                className="px-4 py-2 rounded-lg bg-[#234d39] text-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-[#0b2545] text-white text-xs font-semibold cursor-pointer"
               >
                 Close
               </button>
@@ -919,7 +919,7 @@ export const CandidatePortalPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={requestDevices}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#234d39] hover:bg-[#eef1eb]0 text-white text-xs font-semibold cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#0b2545] hover:bg-[#f5f4f0]0 text-white text-xs font-semibold cursor-pointer"
                 >
                   Reconnect Webcam
                 </button>

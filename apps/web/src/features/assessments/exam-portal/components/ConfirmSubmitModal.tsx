@@ -44,9 +44,9 @@ export const ConfirmSubmitModal: React.FC<ConfirmSubmitModalProps> = ({
             <div className="text-lg font-black font-mono text-emerald-700">{answeredCount}</div>
             <div className="text-[10px] font-semibold text-emerald-600 uppercase">Answered</div>
           </div>
-          <div className="bg-[#eef1eb] border border-[#dbe3dc] rounded-xl p-3">
-            <div className="text-lg font-black font-mono text-[#234d39]">{markedCount}</div>
-            <div className="text-[10px] font-semibold text-[#234d39] uppercase">Marked</div>
+          <div className="bg-[#f5f4f0] border border-[#d6d3cc] rounded-xl p-3">
+            <div className="text-lg font-black font-mono text-[#0b2545]">{markedCount}</div>
+            <div className="text-[10px] font-semibold text-[#0b2545] uppercase">Marked</div>
           </div>
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-3">
             <div className="text-lg font-black font-mono text-amber-700">{unansweredCount}</div>

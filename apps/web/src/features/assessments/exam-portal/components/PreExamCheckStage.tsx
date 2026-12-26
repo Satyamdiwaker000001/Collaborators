@@ -39,8 +39,8 @@ export const PreExamCheckStage: React.FC<PreExamCheckStageProps> = ({
 
   return (
     <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 relative">
-      {/* LEFT PANEL (#eef1eb): Title, Date Pill, Divider Stats, Start Test, Compatibility, Logout */}
-      <section className="relative lg:col-span-5 bg-[#eef1eb] border-b lg:border-b-0 lg:border-r border-slate-200/80 px-8 py-10 sm:px-12 lg:px-14 flex flex-col justify-between overflow-hidden">
+      {/* LEFT PANEL (#f5f4f0): Title, Date Pill, Divider Stats, Start Test, Compatibility, Logout */}
+      <section className="relative lg:col-span-5 bg-[#f5f4f0] border-b lg:border-b-0 lg:border-r border-slate-200/80 px-8 py-10 sm:px-12 lg:px-14 flex flex-col justify-between overflow-hidden">
         {/* Subtle decorative curve at bottom-left */}
         <div className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#e5dffe]/60 blur-2xl" />
 
@@ -50,7 +50,7 @@ export const PreExamCheckStage: React.FC<PreExamCheckStageProps> = ({
               <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-white/90 border border-slate-200 text-[11px] font-semibold text-slate-600">
                 {(examData as any).driveName || 'Recruitment Drive'}
               </span>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-[#eef1eb] text-[11px] font-semibold text-[#234d39]">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-[#f5f4f0] text-[11px] font-semibold text-[#0b2545]">
                 {(examData as any).targetRole || 'Developer'}
               </span>
             </div>
@@ -60,7 +60,7 @@ export const PreExamCheckStage: React.FC<PreExamCheckStageProps> = ({
             </h1>
 
             <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200/90 text-xs font-medium text-slate-700 shadow-2xs">
-              <Calendar className="w-3.5 h-3.5 text-[#234d39]" />
+              <Calendar className="w-3.5 h-3.5 text-[#0b2545]" />
               <span>{formattedSchedule}</span>
             </div>
           </div>
@@ -86,7 +86,7 @@ export const PreExamCheckStage: React.FC<PreExamCheckStageProps> = ({
             <button
               type="button"
               onClick={onStartExam}
-              className="w-full py-3.5 px-6 rounded-xl bg-[#234d39] hover:bg-[#1a3b2c] text-white text-sm font-semibold shadow-md shadow-[#234d39]/25 transition-colors cursor-pointer"
+              className="w-full py-3.5 px-6 rounded-xl bg-[#0b2545] hover:bg-[#133863] text-white text-sm font-semibold shadow-md shadow-[#0b2545]/25 transition-colors cursor-pointer"
             >
               Start Test
             </button>
@@ -98,7 +98,7 @@ export const PreExamCheckStage: React.FC<PreExamCheckStageProps> = ({
                   setShowCompatModal(true);
                   if (systemCheck.camera !== 'GRANTED') onRequestDevices();
                 }}
-                className="text-xs sm:text-sm font-medium text-[#234d39] hover:text-[#4c1d95] transition-colors cursor-pointer"
+                className="text-xs sm:text-sm font-medium text-[#0b2545] hover:text-[#4c1d95] transition-colors cursor-pointer"
               >
                 Check System Compatibility
               </button>
@@ -127,7 +127,7 @@ export const PreExamCheckStage: React.FC<PreExamCheckStageProps> = ({
           {activeTab === 'instructions' && (
             <>
               {/* Soft Lavender-Bordered Callout Box */}
-              <div className="rounded-xl bg-[#f6f7f4] border border-[#dbe3dc] p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-slate-700">
+              <div className="rounded-xl bg-[#faf9f6] border border-[#d6d3cc] p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-slate-700">
                 This test uses a Safe Exam Browser (SEB) / Fullscreen Proctored environment to conduct the test. It is
                 designed to ensure the integrity and security of an online test so authentic test takers get a fair and
                 secure testing environment.
@@ -138,18 +138,18 @@ export const PreExamCheckStage: React.FC<PreExamCheckStageProps> = ({
                 <h2 className="text-lg sm:text-xl font-bold text-slate-900">
                   Instructions for taking test in the Safe Exam Browser
                 </h2>
-                <div className="w-10 h-[3px] bg-[#234d39] rounded-full mt-1.5 mb-3.5" />
+                <div className="w-10 h-[3px] bg-[#0b2545] rounded-full mt-1.5 mb-3.5" />
                 <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#234d39] shrink-0" />
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0b2545] shrink-0" />
                     <span>The SEB window will not have a URL or search field and shall not allow backward/forward navigation.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#234d39] shrink-0" />
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0b2545] shrink-0" />
                     <span>Safe Exam Browser cannot be closed once the test starts until the test has been submitted.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#234d39] shrink-0" />
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0b2545] shrink-0" />
                     <span>Switching to other applications is disabled by default during the exam.</span>
                   </li>
                 </ul>
@@ -160,49 +160,49 @@ export const PreExamCheckStage: React.FC<PreExamCheckStageProps> = ({
                 <h2 className="text-lg sm:text-xl font-bold text-slate-900">
                   Test Instructions
                 </h2>
-                <div className="w-10 h-[3px] bg-[#234d39] rounded-full mt-1.5 mb-3.5" />
+                <div className="w-10 h-[3px] bg-[#0b2545] rounded-full mt-1.5 mb-3.5" />
                 <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#234d39] shrink-0" />
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0b2545] shrink-0" />
                     <span>
                       Use the same email address (<strong>{examData.candidateEmail}</strong>) on which you received the invite.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#234d39] shrink-0" />
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0b2545] shrink-0" />
                     <span>
                       Test contains <strong>MCQ</strong> and subjective (coding) questions. There are{' '}
                       <strong className="underline">{examData.questions.length} questions</strong> in total.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#234d39] shrink-0" />
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0b2545] shrink-0" />
                     <span>
                       Total duration of the test is <strong className="underline">{examData.durationMinutes} minutes</strong>.
                       Test will stop automatically once the time is over.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#234d39] shrink-0" />
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0b2545] shrink-0" />
                     <span>
                       Test will have to be taken in <strong className="underline">full-screen mode</strong>. Also note that{' '}
                       <strong className="underline">switching tabs is not allowed</strong>.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#234d39] shrink-0" />
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0b2545] shrink-0" />
                     <span>
                       <strong className="underline">Webcam permission</strong> is mandatory to take the test.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#234d39] shrink-0" />
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0b2545] shrink-0" />
                     <span>
                       <strong className="underline">Auto-video proctoring</strong> will be enabled during the test.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#234d39] shrink-0" />
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0b2545] shrink-0" />
                     <span>
                       Violations such as switching tabs, exiting full-screen, or stopping webcam are logged depending on the{' '}
                       <strong className="underline">number / severity of the violation</strong>.
@@ -210,7 +210,7 @@ export const PreExamCheckStage: React.FC<PreExamCheckStageProps> = ({
                   </li>
                   {examData.instructions && (
                     <li className="flex items-start gap-2.5">
-                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#234d39] shrink-0" />
+                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0b2545] shrink-0" />
                       <span>{examData.instructions}</span>
                     </li>
                   )}
@@ -223,11 +223,11 @@ export const PreExamCheckStage: React.FC<PreExamCheckStageProps> = ({
             <div className="space-y-4">
               <div>
                 <h2 className="text-lg sm:text-xl font-bold text-slate-900">Section Wise Detail</h2>
-                <div className="w-10 h-[3px] bg-[#234d39] rounded-full mt-1.5 mb-3.5" />
+                <div className="w-10 h-[3px] bg-[#0b2545] rounded-full mt-1.5 mb-3.5" />
               </div>
               <div className="border border-slate-200 rounded-xl overflow-hidden">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-[#f6f7f4] border-b border-slate-200 text-slate-700 text-xs uppercase tracking-wider">
+                  <thead className="bg-[#faf9f6] border-b border-slate-200 text-slate-700 text-xs uppercase tracking-wider">
                     <tr>
                       <th className="py-3 px-4 font-semibold">Assessment</th>
                       <th className="py-3 px-4 font-semibold">Questions</th>
@@ -252,19 +252,19 @@ export const PreExamCheckStage: React.FC<PreExamCheckStageProps> = ({
             <div className="space-y-4">
               <div>
                 <h2 className="text-lg sm:text-xl font-bold text-slate-900">Proctoring Details</h2>
-                <div className="w-10 h-[3px] bg-[#234d39] rounded-full mt-1.5 mb-3.5" />
+                <div className="w-10 h-[3px] bg-[#0b2545] rounded-full mt-1.5 mb-3.5" />
               </div>
               <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
                 <li className="flex items-start gap-2.5">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#234d39] shrink-0" />
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0b2545] shrink-0" />
                   <span>Live webcam video streams via WebRTC to the examiner&apos;s surveillance console.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#234d39] shrink-0" />
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0b2545] shrink-0" />
                   <span>Fullscreen lock and webcam availability are enforced automatically.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#234d39] shrink-0" />
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0b2545] shrink-0" />
                   <span>Tab switches, focus loss, and clipboard shortcuts are logged for examiner review.</span>
                 </li>
               </ul>
@@ -275,9 +275,9 @@ export const PreExamCheckStage: React.FC<PreExamCheckStageProps> = ({
             <div className="space-y-4">
               <div>
                 <h2 className="text-lg sm:text-xl font-bold text-slate-900">Candidate Confirmation</h2>
-                <div className="w-10 h-[3px] bg-[#234d39] rounded-full mt-1.5 mb-3.5" />
+                <div className="w-10 h-[3px] bg-[#0b2545] rounded-full mt-1.5 mb-3.5" />
               </div>
-              <div className="p-5 rounded-xl bg-[#f6f7f4] border border-[#dbe3dc] space-y-2 text-xs sm:text-sm text-slate-700">
+              <div className="p-5 rounded-xl bg-[#faf9f6] border border-[#d6d3cc] space-y-2 text-xs sm:text-sm text-slate-700">
                 <p><span className="text-slate-500">Candidate:</span> <strong>{examData.candidateName}</strong></p>
                 <p><span className="text-slate-500">Email:</span> <strong>{examData.candidateEmail}</strong></p>
                 <p><span className="text-slate-500">Camera Status:</span> <strong className={canStart ? 'text-emerald-600' : 'text-amber-600'}>{systemCheck.camera}</strong></p>
@@ -308,7 +308,7 @@ export const PreExamCheckStage: React.FC<PreExamCheckStageProps> = ({
                 onClick={() => setActiveTab(tab.id)}
                 className={`pb-2.5 -mb-[1px] border-b-2 transition-colors cursor-pointer ${
                   active
-                    ? 'border-[#234d39] text-[#234d39] font-semibold'
+                    ? 'border-[#0b2545] text-[#0b2545] font-semibold'
                     : 'border-transparent text-slate-500 hover:text-slate-800'
                 }`}
               >
