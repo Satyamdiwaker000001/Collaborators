@@ -4,27 +4,15 @@ import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import type { IStorageService } from './storage.interface.js';
 import type { StorageBucket, StorageObjectMetadata, StoredFile } from './storage.types.js';
+import { decryptBlob, encryptBlob, isEncryptedEnvelope } from './storage-crypto.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Default blob storage location inside the repository for git tracking
 const DEFAULT_STORAGE_DIR = path.resolve(__dirname, '../../../data/.blobs');
 const LEGACY_STORAGE_DIR = path.resolve(__dirname, '../../../.data/storage');
 
-/**
- * Deep Obfuscated Local Filesystem Storage Adapter.
- *
- * Stores uploaded files in a deeply sharded, content-addressed hashed tree:
- * apps/api/data/.blobs/<h1-2>/<h3-4>/<h5-6>/<h7-8>/<tail>.bin
- *
- * Benefits:
- * 1. Pushed seamlessly to GitHub (committed into repository tree).
- * 2. Deeply obfuscated: Anyone browsing GitHub sees meaningless hex binary files with
- *    zero candidate names, zero paths, and zero identifiable tags.
- * 3. Fast O(1) deterministic access: Backend hashes (bucket + key) and fetches in microseconds.
- * 4. Zero external cost, zero credit cards, zero third-party dependencies.
- */
+/** Local filesystem storage adapter implementing IStorageService. */
 export class LocalStorageAdapter implements IStorageService {
   private baseDir: string;
   private legacyDir: string;
@@ -37,9 +25,6 @@ export class LocalStorageAdapter implements IStorageService {
     this.legacyDir = legacyDir;
   }
 
-  /**
-   * Generates a 4-tier deep deterministic sharded path for bucket + key.
-   */
   private getShardedPaths(bucket: StorageBucket, key: string): {
     dir: string;
     filePath: string;
@@ -74,6 +59,26 @@ export class LocalStorageAdapter implements IStorageService {
     };
   }
 
+  private parseMetadataBuffer(raw: Buffer, bucket: StorageBucket, key: string): StorageObjectMetadata {
+    const jsonBuffer = isEncryptedEnvelope(raw)
+      ? decryptBlob(raw, { bucket, key })
+      : raw;
+    const metadata = JSON.parse(jsonBuffer.toString('utf-8')) as StorageObjectMetadata;
+    metadata.uploadedAt = new Date(metadata.uploadedAt);
+    return metadata;
+  }
+
+  private parseContentBuffer(
+    raw: Buffer,
+    bucket: StorageBucket,
+    key: string,
+    ownerId?: string,
+  ): Buffer {
+    return isEncryptedEnvelope(raw)
+      ? decryptBlob(raw, { bucket, key, ownerId })
+      : raw;
+  }
+
   async upload(
     bucket: StorageBucket,
     key: string,
@@ -81,8 +86,10 @@ export class LocalStorageAdapter implements IStorageService {
     metadata: Omit<StorageObjectMetadata, 'bucket' | 'key' | 'uploadedAt'>,
   ): Promise<StorageObjectMetadata> {
     const { dir, filePath, metaPath } = this.getShardedPaths(bucket, key);
-    await fs.mkdir(dir, { recursive: true });
-    await fs.writeFile(filePath, buffer);
+    await fs.mkdir(dir, { recursive: true, mode: 0o700 });
+
+    const visibility = metadata.visibility ?? (bucket === 'personal-private' ? 'personal' : 'restricted');
+    const ownerId = metadata.ownerId;
 
     const meta: StorageObjectMetadata = {
       bucket,
@@ -91,34 +98,43 @@ export class LocalStorageAdapter implements IStorageService {
       mimeType: metadata.mimeType,
       originalFilename: metadata.originalFilename,
       uploadedAt: new Date(),
+      ...(ownerId ? { ownerId } : {}),
+      visibility,
     };
 
-    await fs.writeFile(metaPath, JSON.stringify(meta), 'utf-8');
+    const encryptedContent = encryptBlob(buffer, { bucket, key, ownerId });
+    const encryptedMeta = encryptBlob(Buffer.from(JSON.stringify(meta), 'utf-8'), { bucket, key });
+
+    await fs.writeFile(filePath, encryptedContent, { mode: 0o600 });
+    await fs.writeFile(metaPath, encryptedMeta, { mode: 0o600 });
+
     return meta;
   }
 
   async download(bucket: StorageBucket, key: string): Promise<StoredFile | null> {
     const { filePath, metaPath } = this.getShardedPaths(bucket, key);
 
-    // Try sharded storage first
     try {
-      const buffer = await fs.readFile(filePath);
-      const metaContent = await fs.readFile(metaPath, 'utf-8');
-      const metadata = JSON.parse(metaContent) as StorageObjectMetadata;
-      metadata.uploadedAt = new Date(metadata.uploadedAt);
+      const rawMeta = await fs.readFile(metaPath);
+      const metadata = this.parseMetadataBuffer(rawMeta, bucket, key);
+      const rawContent = await fs.readFile(filePath);
+      const buffer = this.parseContentBuffer(rawContent, bucket, key, metadata.ownerId);
       return { buffer, metadata };
-    } catch {
-      // Fallback to legacy path if present
+    } catch (err) {
+      const isMissing =
+        err instanceof Error && 'code' in err && (err as NodeJS.ErrnoException).code === 'ENOENT';
+      if (!isMissing) {
+        throw err;
+      }
+
       const legacy = this.getLegacyPaths(bucket, key);
       try {
         const buffer = await fs.readFile(legacy.filePath);
-        const metaContent = await fs.readFile(legacy.metaPath, 'utf-8');
-        const metadata = JSON.parse(metaContent) as StorageObjectMetadata;
-        metadata.uploadedAt = new Date(metadata.uploadedAt);
+        const rawMeta = await fs.readFile(legacy.metaPath);
+        const metadata = this.parseMetadataBuffer(rawMeta, bucket, key);
 
-        // Auto-migrate legacy file to new deep sharded path in background
-        this.upload(bucket, key, buffer, metadata).catch((err) => {
-          console.warn('Auto-migration to deep blob storage failed:', err);
+        this.upload(bucket, key, buffer, metadata).catch((migErr) => {
+          console.warn('Legacy file migration failed:', migErr);
         });
 
         return { buffer, metadata };
@@ -147,17 +163,19 @@ export class LocalStorageAdapter implements IStorageService {
   async getMetadata(bucket: StorageBucket, key: string): Promise<StorageObjectMetadata | null> {
     const { metaPath } = this.getShardedPaths(bucket, key);
     try {
-      const metaContent = await fs.readFile(metaPath, 'utf-8');
-      const metadata = JSON.parse(metaContent) as StorageObjectMetadata;
-      metadata.uploadedAt = new Date(metadata.uploadedAt);
-      return metadata;
-    } catch {
+      const rawMeta = await fs.readFile(metaPath);
+      return this.parseMetadataBuffer(rawMeta, bucket, key);
+    } catch (err) {
+      const isMissing =
+        err instanceof Error && 'code' in err && (err as NodeJS.ErrnoException).code === 'ENOENT';
+      if (!isMissing) {
+        throw err;
+      }
+
       const legacy = this.getLegacyPaths(bucket, key);
       try {
-        const metaContent = await fs.readFile(legacy.metaPath, 'utf-8');
-        const metadata = JSON.parse(metaContent) as StorageObjectMetadata;
-        metadata.uploadedAt = new Date(metadata.uploadedAt);
-        return metadata;
+        const rawMeta = await fs.readFile(legacy.metaPath);
+        return this.parseMetadataBuffer(rawMeta, bucket, key);
       } catch {
         return null;
       }
@@ -170,7 +188,7 @@ export class LocalStorageAdapter implements IStorageService {
       await fs.unlink(filePath);
       await fs.unlink(metaPath);
     } catch {
-      // Ignore
+      // Ignore missing files
     }
 
     const legacy = this.getLegacyPaths(bucket, key);
@@ -178,11 +196,11 @@ export class LocalStorageAdapter implements IStorageService {
       await fs.unlink(legacy.filePath);
       await fs.unlink(legacy.metaPath);
     } catch {
-      // Ignore
+      // Ignore missing files
     }
   }
 
-  generateObjectKey(bucket: StorageBucket, prefix: string, extension: string): string {
+  generateObjectKey(_bucket: StorageBucket, prefix: string, extension: string): string {
     const randomHex = crypto.randomBytes(16).toString('hex');
     const cleanExt = extension.replace(/^\./, '');
     const cleanPrefix = prefix.replace(/^\/+|\/+$/g, '');

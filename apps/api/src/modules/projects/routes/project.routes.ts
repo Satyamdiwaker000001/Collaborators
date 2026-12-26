@@ -2,8 +2,10 @@ import { Router } from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import { postgresProjectRepository } from '../repositories/postgres-project.repository.js';
 import { postgresProjectDocumentRepository } from '../repositories/postgres-project-document.repository.js';
-import { requireAuth, requireRoles } from '../../../common/auth/authorize.middleware.js';
+import { requireAuth, requirePermission, requireRoles } from '../../../common/auth/authorize.middleware.js';
+import { Permissions } from '../../../common/auth/permissions.js';
 import { Roles } from '../../../common/auth/roles.js';
+import { assertProjectAccess, getAccessibleProjectIds } from '../../../common/auth/team-access.service.js';
 import { z } from 'zod';
 
 const createProjectSchema = z.object({
@@ -21,22 +23,36 @@ export function createProjectRouter(): Router {
   const router = Router();
   router.use(requireAuth());
 
-  // List projects
+  // Common Progress Tracker — visible to ALL authenticated active users.
+  // Contains ONLY high-level progress percentages and status (no docs, no task details).
+  router.get('/tracker', async (_req: Request, res: Response, next: NextFunction) => {
+    try {
+      const tracker = await postgresProjectRepository.getProgressTracker();
+      return res.status(200).json({ success: true, data: tracker });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  // List projects (Admin: all, Mentor/Developer: only assigned team's projects)
   router.get('/', async (req: Request, res: Response, next: NextFunction) => {
     try {
       const page = parseInt(req.query.page as string, 10) || 1;
       const limit = parseInt(req.query.limit as string, 10) || 20;
-      const result = await postgresProjectRepository.list(page, limit);
+      const allowedProjectIds = await getAccessibleProjectIds(req.user!);
+      const result = await postgresProjectRepository.list(page, limit, allowedProjectIds);
       return res.status(200).json({ success: true, data: result });
     } catch (err) {
       return next(err);
     }
   });
 
-  // Get project by ID with SDLC phases and milestones
+  // Get project by ID (strictly assigned team + its mentor + admin only)
   router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const project = await postgresProjectRepository.findById(req.params.id as string);
+      const projectId = req.params.id as string;
+      await assertProjectAccess(req.user!, projectId);
+      const project = await postgresProjectRepository.findById(projectId);
       if (!project) return res.status(404).json({ success: false, error: { message: 'Project not found' } });
       return res.status(200).json({ success: true, data: project });
     } catch (err) {
@@ -76,38 +92,79 @@ export function createProjectRouter(): Router {
     }
   });
 
-  // Upload Project Document (PRD, BRD, SRS, ERD, etc.)
-  router.post('/:id/documents', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const { category, title, filename, contentBase64, contentType } = req.body;
-      if (!category || !title || !filename || !contentBase64) {
-        return res.status(400).json({ success: false, error: { message: 'Missing required document fields' } });
+  // Upload Project Document (strictly assigned team's mentor or admin)
+  router.post(
+    '/:id/documents',
+    requirePermission({ permission: Permissions.DOCUMENTS_PROJECT_UPLOAD }),
+    async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const projectId = req.params.id as string;
+        await assertProjectAccess(req.user!, projectId);
+        const { category, title, filename, contentBase64, contentType } = req.body;
+        if (!category || !title || !filename || !contentBase64) {
+          return res.status(400).json({ success: false, error: { message: 'Missing required document fields' } });
+        }
+        const buffer = Buffer.from(contentBase64, 'base64');
+        const doc = await postgresProjectDocumentRepository.uploadAndRecordDocument({
+          projectId,
+          category,
+          title,
+          filename,
+          content: buffer,
+          contentType: contentType || 'application/octet-stream',
+          uploadedBy: req.user!.id,
+        });
+        return res.status(201).json({ success: true, data: doc });
+      } catch (err) {
+        return next(err);
       }
-      const buffer = Buffer.from(contentBase64, 'base64');
-      const doc = await postgresProjectDocumentRepository.uploadAndRecordDocument({
-        projectId: req.params.id as string,
-        category,
-        title,
-        filename,
-        content: buffer,
-        contentType: contentType || 'application/octet-stream',
-        uploadedBy: req.user!.id,
-      });
-      return res.status(201).json({ success: true, data: doc });
-    } catch (err) {
-      return next(err);
-    }
-  });
+    },
+  );
 
-  // List Project Documents
-  router.get('/:id/documents', async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const docs = await postgresProjectDocumentRepository.findByProject(req.params.id as string);
-      return res.status(200).json({ success: true, data: docs });
-    } catch (err) {
-      return next(err);
-    }
-  });
+  // List Project Documents (strictly assigned team + its mentor + admin)
+  router.get(
+    '/:id/documents',
+    requirePermission({ permission: Permissions.DOCUMENTS_PROJECT_VIEW }),
+    async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const projectId = req.params.id as string;
+        await assertProjectAccess(req.user!, projectId);
+        const docs = await postgresProjectDocumentRepository.findByProject(projectId);
+        return res.status(200).json({ success: true, data: docs });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+
+  // Download Project Document (strictly assigned team + its mentor + admin; decrypted on read)
+  router.get(
+    '/:id/documents/:documentId/download',
+    requirePermission({ permission: Permissions.DOCUMENTS_PROJECT_VIEW }),
+    async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const projectId = req.params.id as string;
+        await assertProjectAccess(req.user!, projectId);
+        const result = await postgresProjectDocumentRepository.getDocumentContentForUser(
+          projectId,
+          req.params.documentId as string,
+          req.user!,
+        );
+        if (!result) {
+          return res.status(404).json({ success: false, error: { message: 'Document not found' } });
+        }
+        const { file } = result;
+        const safeName = file.metadata.originalFilename.replace(/["\r\n]/g, '_');
+        res.setHeader('Content-Type', file.metadata.mimeType || 'application/octet-stream');
+        res.setHeader('Content-Disposition', `attachment; filename="${safeName}"`);
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+        return res.send(file.buffer);
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
 
   return router;
 }

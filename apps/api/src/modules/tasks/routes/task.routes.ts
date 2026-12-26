@@ -4,6 +4,10 @@ import { postgresTaskRepository } from '../repositories/postgres-task.repository
 import { prisma } from '../../../infrastructure/database/prisma.service.js';
 import { requireAuth, requireRoles } from '../../../common/auth/authorize.middleware.js';
 import { Roles } from '../../../common/auth/roles.js';
+import {
+  assertProjectAccess,
+  getAccessibleProjectIds,
+} from '../../../common/auth/team-access.service.js';
 import { z } from 'zod';
 
 const createTaskSchema = z.object({
@@ -27,7 +31,7 @@ export function createTaskRouter(): Router {
   const router = Router();
   router.use(requireAuth());
 
-  // List Tasks (Optionally filtered by projectId)
+  // List Tasks (Admin: all, Mentor/Developer: ONLY their assigned team's project tasks)
   router.get('/', async (req: Request, res: Response, next: NextFunction) => {
     try {
       const projectId = req.query.projectId as string | undefined;
@@ -35,15 +39,22 @@ export function createTaskRouter(): Router {
       const limit = parseInt(req.query.limit as string, 10) || 30;
 
       if (projectId) {
+        await assertProjectAccess(req.user!, projectId);
         const result = await postgresTaskRepository.listByProject(projectId, page, limit);
         return res.status(200).json({ success: true, data: result });
       }
 
-      // If no projectId, query across tasks
+      const allowedProjectIds = await getAccessibleProjectIds(req.user!);
+      const where =
+        allowedProjectIds === null
+          ? {}
+          : { project_id: { in: allowedProjectIds } };
+
       const skip = (page - 1) * limit;
       const [total, items] = await Promise.all([
-        prisma.tasks.count(),
+        prisma.tasks.count({ where }),
         prisma.tasks.findMany({
+          where,
           skip,
           take: limit,
           orderBy: { created_at: 'desc' },
@@ -74,21 +85,23 @@ export function createTaskRouter(): Router {
     }
   });
 
-  // Get Task Details
+  // Get Task Details (strictly assigned team + its mentor + admin only)
   router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
     try {
       const task = await postgresTaskRepository.findById(req.params.id as string);
       if (!task) return res.status(404).json({ success: false, error: { message: 'Task not found' } });
+      await assertProjectAccess(req.user!, task.project_id);
       return res.status(200).json({ success: true, data: task });
     } catch (err) {
       return next(err);
     }
   });
 
-  // Create Task (ADMIN & MENTOR only)
+  // Create Task (ADMIN or that project's assigned MENTOR only)
   router.post('/', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = createTaskSchema.parse(req.body);
+      await assertProjectAccess(req.user!, parsed.projectId);
       const task = await postgresTaskRepository.create({
         projectId: parsed.projectId,
         phaseId: parsed.phaseId,
@@ -104,10 +117,13 @@ export function createTaskRouter(): Router {
     }
   });
 
-  // Assign Task to Developer (ADMIN & MENTOR only)
+  // Assign Task to Developer (ADMIN or that project's assigned MENTOR only)
   router.post('/:id/assign', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = assignTaskSchema.parse(req.body);
+      const existing = await postgresTaskRepository.findById(req.params.id as string);
+      if (!existing) return res.status(404).json({ success: false, error: { message: 'Task not found' } });
+      await assertProjectAccess(req.user!, existing.project_id);
       const assignment = await postgresTaskRepository.assign({
         taskId: req.params.id as string,
         developerUserId: parsed.developerUserId,
@@ -119,10 +135,13 @@ export function createTaskRouter(): Router {
     }
   });
 
-  // Update Task Status
+  // Update Task Status (strictly assigned team + its mentor + admin only)
   router.patch('/:id/status', async (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = updateTaskStatusSchema.parse(req.body);
+      const existing = await postgresTaskRepository.findById(req.params.id as string);
+      if (!existing) return res.status(404).json({ success: false, error: { message: 'Task not found' } });
+      await assertProjectAccess(req.user!, existing.project_id);
       const updated = await postgresTaskRepository.updateStatus(req.params.id as string, parsed.status);
       return res.status(200).json({ success: true, data: updated });
     } catch (err) {

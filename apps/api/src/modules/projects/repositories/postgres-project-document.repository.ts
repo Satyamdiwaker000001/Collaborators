@@ -1,5 +1,6 @@
 import { prisma } from '../../../infrastructure/database/prisma.service.js';
 import { defaultStorageService } from '../../../infrastructure/storage/storage.service.js';
+import type { StorageActor } from '../../../infrastructure/storage/storage.types.js';
 import type { document_category } from '@prisma/client';
 
 export interface UploadProjectDocInput {
@@ -32,7 +33,7 @@ export class PostgresProjectDocumentRepository {
     const nextVersion = latestDoc ? latestDoc.version_no + 1 : 1;
     const safeKey = `${input.projectId}/${input.category.toLowerCase()}/v${nextVersion}-${input.filename}`;
 
-    // Upload to R2 / LocalStorage abstraction
+    // Upload to encrypted storage abstraction with owner tracking
     const storageResult = await defaultStorageService.upload(
       bucket,
       safeKey,
@@ -41,6 +42,8 @@ export class PostgresProjectDocumentRepository {
         mimeType: input.contentType,
         sizeBytes: input.content.length,
         originalFilename: input.filename,
+        ownerId: input.uploadedBy,
+        visibility: 'restricted',
       },
     );
 
@@ -75,6 +78,21 @@ export class PostgresProjectDocumentRepository {
     if (!doc) return null;
 
     return defaultStorageService.download('project-documents', doc.storage_path);
+  }
+
+  async getDocumentContentForUser(projectId: string, documentId: string, actor: StorageActor) {
+    const doc = await this.prisma.project_documents.findFirst({
+      where: { id: documentId, project_id: projectId },
+    });
+    if (!doc) return null;
+
+    const file = await defaultStorageService.downloadForUser(
+      'project-documents',
+      doc.storage_path,
+      actor,
+    );
+    if (!file) return null;
+    return { doc, file };
   }
 }
 

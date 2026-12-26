@@ -2,7 +2,8 @@ import { Router } from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import crypto from 'node:crypto';
 import { postgresRecruitmentRepository } from '../repositories/postgres-recruitment.repository.js';
-import { requireAuth, requireRoles } from '../../../common/auth/authorize.middleware.js';
+import { requireAuth, requirePermission, requireRoles } from '../../../common/auth/authorize.middleware.js';
+import { Permissions } from '../../../common/auth/permissions.js';
 import { Roles } from '../../../common/auth/roles.js';
 import { prisma } from '../../../infrastructure/database/prisma.service.js';
 import { defaultStorageService } from '../../../infrastructure/storage/storage.service.js';
@@ -368,70 +369,90 @@ export function createRecruitmentRouter(): Router {
     }
   });
 
-  // 9. Download Candidate Resume File (Authenticated Admin & Mentor)
-  router.get('/applications/:id/resume/download', requireAuth(), requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const app = await prisma.applications.findUnique({
-        where: { id: req.params.id as string },
-        include: {
-          candidates: {
-            include: { candidate_files: true },
-          },
-        },
-      });
-
-      if (!app || !app.candidates) {
-        return res.status(404).json({ success: false, error: 'Application not found' });
-      }
-
-      const resumeFile = app.candidates.candidate_files?.find((f) => f.file_kind === 'RESUME');
-      if (!resumeFile) {
-        return res.status(404).json({ success: false, error: 'No resume attached to this application' });
-      }
-
-      const fileObj = await defaultStorageService.download('candidate-private', resumeFile.storage_path);
-      if (!fileObj) {
-        return res.status(404).json({ success: false, error: 'Resume file not found in storage' });
-      }
-
-      res.setHeader('Content-Type', resumeFile.mime_type || 'application/pdf');
-      res.setHeader('Content-Disposition', `inline; filename="${resumeFile.original_filename}"`);
-      return res.send(fileObj.buffer);
-    } catch (err) {
-      return next(err);
-    }
-  });
-
-  // 10. Real-World ATS Analysis & Screening Report (Authenticated Admin & Mentor)
-  router.get('/applications/:id/ats-evaluation', requireAuth(), requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const app = await prisma.applications.findUnique({
-        where: { id: req.params.id as string },
-        include: {
-          recruitment_drives: true,
-          candidates: {
-            include: {
-              candidate_skills: {
-                include: { skills: true },
-              },
-              candidate_files: true,
-              candidate_educations: true,
+  // 9. Download Candidate Resume File (Authenticated users with DOCUMENTS_CANDIDATE_RESUME_VIEW)
+  router.get(
+    '/applications/:id/resume/download',
+    requireAuth(),
+    requirePermission({ permission: Permissions.DOCUMENTS_CANDIDATE_RESUME_VIEW }),
+    async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const app = await prisma.applications.findUnique({
+          where: { id: req.params.id as string },
+          include: {
+            candidates: {
+              include: { candidate_files: true },
             },
           },
-        },
-      });
+        });
 
-      if (!app || !app.candidates) {
-        return res.status(404).json({ success: false, error: 'Application not found' });
+        if (!app || !app.candidates) {
+          return res.status(404).json({ success: false, error: 'Application not found' });
+        }
+
+        const resumeFile = app.candidates.candidate_files?.find((f) => f.file_kind === 'RESUME');
+        if (!resumeFile) {
+          return res.status(404).json({ success: false, error: 'No resume attached to this application' });
+        }
+
+        const fileObj = await defaultStorageService.downloadForUser(
+          'candidate-private',
+          resumeFile.storage_path,
+          req.user!,
+        );
+        if (!fileObj) {
+          return res.status(404).json({ success: false, error: 'Resume file not found in storage' });
+        }
+
+        const safeName = resumeFile.original_filename.replace(/["\r\n]/g, '_');
+        res.setHeader('Content-Type', resumeFile.mime_type || 'application/pdf');
+        res.setHeader('Content-Disposition', `inline; filename="${safeName}"`);
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+        return res.send(fileObj.buffer);
+      } catch (err) {
+        return next(err);
       }
+    },
+  );
 
-      const candidate = app.candidates;
-      const resumeFile = candidate.candidate_files?.find((f) => f.file_kind === 'RESUME');
+  // 10. Real-World ATS Analysis & Screening Report (Authenticated users with DOCUMENTS_CANDIDATE_RESUME_VIEW)
+  router.get(
+    '/applications/:id/ats-evaluation',
+    requireAuth(),
+    requirePermission({ permission: Permissions.DOCUMENTS_CANDIDATE_RESUME_VIEW }),
+    async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const app = await prisma.applications.findUnique({
+          where: { id: req.params.id as string },
+          include: {
+            recruitment_drives: true,
+            candidates: {
+              include: {
+                candidate_skills: {
+                  include: { skills: true },
+                },
+                candidate_files: true,
+                candidate_educations: true,
+              },
+            },
+          },
+        });
 
-      let parsedResumeText = '';
-      if (resumeFile) {
-        try {
-          const fileObj = await defaultStorageService.download('candidate-private', resumeFile.storage_path);
+        if (!app || !app.candidates) {
+          return res.status(404).json({ success: false, error: 'Application not found' });
+        }
+
+        const candidate = app.candidates;
+        const resumeFile = candidate.candidate_files?.find((f) => f.file_kind === 'RESUME');
+
+        let parsedResumeText = '';
+        if (resumeFile) {
+          try {
+            const fileObj = await defaultStorageService.downloadForUser(
+              'candidate-private',
+              resumeFile.storage_path,
+              req.user!,
+            );
           if (fileObj?.buffer) {
             const extracted = await extractDocumentText(fileObj.buffer, resumeFile.original_filename, resumeFile.mime_type);
             parsedResumeText = extracted.text || '';
