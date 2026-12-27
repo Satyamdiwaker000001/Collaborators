@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
+  ArrowLeft,
   ChevronRight,
   Clock,
   FileCheck2,
@@ -9,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { assessmentService } from '@/services/api/assessmentService';
+import { usePublicPortalStatus } from '@/features/landing/hooks/usePublicRecruitment';
 import type { CandidateExamViewData, CandidateResultViewData } from '@/types';
 import {
   useExamProctoring,
@@ -51,6 +54,8 @@ export const CandidatePortalPage: React.FC = () => {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [loginRightTab, setLoginRightTab] = useState<'instructions' | 'sections' | 'proctoring'>('instructions');
   const [showLoginCompat, setShowLoginCompat] = useState(false);
+  const { data: portalStatus, isLoading: isLoadingPortalStatus } = usePublicPortalStatus();
+  const isExamPortalOpen = isLoadingPortalStatus || Boolean(portalStatus?.hasScheduledExam);
 
   // Exam Data & Navigation State
   const [examData, setExamData] = useState<CandidateExamViewData | null>(null);
@@ -549,8 +554,40 @@ export const CandidatePortalPage: React.FC = () => {
         </div>
       )}
 
+      {/* STAGE 0: EXAM PORTAL CLOSED (No scheduled/published assessment) */}
+      {stage === 'LOGIN' && !isExamPortalOpen && (
+        <div className="flex-1 flex items-center justify-center px-6 py-16 bg-[#faf9f6]">
+          <div className="w-full max-w-lg border border-[#d6d3cc] bg-white p-10 text-center space-y-5">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center bg-[#0b2545] text-[#e2c28c]">
+              <Clock className="h-6 w-6" />
+            </div>
+            <div className="space-y-2">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a7b4f]">
+                Examination Status · Closed
+              </p>
+              <h1 className="font-display text-3xl font-normal text-[#0b2545]">
+                No examination is currently scheduled.
+              </h1>
+              <p className="text-sm text-[#5c5a55] leading-relaxed">
+                The Exam Portal opens automatically once an administrator publishes a scheduled
+                assessment for your recruitment drive.
+              </p>
+            </div>
+            <div className="pt-2">
+              <Link
+                to="/"
+                className="inline-flex h-10 items-center gap-2 bg-[#0b2545] px-5 text-xs font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#133863] transition-colors"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Return to Portal
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* STAGE 1: EDITORIAL SPLIT-SCREEN PORTAL (Campus One Inspired) */}
-      {stage === 'LOGIN' && !showLoginCompat && (
+      {stage === 'LOGIN' && isExamPortalOpen && !showLoginCompat && (
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-12">
           {/* LEFT PANEL (#f5f4f0): Editorial Serif Display + Calm Context */}
           <section className="lg:col-span-5 bg-[#f5f4f0] border-b lg:border-b-0 lg:border-r border-slate-200/70 px-8 py-12 sm:px-14 lg:px-16 flex flex-col justify-between">

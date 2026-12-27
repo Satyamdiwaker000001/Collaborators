@@ -4,16 +4,16 @@ import {
   ArrowRight,
   ArrowUpRight,
   Clock,
-  FileText,
   Github,
   Linkedin,
   Menu,
   Search,
   X,
 } from 'lucide-react';
-import { usePublicOpenDrives } from './hooks/usePublicRecruitment';
+import { usePublicOpenDrives, usePublicPortalStatus } from './hooks/usePublicRecruitment';
 import { ApplicationModal } from './components/ApplicationModal';
 import { CollaboratorsLogo } from '@/features/assessments/exam-portal/components/CollaboratorsLogo';
+import { FontSizeControl } from '@/components/ui/FontSizeControl';
 import type { PublicRecruitmentDrive } from '@/services/api/publicRecruitmentService';
 
 const NAV_ITEMS = [
@@ -182,7 +182,14 @@ export const LandingPage: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('about');
 
   const { data: openDrives, isLoading: isLoadingDrives } = usePublicOpenDrives();
+  const { data: portalStatus } = usePublicPortalStatus();
   const drives = openDrives || [];
+  const hasLiveDrive = Boolean(
+    portalStatus?.hasLiveDrive ?? drives.some((d) => d.canApply !== false && d.phase !== 'ASSESSMENT' && d.phase !== 'SCREENING'),
+  );
+  const hasScheduledExam = Boolean(
+    portalStatus?.hasScheduledExam || drives.some((d) => d.phase === 'ASSESSMENT' || d.hasScheduledExam),
+  );
 
   const filteredMembers = CORE_MEMBERS.filter((m) => {
     const matchesDivision = activeDivision === 'All' || m.division === activeDivision;
@@ -224,29 +231,6 @@ export const LandingPage: React.FC = () => {
 
   return (
     <div className="min-h-dvh w-full overflow-x-clip bg-white text-[#1a1a1a] antialiased selection:bg-[#0b2545] selection:text-white">
-      {/* Utility Top Bar */}
-      <div className="w-full bg-[#08192e] text-white border-b border-white/10">
-        <div className="flex h-9 w-full items-center justify-between px-6 sm:px-10 lg:px-16 text-[11px] tracking-[0.02em]">
-          <div className="flex items-center gap-2 text-slate-200 truncate">
-            <span className="font-semibold text-white">RBMI Group</span>
-            <span className="text-white/35">/</span>
-            <span className="hidden sm:inline">RBCET</span>
-            <span className="hidden sm:inline text-white/35">/</span>
-            <span className="hidden md:inline">Nucleus Cell</span>
-            <span className="hidden md:inline text-white/35">/</span>
-            <span className="text-[#e2c28c] font-medium">Software Development Cell</span>
-          </div>
-          <div className="flex items-center gap-5 shrink-0">
-            <Link to="/exam-portal" className="text-slate-200 hover:text-white transition-colors">
-              Exam Portal
-            </Link>
-            <Link to="/login" className="font-semibold text-white hover:text-[#e2c28c] transition-colors">
-              Member Sign In
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* Institutional Masthead Navigation */}
       <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-sm border-b border-[#d6d3cc]">
         <div className="flex h-16 w-full items-center justify-between px-6 sm:px-10 lg:px-16">
@@ -274,16 +258,32 @@ export const LandingPage: React.FC = () => {
                 </a>
               );
             })}
+            {hasScheduledExam && (
+              <Link to="/exam-portal" className="py-1 hover:text-[#0b2545] transition-colors">
+                Exam Portal
+              </Link>
+            )}
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <a
-              href="#drives"
-              className="hidden sm:inline-flex h-10 items-center gap-2 bg-[#0b2545] px-5 text-[12px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#133863] transition-colors"
+            <div className="hidden md:inline-flex">
+              <FontSizeControl variant="light" />
+            </div>
+            <Link
+              to="/login"
+              className="hidden sm:inline-flex h-10 items-center border border-[#d6d3cc] bg-white px-4 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#0b2545] hover:border-[#0b2545] transition-colors"
             >
-              Apply
-              <ArrowRight className="h-3.5 w-3.5" />
-            </a>
+              Login
+            </Link>
+            {hasLiveDrive && (
+              <a
+                href="#drives"
+                className="hidden sm:inline-flex h-10 items-center gap-2 bg-[#0b2545] px-5 text-[12px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#133863] transition-colors"
+              >
+                Apply
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+            )}
             <button
               type="button"
               aria-label="Toggle navigation menu"
@@ -308,7 +308,8 @@ export const LandingPage: React.FC = () => {
                 {item.id === 'drives' ? `Open Drives (${drives.length})` : item.label}
               </a>
             ))}
-            <div className="flex flex-wrap gap-2 pt-3">
+            <div className="flex flex-wrap items-center gap-2 pt-3">
+              <FontSizeControl variant="light" />
               <Link
                 to="/exam-portal"
                 className="inline-flex h-10 items-center border border-[#d6d3cc] px-4 text-[12px] font-semibold text-[#0b2545]"
@@ -376,18 +377,34 @@ export const LandingPage: React.FC = () => {
             <ArrowRight className="h-4 w-4 text-[#e2c28c] group-hover:translate-x-1 transition-transform" />
           </a>
 
-          <Link
-            to="/exam-portal"
-            className="group px-6 sm:px-10 lg:px-12 py-5 border-b md:border-b-0 md:border-r border-white/15 flex items-center justify-between gap-4 hover:bg-white/[0.04] transition-colors"
-          >
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#e2c28c]">
-                02 / Assessment
-              </p>
-              <p className="mt-1 text-[14px] font-semibold">Candidate Exam Portal</p>
+          {hasScheduledExam ? (
+            <Link
+              to="/exam-portal"
+              className="group px-6 sm:px-10 lg:px-12 py-5 border-b md:border-b-0 md:border-r border-white/15 flex items-center justify-between gap-4 hover:bg-white/[0.04] transition-colors"
+            >
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#e2c28c]">
+                  02 / Assessment
+                </p>
+                <p className="mt-1 text-[14px] font-semibold">Candidate Exam Portal</p>
+              </div>
+              <ArrowUpRight className="h-4 w-4 text-[#e2c28c] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </Link>
+          ) : (
+            <div
+              aria-disabled="true"
+              className="px-6 sm:px-10 lg:px-12 py-5 border-b md:border-b-0 md:border-r border-white/15 flex items-center justify-between gap-4 opacity-55"
+            >
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-300">
+                  02 / Assessment
+                </p>
+                <p className="mt-1 text-[14px] font-semibold text-slate-200">
+                  Exam Portal (No Exam Scheduled)
+                </p>
+              </div>
             </div>
-            <ArrowUpRight className="h-4 w-4 text-[#e2c28c] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </Link>
+          )}
 
           <Link
             to="/login"
@@ -783,92 +800,104 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Open Recruitment Drives Bulletin */}
-      <section id="drives" className="w-full border-b border-[#d6d3cc] bg-[#f5f4f0]">
-        <div className="w-full px-6 sm:px-10 lg:px-16 py-16 lg:py-24 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-[#d6d3cc] pb-5">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9a7b4f]">
-                Admissions Bulletin
-              </p>
-              <h2
-                className="mt-1 font-display font-normal text-[#0b2545] tracking-[-0.02em]"
-                style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.5rem)' }}
-              >
-                Open Recruitment Drives
-              </h2>
-            </div>
-            <span className="font-mono text-[12px] text-[#4a4843] tabular-nums">
-              {isLoadingDrives ? 'Checking active drives…' : `${drives.length} Active`}
-            </span>
-          </div>
-
-          {isLoadingDrives ? (
-            <div className="h-32 border border-[#d6d3cc] bg-white animate-pulse" />
-          ) : drives.length === 0 ? (
-            <div className="border border-[#d6d3cc] bg-white p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-              <div className="flex items-start gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#f5f4f0] border border-[#d6d3cc] text-[#0b2545]">
-                  <FileText className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="text-[15px] font-semibold text-[#0b2545]">
-                    No active recruitment drives at this time
-                  </h3>
-                  <p className="mt-1 text-[13.5px] text-[#4a4843] max-w-[54ch]">
-                    Please check back for the upcoming cohort announcement, or proceed to the Exam
-                    Portal if you have already been issued a passkey.
-                  </p>
-                </div>
-              </div>
-              <Link
-                to="/exam-portal"
-                className="inline-flex h-10 shrink-0 items-center gap-2 bg-[#0b2545] px-5 text-[12px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#133863] transition-colors"
-              >
-                Exam Portal
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          ) : (
-            <div className="divide-y divide-[#d6d3cc] border border-[#d6d3cc] bg-white">
-              {drives.map((drive) => (
-                <div
-                  key={drive.id}
-                  className="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 hover:bg-[#faf9f6] transition-colors"
+      {/* Open Recruitment Drives Bulletin — visible only when at least one drive is live */}
+      {!isLoadingDrives && drives.length > 0 && (
+        <section id="drives" className="w-full border-b border-[#d6d3cc] bg-[#f5f4f0]">
+          <div className="w-full px-6 sm:px-10 lg:px-16 py-16 lg:py-24 space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-[#d6d3cc] pb-5">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9a7b4f]">
+                  Admissions Bulletin
+                </p>
+                <h2
+                  className="mt-1 font-display font-normal text-[#0b2545] tracking-[-0.02em]"
+                  style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.5rem)' }}
                 >
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.12em]">
-                      <span className="text-[#0b2545] font-bold">Open Notice</span>
-                      {drive.closes_at && (
-                        <span className="inline-flex items-center gap-1 text-[#9a7b4f] tabular-nums">
-                          <Clock className="h-3 w-3" />
-                          Deadline {new Date(drive.closes_at).toLocaleDateString()}
-                        </span>
+                  Open Recruitment Drives
+                </h2>
+              </div>
+              <span className="font-mono text-[12px] text-[#4a4843] tabular-nums">
+                {drives.length} Active
+              </span>
+            </div>
+
+            <div className="divide-y divide-[#d6d3cc] border border-[#d6d3cc] bg-white">
+              {drives.map((drive) => {
+                const phase = drive.phase ?? 'INTAKE_OPEN';
+                const isAssessment = phase === 'ASSESSMENT' || Boolean(drive.hasScheduledExam);
+                const isScreening = phase === 'SCREENING';
+                const canApply = !isAssessment && !isScreening && drive.canApply !== false;
+
+                return (
+                  <div
+                    key={drive.id}
+                    className="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 hover:bg-[#faf9f6] transition-colors"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.12em]">
+                        {isAssessment ? (
+                          <span className="text-[#9a7b4f] font-bold">Assessment Phase</span>
+                        ) : isScreening ? (
+                          <span className="text-[#5c5a55] font-bold">Screening Phase</span>
+                        ) : (
+                          <span className="text-[#0b2545] font-bold">Open Notice</span>
+                        )}
+                        {canApply && drive.closes_at && (
+                          <span className="inline-flex items-center gap-1 text-[#9a7b4f] tabular-nums">
+                            <Clock className="h-3 w-3" />
+                            Deadline {new Date(drive.closes_at).toLocaleDateString()}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="font-display text-2xl font-medium text-[#0b2545]">
+                        {drive.name}
+                      </h3>
+                      {isAssessment ? (
+                        <p className="text-[13.5px] font-medium text-[#0b2545] max-w-[60ch]">
+                          This drive is currently in the Assessment Phase. Applications are closed; shortlisted candidates can proceed to take the exam.
+                        </p>
+                      ) : isScreening ? (
+                        <p className="text-[13.5px] text-[#4a4843] max-w-[60ch]">
+                          Applications are closed. This drive is currently in the screening phase.
+                        </p>
+                      ) : (
+                        drive.description && (
+                          <p className="text-[13.5px] text-[#4a4843] max-w-[60ch]">
+                            {drive.description}
+                          </p>
+                        )
                       )}
                     </div>
-                    <h3 className="font-display text-2xl font-medium text-[#0b2545]">
-                      {drive.name}
-                    </h3>
-                    {drive.description && (
-                      <p className="text-[13.5px] text-[#4a4843] max-w-[60ch]">
-                        {drive.description}
-                      </p>
+
+                    {isAssessment ? (
+                      <Link
+                        to="/exam-portal"
+                        className="inline-flex h-10 shrink-0 items-center gap-2 bg-[#c8a45e] px-5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#08192e] hover:bg-[#d8b774] transition-colors"
+                      >
+                        Take Exam
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    ) : canApply ? (
+                      <button
+                        type="button"
+                        onClick={() => handleOpenApply(drive)}
+                        className="inline-flex h-10 shrink-0 items-center gap-2 bg-[#0b2545] px-5 text-[12px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#133863] transition-colors cursor-pointer"
+                      >
+                        Apply Now
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    ) : (
+                      <span className="inline-flex h-10 shrink-0 items-center border border-[#d6d3cc] bg-[#faf9f6] px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5c5a55]">
+                        Applications Closed
+                      </span>
                     )}
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleOpenApply(drive)}
-                    className="inline-flex h-10 shrink-0 items-center gap-2 bg-[#0b2545] px-5 text-[12px] font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#133863] transition-colors cursor-pointer"
-                  >
-                    Apply Now
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              ))}
+                );
+              })}
             </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       {/* Institutional Footer */}
       <footer className="w-full bg-[#08192e] text-slate-300">

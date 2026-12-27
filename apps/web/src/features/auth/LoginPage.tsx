@@ -81,27 +81,6 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="min-h-dvh w-full bg-[#faf9f6] text-[#1a1a1a] antialiased selection:bg-[#0b2545] selection:text-white flex flex-col">
-      {/* Utility Affiliation Bar */}
-      <div className="w-full bg-[#08192e] text-white border-b border-white/10 shrink-0">
-        <div className="flex h-9 w-full items-center justify-between px-6 sm:px-10 text-[11px] tracking-[0.02em]">
-          <div className="flex items-center gap-2 text-slate-200 truncate">
-            <span className="font-semibold text-white">RBMI Group</span>
-            <span className="text-white/35">/</span>
-            <span className="hidden sm:inline">RBCET</span>
-            <span className="hidden sm:inline text-white/35">/</span>
-            <span className="hidden md:inline">Nucleus Cell</span>
-            <span className="hidden md:inline text-white/35">/</span>
-            <span className="text-[#e2c28c] font-medium">Software Development Cell</span>
-          </div>
-          <Link
-            to="/exam-portal"
-            className="text-slate-200 hover:text-[#e2c28c] transition-colors shrink-0"
-          >
-            Exam Portal
-          </Link>
-        </div>
-      </div>
-
       {/* Main Split Institutional Layout */}
       <main className="flex-1 w-full grid grid-cols-1 lg:grid-cols-12">
         {/* Left Photographic Institutional Panel */}

@@ -43,6 +43,31 @@ export function createProjectRouter(): Router {
     }
   });
 
+  // Shared Leaderboard derived from live tracker teams and verified tasks
+  router.get('/leaderboard', async (_req: Request, res: Response, next: NextFunction) => {
+    try {
+      const leaderboard = await postgresProjectRepository.getLeaderboard();
+      return res.status(200).json({ success: true, data: leaderboard });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  // Executive Performance Diagnostics (Admin & Mentor only)
+  router.get('/analytics', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const windowParam = typeof req.query.window === 'string' ? req.query.window : 'ALL';
+      const teamIdParam = typeof req.query.teamId === 'string' ? req.query.teamId : undefined;
+      const analytics = await postgresProjectRepository.getAnalytics({
+        window: windowParam,
+        teamId: teamIdParam,
+      });
+      return res.status(200).json({ success: true, data: analytics });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
   // Current user's accessible projects
   router.get('/my', async (req: Request, res: Response, next: NextFunction) => {
     try {

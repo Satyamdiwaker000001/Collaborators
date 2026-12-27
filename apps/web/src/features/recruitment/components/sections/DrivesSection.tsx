@@ -312,7 +312,38 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
                     <h3 className="text-sm font-extrabold text-slate-900 group-hover:text-[#234d39] transition-colors line-clamp-1">
                       {drive.name}
                     </h3>
-                    {getStatusBadge(drive.status)}
+                    <div className="flex items-center gap-2 shrink-0">
+                      {isAdmin && (drive.status === 'OPEN' || drive.status === 'CLOSED' || drive.status === 'DRAFT') && (
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={drive.status === 'OPEN'}
+                          aria-label={`Toggle ${drive.name} live status`}
+                          disabled={isUpdatingStatus}
+                          onClick={() =>
+                            updateDriveStatus({
+                              driveId: drive.id,
+                              status: drive.status === 'OPEN' ? 'CLOSED' : 'OPEN',
+                            })
+                          }
+                          title={
+                            drive.status === 'OPEN'
+                              ? 'Live — click to set Inactive'
+                              : 'Inactive — click to set Live'
+                          }
+                          className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer disabled:opacity-50 ${
+                            drive.status === 'OPEN' ? 'bg-emerald-600' : 'bg-slate-300'
+                          }`}
+                        >
+                          <span
+                            className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${
+                              drive.status === 'OPEN' ? 'translate-x-4.5' : 'translate-x-1'
+                            }`}
+                          />
+                        </button>
+                      )}
+                      {getStatusBadge(drive.status)}
+                    </div>
                   </div>
                   <p className="text-xs text-slate-500 mt-2 line-clamp-2 min-h-[32px]">
                     {drive.description || 'General engineering talent acquisition drive.'}

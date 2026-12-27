@@ -53,6 +53,17 @@ export const projectService = {
     return apiClient.get('/projects/tracker');
   },
 
+  async getLeaderboard(): Promise<ApiSuccessResponse<LeaderboardResponse>> {
+    return apiClient.get('/projects/leaderboard');
+  },
+
+  async getAnalytics(params?: {
+    window?: 'ALL' | '30D' | '90D' | 'YEAR';
+    teamId?: string;
+  }): Promise<ApiSuccessResponse<ProjectAnalyticsResponse>> {
+    return apiClient.get('/projects/analytics', { params });
+  },
+
   async listDocuments(projectId: string): Promise<ApiSuccessResponse<ProjectDocumentItem[]>> {
     return apiClient.get(`/projects/${projectId}/documents`);
   },
@@ -89,6 +100,79 @@ export interface ProjectTrackerItem {
   inProgressTasks: number;
   remainingTasks: number;
   progressPercent: number;
+}
+
+export interface LeaderboardTeamStanding {
+  teamId: string;
+  teamName: string;
+  projectCount: number;
+  totalTasks: number;
+  completedTasks: number;
+  inProgressTasks: number;
+  remainingTasks: number;
+  progressPercent: number;
+}
+
+export interface LeaderboardDeveloperEntry {
+  userId: string;
+  rank: number;
+  name: string;
+  email: string;
+  avatarUrl: string | null;
+  score: number;
+  completedTasks: number;
+  inProgressTasks: number;
+  teamName: string | null;
+}
+
+export interface LeaderboardResponse {
+  developers: LeaderboardDeveloperEntry[];
+  teamStandings: LeaderboardTeamStanding[];
+  summary: {
+    rankedCount: number;
+    topScore: number;
+    averageScore: number;
+    totalCompleted: number;
+  };
+}
+
+export interface AnalyticsTeamMetric {
+  teamId: string;
+  teamName: string;
+  total: number;
+  pending: number;
+  inProgress: number;
+  submitted: number;
+  rejected: number;
+  verified: number;
+  overdue: number;
+  verificationRate: number;
+}
+
+export interface ProjectAnalyticsResponse {
+  window: string;
+  teams: Array<{ id: string; name: string }>;
+  summary: {
+    totalTasks: number;
+    verificationRate: number;
+    rejectionRate: number;
+    overdueCount: number;
+    awaitingReview: number;
+  };
+  statusCounts: {
+    PENDING: number;
+    IN_PROGRESS: number;
+    SUBMITTED: number;
+    REJECTED: number;
+    VERIFIED: number;
+  };
+  priorityCounts: {
+    URGENT: number;
+    HIGH: number;
+    MEDIUM: number;
+    LOW: number;
+  };
+  teamMetrics: AnalyticsTeamMetric[];
 }
 
 export interface ProjectDocumentItem {
