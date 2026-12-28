@@ -11,6 +11,9 @@ export const projectQueryKeys = {
   detail: (id: string) => [...projectQueryKeys.details(), id] as const,
   documents: (id: string) => [...projectQueryKeys.all, 'documents', id] as const,
   tracker: () => [...projectQueryKeys.all, 'tracker'] as const,
+  leaderboard: () => [...projectQueryKeys.all, 'leaderboard'] as const,
+  analytics: (window: string, teamId: string) =>
+    [...projectQueryKeys.all, 'analytics', window, teamId] as const,
 };
 
 export function useProjects(params?: ListProjectsParams) {
@@ -72,6 +75,23 @@ export function useProgressTracker() {
   return useQuery({
     queryKey: projectQueryKeys.tracker(),
     queryFn: () => projectService.getProgressTracker(),
+  });
+}
+
+export function useLeaderboard() {
+  return useQuery({
+    queryKey: projectQueryKeys.leaderboard(),
+    queryFn: () => projectService.getLeaderboard(),
+  });
+}
+
+export function useProjectAnalytics(
+  window: 'ALL' | '30D' | '90D' | 'YEAR' = 'ALL',
+  teamId: string = 'ALL',
+) {
+  return useQuery({
+    queryKey: projectQueryKeys.analytics(window, teamId),
+    queryFn: () => projectService.getAnalytics({ window, teamId }),
   });
 }
 

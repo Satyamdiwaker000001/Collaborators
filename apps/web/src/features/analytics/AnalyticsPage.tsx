@@ -1,268 +1,331 @@
-import { useState, useMemo } from 'react';
-import { useTasks } from '@/features/tasks/hooks/useTasks';
-import { useTeams } from '@/features/teams/hooks/useTeams';
-import { useProjects } from '@/features/projects/hooks/useProjects';
-import { TaskStatuses, TaskPriorities } from '@/types';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useProjectAnalytics } from '@/features/projects/hooks/useProjects';
+import { useAuthStore } from '@/features/auth/authStore';
+import { Roles } from '@/types';
 import { Skeleton } from '@/components/ui/Skeleton';
 import {
-  AnalyticsOverviewCards,
-  AnalyticsHeader,
-  AnalyticsStatusChart,
-  AnalyticsTeamVelocity,
-  AnalyticsPriorityBreakdown,
-  AnalyticsFiltersToolbar,
-  TeamVelocityDrilldownModal,
-  type TeamVelocityMetric,
-  type TimeWindow,
-} from './components';
+  AlertTriangle,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Lock,
+  Target,
+} from 'lucide-react';
+
+const TIME_WINDOWS = [
+  { key: 'ALL', label: 'All Time' },
+  { key: '30D', label: 'Last 30 Days' },
+  { key: '90D', label: 'Last 90 Days' },
+  { key: 'YEAR', label: 'This Year' },
+] as const;
+
+type WindowKey = (typeof TIME_WINDOWS)[number]['key'];
+
+const STATUS_META = [
+  { key: 'PENDING', label: 'Pending', bar: 'bg-slate-400', text: 'text-slate-700' },
+  { key: 'IN_PROGRESS', label: 'In Progress', bar: 'bg-[#0b2545]', text: 'text-[#0b2545]' },
+  { key: 'SUBMITTED', label: 'Submitted (In Review)', bar: 'bg-[#c8a45e]', text: 'text-[#9a7b4f]' },
+  { key: 'REJECTED', label: 'Rejected / Rework', bar: 'bg-rose-600', text: 'text-rose-700' },
+  { key: 'VERIFIED', label: 'Verified (Done)', bar: 'bg-emerald-600', text: 'text-emerald-700' },
+] as const;
+
+const PRIORITY_META = [
+  { key: 'URGENT', label: 'Urgent', bar: 'bg-rose-600' },
+  { key: 'HIGH', label: 'High', bar: 'bg-[#c8a45e]' },
+  { key: 'MEDIUM', label: 'Medium', bar: 'bg-[#0b2545]' },
+  { key: 'LOW', label: 'Low', bar: 'bg-slate-400' },
+] as const;
 
 export function AnalyticsPage() {
-  const [timeWindow, setTimeWindow] = useState<TimeWindow>('ALL');
+  const user = useAuthStore((s) => s.user);
+  const isAuthorized = user?.role === Roles.ADMIN || user?.role === Roles.MENTOR;
+
+  const [windowKey, setWindowKey] = useState<WindowKey>('ALL');
   const [selectedTeam, setSelectedTeam] = useState('ALL');
-  const [drilldownTeam, setDrilldownTeam] = useState<TeamVelocityMetric | null>(null);
 
-  // 1. Load tasks
-  const { data: tasksData, isLoading: isLoadingTasks } = useTasks({ limit: 1000 });
-  const rawTasks = (tasksData as any)?.data;
-  const tasks: any[] = Array.isArray(rawTasks)
-    ? rawTasks
-    : Array.isArray(rawTasks?.data)
-      ? rawTasks.data
-      : [];
+  const { data, isLoading, isError } = useProjectAnalytics(windowKey, selectedTeam);
+  const analytics = data?.data;
 
-  // 2. Load teams & projects
-  const { data: teamsData, isLoading: isLoadingTeams } = useTeams({ limit: 100 });
-  const rawTeams = (teamsData as any)?.data;
-  const teams: any[] = Array.isArray(rawTeams)
-    ? rawTeams
-    : Array.isArray(rawTeams?.data)
-      ? rawTeams.data
-      : [];
+  if (!isAuthorized) {
+    return (
+      <div className="max-w-xl mx-auto mt-16 border border-[#d6d3cc] bg-white p-10 text-center space-y-4">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center bg-[#0b2545] text-[#e2c28c]">
+          <Lock className="h-5 w-5" />
+        </div>
+        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9a7b4f]">
+          Admin &amp; Mentor Only
+        </p>
+        <h1 className="font-display text-2xl text-[#0b2545]">
+          Executive Analytics is restricted.
+        </h1>
+        <p className="text-xs text-[#5c5a55] leading-relaxed">
+          Diagnostic bottlenecks and team throughput metrics are reserved for administrators and
+          mentors. Use the shared Progress Tracker for overall goal completion.
+        </p>
+        <Link
+          to="/tracker"
+          className="inline-flex h-9 items-center gap-2 bg-[#0b2545] px-4 text-xs font-semibold text-white"
+        >
+          Open Progress Tracker
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+      </div>
+    );
+  }
 
-  const { data: projectsData } = useProjects({ limit: 100 });
-  const rawProjects = (projectsData as any)?.data;
-  const projects: any[] = Array.isArray(rawProjects)
-    ? rawProjects
-    : Array.isArray(rawProjects?.data)
-      ? rawProjects.data
-      : [];
-
-  // Project map
-  const projectTeamMap = useMemo(() => {
-    const map = new Map<string, string>();
-    projects.forEach((p) => {
-      if (p.teamId) map.set(p.id, p.teamId);
-    });
-    return map;
-  }, [projects]);
-
-  // Analytics aggregation with time window & team filtering
-  const analytics = useMemo(() => {
-    const now = new Date();
-    let filteredTasks = tasks;
-
-    // Apply Time Window filter
-    if (timeWindow === '30D') {
-      const past30 = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-      filteredTasks = filteredTasks.filter((t) => new Date(t.createdAt) >= past30);
-    } else if (timeWindow === '90D') {
-      const past90 = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
-      filteredTasks = filteredTasks.filter((t) => new Date(t.createdAt) >= past90);
-    } else if (timeWindow === 'YEAR') {
-      const startOfYear = new Date(now.getFullYear(), 0, 1);
-      filteredTasks = filteredTasks.filter((t) => new Date(t.createdAt) >= startOfYear);
-    }
-
-    // Apply Team filter if selected
-    if (selectedTeam !== 'ALL') {
-      filteredTasks = filteredTasks.filter((t) => {
-        const teamId = projectTeamMap.get(t.projectId) || (t as any).teamId;
-        return teamId === selectedTeam;
-      });
-    }
-
-    const total = filteredTasks.length;
-    const completed = filteredTasks.filter((t) => t.status === TaskStatuses.COMPLETED).length;
-    const inProgress = filteredTasks.filter((t) => t.status === TaskStatuses.IN_PROGRESS).length;
-    const inReview = filteredTasks.filter((t) => t.status === TaskStatuses.IN_REVIEW).length;
-    const blocked = filteredTasks.filter((t) => t.status === TaskStatuses.BLOCKED).length;
-    const todo = filteredTasks.filter(
-      (t) => t.status === TaskStatuses.TODO || t.status === TaskStatuses.BACKLOG
-    ).length;
-
-    const overdue = filteredTasks.filter((t) => {
-      if (!t.dueDate || t.status === TaskStatuses.COMPLETED) return false;
-      return new Date(t.dueDate) < now;
-    }).length;
-
-    const completionRate = total > 0 ? Math.round((completed / total) * 100) : 0;
-    const inFlight = inProgress + inReview;
-
-    // Status distribution
-    const statusDistribution = [
-      {
-        status: 'Completed',
-        count: completed,
-        percentage: total > 0 ? Math.round((completed / total) * 100) : 0,
-        color: 'text-emerald-700',
-        bg: 'bg-emerald-500',
-      },
-      {
-        status: 'In Progress',
-        count: inProgress,
-        percentage: total > 0 ? Math.round((inProgress / total) * 100) : 0,
-        color: 'text-sky-700',
-        bg: 'bg-sky-500',
-      },
-      {
-        status: 'In Review',
-        count: inReview,
-        percentage: total > 0 ? Math.round((inReview / total) * 100) : 0,
-        color: 'text-indigo-700',
-        bg: 'bg-indigo-500',
-      },
-      {
-        status: 'To Do',
-        count: todo,
-        percentage: total > 0 ? Math.round((todo / total) * 100) : 0,
-        color: 'text-slate-600',
-        bg: 'bg-slate-400',
-      },
-      {
-        status: 'Blocked',
-        count: blocked,
-        percentage: total > 0 ? Math.round((blocked / total) * 100) : 0,
-        color: 'text-rose-700',
-        bg: 'bg-rose-500',
-      },
-    ];
-
-    // Priority breakdown
-    const priorityKeys = [
-      { key: TaskPriorities.CRITICAL, label: 'Critical', color: 'text-rose-700', bg: 'bg-rose-50 border-rose-100' },
-      { key: TaskPriorities.HIGH, label: 'High', color: 'text-amber-700', bg: 'bg-amber-50 border-amber-100' },
-      { key: TaskPriorities.MEDIUM, label: 'Medium', color: 'text-sky-700', bg: 'bg-sky-50 border-sky-100' },
-      { key: TaskPriorities.LOW, label: 'Low', color: 'text-slate-600', bg: 'bg-slate-50 border-slate-200' },
-    ];
-
-    const priorityBreakdown = priorityKeys.map((pk) => {
-      const pTasks = filteredTasks.filter((t) => t.priority === pk.key);
-      const pCompleted = pTasks.filter((t) => t.status === TaskStatuses.COMPLETED).length;
-      const rate = pTasks.length > 0 ? Math.round((pCompleted / pTasks.length) * 100) : 0;
-      return {
-        priority: pk.label,
-        count: pTasks.length,
-        completed: pCompleted,
-        rate,
-        color: pk.color,
-        bg: pk.bg,
-      };
-    });
-
-    // Team velocity (calculates across filtered task scope)
-    const activeTeamsList = selectedTeam === 'ALL'
-      ? teams
-      : teams.filter((t) => t.id === selectedTeam);
-
-    const teamVelocity: TeamVelocityMetric[] = activeTeamsList.map((team) => {
-      const teamTasks = filteredTasks.filter((t) => {
-        const teamId = projectTeamMap.get(t.projectId) || (t as any).teamId;
-        return teamId === team.id;
-      });
-
-      const teamCompleted = teamTasks.filter((t) => t.status === TaskStatuses.COMPLETED).length;
-      const rate = teamTasks.length > 0 ? Math.round((teamCompleted / teamTasks.length) * 100) : 0;
-
-      return {
-        teamId: team.id,
-        teamName: team.name,
-        totalTasks: teamTasks.length,
-        completedTasks: teamCompleted,
-        completionRate: rate,
-        activeMembers: team.activeMemberCount || 0,
-      };
-    });
-
-    return {
-      total,
-      completionRate,
-      inFlight,
-      overdue,
-      statusDistribution,
-      priorityBreakdown,
-      teamVelocity,
-    };
-  }, [tasks, teams, projectTeamMap, timeWindow, selectedTeam]);
-
-  const isLoading = isLoadingTasks || isLoadingTeams;
-  const isFiltered = timeWindow !== 'ALL' || selectedTeam !== 'ALL';
-
-  const timeWindowLabels: Record<TimeWindow, string> = {
-    ALL: 'All-Time Cumulative',
-    '30D': 'Last 30 Days',
-    '90D': 'Last Quarter (90D)',
-    YEAR: 'Current Calendar Year',
-  };
+  const totalTasks = analytics?.summary.totalTasks ?? 0;
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-12 font-sans">
-      {/* 1. Header with dynamic window indicator */}
-      <AnalyticsHeader timeframeLabel={timeWindowLabels[timeWindow]} />
+    <div className="space-y-6 max-w-7xl mx-auto pb-12">
+      {/* Header — Clearly positioned as EXECUTIVE PERFORMANCE DIAGNOSTICS */}
+      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 border-b border-[#d6d3cc] pb-5">
+        <div className="space-y-1.5">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9a7b4f]">
+            Admin &amp; Mentor Intelligence · Diagnostics
+          </p>
+          <h1 className="font-display text-3xl font-normal tracking-tight text-[#0b2545]">
+            Performance Analytics
+          </h1>
+          <p className="text-xs text-[#5c5a55] max-w-xl">
+            Identify review bottlenecks, rework rates, overdue risk, and priority workload across
+            delivery cycles using live database task states.
+          </p>
+        </div>
+        <Link
+          to="/tracker"
+          className="inline-flex h-9 items-center gap-1.5 border border-[#d6d3cc] bg-white px-4 text-xs font-semibold text-[#0b2545] hover:border-[#0b2545] transition-colors self-start lg:self-auto"
+        >
+          <Target className="w-3.5 h-3.5" />
+          Open Goal Tracker
+        </Link>
+      </div>
 
-      {/* 2. Overview KPI Cards */}
-      <AnalyticsOverviewCards
-        totalTasks={analytics.total}
-        completionRate={analytics.completionRate}
-        inFlightTasks={analytics.inFlight}
-        overdueTasks={analytics.overdue}
-      />
+      {/* Diagnostic Controls Toolbar */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border border-[#d6d3cc] bg-white p-3">
+        <div className="flex flex-wrap gap-1">
+          {TIME_WINDOWS.map((tw) => (
+            <button
+              key={tw.key}
+              type="button"
+              onClick={() => setWindowKey(tw.key)}
+              className={`h-8 px-3 text-xs font-semibold transition-colors cursor-pointer ${
+                windowKey === tw.key
+                  ? 'bg-[#0b2545] text-white'
+                  : 'text-[#5c5a55] hover:bg-[#f5f4f0]'
+              }`}
+            >
+              {tw.label}
+            </button>
+          ))}
+        </div>
 
-      {/* 3. Filters Toolbar */}
-      <AnalyticsFiltersToolbar
-        timeWindow={timeWindow}
-        onTimeWindowChange={setTimeWindow}
-        selectedTeam={selectedTeam}
-        onTeamChange={setSelectedTeam}
-        teams={teams}
-        onReset={() => {
-          setTimeWindow('ALL');
-          setSelectedTeam('ALL');
-        }}
-        isFiltered={isFiltered}
-      />
+        <select
+          value={selectedTeam}
+          onChange={(e) => setSelectedTeam(e.target.value)}
+          aria-label="Filter analytics by team"
+          className="h-8 border border-[#d6d3cc] bg-[#faf9f6] px-3 text-xs font-medium text-[#0b2545] focus:border-[#0b2545] focus:outline-none"
+        >
+          <option value="ALL">All Teams</option>
+          {(analytics?.teams ?? []).map((team) => (
+            <option key={team.id} value={team.id}>
+              {team.name}
+            </option>
+          ))}
+        </select>
+      </div>
 
-      {/* 4. Status Distribution & Team Velocity Grids */}
       {isLoading ? (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Skeleton className="h-64 rounded-2xl" />
-          <Skeleton className="h-64 rounded-2xl" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[1, 2, 3, 4].map((n) => (
+            <Skeleton key={n} className="h-28 w-full" />
+          ))}
+        </div>
+      ) : isError || !analytics ? (
+        <div className="border border-rose-200 bg-rose-50 p-6 text-xs text-rose-800">
+          Unable to load diagnostic analytics right now. Please try again.
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <AnalyticsStatusChart
-            distribution={analytics.statusDistribution}
-            totalTasks={analytics.total}
-          />
-          <AnalyticsTeamVelocity
-            teams={analytics.teamVelocity}
-            onSelectTeam={(t) => setDrilldownTeam(t)}
-          />
-        </div>
-      )}
+        <>
+          {/* Diagnostic KPIs */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[#d6d3cc] bg-white">
+            <div className="border-r border-b border-[#d6d3cc] p-5 space-y-1">
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5c5a55] inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
+                Verification Rate
+              </p>
+              <p className="font-display text-3xl text-[#0b2545] tabular-nums">
+                {analytics.summary.verificationRate}%
+              </p>
+              <p className="text-[11px] text-[#5c5a55]">
+                {analytics.statusCounts.VERIFIED} of {totalTasks} tasks verified
+              </p>
+            </div>
 
-      {/* 5. Priority Health & Resolution SLAs */}
-      {isLoading ? (
-        <Skeleton className="h-40 rounded-2xl" />
-      ) : (
-        <AnalyticsPriorityBreakdown priorities={analytics.priorityBreakdown} />
-      )}
+            <div className="border-r border-b border-[#d6d3cc] p-5 space-y-1">
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5c5a55] inline-flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#9a7b4f]" />
+                Awaiting Review
+              </p>
+              <p className="font-display text-3xl text-[#0b2545] tabular-nums">
+                {analytics.summary.awaitingReview}
+              </p>
+              <p className="text-[11px] text-[#5c5a55]">Submitted tasks pending mentor sign-off</p>
+            </div>
 
-      {/* 6. Squad Velocity Drilldown Modal */}
-      <TeamVelocityDrilldownModal
-        team={drilldownTeam}
-        isOpen={Boolean(drilldownTeam)}
-        onClose={() => setDrilldownTeam(null)}
-      />
+            <div className="border-r border-b border-[#d6d3cc] p-5 space-y-1">
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5c5a55] inline-flex items-center gap-1.5">
+                <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
+                Rework / Rejection Rate
+              </p>
+              <p className="font-display text-3xl text-[#0b2545] tabular-nums">
+                {analytics.summary.rejectionRate}%
+              </p>
+              <p className="text-[11px] text-[#5c5a55]">
+                {analytics.statusCounts.REJECTED} rejected submissions
+              </p>
+            </div>
+
+            <div className="border-r border-b border-[#d6d3cc] p-5 space-y-1">
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5c5a55]">
+                Overdue Risk
+              </p>
+              <p className="font-display text-3xl text-[#0b2545] tabular-nums">
+                {analytics.summary.overdueCount}
+              </p>
+              <p className="text-[11px] text-[#5c5a55]">Unverified tasks past due date</p>
+            </div>
+          </div>
+
+          {/* Distribution Panels */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            {/* Task Lifecycle Funnel */}
+            <div className="lg:col-span-7 border border-[#d6d3cc] bg-white p-6 space-y-5">
+              <div className="border-b border-[#eceae4] pb-3">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9a7b4f]">
+                  Workflow Health
+                </p>
+                <h2 className="font-display text-xl text-[#0b2545]">
+                  Task Status Funnel
+                </h2>
+              </div>
+              <div className="space-y-4">
+                {STATUS_META.map((row) => {
+                  const count = analytics.statusCounts[row.key];
+                  const pct = totalTasks > 0 ? Math.round((count / totalTasks) * 100) : 0;
+                  return (
+                    <div key={row.key} className="space-y-1.5">
+                      <div className="flex items-baseline justify-between text-xs">
+                        <span className={`font-semibold ${row.text}`}>{row.label}</span>
+                        <span className="font-mono text-[11px] text-[#5c5a55] tabular-nums">
+                          {count} ({pct}%)
+                        </span>
+                      </div>
+                      <div className="h-2.5 w-full bg-[#f5f4f0] overflow-hidden">
+                        <div className={`h-full ${row.bar}`} style={{ width: `${pct}%` }} />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Priority Load Breakdown */}
+            <div className="lg:col-span-5 border border-[#d6d3cc] bg-white p-6 space-y-5">
+              <div className="border-b border-[#eceae4] pb-3">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9a7b4f]">
+                  Risk Mix
+                </p>
+                <h2 className="font-display text-xl text-[#0b2545]">
+                  Priority Workload
+                </h2>
+              </div>
+              <div className="space-y-4">
+                {PRIORITY_META.map((row) => {
+                  const count = analytics.priorityCounts[row.key];
+                  const pct = totalTasks > 0 ? Math.round((count / totalTasks) * 100) : 0;
+                  return (
+                    <div key={row.key} className="space-y-1.5">
+                      <div className="flex items-baseline justify-between text-xs">
+                        <span className="font-semibold text-[#0b2545]">{row.label}</span>
+                        <span className="font-mono text-[11px] text-[#5c5a55] tabular-nums">
+                          {count} ({pct}%)
+                        </span>
+                      </div>
+                      <div className="h-2.5 w-full bg-[#f5f4f0] overflow-hidden">
+                        <div className={`h-full ${row.bar}`} style={{ width: `${pct}%` }} />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Team Throughput & Bottleneck Table */}
+          <div className="border border-[#d6d3cc] bg-white overflow-hidden">
+            <div className="p-5 border-b border-[#eceae4] flex items-center justify-between">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9a7b4f]">
+                  Squad Diagnostics
+                </p>
+                <h2 className="font-display text-xl text-[#0b2545]">
+                  Team Throughput &amp; Bottlenecks
+                </h2>
+              </div>
+              <span className="font-mono text-[11px] text-[#5c5a55] tabular-nums">
+                {analytics.teamMetrics.length} teams
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-[#f5f4f0] border-b border-[#d6d3cc] font-mono text-[10px] uppercase tracking-[0.12em] text-[#5c5a55]">
+                  <tr>
+                    <th className="py-3 px-5">Team</th>
+                    <th className="py-3 px-4 text-right">Total</th>
+                    <th className="py-3 px-4 text-right">Pending</th>
+                    <th className="py-3 px-4 text-right">Active</th>
+                    <th className="py-3 px-4 text-right">In Review</th>
+                    <th className="py-3 px-4 text-right">Rejected</th>
+                    <th className="py-3 px-4 text-right">Verified</th>
+                    <th className="py-3 px-4 text-right">Overdue</th>
+                    <th className="py-3 px-5 text-right">Rate</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#eceae4]">
+                  {analytics.teamMetrics.length === 0 ? (
+                    <tr>
+                      <td colSpan={9} className="py-8 text-center text-[#5c5a55]">
+                        No team task data available for this window.
+                      </td>
+                    </tr>
+                  ) : (
+                    analytics.teamMetrics.map((tm) => (
+                      <tr key={tm.teamId} className="hover:bg-[#faf9f6]">
+                        <td className="py-3.5 px-5 font-semibold text-[#0b2545]">
+                          {tm.teamName}
+                        </td>
+                        <td className="py-3.5 px-4 text-right font-mono tabular-nums">{tm.total}</td>
+                        <td className="py-3.5 px-4 text-right font-mono tabular-nums text-slate-600">{tm.pending}</td>
+                        <td className="py-3.5 px-4 text-right font-mono tabular-nums text-[#0b2545]">{tm.inProgress}</td>
+                        <td className="py-3.5 px-4 text-right font-mono tabular-nums text-[#9a7b4f] font-semibold">{tm.submitted}</td>
+                        <td className="py-3.5 px-4 text-right font-mono tabular-nums text-rose-700">{tm.rejected}</td>
+                        <td className="py-3.5 px-4 text-right font-mono tabular-nums text-emerald-700 font-semibold">{tm.verified}</td>
+                        <td className="py-3.5 px-4 text-right font-mono tabular-nums text-rose-700 font-semibold">
+                          {tm.overdue}
+                        </td>
+                        <td className="py-3.5 px-5 text-right font-mono font-bold text-[#0b2545] tabular-nums">
+                          {tm.verificationRate}%
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

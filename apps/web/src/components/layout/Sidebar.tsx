@@ -9,6 +9,7 @@ import {
   Trophy,
   BarChart3,
   Bell,
+  FolderKanban,
   Target,
   X,
 } from 'lucide-react';
@@ -68,13 +69,25 @@ export const adminNavItems: NavItem[] = [
   },
 ];
 
+export const mentorNavItems: NavItem[] = [
+  { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+  { label: 'Projects', href: '/projects', icon: FolderKanban },
+  { label: 'Tasks', href: '/tasks', icon: CheckSquare },
+  { label: 'Teams', href: '/teams', icon: Users2 },
+  { label: 'Tracker', href: '/tracker', icon: Target },
+  { label: 'Analytics', href: '/analytics', icon: BarChart3 },
+  { label: 'Leaderboard', href: '/leaderboard', icon: Trophy },
+  { label: 'Notice', href: '/notice', icon: Bell },
+];
+
 interface SidebarProps {
   currentRole?: string;
   isOpen: boolean;
   onClose: () => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ currentRole, isOpen, onClose }) => {
+  const navItems = currentRole === 'MENTOR' ? mentorNavItems : adminNavItems;
   return (
     <>
       {/* Mobile Backdrop */}
@@ -113,7 +126,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
 
         {/* Navigation Items */}
         <nav className="flex-1 overflow-y-auto no-scrollbar px-3 py-4 space-y-1">
-          {adminNavItems.map((item) => {
+          {navItems.map((item) => {
             const Icon = item.icon;
             return (
               <NavLink

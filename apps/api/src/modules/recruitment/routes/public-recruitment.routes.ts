@@ -35,28 +35,16 @@ const publicApplicationSchema = z.object({
 export function createPublicRecruitmentRouter(): Router {
   const router = Router();
 
-  /**
-   * GET /api/v1/public/recruitment/drives
-   * Returns list of currently published, OPEN recruitment drives for public view.
-   */
-  router.get('/drives', async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const now = new Date();
-      const openDrives = await prisma.recruitment_drives.findMany({
+  const SCREENING_STATUSES = ['UNDER_REVIEW', 'SHORTLISTED'] as const;
+  const ASSESSMENT_STATUSES = ['ASSESSMENT_PENDING', 'ASSESSMENT_COMPLETED'] as const;
+
+  async function computeLiveDrivesWithPhase() {
+    const now = new Date();
+    const [openDrives, scheduledExamsCount] = await Promise.all([
+      prisma.recruitment_drives.findMany({
         where: {
           status: 'OPEN',
-          OR: [
-            { opens_at: null },
-            { opens_at: { lte: now } },
-          ],
-          AND: [
-            {
-              OR: [
-                { closes_at: null },
-                { closes_at: { gte: now } },
-              ],
-            },
-          ],
+          OR: [{ opens_at: null }, { opens_at: { lte: now } }],
         },
         orderBy: { created_at: 'desc' },
         select: {
@@ -70,12 +58,85 @@ export function createPublicRecruitmentRouter(): Router {
           _count: {
             select: { applications: true },
           },
+          applications: {
+            select: { status: true },
+          },
         },
-      });
+      }),
+      prisma.assessments.count({
+        where: {
+          status: 'PUBLISHED',
+          OR: [{ closes_at: null }, { closes_at: { gte: now } }],
+        },
+      }),
+    ]);
 
+    const hasPublishedExam = scheduledExamsCount > 0;
+
+    const drives = openDrives.map(({ applications, ...drive }) => {
+      const hasAssessmentApp = applications.some((a) =>
+        (ASSESSMENT_STATUSES as readonly string[]).includes(a.status),
+      );
+      const hasScreeningApp = applications.some((a) =>
+        (SCREENING_STATUSES as readonly string[]).includes(a.status),
+      );
+      const isPastDeadline = Boolean(drive.closes_at && drive.closes_at < now);
+
+      let phase: 'INTAKE_OPEN' | 'SCREENING' | 'ASSESSMENT' = 'INTAKE_OPEN';
+      if (hasPublishedExam || hasAssessmentApp) {
+        phase = 'ASSESSMENT';
+      } else if (hasScreeningApp || isPastDeadline) {
+        phase = 'SCREENING';
+      }
+
+      return {
+        ...drive,
+        phase,
+        canApply: phase === 'INTAKE_OPEN',
+        hasScheduledExam: phase === 'ASSESSMENT',
+      };
+    });
+
+    return {
+      drives,
+      scheduledExamsCount,
+      liveDrivesCount: drives.filter((d) => d.canApply).length,
+      hasLiveDrive: drives.some((d) => d.canApply),
+      hasScheduledExam: hasPublishedExam || drives.some((d) => d.hasScheduledExam),
+    };
+  }
+
+  /**
+   * GET /api/v1/public/recruitment/portal-status
+   * Public availability flags controlling candidate Apply and Exam Portal access.
+   */
+  router.get('/portal-status', async (_req: Request, res: Response, next: NextFunction) => {
+    try {
+      const status = await computeLiveDrivesWithPhase();
       return res.status(200).json({
         success: true,
-        data: openDrives,
+        data: {
+          hasLiveDrive: status.hasLiveDrive,
+          hasScheduledExam: status.hasScheduledExam,
+          liveDrivesCount: status.liveDrivesCount,
+          scheduledExamsCount: status.scheduledExamsCount,
+        },
+      });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  /**
+   * GET /api/v1/public/recruitment/drives
+   * Returns list of currently OPEN recruitment drives with their current phase.
+   */
+  router.get('/drives', async (_req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { drives } = await computeLiveDrivesWithPhase();
+      return res.status(200).json({
+        success: true,
+        data: drives,
       });
     } catch (err) {
       return next(err);
@@ -135,7 +196,10 @@ export function createPublicRecruitmentRouter(): Router {
       const { driveId } = req.params;
       const parsed = publicApplicationSchema.parse(req.body);
 
-      // 1. Verify that drive exists and is OPEN
+      // 1. Verify that drive exists, is OPEN, and is still in INTAKE_OPEN phase
+      const { drives: liveDrives } = await computeLiveDrivesWithPhase();
+      const driveState = liveDrives.find((d) => d.id === String(driveId));
+
       const drive = await prisma.recruitment_drives.findUnique({
         where: { id: String(driveId) },
       });
@@ -144,6 +208,17 @@ export function createPublicRecruitmentRouter(): Router {
         return res.status(404).json({
           success: false,
           error: { message: 'Recruitment drive not found.' },
+        });
+      }
+
+      if (driveState && !driveState.canApply) {
+        const msg =
+          driveState.phase === 'ASSESSMENT'
+            ? 'This drive is currently in the Assessment Phase. Applications are closed.'
+            : 'Applications are closed because this drive has entered the screening phase.';
+        return res.status(403).json({
+          success: false,
+          error: { message: msg },
         });
       }
 

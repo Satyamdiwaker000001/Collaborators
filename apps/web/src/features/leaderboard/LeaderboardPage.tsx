@@ -1,12 +1,9 @@
 import { useState, useMemo } from 'react';
-import { useUsers } from '@/features/users/hooks/useUsers';
-import { useTasks } from '@/features/tasks/hooks/useTasks';
-import { useTeams } from '@/features/teams/hooks/useTeams';
-import { useProjects } from '@/features/projects/hooks/useProjects';
+import { Link } from 'react-router-dom';
+import { useLeaderboard } from '@/features/projects/hooks/useProjects';
 import { useAuthStore } from '@/features/auth/authStore';
-import { Roles, TaskStatuses, TaskPriorities } from '@/types';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { Trophy } from 'lucide-react';
+import { ArrowRight, Target, Trophy } from 'lucide-react';
 import {
   LeaderboardOverviewCards,
   LeaderboardHeader,
@@ -25,158 +22,44 @@ export function LeaderboardPage() {
   const [sortBy, setSortBy] = useState<'score' | 'completed' | 'inProgress'>('score');
   const [inspectDev, setInspectDev] = useState<LeaderboardRankItem | null>(null);
 
-  // 1. Load users
-  const { data: usersData, isLoading: isLoadingUsers } = useUsers({ limit: 100 });
-  const rawUsers = (usersData as any)?.data;
-  const users: any[] = Array.isArray(rawUsers)
-    ? rawUsers
-    : Array.isArray(rawUsers?.data)
-      ? rawUsers.data
-      : [];
+  const { data: leaderboardData, isLoading } = useLeaderboard();
+  const teamStandings = leaderboardData?.data?.teamStandings ?? [];
+  const summary = leaderboardData?.data?.summary ?? {
+    rankedCount: 0,
+    topScore: 0,
+    averageScore: 0,
+    totalCompleted: 0,
+  };
 
-  // 2. Load tasks
-  const { data: tasksData, isLoading: isLoadingTasks } = useTasks({ limit: 500 });
-  const rawTasks = (tasksData as any)?.data;
-  const tasks: any[] = Array.isArray(rawTasks)
-    ? rawTasks
-    : Array.isArray(rawTasks?.data)
-      ? rawTasks.data
-      : [];
+  const teams = useMemo(
+    () => teamStandings.map((t) => ({ id: t.teamId, name: t.teamName })),
+    [teamStandings],
+  );
 
-  // 3. Load teams & projects for squad mapping
-  const { data: teamsData } = useTeams({ limit: 100 });
-  const rawTeams = (teamsData as any)?.data;
-  const teams: any[] = Array.isArray(rawTeams)
-    ? rawTeams
-    : Array.isArray(rawTeams?.data)
-      ? rawTeams.data
-      : [];
-
-  const { data: projectsData } = useProjects({ limit: 100 });
-  const rawProjects = (projectsData as any)?.data;
-  const projects: any[] = Array.isArray(rawProjects)
-    ? rawProjects
-    : Array.isArray(rawProjects?.data)
-      ? rawProjects.data
-      : [];
-
-  // Project ID to Team Name map
-  const projectToTeamMap = useMemo(() => {
-    const teamMap = new Map<string, string>();
-    teams.forEach((t) => teamMap.set(t.id, t.name));
-
-    const projMap = new Map<string, string>();
-    projects.forEach((p) => {
-      if (p.teamId && teamMap.has(p.teamId)) {
-        projMap.set(p.id, teamMap.get(p.teamId)!);
-      }
-    });
-    return projMap;
-  }, [teams, projects]);
-
-  // Compute developer rankings from real completed tasks & priority weights
-  const { allRankedDevelopers, topScore, averageScore, totalCompleted } = useMemo(() => {
-    const devMap = new Map<
-      string,
-      {
-        user: any;
-        score: number;
-        completed: number;
-        inProgress: number;
-        primaryTeam?: string;
-      }
-    >();
-
-    // Initialize all developers
-    users
-      .filter((u) => u.role === Roles.DEVELOPER)
-      .forEach((dev) => {
-        devMap.set(dev.id, {
-          user: dev,
-          score: 0,
-          completed: 0,
-          inProgress: 0,
-        });
-      });
-
-    let overallCompleted = 0;
-
-    // Attribute points for verified completions and ongoing commitments
-    tasks.forEach((t) => {
-      const devId = t.assigneeId || t.developerId;
-      if (!devId || !devMap.has(devId)) return;
-
-      const record = devMap.get(devId)!;
-
-      // Assign primary team if available
-      if (!record.primaryTeam && t.projectId && projectToTeamMap.has(t.projectId)) {
-        record.primaryTeam = projectToTeamMap.get(t.projectId);
-      }
-
-      if (t.status === TaskStatuses.COMPLETED) {
-        overallCompleted += 1;
-        record.completed += 1;
-
-        // Base points: 20 per completed task
-        let taskPoints = 20;
-
-        // Priority bonuses
-        if (t.priority === TaskPriorities.CRITICAL) taskPoints += 30;
-        else if (t.priority === TaskPriorities.HIGH) taskPoints += 20;
-        else if (t.priority === TaskPriorities.MEDIUM) taskPoints += 10;
-        else if (t.priority === TaskPriorities.LOW) taskPoints += 5;
-
-        record.score += taskPoints;
-      } else if (t.status === TaskStatuses.IN_PROGRESS || t.status === TaskStatuses.IN_REVIEW) {
-        record.inProgress += 1;
-        // Minor velocity points for active deliverables
-        record.score += 5;
-      }
-    });
-
-    // Base sort descending by score, then by completed count
-    const sorted = Array.from(devMap.values()).sort((a, b) => {
-      if (b.score !== a.score) return b.score - a.score;
-      return b.completed - a.completed;
-    });
-
-    const ranked: LeaderboardRankItem[] = sorted.map((entry, idx) => ({
-      userId: entry.user.id,
-      rank: idx + 1,
-      name:
-        entry.user.displayName ||
-        [entry.user.firstName, entry.user.lastName].filter(Boolean).join(' ') ||
-        entry.user.email,
-      email: entry.user.email,
-      avatarUrl: entry.user.profileImageRef,
+  const allRankedDevelopers: LeaderboardRankItem[] = useMemo(() => {
+    const entries = leaderboardData?.data?.developers ?? [];
+    return entries.map((entry) => ({
+      userId: entry.userId,
+      rank: entry.rank,
+      name: entry.name,
+      email: entry.email,
+      avatarUrl: entry.avatarUrl ?? undefined,
       score: entry.score,
-      completedTasks: entry.completed,
-      inProgressTasks: entry.inProgress,
-      teamName: entry.primaryTeam,
-      isCurrentUser: entry.user.id === currentUser?.id,
+      completedTasks: entry.completedTasks,
+      inProgressTasks: entry.inProgressTasks,
+      teamName: entry.teamName ?? undefined,
+      isCurrentUser: entry.userId === currentUser?.id,
     }));
+  }, [leaderboardData, currentUser?.id]);
 
-    const maxScore = ranked.length > 0 ? ranked[0].score : 0;
-    const avgScore =
-      ranked.length > 0
-        ? Math.round(ranked.reduce((acc, r) => acc + r.score, 0) / ranked.length)
-        : 0;
-
-    return {
-      allRankedDevelopers: ranked,
-      topScore: maxScore,
-      averageScore: avgScore,
-      totalCompleted: overallCompleted,
-    };
-  }, [users, tasks, projectToTeamMap, currentUser?.id]);
-
-  // Client-side filtering & custom sorting
   const filteredDevelopers = useMemo(() => {
     let list = allRankedDevelopers;
 
     if (search.trim()) {
       const q = search.toLowerCase();
-      list = list.filter((d) => d.name.toLowerCase().includes(q) || d.email.toLowerCase().includes(q));
+      list = list.filter(
+        (d) => d.name.toLowerCase().includes(q) || d.email.toLowerCase().includes(q),
+      );
     }
 
     if (selectedTeam !== 'ALL') {
@@ -192,7 +75,6 @@ export function LeaderboardPage() {
     return list;
   }, [allRankedDevelopers, search, selectedTeam, sortBy]);
 
-  const isLoading = isLoadingUsers || isLoadingTasks;
   const isFiltered = Boolean(search.trim() || selectedTeam !== 'ALL' || sortBy !== 'score');
 
   return (
@@ -202,18 +84,68 @@ export function LeaderboardPage() {
 
       {/* 2. Overview KPI Summary Cards */}
       <LeaderboardOverviewCards
-        rankedCount={allRankedDevelopers.length}
-        topScore={topScore}
-        averageScore={averageScore}
-        totalCompletedTasks={totalCompleted}
+        rankedCount={summary.rankedCount}
+        topScore={summary.topScore}
+        averageScore={summary.averageScore}
+        totalCompletedTasks={summary.totalCompleted}
       />
 
-      {/* 3. Top-3 Podium (Honors all-time cohort leaders) */}
+      {/* 3. Live Team Goal Progress Standings (Connected to Tracker) */}
+      {!isLoading && teamStandings.length > 0 && (
+        <div className="rounded-2xl border border-[#dbe3dc] bg-white p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Target className="w-4 h-4 text-[#0b2545]" />
+              <h2 className="text-sm font-bold text-slate-900">
+                Team Progress Standings (Live Tracker)
+              </h2>
+            </div>
+            <Link
+              to="/tracker"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0b2545] hover:underline"
+            >
+              Open Full Tracker
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {teamStandings.map((team) => (
+              <div
+                key={team.teamId}
+                className="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-2"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-slate-900 truncate">
+                    {team.teamName}
+                  </span>
+                  <span className="font-mono text-xs font-bold text-[#0b2545]">
+                    {team.progressPercent}%
+                  </span>
+                </div>
+                <div className="h-2 w-full rounded-full bg-slate-200 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-[#0b2545] transition-all"
+                    style={{ width: `${team.progressPercent}%` }}
+                  />
+                </div>
+                <div className="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>{team.projectCount} project{team.projectCount === 1 ? '' : 's'}</span>
+                  <span>
+                    {team.completedTasks}/{team.totalTasks} verified
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 4. Top-3 Podium */}
       {!isLoading && allRankedDevelopers.length >= 3 && !isFiltered && (
         <LeaderboardPodium topThree={allRankedDevelopers.slice(0, 3)} />
       )}
 
-      {/* 4. Filters Toolbar */}
+      {/* 5. Filters Toolbar */}
       <LeaderboardFiltersToolbar
         search={search}
         onSearchChange={setSearch}
@@ -230,7 +162,7 @@ export function LeaderboardPage() {
         isFiltered={isFiltered}
       />
 
-      {/* 5. Ranked Contributor Table */}
+      {/* 6. Ranked Contributor Table */}
       {isLoading ? (
         <div className="p-6 rounded-2xl bg-white border border-[#dbe3dc] space-y-3">
           {Array.from({ length: 5 }).map((_, idx) => (
@@ -262,7 +194,7 @@ export function LeaderboardPage() {
         />
       )}
 
-      {/* 6. Developer Performance Dossier Modal */}
+      {/* 7. Developer Performance Dossier Modal */}
       <DeveloperPerformanceModal
         developer={inspectDev}
         isOpen={Boolean(inspectDev)}

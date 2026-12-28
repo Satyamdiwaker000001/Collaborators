@@ -1,0 +1,38 @@
+language: en-US
+early_access: false
+
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+  path_filters:
+    - "apps/api/src/**"
+    - "apps/web/src/**"
+    - "apps/api/prisma/schema.prisma"
+    - "!**/*.backup.*"
+    - "!**/node_modules/**"
+    - "!**/dist/**"
+  path_instructions:
+    - path: "apps/api/src/**"
+      instructions: |
+        Verify strict authentication and authorization boundaries:
+        - Team/project/task data must stay scoped to active team members, the assigned mentor, and admins.
+        - Personal files must remain strictly accessible only to their uploader (no admin override).
+        - Keep comments short, professional, and free of sensitive implementation details.
+        - Ensure changes remain compatible with TypeScript strict checks (`npm run typecheck`).
+    - path: "apps/web/src/**"
+      instructions: |
+        Verify TypeScript cleanliness, React Query cache invalidation consistency, accessible labels,
+        and alignment with the existing institutional theme (Oxford Navy #0b2545, Heritage Gold #c8a45e).
+        Keep comments concise and non-sensitive.
+
+chat:
+  auto_reply: true

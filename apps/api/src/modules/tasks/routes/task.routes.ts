@@ -249,8 +249,8 @@ export function createTaskRouter(): Router {
     }
   });
 
-  // Review a task submission (Admin or assigned Mentor; self-review blocked)
-  router.post('/:id/reviews', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+  // Review a task submission (assigned Mentor only; Admin is observer; self-review blocked)
+  router.post('/:id/reviews', requireRoles(Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const taskId = req.params.id as string;
       const existing = await postgresTaskRepository.findById(taskId);

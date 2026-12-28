@@ -6,9 +6,18 @@ import {
 
 export const publicRecruitmentQueryKeys = {
   all: ['public-recruitment'] as const,
+  portalStatus: () => [...publicRecruitmentQueryKeys.all, 'portal-status'] as const,
   drives: () => [...publicRecruitmentQueryKeys.all, 'drives'] as const,
   drive: (id: string) => [...publicRecruitmentQueryKeys.all, 'drive', id] as const,
 };
+
+export function usePublicPortalStatus() {
+  return useQuery({
+    queryKey: publicRecruitmentQueryKeys.portalStatus(),
+    queryFn: () => publicRecruitmentService.getPortalStatus(),
+    staleTime: 15000,
+  });
+}
 
 export function usePublicOpenDrives() {
   return useQuery({

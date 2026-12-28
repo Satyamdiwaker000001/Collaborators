@@ -14,6 +14,7 @@ import { RateLimitConfig } from './infrastructure/rate-limiter/rate-limit.config
 import { defaultUserRouter, defaultAuthRouter } from './modules/users/index.js';
 import { defaultPersonalFilesRouter } from './modules/users/routes/personal-files.routes.js';
 import { defaultTeamRouter } from './modules/teams/index.js';
+import { defaultTeamChangeRequestRouter } from './modules/teams/routes/team-change-request.routes.js';
 import { defaultProjectRouter } from './modules/projects/index.js';
 import { defaultTaskRouter, defaultProjectMilestonesRouter } from './modules/tasks/index.js';
 import { defaultAssessmentRouter } from './modules/assessments/index.js';
@@ -122,6 +123,7 @@ app.use('/api/v1', createHealthRouter());
 app.use('/api/v1/auth', defaultAuthRouter);
 app.use('/api/v1/users', defaultUserRouter);
 app.use('/api/v1/personal-files', defaultPersonalFilesRouter);
+app.use('/api/v1/team-change-requests', defaultTeamChangeRequestRouter);
 app.use('/api/v1/teams', defaultTeamRouter);
 app.use('/api/v1/projects', defaultProjectRouter);
 app.use('/api/v1/projects/:projectId/milestones', defaultProjectMilestonesRouter);
