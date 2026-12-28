@@ -174,6 +174,7 @@ export class PostgresUserRepository implements IUserRepository {
           full_name: fullName,
           role: user.role as any,
           account_status: this.normalizeDbAccountStatus(user.accountStatus),
+          membership_status: user.role === 'DEVELOPER' ? 'ACTIVE' : null,
           phone: user.phone,
           avatar_path: user.profileImageRef,
           joined_at: joinedAt,
@@ -201,7 +202,10 @@ export class PostgresUserRepository implements IUserRepository {
     const data: any = {};
     if (updates.email) data.email = updates.email.toLowerCase().trim();
     if (updates.displayName) data.full_name = updates.displayName;
-    if (updates.role) data.role = updates.role;
+    if (updates.role) {
+      data.role = updates.role;
+      data.membership_status = updates.role === 'DEVELOPER' ? 'ACTIVE' : null;
+    }
     if (updates.accountStatus) data.account_status = this.normalizeDbAccountStatus(updates.accountStatus);
     if (updates.phone !== undefined) data.phone = updates.phone;
     if (updates.profileImageRef !== undefined) data.avatar_path = updates.profileImageRef;
