@@ -2,10 +2,11 @@ import { prisma } from '../../../infrastructure/database/prisma.service.js';
 import { defaultCacheService } from '../../../infrastructure/cache/cache.service.js';
 import { CacheKeys } from '../../../infrastructure/cache/cache.keys.js';
 import { SupabaseAdminAuthAdapter } from '../../../common/auth/supabase-admin.adapter.js';
+import { AppError } from '../../../utils/app-error.js';
 import type { IUserRepository, PaginatedResult } from './user-repository.interface.js';
 import type { User } from '../domain/user.types.js';
 import type { ListUsersQueryDto } from '../dto/user.schemas.js';
-import { Roles, type Role } from '../../../common/auth/roles.js';
+import { type Role } from '../../../common/auth/roles.js';
 
 export class PostgresUserRepository implements IUserRepository {
   private mapPrismaUserToDomain(u: any): User {
@@ -120,41 +121,80 @@ export class PostgresUserRepository implements IUserRepository {
     const normalizedEmail = user.email.toLowerCase().trim();
     const fullName = (user.displayName || `${user.firstName} ${user.lastName ?? ''}`).trim();
 
+    let joinedAt = new Date();
+    if (user.joiningDate) {
+      const parsedDate = new Date(user.joiningDate);
+      if (Number.isNaN(parsedDate.getTime())) {
+        throw new AppError(400, 'Invalid joining date');
+      }
+      joinedAt = parsedDate;
+    }
+
     let authUserId = user.supabaseAuthId;
+    let newlyCreatedAuthId: string | null = null;
+    const supabaseAdmin = new SupabaseAdminAuthAdapter();
+
     if (!authUserId) {
       const existingAuth = await prisma.auth_users.findFirst({
-        where: { email: normalizedEmail },
+        where: {
+          email: {
+            equals: normalizedEmail,
+            mode: 'insensitive',
+          },
+        },
         select: { id: true },
       });
+
       if (existingAuth) {
+        const linked = await prisma.public_users.findUnique({
+          where: { auth_user_id: existingAuth.id },
+          select: { id: true },
+        });
+        if (linked) {
+          throw new AppError(409, `User with email ${normalizedEmail} already exists`);
+        }
         authUserId = existingAuth.id;
       } else {
-        const supabaseAdmin = new SupabaseAdminAuthAdapter();
         const createdAuth = await supabaseAdmin.createUser({
           email: normalizedEmail,
           emailConfirm: true,
           userMetadata: { full_name: fullName, role: user.role },
         });
         authUserId = createdAuth.id;
+        newlyCreatedAuthId = createdAuth.id;
       }
     }
 
-    const created = await prisma.public_users.create({
-      data: {
-        id: user.id,
-        auth_user_id: authUserId,
-        email: normalizedEmail,
-        full_name: fullName,
-        role: user.role as any,
-        account_status: this.normalizeDbAccountStatus(user.accountStatus),
-        phone: user.phone,
-        avatar_path: user.profileImageRef,
-        joined_at: user.joiningDate ? new Date(user.joiningDate) : new Date(),
-      },
-      include: { user_profiles: true },
-    });
+    try {
+      const created = await prisma.public_users.create({
+        data: {
+          id: user.id,
+          auth_user_id: authUserId,
+          email: normalizedEmail,
+          full_name: fullName,
+          role: user.role as any,
+          account_status: this.normalizeDbAccountStatus(user.accountStatus),
+          phone: user.phone,
+          avatar_path: user.profileImageRef,
+          joined_at: joinedAt,
+        },
+        include: { user_profiles: true },
+      });
 
-    return this.mapPrismaUserToDomain(created);
+      return this.mapPrismaUserToDomain(created);
+    } catch (error: any) {
+      if (newlyCreatedAuthId) {
+        await supabaseAdmin.deleteUser(newlyCreatedAuthId).catch(() => {});
+      }
+
+      if (error?.code === 'P2002') {
+        throw new AppError(409, `User with email ${normalizedEmail} already exists`);
+      }
+      if (error?.code === 'P2003') {
+        throw new AppError(400, 'Invalid linked account reference');
+      }
+      throw error;
+    }
   }
 
   async update(id: string, updates: Partial<User>): Promise<User | null> {
