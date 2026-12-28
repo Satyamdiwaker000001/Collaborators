@@ -1,6 +1,7 @@
 import { prisma } from '../../../infrastructure/database/prisma.service.js';
 import { defaultCacheService } from '../../../infrastructure/cache/cache.service.js';
 import { CacheKeys } from '../../../infrastructure/cache/cache.keys.js';
+import { SupabaseAdminAuthAdapter } from '../../../common/auth/supabase-admin.adapter.js';
 import type { IUserRepository, PaginatedResult } from './user-repository.interface.js';
 import type { User } from '../domain/user.types.js';
 import type { ListUsersQueryDto } from '../dto/user.schemas.js';
@@ -128,19 +129,11 @@ export class PostgresUserRepository implements IUserRepository {
       if (existingAuth) {
         authUserId = existingAuth.id;
       } else {
-        const createdAuth = await prisma.auth_users.create({
-          data: {
-            id: crypto.randomUUID(),
-            aud: 'authenticated',
-            role: 'authenticated',
-            email: normalizedEmail,
-            email_confirmed_at: new Date(),
-            raw_app_meta_data: { provider: 'email', providers: ['email'] },
-            raw_user_meta_data: { full_name: fullName, role: user.role },
-            created_at: new Date(),
-            updated_at: new Date(),
-          },
-          select: { id: true },
+        const supabaseAdmin = new SupabaseAdminAuthAdapter();
+        const createdAuth = await supabaseAdmin.createUser({
+          email: normalizedEmail,
+          emailConfirm: true,
+          userMetadata: { full_name: fullName, role: user.role },
         });
         authUserId = createdAuth.id;
       }

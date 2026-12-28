@@ -92,6 +92,7 @@ export class UserService {
       profileImageRef: dto.profileImageRef ?? null,
       role: dto.role,
       accountStatus: AccountStatuses.INVITED,
+      joiningDate: dto.joiningDate,
     });
 
     return toUserResponse(newUser);
