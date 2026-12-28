@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { UserController } from '../controllers/user.controller.js';
-import { requirePermission } from '../../../common/auth/authorize.middleware.js';
+import { requirePermission, requireRoles } from '../../../common/auth/authorize.middleware.js';
 import { Permissions } from '../../../common/auth/permissions.js';
+import { Roles } from '../../../common/auth/roles.js';
 
 export function createUserRouter(userController: UserController): Router {
   const router = Router();
@@ -110,6 +111,16 @@ export function createUserRouter(userController: UserController): Router {
       permission: Permissions.USERS_SUSPEND,
     }),
     userController.updateAccountStatus,
+  );
+
+  /**
+   * POST /api/v1/users/:userId/reset-password
+   * Reset a user's password (Admin only).
+   */
+  router.post(
+    '/:userId/reset-password',
+    requireRoles(Roles.ADMIN),
+    userController.resetPassword,
   );
 
   return router;

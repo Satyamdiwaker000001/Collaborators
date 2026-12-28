@@ -1,10 +1,11 @@
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import type { IUserRepository, PaginatedResult } from '../repositories/user-repository.interface.js';
 import type {
   CreateUserDto,
   UpdateProfileDto,
   AdminUpdateUserDto,
   UpdateAccountStatusDto,
+  AdminResetPasswordDto,
   ListUsersQueryDto,
 } from '../dto/user.schemas.js';
 import {
@@ -17,6 +18,8 @@ import { Roles } from '../../../common/auth/roles.js';
 import { AppError } from '../../../utils/app-error.js';
 import type { AuthenticatedUser } from '../../../common/auth/principal.js';
 import type { AccountProvisioningManager } from '../../../common/auth/provisioning.manager.js';
+import { SupabaseAdminAuthAdapter } from '../../../common/auth/supabase-admin.adapter.js';
+import { defaultAuthSessionService } from '../../../common/auth/auth-session.service.js';
 
 export class UserService {
   constructor(
@@ -176,5 +179,53 @@ export class UserService {
     }
 
     return toUserResponse(updated);
+  }
+
+  /**
+   * Reset a user's password (Admin only).
+   * Uses the provided password or generates a temporary password server-side,
+   * then revokes the target user's active sessions.
+   */
+  public async resetUserPassword(
+    targetUserId: string,
+    dto: AdminResetPasswordDto,
+    currentUser: AuthenticatedUser,
+  ): Promise<{ userId: string; email: string; temporaryPassword: string }> {
+    if (currentUser.role !== Roles.ADMIN) {
+      throw new AppError(403, 'Only administrators can reset user passwords');
+    }
+
+    const existing = await this.userRepository.findById(targetUserId);
+    if (!existing) {
+      throw new AppError(404, `User not found: ${targetUserId}`);
+    }
+
+    if (!existing.supabaseAuthId) {
+      throw new AppError(400, 'User account does not have a linked authentication identity');
+    }
+
+    const password = dto.newPassword ?? this.generateTemporaryPassword();
+    const supabaseAdmin = new SupabaseAdminAuthAdapter();
+    await supabaseAdmin.updateUserPassword(existing.supabaseAuthId, password);
+
+    if (currentUser.id !== existing.id) {
+      defaultAuthSessionService.revokeAllUserSessions(existing.id);
+    }
+
+    return {
+      userId: existing.id,
+      email: existing.email,
+      temporaryPassword: password,
+    };
+  }
+
+  private generateTemporaryPassword(): string {
+    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*';
+    const bytes = randomBytes(16);
+    let result = 'Collab!';
+    for (let i = 0; i < bytes.length; i++) {
+      result += alphabet[bytes[i]! % alphabet.length];
+    }
+    return result;
   }
 }

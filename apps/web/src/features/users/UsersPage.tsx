@@ -4,13 +4,14 @@ import { InviteUserModal } from './components/InviteUserModal';
 import { BulkUploadMembersModal } from './components/BulkUploadMembersModal';
 import { EditUserModal } from './components/EditUserModal';
 import { UserStatusModal } from './components/UserStatusModal';
+import { ResetPasswordModal } from './components/ResetPasswordModal';
 import { MemberDetailModal } from './components/MemberDetailModal';
 import { MemberOverviewCards } from './components/MemberOverviewCards';
 import { MemberHeader } from './components/MemberHeader';
 import { useAuthStore } from '@/features/auth/authStore';
 import { Roles, type Role } from '@/types';
 import { AccountStatuses, type AccountStatus, type UserItem } from '@/types/user.types';
-import { Edit, Shield, Eye } from 'lucide-react';
+import { Edit, Shield, Eye, KeyRound } from 'lucide-react';
 
 // Adaptive Person Collection Components
 import {
@@ -39,6 +40,7 @@ export function UsersPage() {
   const [inspectUser, setInspectUser] = useState<UserItem | null>(null);
   const [editingUser, setEditingUser] = useState<UserItem | null>(null);
   const [statusUser, setStatusUser] = useState<UserItem | null>(null);
+  const [resetPasswordUser, setResetPasswordUser] = useState<UserItem | null>(null);
 
   // TanStack Query hook
   const { data, isLoading, isError, error, refetch } = useUsers({
@@ -175,6 +177,12 @@ export function UsersPage() {
                   icon: <Shield className="w-3.5 h-3.5" />,
                   onClick: () => setStatusUser(user),
                 },
+                {
+                  id: 'reset-password',
+                  label: 'Reset Password',
+                  icon: <KeyRound className="w-3.5 h-3.5" />,
+                  onClick: () => setResetPasswordUser(user),
+                },
               ]
             : []),
         ],
@@ -306,6 +314,12 @@ export function UsersPage() {
         user={statusUser}
         isOpen={Boolean(statusUser)}
         onClose={() => setStatusUser(null)}
+      />
+
+      <ResetPasswordModal
+        user={resetPasswordUser}
+        isOpen={Boolean(resetPasswordUser)}
+        onClose={() => setResetPasswordUser(null)}
       />
     </div>
   );

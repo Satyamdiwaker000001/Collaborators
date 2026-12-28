@@ -5,6 +5,7 @@ import {
   UpdateProfileSchema,
   AdminUpdateUserSchema,
   UpdateAccountStatusSchema,
+  AdminResetPasswordSchema,
   ListUsersQuerySchema,
 } from '../dto/user.schemas.js';
 import { AppError } from '../../../utils/app-error.js';
@@ -241,6 +242,41 @@ export class UserController {
       res.status(200).json({
         success: true,
         data: updated,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  /**
+   * POST /api/v1/users/:userId/reset-password
+   * Admin resets a user's password.
+   */
+  public resetPassword = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    try {
+      if (!req.user) {
+        throw new AppError(401, 'Authentication required');
+      }
+
+      const userId = Array.isArray(req.params.userId) ? req.params.userId[0] : req.params.userId;
+      if (!userId) {
+        throw new AppError(400, 'User ID is required');
+      }
+
+      const parsed = AdminResetPasswordSchema.safeParse(req.body ?? {});
+      if (!parsed.success) {
+        throw new AppError(400, `Validation failed: ${parsed.error.issues[0]?.message || 'Invalid password'}`);
+      }
+
+      const result = await this.userService.resetUserPassword(userId, parsed.data, req.user);
+
+      res.status(200).json({
+        success: true,
+        data: result,
       });
     } catch (error) {
       next(error);

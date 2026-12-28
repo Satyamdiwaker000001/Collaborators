@@ -24,6 +24,7 @@ export interface ISupabaseAdminAuthAdapter {
   getUserByEmail(email: string): Promise<SupabaseAuthUser | null>;
   inviteUserByEmail(email: string, options?: { data?: Record<string, unknown> | undefined }): Promise<SupabaseAuthUser>;
   deleteUser(id: string): Promise<boolean>;
+  updateUserPassword(id: string, password: string): Promise<boolean>;
   generatePasswordRecoveryLink(email: string): Promise<string>;
 }
 
@@ -193,6 +194,23 @@ export class SupabaseAdminAuthAdapter implements ISupabaseAdminAuthAdapter {
     return true;
   }
 
+  public async updateUserPassword(id: string, password: string): Promise<boolean> {
+    const supabase = this.assertConfigured();
+
+    const { error } = await supabase.auth.admin.updateUserById(id.trim(), {
+      password,
+    });
+
+    if (error) {
+      throw new AppError(
+        error.status || 400,
+        `Password update failed: ${error.message || 'Unknown error'}`,
+      );
+    }
+
+    return true;
+  }
+
   public async generatePasswordRecoveryLink(email: string): Promise<string> {
     const supabase = this.assertConfigured();
 
@@ -271,6 +289,10 @@ export class FakeSupabaseAdminAuthAdapter implements ISupabaseAdminAuthAdapter {
   public async deleteUser(id: string): Promise<boolean> {
     this.deletedUserIds.push(id);
     return this.users.delete(id);
+  }
+
+  public async updateUserPassword(id: string, _password: string): Promise<boolean> {
+    return this.users.has(id);
   }
 
   public async generatePasswordRecoveryLink(email: string): Promise<string> {
