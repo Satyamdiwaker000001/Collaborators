@@ -109,15 +109,51 @@ export class PostgresUserRepository implements IUserRepository {
     return prisma.public_users.count();
   }
 
+  private normalizeDbAccountStatus(status: string): 'ACTIVE' | 'SUSPENDED' | 'INACTIVE' {
+    if (status === 'SUSPENDED') return 'SUSPENDED';
+    if (status === 'INACTIVE' || status === 'DEACTIVATED') return 'INACTIVE';
+    return 'ACTIVE';
+  }
+
   async create(user: Omit<User, 'createdAt' | 'updatedAt' | 'lastActiveAt'>): Promise<User> {
+    const normalizedEmail = user.email.toLowerCase().trim();
+    const fullName = (user.displayName || `${user.firstName} ${user.lastName ?? ''}`).trim();
+
+    let authUserId = user.supabaseAuthId;
+    if (!authUserId) {
+      const existingAuth = await prisma.auth_users.findFirst({
+        where: { email: normalizedEmail },
+        select: { id: true },
+      });
+      if (existingAuth) {
+        authUserId = existingAuth.id;
+      } else {
+        const createdAuth = await prisma.auth_users.create({
+          data: {
+            id: crypto.randomUUID(),
+            aud: 'authenticated',
+            role: 'authenticated',
+            email: normalizedEmail,
+            email_confirmed_at: new Date(),
+            raw_app_meta_data: { provider: 'email', providers: ['email'] },
+            raw_user_meta_data: { full_name: fullName, role: user.role },
+            created_at: new Date(),
+            updated_at: new Date(),
+          },
+          select: { id: true },
+        });
+        authUserId = createdAuth.id;
+      }
+    }
+
     const created = await prisma.public_users.create({
       data: {
         id: user.id,
-        auth_user_id: user.supabaseAuthId || crypto.randomUUID(),
-        email: user.email.toLowerCase().trim(),
-        full_name: user.displayName || `${user.firstName} ${user.lastName}`.trim(),
+        auth_user_id: authUserId,
+        email: normalizedEmail,
+        full_name: fullName,
         role: user.role as any,
-        account_status: user.accountStatus as any,
+        account_status: this.normalizeDbAccountStatus(user.accountStatus),
         phone: user.phone,
         avatar_path: user.profileImageRef,
         joined_at: user.joiningDate ? new Date(user.joiningDate) : new Date(),
@@ -133,7 +169,7 @@ export class PostgresUserRepository implements IUserRepository {
     if (updates.email) data.email = updates.email.toLowerCase().trim();
     if (updates.displayName) data.full_name = updates.displayName;
     if (updates.role) data.role = updates.role;
-    if (updates.accountStatus) data.account_status = updates.accountStatus;
+    if (updates.accountStatus) data.account_status = this.normalizeDbAccountStatus(updates.accountStatus);
     if (updates.phone !== undefined) data.phone = updates.phone;
     if (updates.profileImageRef !== undefined) data.avatar_path = updates.profileImageRef;
 
