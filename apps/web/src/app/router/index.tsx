@@ -132,9 +132,9 @@ export const router = createBrowserRouter([
             ],
           },
 
-          // PEOPLE: Users & Members Management (Admin, Mentor, Developer)
+          // PEOPLE: Users & Members Directory (Admin only; Mentor cannot view global member list)
           {
-            element: <ProtectedRoute allowedRoles={[Roles.ADMIN, Roles.MENTOR, Roles.DEVELOPER]} />,
+            element: <ProtectedRoute allowedRoles={[Roles.ADMIN]} />,
             children: [
               {
                 path: 'users',

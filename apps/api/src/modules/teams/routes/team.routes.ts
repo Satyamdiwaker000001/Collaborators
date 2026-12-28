@@ -1,10 +1,36 @@
 import { Router } from 'express';
+import { z } from 'zod';
 import { TeamController } from '../controllers/team.controller.js';
-import { requirePermission } from '../../../common/auth/authorize.middleware.js';
+import { requirePermission, requireRoles } from '../../../common/auth/authorize.middleware.js';
 import { Permissions } from '../../../common/auth/permissions.js';
+import { Roles } from '../../../common/auth/roles.js';
+import { assertTeamAccess } from '../../../common/auth/team-access.service.js';
+import { prisma } from '../../../infrastructure/database/prisma.service.js';
+import { postgresProjectRepository } from '../../projects/repositories/postgres-project.repository.js';
+
+const assignProjectToTeamSchema = z.object({
+  projectId: z.string().uuid(),
+});
+
+const assignLeaderSchema = z.object({
+  userId: z.string().uuid(),
+});
 
 export function createTeamRouter(teamController: TeamController): Router {
   const router = Router();
+
+  /**
+   * GET /api/v1/teams/unassigned
+   * List teams that do not currently have an active project assigned (Admin only).
+   */
+  router.get('/unassigned', requireRoles(Roles.ADMIN), async (_req, res, next) => {
+    try {
+      const items = await postgresProjectRepository.listUnassignedTeams();
+      return res.status(200).json({ success: true, data: items });
+    } catch (err) {
+      return next(err);
+    }
+  });
 
   /**
    * GET /api/v1/teams/my
@@ -169,6 +195,70 @@ export function createTeamRouter(teamController: TeamController): Router {
     }),
     teamController.removeMember,
   );
+
+  /**
+   * POST /api/v1/teams/:teamId/project
+   * Assign an unassigned project to an unassigned team (Admin only, strict 1-to-1).
+   */
+  router.post('/:teamId/project', requireRoles(Roles.ADMIN), async (req, res, next) => {
+    try {
+      const teamId = Array.isArray(req.params.teamId) ? req.params.teamId[0] : req.params.teamId;
+      if (!teamId) {
+        return res.status(400).json({ success: false, error: { message: 'Team ID is required' } });
+      }
+      const parsed = assignProjectToTeamSchema.parse(req.body);
+      const assignment = await postgresProjectRepository.assignTeam({
+        projectId: parsed.projectId,
+        teamId,
+        assignedBy: req.user!.id,
+      });
+      return res.status(201).json({ success: true, data: assignment });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  /**
+   * POST /api/v1/teams/:teamId/leader
+   * Assign or change team leader (assigned Mentor only).
+   */
+  router.post('/:teamId/leader', requireRoles(Roles.MENTOR), async (req, res, next) => {
+    try {
+      const teamId = Array.isArray(req.params.teamId) ? req.params.teamId[0] : req.params.teamId;
+      if (!teamId) {
+        return res.status(400).json({ success: false, error: { message: 'Team ID is required' } });
+      }
+      await assertTeamAccess(req.user!, teamId);
+      const parsed = assignLeaderSchema.parse(req.body);
+
+      const member = await prisma.team_members.findFirst({
+        where: { team_id: teamId, user_id: parsed.userId, left_at: null },
+      });
+      if (!member) {
+        return res.status(400).json({
+          success: false,
+          error: { message: 'Selected user is not an active member of this team' },
+        });
+      }
+
+      await prisma.team_leader_assignments.updateMany({
+        where: { team_id: teamId, revoked_at: null },
+        data: { revoked_at: new Date(), revoked_by: req.user!.id, revocation_reason: 'Leader changed' },
+      });
+
+      const created = await prisma.team_leader_assignments.create({
+        data: {
+          team_id: teamId,
+          team_member_id: member.id,
+          assigned_by: req.user!.id,
+        },
+      });
+
+      return res.status(201).json({ success: true, data: created });
+    } catch (err) {
+      return next(err);
+    }
+  });
 
   /**
    * GET /api/v1/teams/:teamId/history

@@ -65,13 +65,6 @@ export class UserService {
       throw new AppError(400, 'Candidate is an external recruitment entity and cannot be created as an internal user');
     }
 
-    if (dto.role === Roles.DEVELOPER) {
-      throw new AppError(
-        400,
-        'Direct creation of DEVELOPER account is prohibited. Developer accounts are provisioned exclusively via Final Recruitment confirmation.',
-      );
-    }
-
     // If Supabase Auth provisioning manager is active and feature gate is enabled, provision Auth identity
     if (this.provisioningManager && this.provisioningManager.getIsFeatureGateEnabled()) {
       const provisionResult = await this.provisioningManager.provisionInternalUser({

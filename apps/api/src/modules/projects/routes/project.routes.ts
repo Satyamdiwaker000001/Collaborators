@@ -68,6 +68,16 @@ export function createProjectRouter(): Router {
     }
   });
 
+  // Unassigned projects only (Admin only)
+  router.get('/unassigned', requireRoles(Roles.ADMIN), async (_req: Request, res: Response, next: NextFunction) => {
+    try {
+      const items = await postgresProjectRepository.listUnassignedProjects();
+      return res.status(200).json({ success: true, data: items });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
   // Current user's accessible projects
   router.get('/my', async (req: Request, res: Response, next: NextFunction) => {
     try {

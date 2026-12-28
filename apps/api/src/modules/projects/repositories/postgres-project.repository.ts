@@ -1,4 +1,5 @@
 import { prisma } from '../../../infrastructure/database/prisma.service.js';
+import { AppError } from '../../../utils/app-error.js';
 
 export interface CreateProjectDto {
   name: string;
@@ -454,12 +455,60 @@ export class PostgresProjectRepository {
     });
   }
 
-  async assignTeam(data: AssignProjectTeamDto) {
-    // End any current active team assignment for this project
-    await prisma.project_team_assignments.updateMany({
-      where: { project_id: data.projectId, ended_at: null },
-      data: { ended_at: new Date(), ended_by: data.assignedBy, change_reason: 'Reassigned' },
+  async listUnassignedProjects() {
+    return prisma.projects.findMany({
+      where: {
+        project_team_assignments: { none: { ended_at: null } },
+      },
+      orderBy: { created_at: 'desc' },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        status: true,
+        target_end_date: true,
+      },
     });
+  }
+
+  async listUnassignedTeams() {
+    return prisma.teams.findMany({
+      where: {
+        project_team_assignments: { none: { ended_at: null } },
+      },
+      orderBy: { created_at: 'desc' },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+      },
+    });
+  }
+
+  async assignTeam(data: AssignProjectTeamDto) {
+    const [activeForProject, activeForTeam] = await Promise.all([
+      prisma.project_team_assignments.findFirst({
+        where: { project_id: data.projectId, ended_at: null },
+        include: { teams: { select: { name: true } } },
+      }),
+      prisma.project_team_assignments.findFirst({
+        where: { team_id: data.teamId, ended_at: null },
+        include: { projects: { select: { name: true } } },
+      }),
+    ]);
+
+    if (activeForProject) {
+      throw new AppError(
+        409,
+        `This project is already assigned to team "${activeForProject.teams.name}".`,
+      );
+    }
+    if (activeForTeam) {
+      throw new AppError(
+        409,
+        `This team is already assigned to project "${activeForTeam.projects.name}".`,
+      );
+    }
 
     return prisma.project_team_assignments.create({
       data: {
@@ -469,6 +518,7 @@ export class PostgresProjectRepository {
       },
       include: {
         teams: { select: { id: true, name: true, slug: true } },
+        projects: { select: { id: true, name: true, slug: true } },
       },
     });
   }

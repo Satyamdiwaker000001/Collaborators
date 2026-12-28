@@ -55,7 +55,9 @@ export function ProgressTrackerPage() {
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 border-b border-[#d6d3cc] pb-5">
         <div className="space-y-1.5">
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9a7b4f]">
-            Shared Visibility · Live Goal Board
+            {user?.role === Roles.ADMIN
+              ? 'Observer View · Mentors Verify Progress'
+              : 'Shared Visibility · Live Goal Board'}
           </p>
           <h1 className="font-display text-3xl font-normal tracking-tight text-[#0b2545]">
             Progress Tracker

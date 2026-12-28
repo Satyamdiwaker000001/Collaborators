@@ -62,7 +62,7 @@ export const InviteUserModal: React.FC<InviteUserModalProps> = ({ isOpen, onClos
       isOpen={isOpen}
       onClose={onClose}
       title="Invite User"
-      description="Add a new mentor, developer, or candidate to the platform."
+      description="Add a new mentor or developer directly to the platform."
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-3.5">
         {apiErrorMessage && (

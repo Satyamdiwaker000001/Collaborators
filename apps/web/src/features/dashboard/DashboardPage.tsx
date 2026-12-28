@@ -25,13 +25,15 @@ import { OverdueTasksCard } from './components/OverdueTasksCard';
 import { ProjectStatusDonut } from './components/ProjectStatusDonut';
 import { DeveloperLeaderboard } from './components/DeveloperLeaderboard';
 import { NeedsAdminAttention } from './components/NeedsAdminAttention';
-import { TeamOverviewCard } from './components/TeamOverviewCard';
 import { TaskOverviewCard } from './components/TaskOverviewCard';
 import { PendingReviewsCard } from './components/PendingReviewsCard';
 import { PerformanceCard } from './components/PerformanceCard';
 import { DeveloperTeamCard } from './components/DeveloperTeamCard';
+import { MentorDashboardView } from './components/MentorDashboardView';
+import { AdminChangeRequestsPanel } from './components/AdminChangeRequestsPanel';
 
 export const DashboardPage: React.FC = () => {
+  const [devProgressView, setDevProgressView] = React.useState<'project' | 'task'>('project');
   const { user } = useAuthStore();
   const role = user?.role || Roles.ADMIN;
   const currentUserId = user?.id;
@@ -201,15 +203,6 @@ export const DashboardPage: React.FC = () => {
   );
   const blockedProjectsCount = blockedProjects.length;
 
-  // Team Overview Items (for Mentor)
-  const teamOverviewList = scopedTeams.slice(0, 5).map((tm) => ({
-    id: tm.id,
-    name: tm.name,
-    leaderName: tm.leader?.fullName || tm.leaderName || 'Team Lead',
-    memberCount: tm.members?.length || tm.memberCount || 5,
-    status: tm.status || 'Active',
-  }));
-
   // Developer My Tasks List
   const developerMyTasksList = scopedTasks.slice(0, 6).map((t) => ({
     id: t.id,
@@ -266,7 +259,7 @@ export const DashboardPage: React.FC = () => {
       : role === Roles.MENTOR
         ? {
           label: 'Review Queue',
-          href: '/reviews',
+          href: '/tasks',
           icon: FileCheck2,
         }
         : {
@@ -457,14 +450,16 @@ export const DashboardPage: React.FC = () => {
             />
           </div>
 
-          {/* Bottom Section: Needs Admin Attention (Full-Width, exactly 2 rows) */}
+          {/* Bottom Section: Admin observes blocked projects & mentor escalations (approvals handled by Mentors) */}
           <NeedsAdminAttention
-            pendingReviewsCount={pendingReviewsCount}
+            pendingReviewsCount={0}
             blockedProjectsCount={blockedProjectsCount}
-            pendingReviewsHref="/reviews"
+            pendingReviewsHref="/tracker"
             blockedProjectsHref="/projects"
-            isLoading={isLoadingTasks || isLoadingAllProjects}
+            isLoading={isLoadingAllProjects}
           />
+
+          <AdminChangeRequestsPanel />
         </section>
       )}
 
@@ -472,78 +467,8 @@ export const DashboardPage: React.FC = () => {
       {/* B. MENTOR DASHBOARD GRID                                  */}
       {/* --------------------------------------------------------- */}
       {role === Roles.MENTOR && (
-        <section aria-label="Mentor Oversight & Teams" className="space-y-5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900 tracking-tight">
-              Assigned Teams & Oversight
-            </h2>
-            <Link
-              to="/teams"
-              className="text-xs font-semibold text-[#234d39] hover:text-[#2f664c] flex items-center gap-1 transition-colors"
-            >
-              <span>Manage Teams</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          {/* First Row: Assigned Project Progress (Left) & Team Overview (Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <ProjectProgressCard
-              title="Assigned Project Progress"
-              subtitle="Scope of mentorship delivery"
-              projects={projectProgressList}
-              viewAllHref="/projects"
-              isLoading={isLoadingMyProjects}
-            />
-            <TeamOverviewCard
-              teams={teamOverviewList}
-              title="Team Overview"
-              subtitle="Assigned developer teams"
-              viewAllHref="/teams"
-              isLoading={isLoadingMyTeams}
-            />
-          </div>
-
-          {/* Second Row: Task Oversight (Left) & Project Status (Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <OverdueTasksCard
-              title="Task Oversight"
-              subtitle="Overdue tasks in mentor scope"
-              totalOverdueCount={totalOverdueCount}
-              breakdown={overdueBreakdown}
-              viewAllHref="/tasks"
-              isLoading={isLoadingTasks}
-            />
-            <ProjectStatusDonut
-              title="Project Status"
-              subtitle="Mentorship Portfolio Distribution"
-              counts={projectStatusCounts}
-              isLoading={isLoadingMyProjects}
-            />
-          </div>
-
-          {/* Third Row: Pending Reviews (Left) & Team Performance (Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <PendingReviewsCard
-              reviews={pendingReviewsList}
-              title="Pending Reviews"
-              subtitle="Submissions awaiting your evaluation"
-              viewAllHref="/reviews"
-              isLoading={isLoadingTasks}
-            />
-            <PerformanceCard
-              title="Team Performance"
-              isUnavailable={sortedDevelopers.length === 0}
-              unavailableReason="Team performance metrics will populate once contributors submit milestone deliverables."
-              metrics={[
-                { label: 'Active Sprints', value: scopedProjects.length, subtext: 'In mentor scope' },
-                { label: 'Reviewed Tasks', value: scopedTasks.filter((t) => t.status === 'COMPLETED').length, subtext: 'Completed deliverables' },
-                { label: 'Pending Queue', value: pendingReviewsCount, subtext: 'Awaiting feedback' },
-                { label: 'Team Velocity', value: `${projectProgressList[0]?.progressPercentage || 75}%`, subtext: 'Avg sprint velocity' },
-              ]}
-              isLoading={isLoadingTasks}
-            />
-          </div>
+        <section aria-label="Mentor Oversight & Teams">
+          <MentorDashboardView />
         </section>
       )}
 
@@ -552,71 +477,102 @@ export const DashboardPage: React.FC = () => {
       {/* --------------------------------------------------------- */}
       {role === Roles.DEVELOPER && (
         <section aria-label="Developer Command Center" className="space-y-5">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <h2 className="text-base font-bold text-slate-900 tracking-tight">
               Personal Work Command Center
             </h2>
-            <Link
-              to="/tasks"
-              className="text-xs font-semibold text-[#234d39] hover:text-[#2f664c] flex items-center gap-1 transition-colors"
-            >
-              <span>View All Tasks</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            <div className="flex items-center gap-3">
+              <div
+                role="group"
+                aria-label="Progress view"
+                className="inline-flex border border-[#d6d3cc] bg-white"
+              >
+                <button
+                  type="button"
+                  onClick={() => setDevProgressView('project')}
+                  className={`h-8 px-3 text-[11px] font-semibold transition-colors cursor-pointer ${
+                    devProgressView === 'project'
+                      ? 'bg-[#0b2545] text-white'
+                      : 'text-[#5c5a55] hover:bg-[#f5f4f0]'
+                  }`}
+                >
+                  Project Progress
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDevProgressView('task')}
+                  className={`h-8 px-3 text-[11px] font-semibold border-l border-[#d6d3cc] transition-colors cursor-pointer ${
+                    devProgressView === 'task'
+                      ? 'bg-[#0b2545] text-white'
+                      : 'text-[#5c5a55] hover:bg-[#f5f4f0]'
+                  }`}
+                >
+                  Task Progress
+                </button>
+              </div>
+              <Link
+                to="/tasks"
+                className="text-xs font-semibold text-[#0b2545] hover:underline flex items-center gap-1 transition-colors"
+              >
+                <span>View All Tasks</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
 
-          {/* First Row: My Project Progress (Left) & My Tasks (Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <ProjectProgressCard
-              title="My Project Progress"
-              subtitle="Active project milestone completion"
-              projects={projectProgressList}
-              viewAllHref="/projects"
-              isLoading={isLoadingMyProjects}
-            />
-            <TaskOverviewCard
-              tasks={developerMyTasksList}
-              title="My Tasks"
-              subtitle="Current deliverables & priority"
-              viewAllHref="/tasks"
-              isLoading={isLoadingTasks}
-            />
-          </div>
+          {/* Default View: Project Progress (Task Progress available via toggle) */}
+          {devProgressView === 'project' ? (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <ProjectProgressCard
+                title="My Project Progress"
+                subtitle="Active project completion (default view)"
+                projects={projectProgressList}
+                viewAllHref="/projects"
+                isLoading={isLoadingMyProjects}
+              />
+              <DeveloperTeamCard
+                team={developerTeamContext}
+                isLoading={isLoadingMyTeams}
+              />
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <TaskOverviewCard
+                tasks={developerMyTasksList}
+                title="My Task Progress"
+                subtitle="Current deliverables & priority"
+                viewAllHref="/tasks"
+                isLoading={isLoadingTasks}
+              />
+              <TaskOverviewCard
+                tasks={upcomingWorkList}
+                title="Upcoming Work"
+                subtitle="Upcoming deadlines & schedules"
+                viewAllHref="/tasks"
+                isLoading={isLoadingTasks}
+              />
+            </div>
+          )}
 
-          {/* Second Row: Upcoming Work (Left) & Pending Submissions (Right) */}
+          {/* Second Row: Pending Submissions (Left) & My Performance (Right) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <TaskOverviewCard
-              tasks={upcomingWorkList}
-              title="Upcoming Work"
-              subtitle="Upcoming deadlines & schedules"
-              viewAllHref="/tasks"
-              isLoading={isLoadingTasks}
-            />
             <PendingReviewsCard
               reviews={pendingReviewsList.filter(
                 (r) => r.developerName === userFullName || r.developerName === user?.email,
               )}
               title="Pending Submissions"
-              subtitle="Work submitted awaiting review feedback"
+              subtitle="Work submitted awaiting mentor verification"
               viewAllHref="/tasks"
               isLoading={isLoadingTasks}
-            />
-          </div>
-
-          {/* Third Row: My Team (Left) & My Performance (Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <DeveloperTeamCard
-              team={developerTeamContext}
-              isLoading={isLoadingMyTeams}
             />
             <PerformanceCard
               title="My Performance"
               isUnavailable={false}
               metrics={[
-                { label: 'Completed Tasks', value: scopedTasks.filter((t) => t.status === 'COMPLETED').length, subtext: 'Verified deliverables' },
-                { label: 'Pending Reviews', value: devPendingSubmissionsCount, subtext: 'Under evaluation' },
-                { label: 'Assigned Sprints', value: scopedProjects.length, subtext: 'Active workspaces' },
-                { label: 'On-Time Delivery', value: `${totalOverdueCount === 0 ? 100 : 85}%`, subtext: 'Deadline adherence' },
+                { label: 'Verified Tasks', value: scopedTasks.filter((t) => t.status === 'VERIFIED' || t.status === 'COMPLETED').length, subtext: 'Mentor-verified deliverables' },
+                { label: 'Pending Verification', value: devPendingSubmissionsCount, subtext: 'Awaiting mentor review' },
+                { label: 'Assigned Projects', value: scopedProjects.length, subtext: 'Active workspaces' },
+                { label: 'Overdue Tasks', value: totalOverdueCount, subtext: 'Past due date' },
               ]}
               isLoading={isLoadingTasks}
             />
