@@ -5,13 +5,14 @@ import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { Roles, type Role } from '@/types';
 import { AccountStatuses, type AccountStatus, type UserItem } from '@/types/user.types';
-import { MoreHorizontal, Edit, Shield, ArrowUpDown } from 'lucide-react';
+import { MoreHorizontal, Edit, Shield, ArrowUpDown, KeyRound } from 'lucide-react';
 
 interface UsersTableProps {
   users: UserItem[];
   onSortChange: (column: 'createdAt' | 'updatedAt' | 'firstName' | 'lastName' | 'email') => void;
   onEditUser: (user: UserItem) => void;
   onManageStatus: (user: UserItem) => void;
+  onResetPassword?: (user: UserItem) => void;
 }
 
 export function UsersTable({
@@ -19,6 +20,7 @@ export function UsersTable({
   onSortChange,
   onEditUser,
   onManageStatus,
+  onResetPassword,
 }: UsersTableProps) {
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
 
@@ -196,6 +198,19 @@ export function UsersTable({
                             <Shield className="h-3.5 w-3.5 text-slate-400" />
                             Manage Status Lifecycle
                           </button>
+                          {onResetPassword && (
+                            <button
+                              type="button"
+                              className="flex w-full items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                              onClick={() => {
+                                setActiveMenuId(null);
+                                onResetPassword(user);
+                              }}
+                            >
+                              <KeyRound className="h-3.5 w-3.5 text-slate-400" />
+                              Reset Password
+                            </button>
+                          )}
                         </div>
                       </>
                     )}

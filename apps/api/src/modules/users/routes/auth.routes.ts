@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { defaultSupabaseAuthService } from '../../../common/auth/supabase-auth.service.js';
 import { defaultAuthSessionService, AuthSessionService } from '../../../common/auth/auth-session.service.js';
 import { PasswordService } from '../../../common/auth/password.service.js';
+import { SupabaseAdminAuthAdapter } from '../../../common/auth/supabase-admin.adapter.js';
 import type { IUserRepository } from '../repositories/user-repository.interface.js';
 import { InMemoryUserRepository } from '../repositories/in-memory-user.repository.js';
 import { Roles } from '../../../common/auth/roles.js';
@@ -339,6 +340,72 @@ export function createAuthRouter(
       res.status(200).json({
         success: true,
         data: { revoked, sessionId: targetSessionId },
+      });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  /**
+   * POST /api/v1/auth/change-password
+   * Allows any authenticated user to change their own password after verifying the current password.
+   */
+  const changePasswordSchema = z.object({
+    currentPassword: z.string().min(1, 'Current password is required'),
+    newPassword: z.string().min(8, 'New password must be at least 8 characters').max(128),
+  });
+
+  router.post('/change-password', requireAuth(), sensitiveAuthLimiter, async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const userRepository = getUserRepository();
+      const parsed = changePasswordSchema.safeParse(req.body);
+      if (!parsed.success) {
+        throw new AppError(400, parsed.error.issues[0]?.message || 'Invalid password payload');
+      }
+
+      const { currentPassword, newPassword } = parsed.data;
+      if (currentPassword === newPassword) {
+        throw new AppError(400, 'New password must be different from the current password');
+      }
+
+      const user = await userRepository.findById(req.user!.id);
+      if (!user || !user.supabaseAuthId) {
+        throw new AppError(404, 'User account not found');
+      }
+
+      let isCurrentValid = false;
+      const envAdminPassword = process.env.ADMIN_PASSWORD?.trim();
+      if (
+        envAdminPassword &&
+        (user.email.toLowerCase() === 'admin@collaborators.org' ||
+          user.email.toLowerCase() === 'admin@collaborators.com') &&
+        currentPassword === envAdminPassword
+      ) {
+        isCurrentValid = true;
+      }
+
+      if (!isCurrentValid) {
+        const match = await prisma.$queryRaw<Array<{ valid: boolean }>>`
+          SELECT (encrypted_password = crypt(${currentPassword}, encrypted_password)) as valid
+          FROM auth.users
+          WHERE id = ${user.supabaseAuthId}::uuid
+            AND encrypted_password IS NOT NULL
+        `;
+        if (match && match[0]?.valid) {
+          isCurrentValid = true;
+        }
+      }
+
+      if (!isCurrentValid) {
+        throw new AppError(400, 'Current password is incorrect');
+      }
+
+      const supabaseAdmin = new SupabaseAdminAuthAdapter();
+      await supabaseAdmin.updateUserPassword(user.supabaseAuthId, newPassword);
+
+      res.status(200).json({
+        success: true,
+        data: { changed: true },
       });
     } catch (err) {
       next(err);

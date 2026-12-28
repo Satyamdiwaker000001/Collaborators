@@ -60,6 +60,16 @@ export const UpdateAccountStatusSchema = z.object({
 export type UpdateAccountStatusDto = z.infer<typeof UpdateAccountStatusSchema>;
 
 /**
+ * Validation schema for admin resetting a user's password.
+ * When newPassword is omitted, a temporary password is generated server-side.
+ */
+export const AdminResetPasswordSchema = z.object({
+  newPassword: z.string().min(8, 'Password must be at least 8 characters').max(128).optional(),
+});
+
+export type AdminResetPasswordDto = z.infer<typeof AdminResetPasswordSchema>;
+
+/**
  * Validation schema for listing, searching, filtering, sorting, and paginating users.
  */
 export const ListUsersQuerySchema = z.object({
