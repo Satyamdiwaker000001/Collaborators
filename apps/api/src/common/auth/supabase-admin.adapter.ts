@@ -146,7 +146,7 @@ export class SupabaseAdminAuthAdapter implements ISupabaseAdminAuthAdapter {
     return {
       id: matched.id,
       email: matched.email || normalized,
-      emailConfirmedAt: data.user.email_confirmed_at ?? null,
+      emailConfirmedAt: matched.email_confirmed_at ?? null,
       createdAt: matched.created_at,
       userMetadata: matched.user_metadata,
       appMetadata: matched.app_metadata,
