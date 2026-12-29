@@ -80,6 +80,16 @@ export const mentorNavItems: NavItem[] = [
   { label: 'Notice', href: '/notice', icon: Bell },
 ];
 
+export const developerNavItems: NavItem[] = [
+  { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+  { label: 'Projects', href: '/projects', icon: FolderKanban },
+  { label: 'Tasks', href: '/tasks', icon: CheckSquare },
+  { label: 'Teams', href: '/teams', icon: Users2 },
+  { label: 'Tracker', href: '/tracker', icon: Target },
+  { label: 'Leaderboard', href: '/leaderboard', icon: Trophy },
+  { label: 'Notice', href: '/notice', icon: Bell },
+];
+
 interface SidebarProps {
   currentRole?: string;
   isOpen: boolean;
@@ -87,7 +97,12 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ currentRole, isOpen, onClose }) => {
-  const navItems = currentRole === 'MENTOR' ? mentorNavItems : adminNavItems;
+  const navItems =
+    currentRole === 'ADMIN'
+      ? adminNavItems
+      : currentRole === 'MENTOR'
+        ? mentorNavItems
+        : developerNavItems;
   return (
     <>
       {/* Mobile Backdrop */}

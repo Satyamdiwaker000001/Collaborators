@@ -147,9 +147,9 @@ export const router = createBrowserRouter([
             ],
           },
 
-          // RECRUITMENT: (Admin, Mentor)
+          // RECRUITMENT: (Admin only)
           {
-            element: <ProtectedRoute allowedRoles={[Roles.ADMIN, Roles.MENTOR]} />,
+            element: <ProtectedRoute allowedRoles={[Roles.ADMIN]} />,
             children: [
               {
                 path: 'recruitment',
@@ -169,9 +169,9 @@ export const router = createBrowserRouter([
             ],
           },
 
-          // ANALYTICS: (Admin, Mentor, Developer)
+          // ANALYTICS: (Admin, Mentor)
           {
-            element: <ProtectedRoute allowedRoles={[Roles.ADMIN, Roles.MENTOR, Roles.DEVELOPER]} />,
+            element: <ProtectedRoute allowedRoles={[Roles.ADMIN, Roles.MENTOR]} />,
             children: [
               {
                 path: 'analytics',
@@ -191,9 +191,9 @@ export const router = createBrowserRouter([
             ],
           },
 
-          // ASSESSMENTS: (Admin, Mentor)
+          // ASSESSMENTS: (Admin only)
           {
-            element: <ProtectedRoute allowedRoles={[Roles.ADMIN, Roles.MENTOR]} />,
+            element: <ProtectedRoute allowedRoles={[Roles.ADMIN]} />,
             children: [
               {
                 path: 'assessments',
