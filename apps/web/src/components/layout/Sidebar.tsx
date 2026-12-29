@@ -97,10 +97,11 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ currentRole, isOpen, onClose }) => {
+  const normalizedRole = currentRole?.toUpperCase();
   const navItems =
-    currentRole === 'ADMIN'
+    normalizedRole === 'ADMIN'
       ? adminNavItems
-      : currentRole === 'MENTOR'
+      : normalizedRole === 'MENTOR'
         ? mentorNavItems
         : developerNavItems;
   return (

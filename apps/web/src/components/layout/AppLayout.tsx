@@ -14,6 +14,7 @@ export const AppLayout: React.FC = () => {
     <div className="flex min-h-screen h-screen w-full bg-[var(--app-bg)] text-[#141c18] dark:text-slate-100 antialiased selection:bg-[#234d39] selection:text-white overflow-hidden transition-colors duration-200">
       {/* Fixed Left Sidebar with Deep Twilight Palette */}
       <Sidebar
+        currentRole={user?.role}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
