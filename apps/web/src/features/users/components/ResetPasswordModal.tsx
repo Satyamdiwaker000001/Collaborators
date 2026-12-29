@@ -128,7 +128,7 @@ export function ResetPasswordModal({ user, isOpen, onClose }: ResetPasswordModal
                 }}
                 className={`rounded-lg border px-3 py-2.5 text-left text-xs font-medium transition-colors ${
                   mode === 'auto'
-                    ? 'border-[#0b2545] bg-[#0b2545]/5 text-[#0b2545]'
+                    ? 'border-[#234d39] bg-[#234d39]/5 text-[#234d39]'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                 }`}
               >
@@ -145,7 +145,7 @@ export function ResetPasswordModal({ user, isOpen, onClose }: ResetPasswordModal
                 }}
                 className={`rounded-lg border px-3 py-2.5 text-left text-xs font-medium transition-colors ${
                   mode === 'custom'
-                    ? 'border-[#0b2545] bg-[#0b2545]/5 text-[#0b2545]'
+                    ? 'border-[#234d39] bg-[#234d39]/5 text-[#234d39]'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                 }`}
               >
