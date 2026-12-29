@@ -47,7 +47,8 @@ export function ResetPasswordModal({ user, isOpen, onClose }: ResetPasswordModal
       setIssuedPassword(nextPassword);
     } catch (err: any) {
       setErrorMsg(
-        err?.response?.data?.error?.message ||
+        err?.error?.message ||
+          err?.response?.data?.error?.message ||
           err?.response?.data?.message ||
           err?.message ||
           'Failed to reset password.',

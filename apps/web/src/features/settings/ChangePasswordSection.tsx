@@ -42,7 +42,8 @@ export const ChangePasswordSection: React.FC = () => {
       setSuccessMsg('Your password has been updated successfully.');
     } catch (err: any) {
       setErrorMsg(
-        err?.response?.data?.error?.message ||
+        err?.error?.message ||
+          err?.response?.data?.error?.message ||
           err?.response?.data?.message ||
           err?.message ||
           'Failed to update password.',
