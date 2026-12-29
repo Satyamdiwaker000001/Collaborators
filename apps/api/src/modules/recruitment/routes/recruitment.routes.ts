@@ -50,7 +50,7 @@ export function createRecruitmentRouter(): Router {
   const router = Router();
 
   // 1. Overview Statistics (Authenticated Admin & Mentor)
-  router.get('/overview/stats', requireAuth(), requireRoles(Roles.ADMIN, Roles.MENTOR), async (_req: Request, res: Response, next: NextFunction) => {
+  router.get('/overview/stats', requireAuth(), requireRoles(Roles.ADMIN), async (_req: Request, res: Response, next: NextFunction) => {
     try {
       const [totalApplications, underScreening, assessmentStage, selectedCandidates, activeDrives] = await Promise.all([
         prisma.applications.count(),
@@ -126,7 +126,7 @@ export function createRecruitmentRouter(): Router {
   });
 
   // 3. Create Drive (Admin, Mentor)
-  router.post('/drives', requireAuth(), requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+  router.post('/drives', requireAuth(), requireRoles(Roles.ADMIN), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = createDriveSchema.parse(req.body);
       const drive = await postgresRecruitmentRepository.createDrive({
@@ -184,7 +184,7 @@ export function createRecruitmentRouter(): Router {
   });
 
   // 5. Global Applications List (Admin, Mentor with filters & search)
-  router.get('/applications', requireAuth(), requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+  router.get('/applications', requireAuth(), requireRoles(Roles.ADMIN), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const driveId = req.query.driveId as string | undefined;
       const status = req.query.status as string | undefined;
@@ -262,7 +262,7 @@ export function createRecruitmentRouter(): Router {
   });
 
   // 6. Application Details
-  router.get('/applications/:id', requireAuth(), requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+  router.get('/applications/:id', requireAuth(), requireRoles(Roles.ADMIN), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const app = await prisma.applications.findUnique({
         where: { id: req.params.id as string },
@@ -326,7 +326,7 @@ export function createRecruitmentRouter(): Router {
   });
 
   // 7. Update Application Status (Screening/Workflow)
-  router.patch('/applications/:id/status', requireAuth(), requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+  router.patch('/applications/:id/status', requireAuth(), requireRoles(Roles.ADMIN), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = updateStatusSchema.parse(req.body);
       const updated = await postgresRecruitmentRepository.updateApplicationStatus(
@@ -492,7 +492,7 @@ export function createRecruitmentRouter(): Router {
   });
 
   // 11. Get Shortlisted Candidates for a specific Recruitment Drive (for Assessment Exam Assignment)
-  router.get('/drives/:driveId/shortlisted-candidates', requireAuth(), requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+  router.get('/drives/:driveId/shortlisted-candidates', requireAuth(), requireRoles(Roles.ADMIN), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { driveId } = req.params;
       const drive = await prisma.recruitment_drives.findUnique({
@@ -553,7 +553,7 @@ export function createRecruitmentRouter(): Router {
   });
 
   // 12. Schedule Candidate Interview (Admin & Mentor)
-  router.post('/applications/:id/interviews', requireAuth(), requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+  router.post('/applications/:id/interviews', requireAuth(), requireRoles(Roles.ADMIN), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { scheduledAt, durationMinutes, mode, locationOrUrl } = req.body;
       const interview = await prisma.interviews.create({
@@ -577,7 +577,7 @@ export function createRecruitmentRouter(): Router {
   });
 
   // 13. Record Interview Marking & Feedback (Admin & Mentor)
-  router.post('/interviews/:interviewId/marks', requireAuth(), requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+  router.post('/interviews/:interviewId/marks', requireAuth(), requireRoles(Roles.ADMIN), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { rating, recommendation, feedback } = req.body;
       const record = await prisma.interview_feedback.upsert({
@@ -643,7 +643,7 @@ export function createRecruitmentRouter(): Router {
   });
 
   // 15. Get Merit Qualification Rule & History for a Drive
-  router.get('/drives/:driveId/merit-qualification', requireAuth(), requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+  router.get('/drives/:driveId/merit-qualification', requireAuth(), requireRoles(Roles.ADMIN), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const logs = await prisma.audit_logs.findMany({
         where: {
