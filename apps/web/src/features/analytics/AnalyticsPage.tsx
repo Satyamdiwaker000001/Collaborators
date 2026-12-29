@@ -49,17 +49,17 @@ export function AnalyticsPage() {
 
   if (!isAuthorized) {
     return (
-      <div className="max-w-xl mx-auto mt-16 border border-[#dbe3dc] bg-white p-10 text-center space-y-4">
+      <div className="max-w-xl mx-auto mt-16 rounded-xl border border-slate-200/90 bg-white shadow-xs p-10 text-center space-y-4">
         <div className="mx-auto flex h-12 w-12 items-center justify-center bg-[#234d39] text-[#a7f3d0]">
           <Lock className="h-5 w-5" />
         </div>
-        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#234d39]">
+        <p className="text-[11px] font-semibold text-[#234d39]">
           Admin &amp; Mentor Only
         </p>
         <h1 className="font-display text-2xl text-[#234d39]">
           Executive Analytics is restricted.
         </h1>
-        <p className="text-xs text-[#526058] leading-relaxed">
+        <p className="text-xs text-slate-500 leading-relaxed">
           Diagnostic bottlenecks and team throughput metrics are reserved for administrators and
           mentors. Use the shared Progress Tracker for overall goal completion.
         </p>
@@ -81,20 +81,20 @@ export function AnalyticsPage() {
       {/* Header — Clearly positioned as EXECUTIVE PERFORMANCE DIAGNOSTICS */}
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 border-b border-[#dbe3dc] pb-5">
         <div className="space-y-1.5">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#234d39]">
+          <p className="text-[11px] font-semibold text-[#234d39]">
             Admin &amp; Mentor Intelligence · Diagnostics
           </p>
-          <h1 className="font-display text-3xl font-normal tracking-tight text-[#234d39]">
+          <h1 className="text-2xl font-black tracking-tight text-slate-900">
             Performance Analytics
           </h1>
-          <p className="text-xs text-[#526058] max-w-xl">
+          <p className="text-xs text-slate-500 max-w-xl">
             Identify review bottlenecks, rework rates, overdue risk, and priority workload across
             delivery cycles using live database task states.
           </p>
         </div>
         <Link
           to="/tracker"
-          className="inline-flex h-9 items-center gap-1.5 border border-[#dbe3dc] bg-white px-4 text-xs font-semibold text-[#234d39] hover:border-[#234d39] transition-colors self-start lg:self-auto"
+          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white shadow-xs px-4 text-xs font-semibold text-[#234d39] hover:border-[#234d39] transition-colors self-start lg:self-auto"
         >
           <Target className="w-3.5 h-3.5" />
           Open Goal Tracker
@@ -102,7 +102,7 @@ export function AnalyticsPage() {
       </div>
 
       {/* Diagnostic Controls Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border border-[#dbe3dc] bg-white p-3">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-slate-200/90 bg-white shadow-xs p-3">
         <div className="flex flex-wrap gap-1">
           {TIME_WINDOWS.map((tw) => (
             <button
@@ -112,7 +112,7 @@ export function AnalyticsPage() {
               className={`h-8 px-3 text-xs font-semibold transition-colors cursor-pointer ${
                 windowKey === tw.key
                   ? 'bg-[#234d39] text-white'
-                  : 'text-[#526058] hover:bg-[#eef1eb]'
+                  : 'text-slate-500 hover:bg-[#eef1eb]'
               }`}
             >
               {tw.label}
@@ -148,64 +148,64 @@ export function AnalyticsPage() {
       ) : (
         <>
           {/* Diagnostic KPIs */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[#dbe3dc] bg-white">
-            <div className="border-r border-b border-[#dbe3dc] p-5 space-y-1">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#526058] inline-flex items-center gap-1.5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-xs space-y-1">
+              <p className="text-xs font-medium text-slate-500 inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                 Verification Rate
               </p>
-              <p className="font-display text-3xl text-[#234d39] tabular-nums">
+              <p className="text-2xl font-black tracking-tight text-slate-900 tabular-nums">
                 {analytics.summary.verificationRate}%
               </p>
-              <p className="text-[11px] text-[#526058]">
+              <p className="text-[11px] text-slate-500">
                 {analytics.statusCounts.VERIFIED} of {totalTasks} tasks verified
               </p>
             </div>
 
-            <div className="border-r border-b border-[#dbe3dc] p-5 space-y-1">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#526058] inline-flex items-center gap-1.5">
+            <div className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-xs space-y-1">
+              <p className="text-xs font-medium text-slate-500 inline-flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 text-[#234d39]" />
                 Awaiting Review
               </p>
-              <p className="font-display text-3xl text-[#234d39] tabular-nums">
+              <p className="text-2xl font-black tracking-tight text-slate-900 tabular-nums">
                 {analytics.summary.awaitingReview}
               </p>
-              <p className="text-[11px] text-[#526058]">Submitted tasks pending mentor sign-off</p>
+              <p className="text-[11px] text-slate-500">Submitted tasks pending mentor sign-off</p>
             </div>
 
-            <div className="border-r border-b border-[#dbe3dc] p-5 space-y-1">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#526058] inline-flex items-center gap-1.5">
+            <div className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-xs space-y-1">
+              <p className="text-xs font-medium text-slate-500 inline-flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
                 Rework / Rejection Rate
               </p>
-              <p className="font-display text-3xl text-[#234d39] tabular-nums">
+              <p className="text-2xl font-black tracking-tight text-slate-900 tabular-nums">
                 {analytics.summary.rejectionRate}%
               </p>
-              <p className="text-[11px] text-[#526058]">
+              <p className="text-[11px] text-slate-500">
                 {analytics.statusCounts.REJECTED} rejected submissions
               </p>
             </div>
 
-            <div className="border-r border-b border-[#dbe3dc] p-5 space-y-1">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#526058]">
+            <div className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-xs space-y-1">
+              <p className="text-xs font-medium text-slate-500">
                 Overdue Risk
               </p>
-              <p className="font-display text-3xl text-[#234d39] tabular-nums">
+              <p className="text-2xl font-black tracking-tight text-slate-900 tabular-nums">
                 {analytics.summary.overdueCount}
               </p>
-              <p className="text-[11px] text-[#526058]">Unverified tasks past due date</p>
+              <p className="text-[11px] text-slate-500">Unverified tasks past due date</p>
             </div>
           </div>
 
           {/* Distribution Panels */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             {/* Task Lifecycle Funnel */}
-            <div className="lg:col-span-7 border border-[#dbe3dc] bg-white p-6 space-y-5">
+            <div className="lg:col-span-7 rounded-xl border border-slate-200/90 bg-white shadow-xs p-6 space-y-5">
               <div className="border-b border-[#e6ebe2] pb-3">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#234d39]">
+                <p className="text-[11px] font-semibold text-[#234d39]">
                   Workflow Health
                 </p>
-                <h2 className="font-display text-xl text-[#234d39]">
+                <h2 className="text-sm font-bold text-slate-900">
                   Task Status Funnel
                 </h2>
               </div>
@@ -217,7 +217,7 @@ export function AnalyticsPage() {
                     <div key={row.key} className="space-y-1.5">
                       <div className="flex items-baseline justify-between text-xs">
                         <span className={`font-semibold ${row.text}`}>{row.label}</span>
-                        <span className="font-mono text-[11px] text-[#526058] tabular-nums">
+                        <span className="font-mono text-[11px] text-slate-500 tabular-nums">
                           {count} ({pct}%)
                         </span>
                       </div>
@@ -231,12 +231,12 @@ export function AnalyticsPage() {
             </div>
 
             {/* Priority Load Breakdown */}
-            <div className="lg:col-span-5 border border-[#dbe3dc] bg-white p-6 space-y-5">
+            <div className="lg:col-span-5 rounded-xl border border-slate-200/90 bg-white shadow-xs p-6 space-y-5">
               <div className="border-b border-[#e6ebe2] pb-3">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#234d39]">
+                <p className="text-[11px] font-semibold text-[#234d39]">
                   Risk Mix
                 </p>
-                <h2 className="font-display text-xl text-[#234d39]">
+                <h2 className="text-sm font-bold text-slate-900">
                   Priority Workload
                 </h2>
               </div>
@@ -248,7 +248,7 @@ export function AnalyticsPage() {
                     <div key={row.key} className="space-y-1.5">
                       <div className="flex items-baseline justify-between text-xs">
                         <span className="font-semibold text-[#234d39]">{row.label}</span>
-                        <span className="font-mono text-[11px] text-[#526058] tabular-nums">
+                        <span className="font-mono text-[11px] text-slate-500 tabular-nums">
                           {count} ({pct}%)
                         </span>
                       </div>
@@ -263,23 +263,23 @@ export function AnalyticsPage() {
           </div>
 
           {/* Team Throughput & Bottleneck Table */}
-          <div className="border border-[#dbe3dc] bg-white overflow-hidden">
+          <div className="rounded-xl border border-slate-200/90 bg-white shadow-xs overflow-hidden">
             <div className="p-5 border-b border-[#e6ebe2] flex items-center justify-between">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#234d39]">
+                <p className="text-[11px] font-semibold text-[#234d39]">
                   Squad Diagnostics
                 </p>
-                <h2 className="font-display text-xl text-[#234d39]">
+                <h2 className="text-sm font-bold text-slate-900">
                   Team Throughput &amp; Bottlenecks
                 </h2>
               </div>
-              <span className="font-mono text-[11px] text-[#526058] tabular-nums">
+              <span className="font-mono text-[11px] text-slate-500 tabular-nums">
                 {analytics.teamMetrics.length} teams
               </span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#eef1eb] border-b border-[#dbe3dc] font-mono text-[10px] uppercase tracking-[0.12em] text-[#526058]">
+                <thead className="bg-[#eef1eb] border-b border-[#dbe3dc] text-xs font-medium text-slate-500">
                   <tr>
                     <th className="py-3 px-5">Team</th>
                     <th className="py-3 px-4 text-right">Total</th>
@@ -295,7 +295,7 @@ export function AnalyticsPage() {
                 <tbody className="divide-y divide-[#e6ebe2]">
                   {analytics.teamMetrics.length === 0 ? (
                     <tr>
-                      <td colSpan={9} className="py-8 text-center text-[#526058]">
+                      <td colSpan={9} className="py-8 text-center text-slate-500">
                         No team task data available for this window.
                       </td>
                     </tr>

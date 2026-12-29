@@ -104,13 +104,10 @@ export const TeamChangeRequestsPanel: React.FC<{
   };
 
   return (
-    <section className="rounded-xl border border-[#dbe3dc] bg-white shadow-xs overflow-hidden">
-      <div className="px-5 py-4 border-b border-[#e6ebe2]">
-        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#234d39]">
-          Admin Escalation
-        </p>
-        <h2 className="font-display text-xl text-[#234d39]">Team Change Requests</h2>
-        <p className="text-[11px] text-[#526058] mt-0.5">
+    <section className="rounded-xl border border-slate-200/90 bg-white shadow-xs overflow-hidden">
+      <div className="px-5 py-4 border-b border-slate-100">
+        <h2 className="text-sm font-bold text-slate-900">Team Change Requests</h2>
+        <p className="text-[11px] text-slate-500 mt-0.5">
           Request full team, single/multiple member changes, or team leader assignment from Admin.
         </p>
       </div>
@@ -119,14 +116,14 @@ export const TeamChangeRequestsPanel: React.FC<{
         <form onSubmit={handleSubmit} className="lg:col-span-6 space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[#526058] mb-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1">
                 Assigned Team
               </label>
               <select
                 value={teamId}
                 onChange={(e) => setTeamId(e.target.value)}
                 disabled={teams.length === 0}
-                className="w-full h-9 border border-[#dbe3dc] bg-[#f6f8f6] px-2.5 text-xs text-[#234d39] focus:border-[#234d39] focus:outline-none"
+                className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-800 focus:border-[#234d39] focus:outline-none"
               >
                 {teams.length === 0 ? (
                   <option value="">No teams assigned</option>
@@ -140,13 +137,13 @@ export const TeamChangeRequestsPanel: React.FC<{
               </select>
             </div>
             <div>
-              <label className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[#526058] mb-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1">
                 Change Type
               </label>
               <select
                 value={requestType}
                 onChange={(e) => setRequestType(e.target.value as ChangeRequestType)}
-                className="w-full h-9 border border-[#dbe3dc] bg-[#f6f8f6] px-2.5 text-xs text-[#234d39] focus:border-[#234d39] focus:outline-none"
+                className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-800 focus:border-[#234d39] focus:outline-none"
               >
                 {REQUEST_TYPE_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -158,7 +155,7 @@ export const TeamChangeRequestsPanel: React.FC<{
           </div>
 
           <div>
-            <label className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[#526058] mb-1">
+            <label className="block text-xs font-medium text-slate-700 mb-1">
               Member / Leader Details
             </label>
             <input
@@ -166,12 +163,12 @@ export const TeamChangeRequestsPanel: React.FC<{
               value={details}
               onChange={(e) => setDetails(e.target.value)}
               placeholder="e.g. Replace member name or propose new team leader"
-              className="w-full h-9 border border-[#dbe3dc] bg-[#f6f8f6] px-3 text-xs text-[#234d39] focus:border-[#234d39] focus:outline-none"
+              className="w-full h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800 focus:border-[#234d39] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[#526058] mb-1">
+            <label className="block text-xs font-medium text-slate-700 mb-1">
               Reason
             </label>
             <textarea
@@ -179,17 +176,17 @@ export const TeamChangeRequestsPanel: React.FC<{
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="Explain why this team change is needed…"
-              className="w-full border border-[#dbe3dc] bg-[#f6f8f6] px-3 py-2 text-xs text-[#234d39] focus:border-[#234d39] focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#234d39] focus:outline-none"
             />
           </div>
 
-          {errorMsg && <p className="text-xs text-rose-700">{errorMsg}</p>}
+          {errorMsg && <p className="text-xs text-rose-600">{errorMsg}</p>}
           {successMsg && <p className="text-xs text-emerald-700 font-medium">{successMsg}</p>}
 
           <button
             type="submit"
             disabled={submitting || teams.length === 0}
-            className="inline-flex h-9 items-center gap-1.5 bg-[#234d39] px-4 text-xs font-semibold text-white hover:bg-[#1c3e2e] transition-colors cursor-pointer disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#234d39] px-4 text-xs font-semibold text-white hover:bg-[#1c3e2e] transition-colors cursor-pointer disabled:opacity-50"
           >
             <Send className="w-3.5 h-3.5" />
             {submitting ? 'Submitting…' : 'Send Request to Admin'}
@@ -197,37 +194,37 @@ export const TeamChangeRequestsPanel: React.FC<{
         </form>
 
         <div className="lg:col-span-6 space-y-2.5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#526058]">
+          <p className="text-xs font-semibold text-slate-700">
             Your Submitted Requests ({requests.length})
           </p>
           {loading ? (
-            <p className="text-xs text-[#526058] py-4">Loading requests…</p>
+            <p className="text-xs text-slate-500 py-4">Loading requests…</p>
           ) : requests.length === 0 ? (
-            <div className="border border-dashed border-[#dbe3dc] bg-[#f6f8f6] p-6 text-center text-xs text-[#526058]">
+            <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 p-6 text-center text-xs text-slate-500">
               No team change requests submitted yet.
             </div>
           ) : (
-            <div className="divide-y divide-[#e6ebe2] border border-[#dbe3dc] max-h-64 overflow-y-auto">
+            <div className="divide-y divide-slate-100 rounded-lg border border-slate-200 max-h-64 overflow-y-auto">
               {requests.map((req) => (
-                <div key={req.id} className="p-3.5 space-y-1 bg-[#f6f8f6]">
+                <div key={req.id} className="p-3.5 space-y-1 bg-white">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#234d39]">
+                    <span className="text-xs font-semibold text-slate-900">
                       {req.teamName} · {REQUEST_TYPE_LABELS[req.requestType]}
                     </span>
                     <span
-                      className={`px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase ${
+                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
                         req.status === 'APPROVED'
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-emerald-50 text-emerald-700'
                           : req.status === 'REJECTED'
-                          ? 'bg-rose-100 text-rose-800'
-                          : 'bg-amber-100 text-amber-800'
+                          ? 'bg-rose-50 text-rose-700'
+                          : 'bg-amber-50 text-amber-700'
                       }`}
                     >
                       {req.status}
                     </span>
                   </div>
-                  {req.details && <p className="text-[11px] text-[#334155]">{req.details}</p>}
-                  <p className="text-[11px] text-[#526058]">{req.reason}</p>
+                  {req.details && <p className="text-[11px] text-slate-700">{req.details}</p>}
+                  <p className="text-[11px] text-slate-500">{req.reason}</p>
                   {req.adminNote && (
                     <p className="text-[11px] text-[#234d39] font-medium pt-0.5">
                       Admin: {req.adminNote}
