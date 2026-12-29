@@ -331,7 +331,7 @@ export const DashboardPage: React.FC = () => {
         label: 'Developers in Scope',
         value: allDevelopers.length,
         icon: Users,
-        href: '/members',
+        href: '/teams',
         isLoading: isLoadingUsers,
       },
       {
@@ -339,7 +339,7 @@ export const DashboardPage: React.FC = () => {
         label: 'Pending Reviews',
         value: pendingReviewsCount,
         icon: FileCheck2,
-        href: '/reviews',
+        href: '/tasks',
         isLoading: isLoadingTasks,
       },
     ];
@@ -485,15 +485,15 @@ export const DashboardPage: React.FC = () => {
               <div
                 role="group"
                 aria-label="Progress view"
-                className="inline-flex border border-[#d6d3cc] bg-white"
+                className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 shadow-2xs"
               >
                 <button
                   type="button"
                   onClick={() => setDevProgressView('project')}
-                  className={`h-8 px-3 text-[11px] font-semibold transition-colors cursor-pointer ${
+                  className={`h-7 rounded-md px-3 text-[11px] font-semibold transition-colors cursor-pointer ${
                     devProgressView === 'project'
-                      ? 'bg-[#0b2545] text-white'
-                      : 'text-[#5c5a55] hover:bg-[#f5f4f0]'
+                      ? 'bg-[#234d39] text-white'
+                      : 'text-slate-600 hover:bg-slate-50'
                   }`}
                 >
                   Project Progress
@@ -501,10 +501,10 @@ export const DashboardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setDevProgressView('task')}
-                  className={`h-8 px-3 text-[11px] font-semibold border-l border-[#d6d3cc] transition-colors cursor-pointer ${
+                  className={`h-7 rounded-md px-3 text-[11px] font-semibold transition-colors cursor-pointer ${
                     devProgressView === 'task'
-                      ? 'bg-[#0b2545] text-white'
-                      : 'text-[#5c5a55] hover:bg-[#f5f4f0]'
+                      ? 'bg-[#234d39] text-white'
+                      : 'text-slate-600 hover:bg-slate-50'
                   }`}
                 >
                   Task Progress
@@ -512,7 +512,7 @@ export const DashboardPage: React.FC = () => {
               </div>
               <Link
                 to="/tasks"
-                className="text-xs font-semibold text-[#0b2545] hover:underline flex items-center gap-1 transition-colors"
+                className="text-xs font-semibold text-[#234d39] hover:text-[#2f664c] flex items-center gap-1 transition-colors"
               >
                 <span>View All Tasks</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -1,11 +1,9 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  AlertTriangle,
   ArrowRight,
   BarChart3,
   CheckCircle2,
-  ClipboardCheck,
   Clock,
   FolderKanban,
   Target,
@@ -15,7 +13,6 @@ import {
 import {
   useMyProjects,
   useProgressTracker,
-  useProjectAnalytics,
 } from '@/features/projects/hooks/useProjects';
 import { useMyTeams } from '@/features/teams/hooks/useTeams';
 import { useTasks } from '@/features/tasks/hooks/useTasks';
@@ -40,11 +37,10 @@ function getAssigneeName(task: any): string {
 }
 
 export const MentorDashboardView: React.FC = () => {
-  const { data: myTeamsData, isLoading: isLoadingTeams } = useMyTeams();
+  const { data: myTeamsData } = useMyTeams();
   const { data: myProjectsData, isLoading: isLoadingProjects } = useMyProjects();
   const { data: tasksData, isLoading: isLoadingTasks } = useTasks({ limit: 200 });
   const { data: trackerData } = useProgressTracker();
-  const { data: analyticsData } = useProjectAnalytics('30D', 'ALL');
 
   const teams: any[] = useMemo(() => {
     const raw = (myTeamsData as any)?.data;
@@ -106,77 +102,20 @@ export const MentorDashboardView: React.FC = () => {
     [mentorTasks],
   );
 
-  const verifiedCount = useMemo(
-    () => mentorTasks.filter((t) => t.status === 'VERIFIED').length,
-    [mentorTasks],
-  );
-
-  const verificationRate = analyticsData?.data?.summary.verificationRate ?? 0;
-
   return (
-    <div className="space-y-6">
-      {/* KPI Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[#d6d3cc] bg-white">
-        {[
-          {
-            label: 'Assigned Squads',
-            value: isLoadingTeams ? '—' : String(teams.length).padStart(2, '0'),
-            sub: 'Active mentorship teams',
-            icon: Users2,
-            accent: 'text-[#0b2545]',
-          },
-          {
-            label: 'Assigned Projects',
-            value: isLoadingProjects ? '—' : String(projects.length).padStart(2, '0'),
-            sub: 'Team-scoped portfolio',
-            icon: FolderKanban,
-            accent: 'text-[#0b2545]',
-          },
-          {
-            label: 'Awaiting Review',
-            value: isLoadingTasks ? '—' : String(pendingReviews.length).padStart(2, '0'),
-            sub: 'Submitted deliverables',
-            icon: ClipboardCheck,
-            accent: 'text-[#9a7b4f]',
-          },
-          {
-            label: 'Overdue Tasks',
-            value: isLoadingTasks ? '—' : String(overdueTasks.length).padStart(2, '0'),
-            sub: `${verifiedCount} verified · ${verificationRate}% (30D)`,
-            icon: AlertTriangle,
-            accent: overdueTasks.length > 0 ? 'text-rose-700' : 'text-emerald-700',
-          },
-        ].map((kpi) => {
-          const Icon = kpi.icon;
-          return (
-            <div key={kpi.label} className="border-r border-b border-[#d6d3cc] p-5 space-y-1.5">
-              <div className="flex items-center justify-between">
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5c5a55]">
-                  {kpi.label}
-                </p>
-                <Icon className={`w-4 h-4 ${kpi.accent}`} />
-              </div>
-              <p className="font-display text-3xl text-[#0b2545] tabular-nums">{kpi.value}</p>
-              <p className="text-[11px] text-[#5c5a55]">{kpi.sub}</p>
-            </div>
-          );
-        })}
-      </div>
-
+    <div className="space-y-5">
       {/* Main Split Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Pending Submission Review Queue */}
-        <section className="lg:col-span-7 border border-[#d6d3cc] bg-white">
-          <div className="px-5 py-4 border-b border-[#eceae4] flex items-center justify-between">
+        <section className="lg:col-span-7 rounded-xl border border-slate-200/90 bg-white shadow-xs overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9a7b4f]">
-                Action Required
-              </p>
-              <h2 className="font-display text-xl text-[#0b2545]">Pending Submission Reviews</h2>
+              <h2 className="text-sm font-bold text-slate-900">Pending Submission Reviews</h2>
+              <p className="text-[11px] text-slate-500 mt-0.5">Submitted deliverables awaiting verification</p>
             </div>
             <Link
               to="/tasks"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0b2545] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#234d39] hover:text-[#2f664c] transition-colors"
             >
               All Tasks
               <ArrowRight className="w-3.5 h-3.5" />
@@ -186,37 +125,37 @@ export const MentorDashboardView: React.FC = () => {
           {isLoadingTasks ? (
             <div className="p-5 space-y-3">
               {[1, 2, 3].map((n) => (
-                <Skeleton key={n} className="h-14 w-full" />
+                <Skeleton key={n} className="h-14 w-full rounded-lg" />
               ))}
             </div>
           ) : pendingReviews.length === 0 ? (
             <div className="p-8 text-center space-y-2">
               <CheckCircle2 className="w-7 h-7 text-emerald-600 mx-auto" />
-              <p className="text-sm font-semibold text-[#0b2545]">All caught up</p>
-              <p className="text-xs text-[#5c5a55]">
+              <p className="text-sm font-semibold text-slate-900">All caught up</p>
+              <p className="text-xs text-slate-500">
                 No submitted tasks are currently awaiting your review.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-[#eceae4]">
+            <div className="divide-y divide-slate-100">
               {pendingReviews.slice(0, 6).map((task) => {
                 const projectName = task?.projects?.name || 'Project';
                 const due = getTaskDueDate(task);
                 return (
                   <div
                     key={task.id}
-                    className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#faf9f6]"
+                    className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors"
                   >
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#0b2545] truncate">{task.title}</p>
-                      <p className="text-[11px] text-[#5c5a55] mt-0.5 truncate">
+                      <p className="text-xs font-semibold text-slate-900 truncate">{task.title}</p>
+                      <p className="text-[11px] text-slate-500 mt-0.5 truncate">
                         {projectName} · {getAssigneeName(task)}
                         {due ? ` · Due ${due.toLocaleDateString()}` : ''}
                       </p>
                     </div>
                     <Link
                       to={`/tasks/${task.id}`}
-                      className="inline-flex h-8 shrink-0 items-center gap-1.5 bg-[#0b2545] px-3 text-[11px] font-semibold text-white hover:bg-[#133863] transition-colors self-start sm:self-auto"
+                      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#234d39] px-3 text-[11px] font-semibold text-white hover:bg-[#1c3e2e] transition-colors self-start sm:self-auto"
                     >
                       Review
                       <ArrowRight className="w-3 h-3" />
@@ -229,15 +168,13 @@ export const MentorDashboardView: React.FC = () => {
         </section>
 
         {/* Quick Navigation & Oversight Tools */}
-        <section className="lg:col-span-5 border border-[#d6d3cc] bg-white">
-          <div className="px-5 py-4 border-b border-[#eceae4]">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9a7b4f]">
-              Mentor Workspace
-            </p>
-            <h2 className="font-display text-xl text-[#0b2545]">Quick Actions</h2>
+        <section className="lg:col-span-5 rounded-xl border border-slate-200/90 bg-white shadow-xs overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-100">
+            <h2 className="text-sm font-bold text-slate-900">Quick Actions</h2>
+            <p className="text-[11px] text-slate-500 mt-0.5">Mentor oversight &amp; navigation</p>
           </div>
 
-          <div className="divide-y divide-[#eceae4]">
+          <div className="divide-y divide-slate-100">
             {[
               {
                 label: 'Performance Analytics',
@@ -275,18 +212,18 @@ export const MentorDashboardView: React.FC = () => {
                 <Link
                   key={action.href}
                   to={action.href}
-                  className="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[#faf9f6] transition-colors"
+                  className="px-5 py-3 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#d6d3cc] bg-[#faf9f6] text-[#0b2545]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#234d39]">
                       <Icon className="w-4 h-4" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#0b2545] truncate">{action.label}</p>
-                      <p className="text-[11px] text-[#5c5a55] truncate">{action.desc}</p>
+                      <p className="text-xs font-semibold text-slate-900 truncate">{action.label}</p>
+                      <p className="text-[11px] text-slate-500 truncate">{action.desc}</p>
                     </div>
                   </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#9a7b4f] shrink-0" />
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 </Link>
               );
             })}
@@ -296,17 +233,15 @@ export const MentorDashboardView: React.FC = () => {
 
       {/* Bottom Split: Assigned Project Progress & Overdue Watchlist */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <section className="lg:col-span-7 border border-[#d6d3cc] bg-white">
-          <div className="px-5 py-4 border-b border-[#eceae4] flex items-center justify-between">
+        <section className="lg:col-span-7 rounded-xl border border-slate-200/90 bg-white shadow-xs overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9a7b4f]">
-                Delivery Scope
-              </p>
-              <h2 className="font-display text-xl text-[#0b2545]">Assigned Project Progress</h2>
+              <h2 className="text-sm font-bold text-slate-900">Assigned Project Progress</h2>
+              <p className="text-[11px] text-slate-500 mt-0.5">Delivery progress across your teams</p>
             </div>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0b2545] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#234d39] hover:text-[#2f664c] transition-colors"
             >
               Manage Projects
               <ArrowRight className="w-3.5 h-3.5" />
@@ -316,15 +251,15 @@ export const MentorDashboardView: React.FC = () => {
           {isLoadingProjects ? (
             <div className="p-5 space-y-3">
               {[1, 2].map((n) => (
-                <Skeleton key={n} className="h-12 w-full" />
+                <Skeleton key={n} className="h-12 w-full rounded-lg" />
               ))}
             </div>
           ) : projects.length === 0 ? (
-            <div className="p-8 text-center text-xs text-[#5c5a55]">
+            <div className="p-8 text-center text-xs text-slate-500">
               No projects are currently assigned to your teams.
             </div>
           ) : (
-            <div className="divide-y divide-[#eceae4]">
+            <div className="divide-y divide-slate-100">
               {projects.map((project) => {
                 const stat = trackerByProjectId.get(project.id);
                 const pct = stat?.progressPercent ?? 0;
@@ -332,20 +267,20 @@ export const MentorDashboardView: React.FC = () => {
                   <Link
                     key={project.id}
                     to={`/projects/${project.id}`}
-                    className="block px-5 py-4 space-y-2 hover:bg-[#faf9f6] transition-colors"
+                    className="block px-5 py-4 space-y-2 hover:bg-slate-50/70 transition-colors"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-[#0b2545] truncate">
+                      <span className="text-xs font-semibold text-slate-900 truncate">
                         {project.name}
                       </span>
-                      <span className="font-mono text-xs font-bold text-[#0b2545] tabular-nums">
+                      <span className="text-xs font-bold text-[#234d39] tabular-nums">
                         {pct}%
                       </span>
                     </div>
-                    <div className="h-2 w-full bg-[#f5f4f0] overflow-hidden">
-                      <div className="h-full bg-[#0b2545]" style={{ width: `${pct}%` }} />
+                    <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+                      <div className="h-full rounded-full bg-[#234d39]" style={{ width: `${pct}%` }} />
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-[#5c5a55]">
+                    <div className="flex items-center justify-between text-[11px] text-slate-500">
                       <span>{project.status}</span>
                       <span className="tabular-nums">
                         {stat ? `${stat.completedTasks}/${stat.totalTasks} verified` : '0/0 tasks'}
@@ -358,42 +293,40 @@ export const MentorDashboardView: React.FC = () => {
           )}
         </section>
 
-        <section className="lg:col-span-5 border border-[#d6d3cc] bg-white">
-          <div className="px-5 py-4 border-b border-[#eceae4]">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-rose-700">
-              Risk Watchlist
-            </p>
-            <h2 className="font-display text-xl text-[#0b2545]">Overdue Tasks</h2>
+        <section className="lg:col-span-5 rounded-xl border border-slate-200/90 bg-white shadow-xs overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-100">
+            <h2 className="text-sm font-bold text-slate-900">Overdue Tasks</h2>
+            <p className="text-[11px] text-rose-600 mt-0.5">Tasks past due date requiring attention</p>
           </div>
 
           {isLoadingTasks ? (
             <div className="p-5 space-y-3">
               {[1, 2].map((n) => (
-                <Skeleton key={n} className="h-12 w-full" />
+                <Skeleton key={n} className="h-12 w-full rounded-lg" />
               ))}
             </div>
           ) : overdueTasks.length === 0 ? (
             <div className="p-8 text-center space-y-2">
               <Clock className="w-6 h-6 text-emerald-600 mx-auto" />
-              <p className="text-xs text-[#5c5a55]">No overdue tasks across your squads.</p>
+              <p className="text-xs text-slate-500">No overdue tasks across your squads.</p>
             </div>
           ) : (
-            <div className="divide-y divide-[#eceae4]">
+            <div className="divide-y divide-slate-100">
               {overdueTasks.slice(0, 6).map((task) => {
                 const due = getTaskDueDate(task);
                 return (
                   <Link
                     key={task.id}
                     to={`/tasks/${task.id}`}
-                    className="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[#faf9f6]"
+                    className="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors"
                   >
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#0b2545] truncate">{task.title}</p>
-                      <p className="text-[11px] text-[#5c5a55] truncate">
+                      <p className="text-xs font-semibold text-slate-900 truncate">{task.title}</p>
+                      <p className="text-[11px] text-slate-500 truncate">
                         {getAssigneeName(task)} · {task.status}
                       </p>
                     </div>
-                    <span className="shrink-0 font-mono text-[10px] font-semibold text-rose-700 tabular-nums">
+                    <span className="shrink-0 text-[10px] font-semibold text-rose-700 tabular-nums">
                       {due ? due.toLocaleDateString() : 'Overdue'}
                     </span>
                   </Link>
