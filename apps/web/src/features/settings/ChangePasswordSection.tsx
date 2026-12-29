@@ -60,7 +60,7 @@ export const ChangePasswordSection: React.FC = () => {
       <CardHeader className="flex flex-row items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <KeyRound className="w-5 h-5 text-[#0b2545]" />
+            <KeyRound className="w-5 h-5 text-[#234d39]" />
             <CardTitle>Change Password</CardTitle>
           </div>
           <CardDescription>

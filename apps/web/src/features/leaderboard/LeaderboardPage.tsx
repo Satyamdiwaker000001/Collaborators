@@ -95,14 +95,14 @@ export function LeaderboardPage() {
         <div className="rounded-2xl border border-[#dbe3dc] bg-white p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Target className="w-4 h-4 text-[#0b2545]" />
+              <Target className="w-4 h-4 text-[#234d39]" />
               <h2 className="text-sm font-bold text-slate-900">
                 Team Progress Standings (Live Tracker)
               </h2>
             </div>
             <Link
               to="/tracker"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0b2545] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#234d39] hover:underline"
             >
               Open Full Tracker
               <ArrowRight className="w-3.5 h-3.5" />
@@ -118,13 +118,13 @@ export function LeaderboardPage() {
                   <span className="text-xs font-bold text-slate-900 truncate">
                     {team.teamName}
                   </span>
-                  <span className="font-mono text-xs font-bold text-[#0b2545]">
+                  <span className="font-mono text-xs font-bold text-[#234d39]">
                     {team.progressPercent}%
                   </span>
                 </div>
                 <div className="h-2 w-full rounded-full bg-slate-200 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#0b2545] transition-all"
+                    className="h-full rounded-full bg-[#234d39] transition-all"
                     style={{ width: `${team.progressPercent}%` }}
                   />
                 </div>

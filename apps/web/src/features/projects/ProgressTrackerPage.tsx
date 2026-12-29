@@ -52,17 +52,17 @@ export function ProgressTrackerPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       {/* Header — Clearly positioned as SHARED LIVE GOAL BOARD */}
-      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 border-b border-[#d6d3cc] pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 border-b border-[#dbe3dc] pb-5">
         <div className="space-y-1.5">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9a7b4f]">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#234d39]">
             {user?.role === Roles.ADMIN
               ? 'Observer View · Mentors Verify Progress'
               : 'Shared Visibility · Live Goal Board'}
           </p>
-          <h1 className="font-display text-3xl font-normal tracking-tight text-[#0b2545]">
+          <h1 className="font-display text-3xl font-normal tracking-tight text-[#234d39]">
             Progress Tracker
           </h1>
-          <p className="text-xs text-[#5c5a55] max-w-xl">
+          <p className="text-xs text-[#526058] max-w-xl">
             At-a-glance goal completion across all active teams and projects. Only high-level
             progress percentages are shared—private tasks and documents stay isolated.
           </p>
@@ -71,7 +71,7 @@ export function ProgressTrackerPage() {
           {canViewAnalytics && (
             <Link
               to="/analytics"
-              className="inline-flex h-9 items-center gap-1.5 border border-[#d6d3cc] bg-white px-3.5 text-xs font-semibold text-[#0b2545] hover:border-[#0b2545] transition-colors"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#dbe3dc] bg-white px-3.5 text-xs font-semibold text-[#234d39] hover:border-[#234d39] transition-colors"
             >
               <BarChart3 className="w-3.5 h-3.5" />
               Diagnostics Analytics
@@ -79,9 +79,9 @@ export function ProgressTrackerPage() {
           )}
           <Link
             to="/leaderboard"
-            className="inline-flex h-9 items-center gap-1.5 bg-[#0b2545] px-4 text-xs font-semibold text-white hover:bg-[#133863] transition-colors"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#234d39] px-4 text-xs font-semibold text-white hover:bg-[#1c3e2e] transition-colors"
           >
-            <Trophy className="w-3.5 h-3.5 text-[#e2c28c]" />
+            <Trophy className="w-3.5 h-3.5 text-[#a7f3d0]" />
             View Leaderboard
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -89,18 +89,18 @@ export function ProgressTrackerPage() {
       </div>
 
       {/* Goal Summary Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[#d6d3cc] bg-white">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: 'Tracked Projects', value: String(summary.totalProjects).padStart(2, '0') },
           { label: 'Avg Goal Completion', value: `${summary.avgProgress}%` },
           { label: 'Verified Deliverables', value: String(summary.completedTasks) },
           { label: 'Remaining Work', value: String(summary.remainingTasks) },
         ].map((kpi) => (
-          <div key={kpi.label} className="border-r border-b border-[#d6d3cc] p-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5c5a55]">
+          <div key={kpi.label} className="rounded-xl border border-[#dbe3dc] bg-white p-5 shadow-xs">
+            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#526058]">
               {kpi.label}
             </p>
-            <p className="mt-1.5 font-display text-3xl text-[#0b2545] tabular-nums">{kpi.value}</p>
+            <p className="mt-1.5 font-display text-3xl text-[#234d39] tabular-nums">{kpi.value}</p>
           </div>
         ))}
       </div>
@@ -115,8 +115,8 @@ export function ProgressTrackerPage() {
               onClick={() => setStatusFilter(st)}
               className={`h-8 px-3 text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer ${
                 statusFilter === st
-                  ? 'bg-[#0b2545] text-white'
-                  : 'border border-[#d6d3cc] bg-white text-[#5c5a55] hover:border-[#0b2545]'
+                  ? 'bg-[#234d39] text-white'
+                  : 'border border-[#dbe3dc] bg-white text-[#526058] hover:border-[#234d39]'
               }`}
             >
               {st.replace('_', ' ')}
@@ -128,7 +128,7 @@ export function ProgressTrackerPage() {
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as 'progress_desc' | 'progress_asc')}
           aria-label="Sort tracked projects"
-          className="h-8 border border-[#d6d3cc] bg-white px-3 text-xs font-medium text-[#0b2545] focus:border-[#0b2545] focus:outline-none"
+          className="h-8 border border-[#dbe3dc] bg-white px-3 text-xs font-medium text-[#234d39] focus:border-[#234d39] focus:outline-none"
         >
           <option value="progress_desc">Closest to Goal</option>
           <option value="progress_asc">Needs Attention First</option>
@@ -143,7 +143,7 @@ export function ProgressTrackerPage() {
           ))}
         </div>
       ) : filteredItems.length === 0 ? (
-        <div className="border border-[#d6d3cc] bg-white p-10">
+        <div className="border border-[#dbe3dc] bg-white p-10">
           <EmptyState
             icon={<Target className="h-10 w-10 text-slate-300" />}
             title="No matching projects on the tracker"
@@ -159,15 +159,15 @@ export function ProgressTrackerPage() {
             return (
               <article
                 key={item.projectId}
-                className="border border-[#d6d3cc] bg-white p-5 flex flex-col justify-between gap-5 hover:border-[#0b2545] transition-colors"
+                className="border border-[#dbe3dc] bg-white p-5 flex flex-col justify-between gap-5 hover:border-[#234d39] transition-colors"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#9a7b4f] truncate">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#234d39] truncate">
                       {item.team?.name || 'Unassigned Team'}
                       {item.currentPhase ? ` · ${item.currentPhase}` : ''}
                     </p>
-                    <h2 className="mt-1 font-display text-xl font-medium text-[#0b2545] truncate">
+                    <h2 className="mt-1 font-display text-xl font-medium text-[#234d39] truncate">
                       {item.projectName}
                     </h2>
                   </div>
@@ -177,7 +177,7 @@ export function ProgressTrackerPage() {
                         ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
                         : isBehind
                         ? 'border-amber-300 bg-amber-50 text-amber-800'
-                        : 'border-[#d6d3cc] bg-[#faf9f6] text-[#0b2545]'
+                        : 'border-[#dbe3dc] bg-[#f6f8f6] text-[#234d39]'
                     }`}
                   >
                     {isDone ? 'Goal Reached' : isBehind ? 'Needs Focus' : item.status}
@@ -186,30 +186,30 @@ export function ProgressTrackerPage() {
 
                 <div className="space-y-2">
                   <div className="flex items-baseline justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5c5a55]">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#526058]">
                       Goal Completion
                     </span>
-                    <span className="font-mono text-lg font-bold text-[#0b2545] tabular-nums">
+                    <span className="font-mono text-lg font-bold text-[#234d39] tabular-nums">
                       {item.progressPercent}%
                     </span>
                   </div>
-                  <div className="h-2.5 w-full bg-[#f5f4f0] border border-[#d6d3cc]/70 overflow-hidden">
+                  <div className="h-2.5 w-full bg-[#eef1eb] border border-[#dbe3dc]/70 overflow-hidden">
                     <div
                       className={`h-full transition-all ${
-                        isDone ? 'bg-emerald-600' : isBehind ? 'bg-[#c8a45e]' : 'bg-[#0b2545]'
+                        isDone ? 'bg-emerald-600' : isBehind ? 'bg-[#2f664c]' : 'bg-[#234d39]'
                       }`}
                       style={{ width: `${item.progressPercent}%` }}
                     />
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[#eceae4] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5c5a55]">
+                <div className="pt-3 border-t border-[#e6ebe2] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#526058]">
                   <span className="inline-flex items-center gap-1 tabular-nums">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                     {item.completedTasks}/{item.totalTasks} verified
                   </span>
                   <span className="inline-flex items-center gap-1 tabular-nums">
-                    <Clock className="w-3.5 h-3.5 text-[#9a7b4f]" />
+                    <Clock className="w-3.5 h-3.5 text-[#234d39]" />
                     {item.remainingTasks} left
                   </span>
                   {item.targetEndDate && (

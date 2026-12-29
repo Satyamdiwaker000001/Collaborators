@@ -65,33 +65,33 @@ export const AdminChangeRequestsPanel: React.FC = () => {
   const pendingCount = requests.filter((r) => r.status === 'PENDING').length;
 
   return (
-    <section className="border border-[#d6d3cc] bg-white">
-      <div className="px-5 py-4 border-b border-[#eceae4] flex items-center justify-between gap-2">
+    <section className="rounded-xl border border-[#dbe3dc] bg-white shadow-xs overflow-hidden">
+      <div className="px-5 py-4 border-b border-[#e6ebe2] flex items-center justify-between gap-2">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9a7b4f]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#234d39]">
             Mentor Escalations
           </p>
-          <h3 className="font-display text-xl text-[#0b2545]">Team Change Requests</h3>
+          <h3 className="font-display text-xl text-[#234d39]">Team Change Requests</h3>
         </div>
-        <span className="font-mono text-[11px] font-semibold text-[#0b2545] tabular-nums">
+        <span className="font-mono text-[11px] font-semibold text-[#234d39] tabular-nums">
           {pendingCount} Pending
         </span>
       </div>
 
       {loading ? (
-        <p className="p-5 text-xs text-[#5c5a55]">Loading mentor requests…</p>
+        <p className="p-5 text-xs text-[#526058]">Loading mentor requests…</p>
       ) : requests.length === 0 ? (
-        <p className="p-5 text-xs text-[#5c5a55]">No mentor team change requests yet.</p>
+        <p className="p-5 text-xs text-[#526058]">No mentor team change requests yet.</p>
       ) : (
-        <div className="divide-y divide-[#eceae4]">
+        <div className="divide-y divide-[#e6ebe2]">
           {requests.map((req) => (
-            <div key={req.id} className="p-5 space-y-3 hover:bg-[#faf9f6]">
+            <div key={req.id} className="p-5 space-y-3 hover:bg-[#f6f8f6]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-xs font-bold text-[#0b2545]">
+                  <p className="text-xs font-bold text-[#234d39]">
                     {req.teamName} · {REQUEST_TYPE_LABELS[req.requestType]}
                   </p>
-                  <p className="text-[11px] text-[#5c5a55]">
+                  <p className="text-[11px] text-[#526058]">
                     Requested by {req.requestedByName} · {new Date(req.createdAt).toLocaleDateString()}
                   </p>
                 </div>
@@ -108,8 +108,8 @@ export const AdminChangeRequestsPanel: React.FC = () => {
                 </span>
               </div>
 
-              {req.details && <p className="text-xs text-[#3d3b37]">{req.details}</p>}
-              <p className="text-xs text-[#5c5a55]">{req.reason}</p>
+              {req.details && <p className="text-xs text-[#334155]">{req.details}</p>}
+              <p className="text-xs text-[#526058]">{req.reason}</p>
 
               {req.status === 'PENDING' ? (
                 <div className="flex flex-col sm:flex-row gap-2 pt-1">
@@ -120,7 +120,7 @@ export const AdminChangeRequestsPanel: React.FC = () => {
                       setNoteById((prev) => ({ ...prev, [req.id]: e.target.value }))
                     }
                     placeholder="Optional admin note…"
-                    className="flex-1 h-8 border border-[#d6d3cc] bg-[#faf9f6] px-2.5 text-xs text-[#0b2545] focus:border-[#0b2545] focus:outline-none"
+                    className="flex-1 h-8 border border-[#dbe3dc] bg-[#f6f8f6] px-2.5 text-xs text-[#234d39] focus:border-[#234d39] focus:outline-none"
                   />
                   <div className="flex items-center gap-2">
                     <button
@@ -145,7 +145,7 @@ export const AdminChangeRequestsPanel: React.FC = () => {
                 </div>
               ) : (
                 req.adminNote && (
-                  <p className="text-[11px] font-medium text-[#0b2545]">
+                  <p className="text-[11px] font-medium text-[#234d39]">
                     Admin note: {req.adminNote}
                   </p>
                 )
