@@ -50,73 +50,82 @@ export function ProgressTrackerPage() {
   }, [items, statusFilter, sortBy]);
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-12">
-      {/* Header — Clearly positioned as SHARED LIVE GOAL BOARD */}
-      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 border-b border-[#dbe3dc] pb-5">
-        <div className="space-y-1.5">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#234d39]">
+    <div className="space-y-5 max-w-7xl mx-auto pb-12">
+      {/* Header matching MemberHeader / TeamHeader */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#dbe3dc]/50">
+        <div>
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <div className="p-1.5 rounded-lg bg-[#dbe3dc] text-[#234d39]">
+              <Target className="w-5 h-5" />
+            </div>
+            <h1 className="text-2xl font-black tracking-tight text-slate-900">
+              Progress Tracker
+            </h1>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#dbe3dc] text-[#234d39]">
+              {summary.totalProjects} Tracked
+            </span>
+          </div>
+          <p className="text-xs text-slate-500 font-medium mt-1">
             {user?.role === Roles.ADMIN
-              ? 'Observer View · Mentors Verify Progress'
-              : 'Shared Visibility · Live Goal Board'}
-          </p>
-          <h1 className="font-display text-3xl font-normal tracking-tight text-[#234d39]">
-            Progress Tracker
-          </h1>
-          <p className="text-xs text-[#526058] max-w-xl">
-            At-a-glance goal completion across all active teams and projects. Only high-level
-            progress percentages are shared—private tasks and documents stay isolated.
+              ? 'Observer view of goal completion across all active teams. Mentors verify task progress.'
+              : 'Live goal completion across all active teams. Private tasks and files remain isolated.'}
           </p>
         </div>
+
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           {canViewAnalytics && (
             <Link
               to="/analytics"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#dbe3dc] bg-white px-3.5 text-xs font-semibold text-[#234d39] hover:border-[#234d39] transition-colors"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs transition-colors"
             >
-              <BarChart3 className="w-3.5 h-3.5" />
-              Diagnostics Analytics
+              <BarChart3 className="w-4 h-4 text-[#234d39]" />
+              Analytics
             </Link>
           )}
           <Link
             to="/leaderboard"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#234d39] px-4 text-xs font-semibold text-white hover:bg-[#1c3e2e] transition-colors"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#234d39] px-4 text-xs font-semibold text-white hover:bg-[#1c3e2e] shadow-sm transition-colors"
           >
-            <Trophy className="w-3.5 h-3.5 text-[#a7f3d0]" />
+            <Trophy className="w-4 h-4" />
             View Leaderboard
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
 
-      {/* Goal Summary Strip */}
+      {/* Overview KPI Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: 'Tracked Projects', value: String(summary.totalProjects).padStart(2, '0') },
-          { label: 'Avg Goal Completion', value: `${summary.avgProgress}%` },
-          { label: 'Verified Deliverables', value: String(summary.completedTasks) },
-          { label: 'Remaining Work', value: String(summary.remainingTasks) },
+          { label: 'Tracked Projects', value: summary.totalProjects, sub: 'Active goal boards', color: 'text-slate-900' },
+          { label: 'Avg Goal Completion', value: `${summary.avgProgress}%`, sub: 'Overall team progress', color: 'text-[#234d39]' },
+          { label: 'Verified Deliverables', value: summary.completedTasks, sub: 'Mentor-approved tasks', color: 'text-emerald-700' },
+          { label: 'Remaining Work', value: summary.remainingTasks, sub: 'Open deliverables', color: 'text-amber-700' },
         ].map((kpi) => (
-          <div key={kpi.label} className="rounded-xl border border-[#dbe3dc] bg-white p-5 shadow-xs">
-            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#526058]">
-              {kpi.label}
+          <div
+            key={kpi.label}
+            className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-xs"
+          >
+            <p className="text-xs font-medium text-slate-500">{kpi.label}</p>
+            <p className={`mt-1 text-2xl font-black tracking-tight tabular-nums ${kpi.color}`}>
+              {kpi.value}
             </p>
-            <p className="mt-1.5 font-display text-3xl text-[#234d39] tabular-nums">{kpi.value}</p>
+            <p className="mt-0.5 text-[11px] text-slate-400">{kpi.sub}</p>
           </div>
         ))}
       </div>
 
-      {/* Filter & Sort Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      {/* Filter & Sort Toolbar */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-slate-200/90 bg-white p-3 shadow-xs">
         <div className="flex flex-wrap gap-1.5">
           {STATUS_FILTERS.map((st) => (
             <button
               key={st}
               type="button"
               onClick={() => setStatusFilter(st)}
-              className={`h-8 px-3 text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer ${
+              className={`h-8 rounded-lg px-3 text-xs font-semibold transition-colors cursor-pointer ${
                 statusFilter === st
                   ? 'bg-[#234d39] text-white'
-                  : 'border border-[#dbe3dc] bg-white text-[#526058] hover:border-[#234d39]'
+                  : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
               }`}
             >
               {st.replace('_', ' ')}
@@ -128,7 +137,7 @@ export function ProgressTrackerPage() {
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as 'progress_desc' | 'progress_asc')}
           aria-label="Sort tracked projects"
-          className="h-8 border border-[#dbe3dc] bg-white px-3 text-xs font-medium text-[#234d39] focus:border-[#234d39] focus:outline-none"
+          className="h-8 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 focus:border-[#234d39] focus:outline-none"
         >
           <option value="progress_desc">Closest to Goal</option>
           <option value="progress_asc">Needs Attention First</option>
@@ -139,11 +148,11 @@ export function ProgressTrackerPage() {
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[1, 2, 3].map((n) => (
-            <Skeleton key={n} className="h-48 w-full" />
+            <Skeleton key={n} className="h-44 w-full rounded-xl" />
           ))}
         </div>
       ) : filteredItems.length === 0 ? (
-        <div className="border border-[#dbe3dc] bg-white p-10">
+        <div className="rounded-xl border border-slate-200/90 bg-white p-10 shadow-xs">
           <EmptyState
             icon={<Target className="h-10 w-10 text-slate-300" />}
             title="No matching projects on the tracker"
@@ -159,62 +168,60 @@ export function ProgressTrackerPage() {
             return (
               <article
                 key={item.projectId}
-                className="border border-[#dbe3dc] bg-white p-5 flex flex-col justify-between gap-5 hover:border-[#234d39] transition-colors"
+                className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs flex flex-col justify-between gap-4 hover:border-[#234d39]/40 hover:shadow-sm transition-all"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#234d39] truncate">
+                    <p className="text-[11px] font-semibold text-[#234d39] truncate">
                       {item.team?.name || 'Unassigned Team'}
                       {item.currentPhase ? ` · ${item.currentPhase}` : ''}
                     </p>
-                    <h2 className="mt-1 font-display text-xl font-medium text-[#234d39] truncate">
+                    <h2 className="mt-0.5 text-base font-bold text-slate-900 truncate">
                       {item.projectName}
                     </h2>
                   </div>
                   <span
-                    className={`shrink-0 px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] border ${
+                    className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
                       isDone
-                        ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                         : isBehind
-                        ? 'border-amber-300 bg-amber-50 text-amber-800'
-                        : 'border-[#dbe3dc] bg-[#f6f8f6] text-[#234d39]'
+                        ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                        : 'bg-[#dbe3dc]/60 text-[#234d39]'
                     }`}
                   >
                     {isDone ? 'Goal Reached' : isBehind ? 'Needs Focus' : item.status}
                   </span>
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <div className="flex items-baseline justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#526058]">
-                      Goal Completion
-                    </span>
-                    <span className="font-mono text-lg font-bold text-[#234d39] tabular-nums">
+                    <span className="text-xs font-medium text-slate-500">Goal Completion</span>
+                    <span className="text-sm font-bold text-slate-900 tabular-nums">
                       {item.progressPercent}%
                     </span>
                   </div>
-                  <div className="h-2.5 w-full bg-[#eef1eb] border border-[#dbe3dc]/70 overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                     <div
-                      className={`h-full transition-all ${
-                        isDone ? 'bg-emerald-600' : isBehind ? 'bg-[#2f664c]' : 'bg-[#234d39]'
+                      className={`h-full rounded-full transition-all ${
+                        isDone ? 'bg-emerald-600' : isBehind ? 'bg-amber-500' : 'bg-[#234d39]'
                       }`}
                       style={{ width: `${item.progressPercent}%` }}
                     />
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[#e6ebe2] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#526058]">
+                <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
                   <span className="inline-flex items-center gap-1 tabular-nums">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                     {item.completedTasks}/{item.totalTasks} verified
                   </span>
                   <span className="inline-flex items-center gap-1 tabular-nums">
-                    <Clock className="w-3.5 h-3.5 text-[#234d39]" />
+                    <Clock className="w-3.5 h-3.5 text-slate-400" />
                     {item.remainingTasks} left
                   </span>
                   {item.targetEndDate && (
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] tabular-nums">
-                      <Calendar className="w-3 h-3" />
+                    <span className="inline-flex items-center gap-1 tabular-nums">
+                      <Calendar className="w-3.5 h-3.5 text-slate-400" />
                       {new Date(item.targetEndDate).toLocaleDateString()}
                     </span>
                   )}

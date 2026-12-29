@@ -65,51 +65,51 @@ export const AdminChangeRequestsPanel: React.FC = () => {
   const pendingCount = requests.filter((r) => r.status === 'PENDING').length;
 
   return (
-    <section className="rounded-xl border border-[#dbe3dc] bg-white shadow-xs overflow-hidden">
-      <div className="px-5 py-4 border-b border-[#e6ebe2] flex items-center justify-between gap-2">
+    <section className="rounded-xl border border-slate-200/90 bg-white shadow-xs overflow-hidden">
+      <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#234d39]">
-            Mentor Escalations
+          <h3 className="text-sm font-bold text-slate-900">Team Change Requests</h3>
+          <p className="text-[11px] text-slate-500 mt-0.5">
+            Escalations submitted by mentors for approval
           </p>
-          <h3 className="font-display text-xl text-[#234d39]">Team Change Requests</h3>
         </div>
-        <span className="font-mono text-[11px] font-semibold text-[#234d39] tabular-nums">
+        <span className="rounded-full bg-[#dbe3dc] px-2.5 py-0.5 text-xs font-bold text-[#234d39] tabular-nums">
           {pendingCount} Pending
         </span>
       </div>
 
       {loading ? (
-        <p className="p-5 text-xs text-[#526058]">Loading mentor requests…</p>
+        <p className="p-5 text-xs text-slate-500">Loading mentor requests…</p>
       ) : requests.length === 0 ? (
-        <p className="p-5 text-xs text-[#526058]">No mentor team change requests yet.</p>
+        <p className="p-5 text-xs text-slate-500">No mentor team change requests yet.</p>
       ) : (
-        <div className="divide-y divide-[#e6ebe2]">
+        <div className="divide-y divide-slate-100">
           {requests.map((req) => (
-            <div key={req.id} className="p-5 space-y-3 hover:bg-[#f6f8f6]">
+            <div key={req.id} className="p-5 space-y-2.5 hover:bg-slate-50/70 transition-colors">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-xs font-bold text-[#234d39]">
+                  <p className="text-xs font-semibold text-slate-900">
                     {req.teamName} · {REQUEST_TYPE_LABELS[req.requestType]}
                   </p>
-                  <p className="text-[11px] text-[#526058]">
+                  <p className="text-[11px] text-slate-500">
                     Requested by {req.requestedByName} · {new Date(req.createdAt).toLocaleDateString()}
                   </p>
                 </div>
                 <span
-                  className={`px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase ${
+                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
                     req.status === 'APPROVED'
-                      ? 'bg-emerald-100 text-emerald-800'
+                      ? 'bg-emerald-50 text-emerald-700'
                       : req.status === 'REJECTED'
-                      ? 'bg-rose-100 text-rose-800'
-                      : 'bg-amber-100 text-amber-800'
+                      ? 'bg-rose-50 text-rose-700'
+                      : 'bg-amber-50 text-amber-700'
                   }`}
                 >
                   {req.status}
                 </span>
               </div>
 
-              {req.details && <p className="text-xs text-[#334155]">{req.details}</p>}
-              <p className="text-xs text-[#526058]">{req.reason}</p>
+              {req.details && <p className="text-xs text-slate-700">{req.details}</p>}
+              <p className="text-xs text-slate-500">{req.reason}</p>
 
               {req.status === 'PENDING' ? (
                 <div className="flex flex-col sm:flex-row gap-2 pt-1">
@@ -120,14 +120,14 @@ export const AdminChangeRequestsPanel: React.FC = () => {
                       setNoteById((prev) => ({ ...prev, [req.id]: e.target.value }))
                     }
                     placeholder="Optional admin note…"
-                    className="flex-1 h-8 border border-[#dbe3dc] bg-[#f6f8f6] px-2.5 text-xs text-[#234d39] focus:border-[#234d39] focus:outline-none"
+                    className="flex-1 h-8 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800 focus:border-[#234d39] focus:outline-none"
                   />
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       disabled={busyId === req.id}
                       onClick={() => handleDecision(req.id, 'APPROVED')}
-                      className="inline-flex h-8 items-center gap-1 bg-emerald-700 px-3 text-[11px] font-semibold text-white hover:bg-emerald-800 cursor-pointer disabled:opacity-50"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#234d39] px-3 text-xs font-semibold text-white hover:bg-[#1c3e2e] cursor-pointer disabled:opacity-50"
                     >
                       <Check className="w-3.5 h-3.5" />
                       Approve
@@ -136,7 +136,7 @@ export const AdminChangeRequestsPanel: React.FC = () => {
                       type="button"
                       disabled={busyId === req.id}
                       onClick={() => handleDecision(req.id, 'REJECTED')}
-                      className="inline-flex h-8 items-center gap-1 bg-rose-700 px-3 text-[11px] font-semibold text-white hover:bg-rose-800 cursor-pointer disabled:opacity-50"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg bg-rose-600 px-3 text-xs font-semibold text-white hover:bg-rose-700 cursor-pointer disabled:opacity-50"
                     >
                       <X className="w-3.5 h-3.5" />
                       Reject
