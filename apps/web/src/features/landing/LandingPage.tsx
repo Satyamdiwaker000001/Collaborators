@@ -1020,39 +1020,79 @@ export const LandingPage: React.FC = () => {
       </main>
 
       {/* 7. FOOTER */}
-      <footer className="w-full px-5 sm:px-8 lg:px-14 py-10 border-t border-black/[0.06] bg-white">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-1.5">
-            <BrandMark size="sm" subtitle="Software Development Cell · RBCET" />
-            <p className="text-xs text-[#8c8c85]">
-              © 2026 Collaborators · Nucleus Cell · RBMI Group of Institutions
-            </p>
+      <footer className="w-full px-5 sm:px-8 lg:px-14 pt-6 pb-8 bg-[#fbfbf9]">
+        <div className="rounded-[36px] bg-[#111111] text-white px-7 sm:px-12 lg:px-14 pt-12 pb-8 space-y-10 shadow-[0_24px_60px_-30px_rgba(17,17,17,0.35)]">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
+            {/* Brand */}
+            <div className="md:col-span-5 space-y-3">
+              <div className="inline-flex items-center gap-2.5">
+                <span className="h-8 w-8 rounded-[8px] bg-white text-[#111111] inline-flex items-center justify-center shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 5H13.5V9H8V15H13.5V19H4V5Z" fill="currentColor" />
+                    <path d="M20 5H15.5V9H16V15H15.5V19H20V5Z" fill="currentColor" fillOpacity="0.42" />
+                    <rect x="10.5" y="10.5" width="7" height="3" fill="currentColor" />
+                  </svg>
+                </span>
+                <span className="text-lg font-semibold tracking-[-0.03em] text-white">
+                  Collaborators
+                </span>
+              </div>
+              <p className="text-sm text-white/65 leading-relaxed max-w-sm">
+                Software Development Cell at RBCET, operating under Nucleus Cell and RBMI Group of
+                Institutions.
+              </p>
+            </div>
+
+            {/* Sections */}
+            <div className="md:col-span-3 space-y-3">
+              <p className="text-xs font-medium text-white/45">Sections</p>
+              <ul className="space-y-2 text-sm text-white/80">
+                {visibleNavLinks.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      className="hover:text-white transition-colors"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Access */}
+            <div className="md:col-span-4 space-y-4">
+              <p className="text-xs font-medium text-white/45">Access &amp; Contact</p>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Link
+                  to="/login"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-xs font-medium text-[#111111] hover:bg-[#f3f3ef] transition-colors"
+                >
+                  Member Login
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                {hasScheduledExam && (
+                  <Link
+                    to="/exam-portal"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-5 text-xs font-medium text-white hover:bg-white/15 transition-colors"
+                  >
+                    Exam Portal
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+                )}
+              </div>
+              <a
+                href={`mailto:${HEAD_OF_SDC.email}`}
+                className="inline-block text-xs text-white/60 hover:text-white transition-colors"
+              >
+                {HEAD_OF_SDC.email}
+              </a>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6b6b66]">
-            {visibleNavLinks.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="rounded-full px-3.5 py-1.5 hover:bg-[#f3f3ef] hover:text-[#111111] transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
-            {hasScheduledExam && (
-              <Link
-                to="/exam-portal"
-                className="rounded-full px-3.5 py-1.5 hover:bg-[#f3f3ef] hover:text-[#111111] transition-colors"
-              >
-                Exam Portal
-              </Link>
-            )}
-            <Link
-              to="/login"
-              className="rounded-full bg-[#111111] px-4 py-1.5 text-white hover:bg-[#27272a] transition-colors"
-            >
-              Sign in
-            </Link>
+          <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-white/45">
+            <span>© 2026 Collaborators</span>
+            <span>RBMI Group · RBCET · Nucleus Cell</span>
           </div>
         </div>
       </footer>
