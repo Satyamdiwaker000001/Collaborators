@@ -221,7 +221,7 @@ export const LoginPage: React.FC = () => {
                     </>
                   ) : (
                     <>
-                      <span>Continue to Korsa</span>
+                      <span>Continue to Collaborators</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}
@@ -324,7 +324,7 @@ export const LoginPage: React.FC = () => {
       </main>
 
       <footer className="px-5 sm:px-8 pb-6 text-center text-[11px] text-[#8c8c85]">
-        © 2026 Korsa · Software Development Cell · RBCET
+        © 2026 Collaborators · Software Development Cell · RBCET
       </footer>
     </div>
   );
