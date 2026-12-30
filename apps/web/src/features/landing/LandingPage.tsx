@@ -79,6 +79,7 @@ const MEMBER_DIVISIONS = ['All', 'Frontend', 'Backend', 'UI/UX', 'DevOps'] as co
 const SDC_MEMBERS: ReadonlyArray<{
   id: string;
   initials: string;
+  photoUrl?: string;
   name: string;
   role: string;
   division: Exclude<(typeof MEMBER_DIVISIONS)[number], 'All'>;
@@ -728,39 +729,51 @@ export const LandingPage: React.FC = () => {
               No members match that filter.
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {filteredMembers.map((m) => (
                 <article
                   key={m.id}
-                  className="group rounded-3xl bg-white border border-black/[0.05] p-6 flex flex-col justify-between gap-6 shadow-[0_6px_24px_-16px_rgba(17,17,17,0.12)] hover:-translate-y-0.5 hover:border-black/[0.12] transition-all"
+                  className="group rounded-3xl bg-white border border-black/[0.05] overflow-hidden flex flex-col shadow-[0_10px_30px_-18px_rgba(17,17,17,0.14)] hover:-translate-y-0.5 hover:border-black/[0.14] transition-all"
                 >
-                  <div className="flex items-start justify-between">
-                    <span className="h-12 w-12 rounded-2xl bg-[#111111] text-white flex items-center justify-center text-sm font-medium">
-                      {m.initials}
-                    </span>
-                    <span className="rounded-full bg-[#f3f3ef] px-2.5 py-0.5 text-[11px] font-medium text-[#6b6b66]">
+                  {/* Profile Photo / Avatar Header */}
+                  <div className="relative aspect-[5/4] w-full bg-gradient-to-br from-[#ecece7] via-[#f4f4f0] to-[#e4eae6] flex items-center justify-center overflow-hidden">
+                    {m.photoUrl ? (
+                      <img
+                        src={m.photoUrl}
+                        alt={m.name}
+                        className="h-full w-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                      />
+                    ) : (
+                      <span className="h-16 w-16 rounded-full bg-[#111111] text-white flex items-center justify-center text-lg font-medium shadow-md">
+                        {m.initials}
+                      </span>
+                    )}
+                    <span className="absolute top-3.5 right-3.5 rounded-full bg-white/90 backdrop-blur-xs px-2.5 py-0.5 text-[10px] font-medium text-[#111111] shadow-2xs">
                       {m.division}
                     </span>
                   </div>
 
-                  <div className="space-y-0.5">
-                    <h3 className="text-base font-semibold tracking-[-0.015em] text-[#111111]">
-                      {m.name}
-                    </h3>
-                    <p className="text-xs text-[#6b6b66]">{m.role}</p>
-                  </div>
+                  {/* Card Body */}
+                  <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                    <div className="space-y-0.5">
+                      <h3 className="text-base font-semibold tracking-[-0.015em] text-[#111111]">
+                        {m.name}
+                      </h3>
+                      <p className="text-xs text-[#6b6b66]">{m.role}</p>
+                    </div>
 
-                  {m.github && (
-                    <a
-                      href={m.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center justify-between pt-3.5 border-t border-black/[0.06] text-xs font-medium text-[#6b6b66] group-hover:text-[#111111] transition-colors"
-                    >
-                      <span>GitHub profile</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </a>
-                  )}
+                    {m.github && (
+                      <a
+                        href={m.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center justify-between pt-3 border-t border-black/[0.06] text-xs font-medium text-[#6b6b66] group-hover:text-[#0f5132] transition-colors"
+                      >
+                        <span>GitHub</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>
