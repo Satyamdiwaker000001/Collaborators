@@ -16,19 +16,20 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
 }) => {
   const iconBox =
     size === 'sm'
-      ? 'h-8 w-8 rounded-[10px]'
+      ? 'h-7 w-7 rounded-[7px]'
       : size === 'lg'
-      ? 'h-11 w-11 rounded-[14px]'
-      : 'h-9 w-9 rounded-[12px]';
+      ? 'h-10 w-10 rounded-[10px]'
+      : 'h-8 w-8 rounded-[8px]';
 
   const svgSize = size === 'sm' ? 16 : size === 'lg' ? 22 : 18;
-  const wordSize = size === 'sm' ? 'text-[15px]' : size === 'lg' ? 'text-xl' : 'text-[17px]';
+  const wordSize = size === 'sm' ? 'text-[15px]' : size === 'lg' ? 'text-[20px]' : 'text-[16px]';
 
   return (
     <span className={cn('inline-flex items-center gap-2.5 select-none', className)}>
+      {/* Monochrome interlocking architectural mark — pure 24x24 geometric grid */}
       <span
         className={cn(
-          'relative inline-flex items-center justify-center bg-[#111111] text-white shadow-[0_4px_12px_-4px_rgba(17,17,17,0.35)] shrink-0',
+          'inline-flex items-center justify-center bg-[#111111] text-white shrink-0',
           iconBox,
         )}
       >
@@ -40,13 +41,19 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
+          {/* Left interlocking half-frame */}
           <path
-            d="M16.8 8.2A6.5 6.5 0 1 0 16.8 15.8"
-            stroke="currentColor"
-            strokeWidth="2.4"
-            strokeLinecap="round"
+            d="M4 5H13.5V9H8V15H13.5V19H4V5Z"
+            fill="currentColor"
           />
-          <circle cx="17.2" cy="12" r="2.2" fill="#7ad87c" />
+          {/* Right offset interlocking counterweight */}
+          <path
+            d="M20 5H15.5V9H16V15H15.5V19H20V5Z"
+            fill="currentColor"
+            fillOpacity="0.42"
+          />
+          {/* Central shared join bar */}
+          <rect x="10.5" y="10.5" width="7" height="3" fill="currentColor" />
         </svg>
       </span>
 
@@ -54,14 +61,14 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
         <span className="flex flex-col leading-none">
           <span
             className={cn(
-              'font-semibold tracking-[-0.03em] text-[#111111]',
+              'font-semibold tracking-[-0.035em] text-[#111111]',
               wordSize,
             )}
           >
             Collaborators
           </span>
           {subtitle && (
-            <span className="text-[10px] font-medium text-[#8c8c85] tracking-[0.02em] mt-0.5">
+            <span className="text-[10px] font-medium text-[#73736e] tracking-[0.01em] mt-[3px]">
               {subtitle}
             </span>
           )}
