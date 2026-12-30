@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   FileText,
+  Mail,
   Menu,
   Search,
   Upload,
@@ -28,20 +29,17 @@ import type {
 /* -------------------------------------------------------------------------- */
 
 const HEAD_OF_SDC = {
-  code: '01',
   initials: 'HS',
   photoUrl: '' as string, // e.g. '/team/head.jpg'
   name: 'Dr. Head of SDC',
   role: 'Head of Software Development Cell',
-  department: 'Department of Computer Science & Engineering, RBCET',
+  department: 'Computer Science & Engineering · RBCET',
   email: 'head.sdc@collaborators.org',
   bio: 'Leads the cell’s engineering curriculum, mentor allocation, and institutional software initiatives. Oversees quality standards across active student project squads.',
   github: 'https://github.com/Satyamdiwaker000001/Collaborators',
-  linkedin: '',
 };
 
 const FOUNDER_OF_SDC = {
-  code: '02',
   initials: 'FS',
   photoUrl: '' as string, // e.g. '/team/founder.jpg'
   name: 'Founder Name',
@@ -49,71 +47,68 @@ const FOUNDER_OF_SDC = {
   term: 'Cohort 2022–26',
   department: 'Nucleus Cell · RBCET',
   email: 'founder.sdc@collaborators.org',
-  bio: 'Established the Software Development Cell and designed the Collaborators platform to give student developers a structured environment to build real campus software.',
+  bio: 'Established the Software Development Cell and built the Collaborators platform to give student developers a structured environment to ship real campus software.',
   github: 'https://github.com/Satyamdiwaker000001',
-  linkedin: '',
 };
 
-const MEMBER_DIVISIONS = ['ALL', 'FRONTEND', 'BACKEND', 'UI/UX', 'DEVOPS'] as const;
+const MEMBER_DIVISIONS = ['All', 'Frontend', 'Backend', 'UI/UX', 'DevOps'] as const;
 
 const SDC_MEMBERS: ReadonlyArray<{
   id: string;
   initials: string;
   name: string;
   role: string;
-  division: Exclude<(typeof MEMBER_DIVISIONS)[number], 'ALL'>;
+  division: Exclude<(typeof MEMBER_DIVISIONS)[number], 'All'>;
   github?: string;
 }> = [
-  { id: 'SDC-01', initials: 'M1', name: 'Member One', role: 'Core Developer', division: 'FRONTEND', github: 'https://github.com' },
-  { id: 'SDC-02', initials: 'M2', name: 'Member Two', role: 'API Engineer', division: 'BACKEND', github: 'https://github.com' },
+  { id: 'SDC-01', initials: 'M1', name: 'Member One', role: 'Core Developer', division: 'Frontend', github: 'https://github.com' },
+  { id: 'SDC-02', initials: 'M2', name: 'Member Two', role: 'API Engineer', division: 'Backend', github: 'https://github.com' },
   { id: 'SDC-03', initials: 'M3', name: 'Member Three', role: 'Product Designer', division: 'UI/UX', github: 'https://github.com' },
-  { id: 'SDC-04', initials: 'M4', name: 'Member Four', role: 'Site Reliability', division: 'DEVOPS', github: 'https://github.com' },
-  { id: 'SDC-05', initials: 'M5', name: 'Member Five', role: 'React Engineer', division: 'FRONTEND', github: 'https://github.com' },
-  { id: 'SDC-06', initials: 'M6', name: 'Member Six', role: 'Database Engineer', division: 'BACKEND', github: 'https://github.com' },
+  { id: 'SDC-04', initials: 'M4', name: 'Member Four', role: 'Site Reliability', division: 'DevOps', github: 'https://github.com' },
+  { id: 'SDC-05', initials: 'M5', name: 'Member Five', role: 'React Engineer', division: 'Frontend', github: 'https://github.com' },
+  { id: 'SDC-06', initials: 'M6', name: 'Member Six', role: 'Database Engineer', division: 'Backend', github: 'https://github.com' },
   { id: 'SDC-07', initials: 'M7', name: 'Member Seven', role: 'UI Engineer', division: 'UI/UX', github: 'https://github.com' },
-  { id: 'SDC-08', initials: 'M8', name: 'Member Eight', role: 'CI/CD Specialist', division: 'DEVOPS', github: 'https://github.com' },
+  { id: 'SDC-08', initials: 'M8', name: 'Member Eight', role: 'CI/CD Specialist', division: 'DevOps', github: 'https://github.com' },
 ];
 
 const NAV_LINKS = [
-  { href: '#head', label: 'HEAD' },
-  { href: '#founder', label: 'FOUNDER' },
-  { href: '#members', label: 'MEMBERS' },
-  { href: '#apply', label: 'APPLY' },
+  { href: '#head', label: 'Head' },
+  { href: '#founder', label: 'Founder' },
+  { href: '#members', label: 'Members' },
+  { href: '#apply', label: 'Apply' },
 ] as const;
 
-function PortraitFrame({
+function PortraitCard({
   photoUrl,
   initials,
   name,
-  caption,
+  badge,
+  tone = 'dark',
 }: {
   photoUrl: string;
   initials: string;
   name: string;
-  caption: string;
+  badge: string;
+  tone?: 'dark' | 'emerald';
 }) {
+  const gradBg =
+    tone === 'emerald'
+      ? 'bg-gradient-to-br from-[#e7efe9] via-[#f2f6f3] to-[#dde7e0]'
+      : 'bg-gradient-to-br from-[#ecece7] via-[#f5f5f2] to-[#e2e2dc]';
+
   return (
-    <div className="relative aspect-[4/5] w-full bg-[#f4f4f5] border border-[#e4e4e7] overflow-hidden flex items-center justify-center">
+    <div
+      className={`relative aspect-[4/5] w-full rounded-[28px] overflow-hidden shadow-[0_18px_45px_-22px_rgba(17,17,17,0.18)] ${gradBg}`}
+    >
       {photoUrl ? (
-        <img
-          src={photoUrl}
-          alt={name}
-          className="h-full w-full object-cover object-top"
-        />
+        <img src={photoUrl} alt={name} className="h-full w-full object-cover object-top" />
       ) : (
-        <div
-          className="h-full w-full flex flex-col items-center justify-center gap-3 text-[#71717a]"
-          style={{
-            backgroundImage:
-              'linear-gradient(#e4e4e7 1px, transparent 1px), linear-gradient(90deg, #e4e4e7 1px, transparent 1px)',
-            backgroundSize: '36px 36px',
-          }}
-        >
-          <span className="h-20 w-20 bg-[#09090b] text-white flex items-center justify-center font-mono text-xl font-medium tracking-wider">
+        <div className="h-full w-full flex flex-col items-center justify-center gap-4 p-6">
+          <div className="h-24 w-24 rounded-full bg-[#111111] text-white flex items-center justify-center text-2xl font-medium tracking-tight shadow-md">
             {initials}
-          </span>
-          <span className="font-mono text-[10px] tracking-[0.08em] bg-white px-2.5 py-1 border border-[#e4e4e7]">
-            {caption}
+          </div>
+          <span className="rounded-full bg-white/90 backdrop-blur-xs px-3.5 py-1 text-xs font-medium text-[#111111] shadow-xs">
+            {badge}
           </span>
         </div>
       )}
@@ -121,12 +116,14 @@ function PortraitFrame({
   );
 }
 
+const inputCls =
+  'h-11 w-full rounded-xl border border-black/[0.08] bg-[#f7f7f5] px-3.5 text-sm text-[#111111] placeholder:text-[#9a9a94] focus:bg-white focus:border-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/10 transition-all disabled:opacity-50 disabled:cursor-not-allowed';
+
 export const LandingPage: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeDiv, setActiveDiv] = useState<(typeof MEMBER_DIVISIONS)[number]>('ALL');
+  const [activeDiv, setActiveDiv] = useState<(typeof MEMBER_DIVISIONS)[number]>('All');
   const [memberQuery, setMemberQuery] = useState('');
 
-  // Inline Apply to Join form state
   const { data: drivesRes, isLoading: loadingDrives } = usePublicOpenDrives();
   const { data: portalStatus } = usePublicPortalStatus();
   const { mutate: submitApp, isPending: isSubmitting } = useSubmitCandidateApplication();
@@ -160,17 +157,16 @@ export const LandingPage: React.FC = () => {
   const [receipt, setReceipt] = useState<SubmitApplicationResponse | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const activeDrive =
-    openDrives.find((d) => d.id === selectedDriveId) || openDrives[0] || null;
+  const activeDrive = openDrives.find((d) => d.id === selectedDriveId) || openDrives[0] || null;
 
   const filteredMembers = SDC_MEMBERS.filter((m) => {
-    const divOk = activeDiv === 'ALL' || m.division === activeDiv;
+    const divOk = activeDiv === 'All' || m.division === activeDiv;
     const q = memberQuery.trim().toLowerCase();
     const qOk =
       !q ||
       m.name.toLowerCase().includes(q) ||
       m.role.toLowerCase().includes(q) ||
-      m.id.toLowerCase().includes(q);
+      m.division.toLowerCase().includes(q);
     return divOk && qOk;
   });
 
@@ -224,10 +220,7 @@ export const LandingPage: React.FC = () => {
           phone: phone.trim() || null,
           coverLetter: coverLetter.trim() || null,
           education: branchYear.trim()
-            ? {
-                institution: 'RBCET',
-                fieldOfStudy: branchYear.trim(),
-              }
+            ? { institution: 'RBCET', fieldOfStudy: branchYear.trim() }
             : null,
           skills: parsedSkills,
           resume: resumeFile
@@ -263,44 +256,39 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh w-full bg-white text-[#09090b] antialiased selection:bg-[#09090b] selection:text-white">
-      {/* ================================================================== */}
-      {/* 1. NAVBAR                                                          */}
-      {/* ================================================================== */}
-      <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-sm border-b border-[#e4e4e7]">
-        <div className="w-full h-14 flex items-center justify-between">
-          <Link
-            to="/"
-            className="h-full px-5 sm:px-8 lg:px-10 flex items-center border-r border-[#e4e4e7] shrink-0"
-          >
-            <BrandMark size="sm" subtitle="SDC · RBCET" />
+    <div className="min-h-dvh w-full bg-[#fbfbf9] text-[#111111] antialiased flex flex-col">
+      {/* 1. NAVBAR */}
+      <header className="sticky top-0 z-40 w-full bg-[#fbfbf9]/85 backdrop-blur-md border-b border-black/[0.05]">
+        <div className="w-full px-5 sm:px-8 lg:px-14 h-16 flex items-center justify-between gap-4">
+          <Link to="/" className="inline-flex shrink-0">
+            <BrandMark size="md" subtitle="SDC · RBCET" />
           </Link>
 
-          <nav className="hidden lg:flex items-center h-full flex-1 px-8 gap-8">
+          <nav className="hidden md:flex items-center gap-1 rounded-full bg-white border border-black/[0.06] px-1.5 py-1 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.06)]">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="font-mono text-[11px] tracking-[0.08em] text-[#71717a] hover:text-[#09090b] transition-colors"
+                className="rounded-full px-4 py-1.5 text-xs font-medium text-[#6b6b66] hover:text-[#111111] hover:bg-[#f3f3ef] transition-colors"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center h-full shrink-0">
-            <a
-              href="#apply"
-              className="h-full px-6 flex items-center border-l border-[#e4e4e7] font-mono text-[11px] tracking-[0.06em] text-[#09090b] hover:bg-[#f4f4f5] transition-colors"
+          <div className="hidden md:flex items-center gap-2 shrink-0">
+            <Link
+              to="/exam-portal"
+              className="inline-flex h-9 items-center rounded-full px-4 text-xs font-medium text-[#6b6b66] hover:text-[#111111] hover:bg-black/[0.04] transition-colors"
             >
-              APPLY TO JOIN
-            </a>
+              Exam Portal
+            </Link>
             <Link
               to="/login"
-              className="h-full px-7 flex items-center gap-2 bg-[#09090b] text-white font-mono text-[11px] tracking-[0.06em] hover:bg-[#1d4ed8] transition-colors"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#111111] px-5 text-xs font-medium text-white hover:bg-[#27272a] transition-colors shadow-[0_4px_14px_-4px_rgba(17,17,17,0.4)]"
             >
-              SIGN IN
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              Sign in
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
@@ -308,162 +296,128 @@ export const LandingPage: React.FC = () => {
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Toggle menu"
-            className="md:hidden h-full px-5 border-l border-[#e4e4e7] text-[#09090b] cursor-pointer"
+            className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full bg-white border border-black/[0.08] text-[#111111] cursor-pointer"
           >
-            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
 
         {menuOpen && (
-          <div className="md:hidden border-t border-[#e4e4e7] bg-white divide-y divide-[#e4e4e7]">
+          <div className="md:hidden border-t border-black/[0.05] bg-white px-5 py-4 space-y-1.5">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="block px-5 py-3.5 font-mono text-xs tracking-[0.06em] text-[#09090b]"
+                className="block rounded-full px-4 py-2 text-sm font-medium text-[#111111] hover:bg-[#f3f3ef]"
               >
                 {item.label}
               </a>
             ))}
-            <div className="grid grid-cols-2 divide-x divide-[#e4e4e7]">
+            <div className="pt-3 flex flex-col gap-2 border-t border-black/[0.06]">
               <Link
                 to="/exam-portal"
                 onClick={() => setMenuOpen(false)}
-                className="py-3.5 text-center font-mono text-xs text-[#09090b]"
+                className="inline-flex h-10 items-center justify-center rounded-full border border-black/[0.1] bg-white text-xs font-medium text-[#111111]"
               >
-                EXAM PORTAL
+                Exam Portal
               </Link>
               <Link
                 to="/login"
                 onClick={() => setMenuOpen(false)}
-                className="py-3.5 text-center font-mono text-xs bg-[#09090b] text-white"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#111111] text-xs font-medium text-white"
               >
-                SIGN IN ↗
+                Sign in
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
         )}
       </header>
 
-      <main className="w-full">
-        {/* ================================================================ */}
-        {/* 2. HERO SECTION                                                  */}
-        {/* ================================================================ */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#e4e4e7]">
-          <div className="lg:col-span-8 px-6 sm:px-10 lg:px-14 py-14 sm:py-20 lg:py-24 flex flex-col justify-between gap-10 border-b lg:border-b-0 lg:border-r border-[#e4e4e7]">
-            <p className="font-mono text-[11px] tracking-[0.1em] text-[#1d4ed8]">
-              SOFTWARE DEVELOPMENT CELL · RBCET
+      <main className="flex-1">
+        {/* 2. HERO SECTION */}
+        <section className="w-full px-5 sm:px-8 lg:px-14 pt-12 sm:pt-16 pb-16 sm:pb-24 space-y-12">
+          <div className="max-w-3xl mx-auto text-center space-y-5">
+            <span className="inline-flex items-center rounded-full bg-[#ecfdf5] border border-[#bbf7d0] px-4 py-1 text-xs font-medium text-[#0f5132]">
+              Software Development Cell · RBCET
+            </span>
+
+            <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-semibold tracking-[-0.04em] leading-[1.03] text-[#111111]">
+              Collaborators
+            </h1>
+
+            <p className="text-base sm:text-lg text-[#6b6b66] leading-relaxed max-w-2xl mx-auto">
+              A student engineering cell under Nucleus Cell and RBMI Group of Institutions, building
+              real campus software in mentored teams.
             </p>
 
-            <div className="space-y-6">
-              <h1 className="text-[clamp(2.75rem,7.2vw,5.8rem)] font-medium tracking-[-0.045em] leading-[0.94] text-[#09090b]">
-                Collaborators
-              </h1>
-              <p className="text-base sm:text-lg text-[#52525b] max-w-xl leading-relaxed">
-                The student engineering cell at RBCET operating under Nucleus Cell and RBMI Group
-                of Institutions. Building real software in mentored project squads.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <a
                 href="#apply"
-                className="inline-flex h-11 items-center gap-2 bg-[#09090b] text-white px-6 font-mono text-xs tracking-[0.06em] hover:bg-[#1d4ed8] transition-colors"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#111111] px-7 text-sm font-medium text-white hover:bg-[#27272a] transition-all shadow-[0_8px_24px_-8px_rgba(17,17,17,0.45)]"
               >
-                APPLY TO JOIN
-                <ArrowDown className="w-3.5 h-3.5" />
+                Apply to Join
+                <ArrowDown className="w-4 h-4" />
               </a>
               <Link
                 to="/login"
-                className="inline-flex h-11 items-center gap-2 border border-[#09090b] text-[#09090b] px-6 font-mono text-xs tracking-[0.06em] hover:bg-[#f4f4f5] transition-colors"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-black/[0.1] bg-white px-7 text-sm font-medium text-[#111111] hover:bg-[#f3f3ef] transition-colors"
               >
-                MEMBER LOGIN
-                <ArrowRight className="w-3.5 h-3.5" />
+                Member Login
+                <ArrowRight className="w-4 h-4" />
               </Link>
+              {hasScheduledExam && (
+                <Link
+                  to="/exam-portal"
+                  className="inline-flex h-12 items-center gap-1.5 rounded-full bg-[#ecfdf5] px-6 text-sm font-medium text-[#0f5132] hover:bg-[#d1fae5] transition-colors"
+                >
+                  Exam Portal
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              )}
             </div>
           </div>
 
-          <aside className="lg:col-span-4 bg-[#fafafa] flex flex-col justify-between divide-y divide-[#e4e4e7]">
-            <div className="p-6 sm:p-10 space-y-5 font-mono text-[11px] tracking-[0.05em]">
-              <div className="flex items-center justify-between">
-                <span className="text-[#71717a]">UNIT</span>
-                <span className="text-[#09090b]">SDC</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#71717a]">INSTITUTE</span>
-                <span className="text-[#09090b]">RBCET</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#71717a]">PARENT SOCIETY</span>
-                <span className="text-[#09090b]">NUCLEUS CELL</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#71717a]">INTAKE</span>
-                <span className={openDrives.length > 0 ? 'text-[#1d4ed8] font-semibold' : 'text-[#09090b]'}>
-                  {loadingDrives ? 'CHECKING…' : openDrives.length > 0 ? 'OPEN' : 'CLOSED'}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#71717a]">MEMBERS LISTED</span>
-                <span className="text-[#09090b] tabular-nums">{SDC_MEMBERS.length}</span>
-              </div>
-            </div>
-
-            <Link
-              to="/exam-portal"
-              className="group p-6 sm:p-10 flex items-center justify-between gap-4 hover:bg-[#09090b] hover:text-white transition-colors mt-auto"
-            >
-              <div className="space-y-1">
-                <p className="font-mono text-[10px] tracking-[0.08em] text-[#71717a] group-hover:text-white/60">
-                  {hasScheduledExam ? 'EXAM SCHEDULED' : 'ASSESSMENT PORTAL'}
-                </p>
-                <p className="text-base font-medium">Open Exam Portal</p>
-              </div>
-              <ArrowUpRight className="w-5 h-5 shrink-0" />
-            </Link>
-          </aside>
+          {/* Clean Full-Width Hero Showcase Photo */}
+          <div className="w-full h-[280px] sm:h-[400px] lg:h-[500px] rounded-[32px] overflow-hidden bg-[#111111] shadow-[0_28px_70px_-32px_rgba(17,17,17,0.3)]">
+            <img
+              src="/login-visual.jpg"
+              alt="Software Development Cell workspace at RBCET"
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
         </section>
 
-        {/* ================================================================ */}
-        {/* 3. HEAD OF SOFTWARE DEVELOPMENT CELL                             */}
-        {/* ================================================================ */}
-        <section id="head" className="border-b border-[#e4e4e7]">
-          <div className="px-6 sm:px-10 lg:px-14 py-5 border-b border-[#e4e4e7] flex items-center justify-between">
-            <h2 className="font-mono text-xs tracking-[0.08em] text-[#09090b]">
-              01 / HEAD OF SOFTWARE DEVELOPMENT CELL
-            </h2>
-            <span className="font-mono text-[11px] text-[#71717a]">LEADERSHIP</span>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12 px-6 sm:px-10 lg:px-14 py-12 sm:py-16">
-            <div className="lg:col-span-4 max-w-sm w-full">
-              <PortraitFrame
+        {/* 3. HEAD OF SOFTWARE DEVELOPMENT CELL */}
+        <section id="head" className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-24 bg-white">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div className="lg:col-span-5 max-w-md w-full mx-auto lg:mx-0">
+              <PortraitCard
                 photoUrl={HEAD_OF_SDC.photoUrl}
                 initials={HEAD_OF_SDC.initials}
                 name={HEAD_OF_SDC.name}
-                caption="HEAD OF SDC"
+                badge="Head of SDC"
+                tone="emerald"
               />
             </div>
 
-            <div className="lg:col-span-8 max-w-2xl space-y-5">
-              <div className="space-y-1.5">
-                <p className="font-mono text-[11px] tracking-[0.06em] text-[#1d4ed8]">
-                  {HEAD_OF_SDC.role.toUpperCase()}
-                </p>
-                <h3 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#09090b]">
-                  {HEAD_OF_SDC.name}
-                </h3>
-                <p className="text-sm text-[#71717a]">{HEAD_OF_SDC.department}</p>
-              </div>
+            <div className="lg:col-span-7 space-y-5 max-w-2xl">
+              <span className="inline-flex items-center rounded-full bg-[#f3f3ef] px-3.5 py-1 text-xs font-medium text-[#6b6b66]">
+                Head of Software Development Cell
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.035em] text-[#111111] leading-tight">
+                {HEAD_OF_SDC.name}
+              </h2>
+              <p className="text-sm font-medium text-[#0f5132]">{HEAD_OF_SDC.department}</p>
+              <p className="text-base text-[#52524e] leading-relaxed">{HEAD_OF_SDC.bio}</p>
 
-              <p className="text-base text-[#3f3f46] leading-relaxed">{HEAD_OF_SDC.bio}</p>
-
-              <div className="pt-4 border-t border-[#e4e4e7] flex flex-wrap items-center gap-6 font-mono text-xs">
+              <div className="flex flex-wrap items-center gap-3 pt-3">
                 <a
                   href={`mailto:${HEAD_OF_SDC.email}`}
-                  className="text-[#09090b] hover:text-[#1d4ed8] transition-colors"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[#f3f3ef] px-5 text-xs font-medium text-[#111111] hover:bg-[#e7e7e2] transition-colors"
                 >
+                  <Mail className="w-3.5 h-3.5" />
                   {HEAD_OF_SDC.email}
                 </a>
                 {HEAD_OF_SDC.github && (
@@ -471,9 +425,10 @@ export const LandingPage: React.FC = () => {
                     href={HEAD_OF_SDC.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[#71717a] hover:text-[#09090b] transition-colors"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-5 text-xs font-medium text-[#111111] hover:bg-[#f3f3ef] transition-colors"
                   >
-                    GITHUB <ArrowUpRight className="w-3.5 h-3.5" />
+                    GitHub
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 )}
               </div>
@@ -481,36 +436,30 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        {/* ================================================================ */}
-        {/* 4. FOUNDER OF SOFTWARE DEVELOPMENT CELL (Alternating Layout)     */}
-        {/* ================================================================ */}
-        <section id="founder" className="border-b border-[#e4e4e7] bg-[#fafafa]">
-          <div className="px-6 sm:px-10 lg:px-14 py-5 border-b border-[#e4e4e7] flex items-center justify-between">
-            <h2 className="font-mono text-xs tracking-[0.08em] text-[#09090b]">
-              02 / FOUNDER OF SOFTWARE DEVELOPMENT CELL
-            </h2>
-            <span className="font-mono text-[11px] text-[#71717a]">{FOUNDER_OF_SDC.term}</span>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12 px-6 sm:px-10 lg:px-14 py-12 sm:py-16">
-            <div className="lg:col-span-8 max-w-2xl space-y-5 order-2 lg:order-1">
-              <div className="space-y-1.5">
-                <p className="font-mono text-[11px] tracking-[0.06em] text-[#1d4ed8]">
-                  {FOUNDER_OF_SDC.role.toUpperCase()}
-                </p>
-                <h3 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#09090b]">
-                  {FOUNDER_OF_SDC.name}
-                </h3>
-                <p className="text-sm text-[#71717a]">{FOUNDER_OF_SDC.department}</p>
+        {/* 4. FOUNDER OF SOFTWARE DEVELOPMENT CELL */}
+        <section id="founder" className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-24 bg-[#f3f3ef]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div className="lg:col-span-7 space-y-5 max-w-2xl order-2 lg:order-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center rounded-full bg-white px-3.5 py-1 text-xs font-medium text-[#6b6b66]">
+                  Founder of Software Development Cell
+                </span>
+                <span className="inline-flex items-center rounded-full bg-[#111111] px-3 py-1 text-[11px] font-medium text-white">
+                  {FOUNDER_OF_SDC.term}
+                </span>
               </div>
+              <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.035em] text-[#111111] leading-tight">
+                {FOUNDER_OF_SDC.name}
+              </h2>
+              <p className="text-sm font-medium text-[#0f5132]">{FOUNDER_OF_SDC.department}</p>
+              <p className="text-base text-[#52524e] leading-relaxed">{FOUNDER_OF_SDC.bio}</p>
 
-              <p className="text-base text-[#3f3f46] leading-relaxed">{FOUNDER_OF_SDC.bio}</p>
-
-              <div className="pt-4 border-t border-[#e4e4e7] flex flex-wrap items-center gap-6 font-mono text-xs">
+              <div className="flex flex-wrap items-center gap-3 pt-3">
                 <a
                   href={`mailto:${FOUNDER_OF_SDC.email}`}
-                  className="text-[#09090b] hover:text-[#1d4ed8] transition-colors"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-xs font-medium text-[#111111] hover:bg-[#e7e7e2] transition-colors"
                 >
+                  <Mail className="w-3.5 h-3.5" />
                   {FOUNDER_OF_SDC.email}
                 </a>
                 {FOUNDER_OF_SDC.github && (
@@ -518,98 +467,96 @@ export const LandingPage: React.FC = () => {
                     href={FOUNDER_OF_SDC.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[#71717a] hover:text-[#09090b] transition-colors"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-5 text-xs font-medium text-[#111111] hover:bg-[#e7e7e2] transition-colors"
                   >
-                    GITHUB <ArrowUpRight className="w-3.5 h-3.5" />
+                    GitHub
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 )}
               </div>
             </div>
 
-            <div className="lg:col-span-4 max-w-sm w-full lg:ml-auto order-1 lg:order-2">
-              <PortraitFrame
+            <div className="lg:col-span-5 max-w-md w-full mx-auto lg:ml-auto order-1 lg:order-2">
+              <PortraitCard
                 photoUrl={FOUNDER_OF_SDC.photoUrl}
                 initials={FOUNDER_OF_SDC.initials}
                 name={FOUNDER_OF_SDC.name}
-                caption="FOUNDER · SDC"
+                badge="Founder · SDC"
+                tone="dark"
               />
             </div>
           </div>
         </section>
 
-        {/* ================================================================ */}
-        {/* 5. MEMBERS OF SOFTWARE DEVELOPMENT CELL                          */}
-        {/* ================================================================ */}
-        <section id="members" className="border-b border-[#e4e4e7]">
-          <div className="px-6 sm:px-10 lg:px-14 py-5 border-b border-[#e4e4e7] flex items-center justify-between">
-            <h2 className="font-mono text-xs tracking-[0.08em] text-[#09090b]">
-              03 / MEMBERS OF SOFTWARE DEVELOPMENT CELL
-            </h2>
-            <span className="font-mono text-[11px] text-[#71717a] tabular-nums">
-              {filteredMembers.length} OF {SDC_MEMBERS.length}
-            </span>
-          </div>
-
-          {/* Filter & Search Bar */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-[#e4e4e7]">
-            <div className="flex flex-wrap items-center divide-x divide-[#e4e4e7] border-b md:border-b-0 border-[#e4e4e7]">
-              {MEMBER_DIVISIONS.map((div) => (
-                <button
-                  key={div}
-                  type="button"
-                  onClick={() => setActiveDiv(div)}
-                  className={`px-5 py-3.5 font-mono text-[11px] tracking-[0.06em] transition-colors cursor-pointer ${
-                    activeDiv === div
-                      ? 'bg-[#09090b] text-white'
-                      : 'text-[#52525b] hover:bg-[#f4f4f5]'
-                  }`}
-                >
-                  {div}
-                </button>
-              ))}
+        {/* 5. MEMBERS OF SOFTWARE DEVELOPMENT CELL */}
+        <section id="members" className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-24 space-y-10 bg-[#fbfbf9]">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-[#0f5132]">The Team</p>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#111111]">
+                Members of Software Development Cell
+              </h2>
+              <p className="text-sm text-[#6b6b66]">
+                Developers, designers, and engineers contributing across active projects.
+              </p>
             </div>
 
-            <div className="relative flex-1 md:max-w-xs md:border-l border-[#e4e4e7]">
-              <Search className="w-3.5 h-3.5 text-[#a1a1aa] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={memberQuery}
-                onChange={(e) => setMemberQuery(e.target.value)}
-                placeholder="Search members…"
-                className="w-full h-11 bg-transparent pl-10 pr-4 font-mono text-xs text-[#09090b] placeholder:text-[#a1a1aa] focus:outline-none focus:bg-[#fafafa]"
-              />
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div className="flex flex-wrap items-center gap-1 rounded-full bg-white border border-black/[0.06] p-1">
+                {MEMBER_DIVISIONS.map((div) => (
+                  <button
+                    key={div}
+                    type="button"
+                    onClick={() => setActiveDiv(div)}
+                    className={`h-8 rounded-full px-3.5 text-xs font-medium transition-colors cursor-pointer ${
+                      activeDiv === div
+                        ? 'bg-[#111111] text-white'
+                        : 'text-[#6b6b66] hover:text-[#111111]'
+                    }`}
+                  >
+                    {div}
+                  </button>
+                ))}
+              </div>
+
+              <div className="relative w-full sm:w-56">
+                <Search className="w-4 h-4 text-[#8c8c85] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={memberQuery}
+                  onChange={(e) => setMemberQuery(e.target.value)}
+                  placeholder="Search members…"
+                  className="h-10 w-full rounded-full border border-black/[0.06] bg-white pl-9 pr-4 text-xs text-[#111111] placeholder:text-[#8c8c85] focus:outline-none focus:ring-2 focus:ring-[#111111]/12"
+                />
+              </div>
             </div>
           </div>
 
-          {/* Flush 4-Column Member Grid */}
           {filteredMembers.length === 0 ? (
-            <div className="py-14 text-center font-mono text-xs text-[#71717a]">
-              NO MEMBERS MATCH THIS FILTER.
+            <div className="rounded-3xl bg-white border border-black/[0.05] p-12 text-center text-sm text-[#6b6b66]">
+              No members match that filter.
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {filteredMembers.map((m) => (
                 <article
                   key={m.id}
-                  className="p-6 sm:p-7 border-b border-r border-[#e4e4e7] flex flex-col justify-between gap-7 hover:bg-[#fafafa] transition-colors"
+                  className="group rounded-3xl bg-white border border-black/[0.05] p-6 flex flex-col justify-between gap-6 shadow-[0_6px_24px_-16px_rgba(17,17,17,0.12)] hover:-translate-y-0.5 hover:border-black/[0.12] transition-all"
                 >
                   <div className="flex items-start justify-between">
-                    <span className="h-11 w-11 bg-[#09090b] text-white flex items-center justify-center font-mono text-xs font-medium">
+                    <span className="h-12 w-12 rounded-2xl bg-[#111111] text-white flex items-center justify-center text-sm font-medium">
                       {m.initials}
                     </span>
-                    <span className="font-mono text-[10px] tracking-[0.06em] text-[#71717a]">
-                      {m.id}
+                    <span className="rounded-full bg-[#f3f3ef] px-2.5 py-0.5 text-[11px] font-medium text-[#6b6b66]">
+                      {m.division}
                     </span>
                   </div>
 
-                  <div className="space-y-1">
-                    <h3 className="text-base font-medium tracking-[-0.015em] text-[#09090b]">
+                  <div className="space-y-0.5">
+                    <h3 className="text-base font-semibold tracking-[-0.015em] text-[#111111]">
                       {m.name}
                     </h3>
-                    <p className="text-xs text-[#52525b]">{m.role}</p>
-                    <p className="font-mono text-[10px] tracking-[0.06em] text-[#1d4ed8] pt-1">
-                      {m.division}
-                    </p>
+                    <p className="text-xs text-[#6b6b66]">{m.role}</p>
                   </div>
 
                   {m.github && (
@@ -617,10 +564,10 @@ export const LandingPage: React.FC = () => {
                       href={m.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-between pt-3 border-t border-[#e4e4e7] font-mono text-[10px] tracking-[0.06em] text-[#52525b] hover:text-[#09090b] transition-colors"
+                      className="inline-flex items-center justify-between pt-3.5 border-t border-black/[0.06] text-xs font-medium text-[#6b6b66] group-hover:text-[#111111] transition-colors"
                     >
-                      <span>GITHUB</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <span>GitHub profile</span>
+                      <ArrowUpRight className="w-4 h-4" />
                     </a>
                   )}
                 </article>
@@ -629,102 +576,83 @@ export const LandingPage: React.FC = () => {
           )}
         </section>
 
-        {/* ================================================================ */}
-        {/* 6. APPLY TO JOIN FORM                                            */}
-        {/* ================================================================ */}
-        <section id="apply" className="border-b border-[#e4e4e7] bg-[#fafafa]">
-          <div className="px-6 sm:px-10 lg:px-14 py-5 border-b border-[#e4e4e7] flex items-center justify-between">
-            <h2 className="font-mono text-xs tracking-[0.08em] text-[#09090b]">
-              04 / APPLY TO JOIN
-            </h2>
-            <span
-              className={`font-mono text-[11px] ${
-                openDrives.length > 0 ? 'text-[#1d4ed8] font-semibold' : 'text-[#71717a]'
-              }`}
-            >
-              {loadingDrives
-                ? 'CHECKING…'
-                : openDrives.length > 0
-                  ? `${openDrives.length} OPEN DRIVE${openDrives.length === 1 ? '' : 'S'}`
-                  : 'INTAKE CLOSED'}
-            </span>
-          </div>
+        {/* 6. APPLY TO JOIN FORM */}
+        <section id="apply" className="w-full px-5 sm:px-8 lg:px-14 py-12 sm:py-20 bg-[#fbfbf9]">
+          <div className="rounded-[36px] bg-[#111111] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start shadow-[0_28px_70px_-30px_rgba(17,17,17,0.35)]">
+            {/* Left Heading */}
+            <div className="lg:col-span-5 text-white space-y-6 lg:sticky lg:top-24">
+              <span className="inline-flex items-center rounded-full bg-white/10 px-3.5 py-1 text-xs font-medium text-white/90">
+                {loadingDrives
+                  ? 'Checking intake…'
+                  : openDrives.length > 0
+                    ? `Applications open · ${openDrives.length} drive${openDrives.length === 1 ? '' : 's'}`
+                    : 'Intake currently closed'}
+              </span>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Left Info Rail */}
-            <div className="lg:col-span-4 px-6 sm:px-10 lg:px-14 py-10 sm:py-14 border-b lg:border-b-0 lg:border-r border-[#e4e4e7] space-y-6">
               <div className="space-y-3">
-                <h3 className="text-3xl font-medium tracking-[-0.03em] text-[#09090b] leading-tight">
+                <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-tight">
                   Apply to join SDC
-                </h3>
-                <p className="text-sm text-[#52525b] leading-relaxed">
-                  Fill out this form to apply for the current cohort. Shortlisted applicants receive
-                  an exam passkey by email.
+                </h2>
+                <p className="text-sm text-white/70 leading-relaxed max-w-md">
+                  Interested in building real software with mentors and fellow students? Submit your
+                  details and resume to apply for the upcoming cohort.
                 </p>
               </div>
 
               {activeDrive ? (
-                <div className="border border-[#e4e4e7] bg-white p-5 space-y-2">
-                  <p className="font-mono text-[10px] tracking-[0.08em] text-[#1d4ed8]">
-                    ACTIVE DRIVE
-                  </p>
-                  <p className="text-sm font-medium text-[#09090b]">{activeDrive.name}</p>
+                <div className="rounded-2xl bg-white/[0.06] border border-white/10 p-5 space-y-1">
+                  <p className="text-[11px] font-medium text-white/55">Active drive</p>
+                  <p className="text-sm font-medium text-white">{activeDrive.name}</p>
                   {activeDrive.closes_at && (
-                    <p className="font-mono text-[11px] text-[#71717a]">
-                      CLOSES {new Date(activeDrive.closes_at).toLocaleDateString()}
+                    <p className="text-xs text-white/60">
+                      Closes {new Date(activeDrive.closes_at).toLocaleDateString()}
                     </p>
                   )}
                 </div>
               ) : (
-                <div className="border border-[#e4e4e7] bg-white p-5 space-y-1.5">
-                  <p className="font-mono text-[10px] tracking-[0.08em] text-[#71717a]">
-                    STATUS
-                  </p>
-                  <p className="text-sm font-medium text-[#09090b]">
-                    Applications are currently closed.
-                  </p>
-                  <p className="text-xs text-[#71717a]">
-                    The form enables automatically when an administrator opens a new drive.
+                <div className="rounded-2xl bg-white/[0.06] border border-white/10 p-5 space-y-1">
+                  <p className="text-sm font-medium text-white">No drive open right now</p>
+                  <p className="text-xs text-white/60">
+                    The form unlocks automatically once an administrator opens a new recruitment
+                    drive.
                   </p>
                 </div>
               )}
 
-              <ol className="space-y-2 font-mono text-[11px] text-[#52525b] pt-2">
-                <li>01 · Submit your application &amp; resume</li>
-                <li>02 · Take the passkey assessment</li>
-                <li>03 · Complete mentor interview</li>
-              </ol>
+              <div className="space-y-2 text-xs text-white/65 pt-2">
+                <p>1. Submit your profile and resume.</p>
+                <p>2. Receive your Exam Portal passkey if shortlisted.</p>
+                <p>3. Complete the interview and join a squad.</p>
+              </div>
             </div>
 
-            {/* Right Form Area */}
-            <div className="lg:col-span-8 px-6 sm:px-10 lg:px-14 py-10 sm:py-14 bg-white">
+            {/* Right White Form Card */}
+            <div className="lg:col-span-7 rounded-[28px] bg-white p-6 sm:p-8 text-[#111111]">
               {receipt ? (
-                <div className="max-w-lg space-y-4 border border-[#e4e4e7] p-8">
-                  <div className="flex items-center gap-2 text-[#15803d]">
-                    <CheckCircle2 className="w-5 h-5" />
-                    <span className="font-mono text-xs tracking-[0.06em]">
-                      APPLICATION SUBMITTED
-                    </span>
+                <div className="py-8 text-center space-y-4">
+                  <div className="mx-auto h-12 w-12 rounded-full bg-[#ecfdf5] text-[#0f5132] flex items-center justify-center">
+                    <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h4 className="text-2xl font-medium tracking-[-0.025em] text-[#09090b]">
-                    Thank you, {receipt.candidateName}.
-                  </h4>
-                  <p className="text-sm text-[#52525b] leading-relaxed">
-                    Your application for <strong>{receipt.driveName}</strong> has been received. We
-                    will notify you at <span className="font-mono">{receipt.email}</span>.
+                  <h3 className="text-2xl font-semibold tracking-[-0.025em]">
+                    Application received
+                  </h3>
+                  <p className="text-sm text-[#6b6b66] max-w-sm mx-auto">
+                    Thank you, <strong>{receipt.candidateName}</strong>. Your application for{' '}
+                    <strong>{receipt.driveName}</strong> is submitted. Updates will be sent to{' '}
+                    {receipt.email}.
                   </p>
                   <button
                     type="button"
                     onClick={() => setReceipt(null)}
-                    className="h-10 px-5 border border-[#09090b] font-mono text-xs text-[#09090b] hover:bg-[#09090b] hover:text-white transition-colors cursor-pointer"
+                    className="h-10 rounded-full bg-[#111111] px-6 text-xs font-medium text-white hover:bg-[#27272a] cursor-pointer"
                   >
-                    SUBMIT ANOTHER
+                    Submit another response
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleApplySubmit} className="max-w-2xl space-y-5">
+                <form onSubmit={handleApplySubmit} className="space-y-4">
                   {formError && (
-                    <div className="border border-rose-300 bg-rose-50 px-4 py-3 flex items-start gap-2.5 text-rose-800 text-xs">
+                    <div className="rounded-xl border border-[#fecdd3] bg-[#ffe4e6]/75 px-4 py-3 flex items-start gap-2.5 text-[#be123c] text-xs font-medium">
                       <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                       <span>{formError}</span>
                     </div>
@@ -732,13 +660,11 @@ export const LandingPage: React.FC = () => {
 
                   {openDrives.length > 1 && (
                     <div className="space-y-1.5">
-                      <label className="block font-mono text-[10px] tracking-[0.08em] text-[#71717a]">
-                        SELECT DRIVE
-                      </label>
+                      <label className="block text-xs font-medium text-[#111111]">Drive</label>
                       <select
                         value={activeDrive?.id || ''}
                         onChange={(e) => setSelectedDriveId(e.target.value)}
-                        className="h-11 w-full border border-[#d4d4d8] bg-white px-3.5 text-sm text-[#09090b] focus:border-[#09090b] focus:outline-none"
+                        className={inputCls}
                       >
                         {openDrives.map((d) => (
                           <option key={d.id} value={d.id}>
@@ -751,8 +677,8 @@ export const LandingPage: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="block font-mono text-[10px] tracking-[0.08em] text-[#71717a]">
-                        FULL NAME *
+                      <label className="block text-xs font-medium text-[#111111]">
+                        Full name *
                       </label>
                       <input
                         type="text"
@@ -761,14 +687,12 @@ export const LandingPage: React.FC = () => {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Your full name"
-                        className="h-11 w-full border border-[#d4d4d8] bg-white px-3.5 text-sm text-[#09090b] placeholder:text-[#a1a1aa] focus:border-[#09090b] focus:outline-none disabled:bg-[#f4f4f5] disabled:text-[#a1a1aa]"
+                        className={inputCls}
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="block font-mono text-[10px] tracking-[0.08em] text-[#71717a]">
-                        EMAIL *
-                      </label>
+                      <label className="block text-xs font-medium text-[#111111]">Email *</label>
                       <input
                         type="email"
                         required
@@ -776,27 +700,25 @@ export const LandingPage: React.FC = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="h-11 w-full border border-[#d4d4d8] bg-white px-3.5 text-sm text-[#09090b] placeholder:text-[#a1a1aa] focus:border-[#09090b] focus:outline-none disabled:bg-[#f4f4f5] disabled:text-[#a1a1aa]"
+                        className={inputCls}
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="block font-mono text-[10px] tracking-[0.08em] text-[#71717a]">
-                        PHONE
-                      </label>
+                      <label className="block text-xs font-medium text-[#111111]">Phone</label>
                       <input
                         type="tel"
                         disabled={!activeDrive}
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98765 43210"
-                        className="h-11 w-full border border-[#d4d4d8] bg-white px-3.5 text-sm text-[#09090b] placeholder:text-[#a1a1aa] focus:border-[#09090b] focus:outline-none disabled:bg-[#f4f4f5] disabled:text-[#a1a1aa]"
+                        className={inputCls}
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="block font-mono text-[10px] tracking-[0.08em] text-[#71717a]">
-                        BRANCH &amp; YEAR
+                      <label className="block text-xs font-medium text-[#111111]">
+                        Branch &amp; year
                       </label>
                       <input
                         type="text"
@@ -804,19 +726,19 @@ export const LandingPage: React.FC = () => {
                         value={branchYear}
                         onChange={(e) => setBranchYear(e.target.value)}
                         placeholder="B.Tech CSE, 2nd Year"
-                        className="h-11 w-full border border-[#d4d4d8] bg-white px-3.5 text-sm text-[#09090b] placeholder:text-[#a1a1aa] focus:border-[#09090b] focus:outline-none disabled:bg-[#f4f4f5] disabled:text-[#a1a1aa]"
+                        className={inputCls}
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="block font-mono text-[10px] tracking-[0.08em] text-[#71717a]">
-                        PREFERRED TRACK
+                      <label className="block text-xs font-medium text-[#111111]">
+                        Preferred track
                       </label>
                       <select
                         disabled={!activeDrive}
                         value={track}
                         onChange={(e) => setTrack(e.target.value)}
-                        className="h-11 w-full border border-[#d4d4d8] bg-white px-3.5 text-sm text-[#09090b] focus:border-[#09090b] focus:outline-none disabled:bg-[#f4f4f5] disabled:text-[#a1a1aa]"
+                        className={inputCls}
                       >
                         <option value="Frontend">Frontend</option>
                         <option value="Backend">Backend</option>
@@ -827,24 +749,21 @@ export const LandingPage: React.FC = () => {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="block font-mono text-[10px] tracking-[0.08em] text-[#71717a]">
-                        SKILLS (COMMA SEPARATED)
-                      </label>
+                      <label className="block text-xs font-medium text-[#111111]">Skills</label>
                       <input
                         type="text"
                         disabled={!activeDrive}
                         value={skillsInput}
                         onChange={(e) => setSkillsInput(e.target.value)}
-                        placeholder="React, TypeScript, Node.js"
-                        className="h-11 w-full border border-[#d4d4d8] bg-white px-3.5 text-sm text-[#09090b] placeholder:text-[#a1a1aa] focus:border-[#09090b] focus:outline-none disabled:bg-[#f4f4f5] disabled:text-[#a1a1aa]"
+                        placeholder="React, Node.js, SQL"
+                        className={inputCls}
                       />
                     </div>
                   </div>
 
-                  {/* Resume Upload */}
                   <div className="space-y-1.5">
-                    <label className="block font-mono text-[10px] tracking-[0.08em] text-[#71717a]">
-                      RESUME (PDF, MAX 5 MB)
+                    <label className="block text-xs font-medium text-[#111111]">
+                      Resume (PDF, max 5 MB)
                     </label>
                     <input
                       ref={fileInputRef}
@@ -854,55 +773,61 @@ export const LandingPage: React.FC = () => {
                       className="hidden"
                       disabled={!activeDrive}
                     />
-                    <div className="flex flex-wrap items-center gap-3 border border-dashed border-[#d4d4d8] px-4 py-3.5">
+                    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-black/[0.14] bg-[#f7f7f5] px-4 py-3">
                       <button
                         type="button"
                         disabled={!activeDrive}
                         onClick={() => fileInputRef.current?.click()}
-                        className="inline-flex h-9 items-center gap-2 border border-[#09090b] px-4 font-mono text-[11px] text-[#09090b] hover:bg-[#09090b] hover:text-white transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="inline-flex h-9 items-center gap-2 rounded-full bg-white border border-black/[0.1] px-4 text-xs font-medium text-[#111111] hover:bg-[#ecece7] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                       >
                         <Upload className="w-3.5 h-3.5" />
-                        UPLOAD FILE
+                        Upload resume
                       </button>
                       {resumeFile ? (
-                        <span className="inline-flex items-center gap-2 text-xs text-[#09090b]">
-                          <FileText className="w-4 h-4 text-[#71717a]" />
+                        <span className="inline-flex items-center gap-2 text-xs text-[#111111]">
+                          <FileText className="w-4 h-4 text-[#6b6b66]" />
                           {resumeFile.filename} ({resumeFile.sizeKb} KB)
                           <button
                             type="button"
                             onClick={() => setResumeFile(null)}
-                            className="text-[#71717a] hover:text-[#09090b] cursor-pointer"
+                            className="text-[#6b6b66] hover:text-[#111111] cursor-pointer"
                             aria-label="Remove resume"
                           >
                             <X className="w-3.5 h-3.5" />
                           </button>
                         </span>
                       ) : (
-                        <span className="text-xs text-[#71717a]">No file chosen</span>
+                        <span className="text-xs text-[#8c8c85]">No file selected</span>
                       )}
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block font-mono text-[10px] tracking-[0.08em] text-[#71717a]">
-                      SHORT NOTE / WHY JOIN?
+                    <label className="block text-xs font-medium text-[#111111]">
+                      Short note (optional)
                     </label>
                     <textarea
                       rows={3}
                       disabled={!activeDrive}
                       value={coverLetter}
                       onChange={(e) => setCoverLetter(e.target.value)}
-                      placeholder="Briefly share your projects or GitHub link."
-                      className="w-full border border-[#d4d4d8] bg-white p-3.5 text-sm text-[#09090b] placeholder:text-[#a1a1aa] focus:border-[#09090b] focus:outline-none disabled:bg-[#f4f4f5] disabled:text-[#a1a1aa]"
+                      placeholder="Share your GitHub profile or a project you built."
+                      className="w-full rounded-xl border border-black/[0.08] bg-[#f7f7f5] p-3.5 text-sm text-[#111111] placeholder:text-[#9a9a94] focus:bg-white focus:border-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/10 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={!activeDrive || isSubmitting}
-                    className="h-11 px-7 bg-[#09090b] hover:bg-[#1d4ed8] text-white font-mono text-xs tracking-[0.06em] inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="h-12 w-full rounded-full bg-[#111111] hover:bg-[#27272a] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                   >
-                    {isSubmitting ? 'SUBMITTING…' : activeDrive ? 'SUBMIT APPLICATION' : 'INTAKE CLOSED'}
+                    <span>
+                      {isSubmitting
+                        ? 'Submitting…'
+                        : activeDrive
+                          ? 'Submit Application'
+                          : 'Intake Closed'}
+                    </span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </form>
@@ -912,19 +837,39 @@ export const LandingPage: React.FC = () => {
         </section>
       </main>
 
-      {/* ================================================================== */}
-      {/* 7. FOOTER                                                          */}
-      {/* ================================================================== */}
-      <footer className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#e4e4e7] font-mono text-[11px] text-[#71717a]">
-        <div className="px-6 sm:px-10 lg:px-14 py-6">© 2026 COLLABORATORS</div>
-        <div className="px-6 sm:px-10 lg:px-14 py-6">SDC · RBCET · RBMI</div>
-        <div className="px-6 sm:px-10 lg:px-14 py-6 flex items-center sm:justify-end gap-6">
-          <Link to="/exam-portal" className="hover:text-[#09090b] transition-colors">
-            EXAM PORTAL
-          </Link>
-          <Link to="/login" className="hover:text-[#09090b] transition-colors">
-            SIGN IN ↗
-          </Link>
+      {/* 7. FOOTER */}
+      <footer className="w-full px-5 sm:px-8 lg:px-14 py-10 border-t border-black/[0.06] bg-white">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-1.5">
+            <BrandMark size="sm" subtitle="Software Development Cell · RBCET" />
+            <p className="text-xs text-[#8c8c85]">
+              © 2026 Collaborators · Nucleus Cell · RBMI Group of Institutions
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6b6b66]">
+            {NAV_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="rounded-full px-3.5 py-1.5 hover:bg-[#f3f3ef] hover:text-[#111111] transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+            <Link
+              to="/exam-portal"
+              className="rounded-full px-3.5 py-1.5 hover:bg-[#f3f3ef] hover:text-[#111111] transition-colors"
+            >
+              Exam Portal
+            </Link>
+            <Link
+              to="/login"
+              className="rounded-full bg-[#111111] px-4 py-1.5 text-white hover:bg-[#27272a] transition-colors"
+            >
+              Sign in
+            </Link>
+          </div>
         </div>
       </footer>
     </div>
