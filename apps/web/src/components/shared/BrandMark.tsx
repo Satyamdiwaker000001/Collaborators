@@ -41,19 +41,12 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
           aria-hidden="true"
         >
           <path
-            d="M6.5 5V19"
+            d="M16.8 8.2A6.5 6.5 0 1 0 16.8 15.8"
             stroke="currentColor"
             strokeWidth="2.4"
             strokeLinecap="round"
           />
-          <path
-            d="M17.5 5.5L9.5 12L17.5 18.5"
-            stroke="currentColor"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle cx="17.5" cy="12" r="2.2" fill="#7ad87c" />
+          <circle cx="17.2" cy="12" r="2.2" fill="#7ad87c" />
         </svg>
       </span>
 
@@ -61,11 +54,11 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
         <span className="flex flex-col leading-none">
           <span
             className={cn(
-              'font-semibold tracking-[-0.035em] text-[#111111]',
+              'font-semibold tracking-[-0.03em] text-[#111111]',
               wordSize,
             )}
           >
-            korsa
+            Collaborators
           </span>
           {subtitle && (
             <span className="text-[10px] font-medium text-[#8c8c85] tracking-[0.02em] mt-0.5">
