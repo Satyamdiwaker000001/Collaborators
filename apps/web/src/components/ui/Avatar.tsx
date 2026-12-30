@@ -14,6 +14,12 @@ export const Avatar: React.FC<AvatarProps> = ({
   size = 'md',
   className,
 }) => {
+  const [imgFailed, setImgFailed] = React.useState(false);
+
+  React.useEffect(() => {
+    setImgFailed(false);
+  }, [src]);
+
   const sizes = {
     sm: 'w-7 h-7 text-xs',
     md: 'w-9 h-9 text-sm',
@@ -37,8 +43,13 @@ export const Avatar: React.FC<AvatarProps> = ({
         className,
       )}
     >
-      {src ? (
-        <img src={src} alt={name || 'Avatar'} className="h-full w-full object-cover" />
+      {src && !imgFailed ? (
+        <img
+          src={src}
+          alt={name || 'Avatar'}
+          className="h-full w-full object-cover"
+          onError={() => setImgFailed(true)}
+        />
       ) : (
         <span>{getInitials(name)}</span>
       )}

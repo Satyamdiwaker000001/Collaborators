@@ -5,6 +5,7 @@ import { apiClient } from '@/services/api/client';
 import { Shield, User, Monitor, RefreshCw, LogOut, Clock } from 'lucide-react';
 import { PersonalFilesSection } from './PersonalFilesSection';
 import { ChangePasswordSection } from './ChangePasswordSection';
+import { GitHubAvatarSection } from './GitHubAvatarSection';
 
 interface ActiveSessionItem {
   sessionId: string;
@@ -264,6 +265,8 @@ export const SettingsPage: React.FC = () => {
           )}
         </CardContent>
       </Card>
+
+      <GitHubAvatarSection />
 
       <ChangePasswordSection />
 
