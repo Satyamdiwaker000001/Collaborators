@@ -402,9 +402,9 @@ export const LandingPage: React.FC = () => {
       <main className="flex-1">
         {/* 2. HERO SECTION */}
         <section className="w-full px-5 sm:px-8 lg:px-14 pt-6 sm:pt-8 pb-12 sm:pb-16 bg-[#fbfbf9]">
-          <div className="w-full rounded-[36px] bg-gradient-to-br from-[#111111] via-[#131d17] to-[#0f5132] p-7 sm:p-12 lg:p-16 text-white shadow-[0_28px_70px_-32px_rgba(17,17,17,0.4)] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left: Main Display Copy & Actions */}
-            <div className="lg:col-span-7 space-y-6">
+          <div className="w-full rounded-[36px] bg-gradient-to-br from-[#111111] via-[#131d17] to-[#0f5132] px-7 sm:px-12 lg:px-16 py-12 sm:py-16 lg:py-20 text-white shadow-[0_28px_70px_-32px_rgba(17,17,17,0.4)]">
+            {/* Main Display Copy & Actions */}
+            <div className="max-w-3xl space-y-6">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center rounded-full bg-white/10 border border-white/10 px-3.5 py-1 text-xs font-medium text-white/90">
                   Software Development Cell · RBCET
@@ -455,30 +455,6 @@ export const LandingPage: React.FC = () => {
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 )}
-              </div>
-            </div>
-
-            {/* Right: Clean Interactive Section Directory */}
-            <div className="lg:col-span-5">
-              <div className="rounded-[28px] border border-white/10 bg-white/[0.06] backdrop-blur-xs divide-y divide-white/10 overflow-hidden">
-                {[
-                  { label: 'Organizations', meta: 'RBMI · RBCET · NC · SDC', href: '#organizations' },
-                  { label: 'Head of SDC', meta: HEAD_OF_SDC.name, href: '#head' },
-                  { label: 'Founders', meta: `${FOUNDERS_OF_SDC.length} founding members`, href: '#founders' },
-                  { label: 'Core Members', meta: `${SDC_MEMBERS.length} active members`, href: '#members' },
-                ].map((row) => (
-                  <a
-                    key={row.href}
-                    href={row.href}
-                    className="group flex items-center justify-between gap-4 px-6 py-4 hover:bg-white/[0.08] transition-colors"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium text-white">{row.label}</p>
-                      <p className="text-xs text-white/60 truncate">{row.meta}</p>
-                    </div>
-                    <ArrowUpRight className="w-4 h-4 text-white/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
-                  </a>
-                ))}
               </div>
             </div>
           </div>
