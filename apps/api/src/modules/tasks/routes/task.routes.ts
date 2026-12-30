@@ -6,7 +6,11 @@ import { requireAuth, requireRoles } from '../../../common/auth/authorize.middle
 import { Roles } from '../../../common/auth/roles.js';
 import {
   assertProjectAccess,
+  assertTeamLeadForProject,
+  assertUserInTeam,
   getAccessibleProjectIds,
+  getLedProjectIds,
+  getLedTeamIds,
 } from '../../../common/auth/team-access.service.js';
 import { z } from 'zod';
 
@@ -112,6 +116,26 @@ export function createTaskRouter(): Router {
     }
   });
 
+  // Current user's active Team Lead scope (used by frontend to show task creation/assignment controls)
+  router.get('/my-lead-scope', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const [ledTeamIds, ledProjectIds] = await Promise.all([
+        getLedTeamIds(req.user!),
+        getLedProjectIds(req.user!),
+      ]);
+      return res.status(200).json({
+        success: true,
+        data: {
+          isTeamLead: ledTeamIds.length > 0,
+          ledTeamIds,
+          ledProjectIds,
+        },
+      });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
   // Get Task Details (strictly assigned team + its mentor + admin only)
   router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -124,11 +148,11 @@ export function createTaskRouter(): Router {
     }
   });
 
-  // Create Task (ADMIN or that project's assigned MENTOR only)
-  router.post('/', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+  // Create Task (active Team Lead for this project only)
+  router.post('/', async (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = createTaskSchema.parse(req.body);
-      await assertProjectAccess(req.user!, parsed.projectId);
+      await assertTeamLeadForProject(req.user!, parsed.projectId);
       const task = await postgresTaskRepository.create({
         projectId: parsed.projectId,
         phaseId: parsed.phaseId,
@@ -144,13 +168,14 @@ export function createTaskRouter(): Router {
     }
   });
 
-  // Assign Task to Developer (ADMIN or that project's assigned MENTOR only)
-  router.post('/:id/assign', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+  // Assign Task (active Team Lead only — can assign to self or active members of own team)
+  router.post('/:id/assign', async (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = assignTaskSchema.parse(req.body);
       const existing = await postgresTaskRepository.findById(req.params.id as string);
       if (!existing) return res.status(404).json({ success: false, error: { message: 'Task not found' } });
-      await assertProjectAccess(req.user!, existing.project_id);
+      const teamId = await assertTeamLeadForProject(req.user!, existing.project_id);
+      await assertUserInTeam(teamId, req.user!.id, parsed.developerUserId);
       const assignment = await postgresTaskRepository.assign({
         taskId: req.params.id as string,
         developerUserId: parsed.developerUserId,
@@ -176,13 +201,13 @@ export function createTaskRouter(): Router {
     }
   });
 
-  // Update Task details (Admin or assigned Mentor)
-  router.patch('/:id', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+  // Update Task details (active Team Lead for this project only)
+  router.patch('/:id', async (req: Request, res: Response, next: NextFunction) => {
     try {
       const taskId = req.params.id as string;
       const existing = await postgresTaskRepository.findById(taskId);
       if (!existing) return res.status(404).json({ success: false, error: { message: 'Task not found' } });
-      await assertProjectAccess(req.user!, existing.project_id);
+      await assertTeamLeadForProject(req.user!, existing.project_id);
 
       const parsed = updateTaskSchema.parse(req.body);
       const updated = await prisma.tasks.update({
@@ -201,13 +226,13 @@ export function createTaskRouter(): Router {
     }
   });
 
-  // Delete Task (Admin or assigned Mentor)
-  router.delete('/:id', requireRoles(Roles.ADMIN, Roles.MENTOR), async (req: Request, res: Response, next: NextFunction) => {
+  // Delete Task (active Team Lead for this project only)
+  router.delete('/:id', async (req: Request, res: Response, next: NextFunction) => {
     try {
       const taskId = req.params.id as string;
       const existing = await postgresTaskRepository.findById(taskId);
       if (!existing) return res.status(404).json({ success: false, error: { message: 'Task not found' } });
-      await assertProjectAccess(req.user!, existing.project_id);
+      await assertTeamLeadForProject(req.user!, existing.project_id);
 
       await prisma.tasks.delete({ where: { id: taskId } });
       return res.status(200).json({ success: true, data: { success: true } });

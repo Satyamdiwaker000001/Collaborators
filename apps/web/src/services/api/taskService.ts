@@ -10,6 +10,12 @@ import type {
 } from '@/types';
 
 export const taskService = {
+  async getMyLeadScope(): Promise<
+    ApiSuccessResponse<{ isTeamLead: boolean; ledTeamIds: string[]; ledProjectIds: string[] }>
+  > {
+    return apiClient.get('/tasks/my-lead-scope');
+  },
+
   async listTasks(params?: ListTasksParams): Promise<ApiSuccessResponse<TaskItem[]>> {
     return apiClient.get('/tasks', { params });
   },
@@ -39,7 +45,8 @@ export const taskService = {
   },
 
   async assignUsers(taskId: string, userIds: string[]): Promise<ApiSuccessResponse<any>> {
-    return apiClient.post(`/tasks/${taskId}/assignees`, { userIds });
+    const developerUserId = userIds[0];
+    return apiClient.post(`/tasks/${taskId}/assign`, { developerUserId });
   },
 
   async unassignUser(taskId: string, developerId: string): Promise<ApiSuccessResponse<any>> {

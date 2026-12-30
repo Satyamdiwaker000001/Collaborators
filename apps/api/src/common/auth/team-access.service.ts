@@ -84,3 +84,87 @@ export async function assertProjectAccess(actor: TeamAccessActor, projectId: str
     );
   }
 }
+
+/** Returns active team IDs where the actor is currently the assigned Team Lead. */
+export async function getLedTeamIds(actor: TeamAccessActor): Promise<string[]> {
+  if (!actor || !actor.isActive) return [];
+
+  const assignments = await prisma.team_leader_assignments.findMany({
+    where: { leader_user_id: actor.id, revoked_at: null },
+    select: { team_id: true },
+  });
+  return [...new Set(assignments.map((a) => a.team_id))];
+}
+
+/** Returns active project IDs assigned to teams currently led by the actor. */
+export async function getLedProjectIds(actor: TeamAccessActor): Promise<string[]> {
+  const ledTeamIds = await getLedTeamIds(actor);
+  if (ledTeamIds.length === 0) return [];
+
+  const assignments = await prisma.project_team_assignments.findMany({
+    where: {
+      team_id: { in: ledTeamIds },
+      ended_at: null,
+    },
+    select: { project_id: true },
+  });
+  return [...new Set(assignments.map((a) => a.project_id))];
+}
+
+/** Asserts the actor is the active Team Lead for the team assigned to the given project. */
+export async function assertTeamLeadForProject(
+  actor: TeamAccessActor,
+  projectId: string,
+): Promise<string> {
+  if (!actor || !actor.isActive) {
+    throw new AppError(403, 'Account is inactive or suspended');
+  }
+
+  const projectAssignment = await prisma.project_team_assignments.findFirst({
+    where: { project_id: projectId, ended_at: null },
+    select: { team_id: true },
+  });
+  if (!projectAssignment) {
+    throw new AppError(403, 'Only the assigned Team Lead can manage tasks for this project');
+  }
+
+  const leaderAssignment = await prisma.team_leader_assignments.findFirst({
+    where: {
+      team_id: projectAssignment.team_id,
+      leader_user_id: actor.id,
+      revoked_at: null,
+    },
+    select: { team_id: true },
+  });
+  if (!leaderAssignment) {
+    throw new AppError(
+      403,
+      'Access forbidden: only the assigned Team Lead can create, update, delete, or assign tasks',
+    );
+  }
+
+  return leaderAssignment.team_id;
+}
+
+/** Asserts targetUserId is the Team Lead themselves or an active member of the specified team. */
+export async function assertUserInTeam(teamId: string, leaderUserId: string, targetUserId: string): Promise<void> {
+  if (targetUserId === leaderUserId) {
+    return;
+  }
+
+  const membership = await prisma.team_members.findFirst({
+    where: {
+      team_id: teamId,
+      user_id: targetUserId,
+      left_at: null,
+    },
+    select: { id: true },
+  });
+
+  if (!membership) {
+    throw new AppError(
+      403,
+      'Access forbidden: tasks can only be assigned to yourself or active members of your team',
+    );
+  }
+}

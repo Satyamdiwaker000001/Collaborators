@@ -6,6 +6,7 @@ import {
   useUpdateTaskStatus,
   useAssignTaskUser,
   useAddTaskComment,
+  useMyLeadScope,
 } from './hooks/useTasks';
 import { useUsers } from '@/features/users/hooks/useUsers';
 import { Button } from '@/components/ui/Button';
@@ -51,6 +52,7 @@ export function TaskDetailPage() {
   const { mutateAsync: updateTaskMutation, isPending: isUpdatingTask } = useUpdateTask();
   const { mutateAsync: assignUserMutation, isPending: isAssigningUser } = useAssignTaskUser();
   const { mutateAsync: addCommentMutation, isPending: isAddingComment } = useAddTaskComment();
+  const { data: leadScopeData } = useMyLeadScope();
 
   // Users query for assignment modal
   const { data: usersData } = useUsers({ limit: 100 });
@@ -101,8 +103,9 @@ export function TaskDetailPage() {
   const { task, subtasks = [], submissions = [], comments = [] } = detail;
 
   const isMentor = user?.role === Roles.MENTOR;
-  const isMentorOrAdmin = user?.role === Roles.ADMIN || isMentor;
   const isDeveloper = user?.role === Roles.DEVELOPER;
+  const ledProjectIds = leadScopeData?.data?.ledProjectIds ?? [];
+  const isTeamLeadForTask = Boolean(task.projectId && ledProjectIds.includes(task.projectId));
   const isAssignee =
     task.assigneeId === user?.id ||
     (task as any).developerId === user?.id ||
@@ -252,7 +255,7 @@ export function TaskDetailPage() {
 
           {/* Quick Lifecycle Controls & Editing */}
           <div className="flex items-center gap-2 border-t lg:border-t-0 lg:border-l border-[#dbe3dc]/60 pt-3 lg:pt-0 lg:pl-6 shrink-0 flex-wrap">
-            {isMentorOrAdmin && (
+            {isTeamLeadForTask && (
               <>
                 <Button
                   variant="outline"
