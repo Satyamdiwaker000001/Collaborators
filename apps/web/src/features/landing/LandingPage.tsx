@@ -135,9 +135,13 @@ export const LandingPage: React.FC = () => {
       : [];
 
   const openDrives = drives.filter((d) => d.canApply !== false && d.phase !== 'ASSESSMENT');
-  const hasScheduledExam =
+  const hasLiveDrive = openDrives.length > 0;
+  const hasScheduledExam = Boolean(
     portalStatus?.hasScheduledExam ||
-    drives.some((d) => d.phase === 'ASSESSMENT' || d.hasScheduledExam);
+      drives.some((d) => d.phase === 'ASSESSMENT' || d.hasScheduledExam),
+  );
+
+  const visibleNavLinks = NAV_LINKS.filter((item) => item.href !== '#apply' || hasLiveDrive);
 
   const [selectedDriveId, setSelectedDriveId] = useState('');
   const [fullName, setFullName] = useState('');
@@ -265,7 +269,7 @@ export const LandingPage: React.FC = () => {
           </Link>
 
           <nav className="hidden md:flex items-center gap-1 rounded-full bg-white border border-black/[0.06] px-1.5 py-1 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.06)]">
-            {NAV_LINKS.map((item) => (
+            {visibleNavLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -277,12 +281,14 @@ export const LandingPage: React.FC = () => {
           </nav>
 
           <div className="hidden md:flex items-center gap-2 shrink-0">
-            <Link
-              to="/exam-portal"
-              className="inline-flex h-9 items-center rounded-full px-4 text-xs font-medium text-[#6b6b66] hover:text-[#111111] hover:bg-black/[0.04] transition-colors"
-            >
-              Exam Portal
-            </Link>
+            {hasScheduledExam && (
+              <Link
+                to="/exam-portal"
+                className="inline-flex h-9 items-center rounded-full px-4 text-xs font-medium text-[#6b6b66] hover:text-[#111111] hover:bg-black/[0.04] transition-colors"
+              >
+                Exam Portal
+              </Link>
+            )}
             <Link
               to="/login"
               className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#111111] px-5 text-xs font-medium text-white hover:bg-[#27272a] transition-colors shadow-[0_4px_14px_-4px_rgba(17,17,17,0.4)]"
@@ -304,7 +310,7 @@ export const LandingPage: React.FC = () => {
 
         {menuOpen && (
           <div className="md:hidden border-t border-black/[0.05] bg-white px-5 py-4 space-y-1.5">
-            {NAV_LINKS.map((item) => (
+            {visibleNavLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -315,13 +321,15 @@ export const LandingPage: React.FC = () => {
               </a>
             ))}
             <div className="pt-3 flex flex-col gap-2 border-t border-black/[0.06]">
-              <Link
-                to="/exam-portal"
-                onClick={() => setMenuOpen(false)}
-                className="inline-flex h-10 items-center justify-center rounded-full border border-black/[0.1] bg-white text-xs font-medium text-[#111111]"
-              >
-                Exam Portal
-              </Link>
+              {hasScheduledExam && (
+                <Link
+                  to="/exam-portal"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex h-10 items-center justify-center rounded-full border border-black/[0.1] bg-white text-xs font-medium text-[#111111]"
+                >
+                  Exam Portal
+                </Link>
+              )}
               <Link
                 to="/login"
                 onClick={() => setMenuOpen(false)}
@@ -353,16 +361,22 @@ export const LandingPage: React.FC = () => {
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-              <a
-                href="#apply"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#111111] px-7 text-sm font-medium text-white hover:bg-[#27272a] transition-all shadow-[0_8px_24px_-8px_rgba(17,17,17,0.45)]"
-              >
-                Apply to Join
-                <ArrowDown className="w-4 h-4" />
-              </a>
+              {hasLiveDrive && (
+                <a
+                  href="#apply"
+                  className="inline-flex h-12 items-center gap-2 rounded-full bg-[#111111] px-7 text-sm font-medium text-white hover:bg-[#27272a] transition-all shadow-[0_8px_24px_-8px_rgba(17,17,17,0.45)]"
+                >
+                  Apply to Join
+                  <ArrowDown className="w-4 h-4" />
+                </a>
+              )}
               <Link
                 to="/login"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-black/[0.1] bg-white px-7 text-sm font-medium text-[#111111] hover:bg-[#f3f3ef] transition-colors"
+                className={
+                  hasLiveDrive
+                    ? 'inline-flex h-12 items-center gap-2 rounded-full border border-black/[0.1] bg-white px-7 text-sm font-medium text-[#111111] hover:bg-[#f3f3ef] transition-colors'
+                    : 'inline-flex h-12 items-center gap-2 rounded-full bg-[#111111] px-7 text-sm font-medium text-white hover:bg-[#27272a] transition-all shadow-[0_8px_24px_-8px_rgba(17,17,17,0.45)]'
+                }
               >
                 Member Login
                 <ArrowRight className="w-4 h-4" />
@@ -576,7 +590,8 @@ export const LandingPage: React.FC = () => {
           )}
         </section>
 
-        {/* 6. APPLY TO JOIN FORM */}
+        {/* 6. APPLY TO JOIN FORM (Only rendered when at least one drive is open) */}
+        {hasLiveDrive && (
         <section id="apply" className="w-full px-5 sm:px-8 lg:px-14 py-12 sm:py-20 bg-[#fbfbf9]">
           <div className="rounded-[36px] bg-[#111111] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start shadow-[0_28px_70px_-30px_rgba(17,17,17,0.35)]">
             {/* Left Heading */}
@@ -835,6 +850,7 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
         </section>
+        )}
       </main>
 
       {/* 7. FOOTER */}
@@ -848,7 +864,7 @@ export const LandingPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6b6b66]">
-            {NAV_LINKS.map((item) => (
+            {visibleNavLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -857,12 +873,14 @@ export const LandingPage: React.FC = () => {
                 {item.label}
               </a>
             ))}
-            <Link
-              to="/exam-portal"
-              className="rounded-full px-3.5 py-1.5 hover:bg-[#f3f3ef] hover:text-[#111111] transition-colors"
-            >
-              Exam Portal
-            </Link>
+            {hasScheduledExam && (
+              <Link
+                to="/exam-portal"
+                className="rounded-full px-3.5 py-1.5 hover:bg-[#f3f3ef] hover:text-[#111111] transition-colors"
+              >
+                Exam Portal
+              </Link>
+            )}
             <Link
               to="/login"
               className="rounded-full bg-[#111111] px-4 py-1.5 text-white hover:bg-[#27272a] transition-colors"
