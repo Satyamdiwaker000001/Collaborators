@@ -400,53 +400,85 @@ export const LandingPage: React.FC = () => {
 
       <main className="flex-1">
         {/* 2. HERO SECTION */}
-        <section className="w-full px-5 sm:px-8 lg:px-14 pt-16 sm:pt-24 pb-12 sm:pb-16 bg-[#fbfbf9]">
-          <div className="max-w-5xl space-y-8">
-            <div className="space-y-4">
-              <p className="text-xs font-medium tracking-[0.04em] text-[#0f5132]">
-                Software Development Cell · RBCET
-              </p>
+        <section className="w-full px-5 sm:px-8 lg:px-14 pt-6 sm:pt-8 pb-12 sm:pb-16 bg-[#fbfbf9]">
+          <div className="w-full rounded-[36px] bg-gradient-to-br from-[#111111] via-[#131d17] to-[#0f5132] p-7 sm:p-12 lg:p-16 text-white shadow-[0_28px_70px_-32px_rgba(17,17,17,0.4)] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left: Main Display Copy & Actions */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center rounded-full bg-white/10 border border-white/10 px-3.5 py-1 text-xs font-medium text-white/90">
+                  Software Development Cell · RBCET
+                </span>
+                {hasLiveDrive && (
+                  <span className="inline-flex items-center rounded-full bg-[#d1fae5] px-3 py-1 text-xs font-medium text-[#0f5132]">
+                    Applications Open
+                  </span>
+                )}
+              </div>
 
-              <h1 className="text-5xl sm:text-6xl lg:text-[72px] font-semibold tracking-[-0.04em] leading-[1.02] text-[#111111]">
+              <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-semibold tracking-[-0.04em] leading-[1.03] text-white">
                 Collaborators
               </h1>
 
-              <p className="text-base sm:text-xl text-[#6b6b66] leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-white/75 leading-relaxed max-w-xl">
                 A student engineering cell under Nucleus Cell and RBMI Group of Institutions,
                 building real campus software in mentored teams.
               </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                {hasLiveDrive && (
+                  <a
+                    href="#apply"
+                    className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-sm font-medium text-[#111111] hover:bg-[#f3f3ef] transition-colors"
+                  >
+                    Apply to Join
+                    <ArrowDown className="w-4 h-4" />
+                  </a>
+                )}
+                <Link
+                  to="/login"
+                  className={
+                    hasLiveDrive
+                      ? 'inline-flex h-12 items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-7 text-sm font-medium text-white hover:bg-white/15 transition-colors'
+                      : 'inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-sm font-medium text-[#111111] hover:bg-[#f3f3ef] transition-colors'
+                  }
+                >
+                  Member Login
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                {hasScheduledExam && (
+                  <Link
+                    to="/exam-portal"
+                    className="inline-flex h-12 items-center gap-1.5 rounded-full border border-[#bbf7d0]/40 bg-[#0f5132] px-6 text-sm font-medium text-[#ecfdf5] hover:bg-[#14653f] transition-colors"
+                  >
+                    Exam Portal
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                )}
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              {hasLiveDrive && (
-                <a
-                  href="#apply"
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-[#111111] px-7 text-sm font-medium text-white hover:bg-[#27272a] transition-all shadow-[0_8px_24px_-8px_rgba(17,17,17,0.45)]"
-                >
-                  Apply to Join
-                  <ArrowDown className="w-4 h-4" />
-                </a>
-              )}
-              <Link
-                to="/login"
-                className={
-                  hasLiveDrive
-                    ? 'inline-flex h-12 items-center gap-2 rounded-full border border-black/[0.1] bg-white px-7 text-sm font-medium text-[#111111] hover:bg-[#f3f3ef] transition-colors'
-                    : 'inline-flex h-12 items-center gap-2 rounded-full bg-[#111111] px-7 text-sm font-medium text-white hover:bg-[#27272a] transition-all shadow-[0_8px_24px_-8px_rgba(17,17,17,0.45)]'
-                }
-              >
-                Member Login
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              {hasScheduledExam && (
-                <Link
-                  to="/exam-portal"
-                  className="inline-flex h-12 items-center gap-1.5 rounded-full bg-[#ecfdf5] px-6 text-sm font-medium text-[#0f5132] hover:bg-[#d1fae5] transition-colors"
-                >
-                  Exam Portal
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
-              )}
+            {/* Right: Clean Interactive Section Directory */}
+            <div className="lg:col-span-5">
+              <div className="rounded-[28px] border border-white/10 bg-white/[0.06] backdrop-blur-xs divide-y divide-white/10 overflow-hidden">
+                {[
+                  { label: 'Organizations', meta: 'RBMI · RBCET · NC · SDC', href: '#organizations' },
+                  { label: 'Head of SDC', meta: HEAD_OF_SDC.name, href: '#head' },
+                  { label: 'Founders', meta: `${FOUNDERS_OF_SDC.length} founding members`, href: '#founders' },
+                  { label: 'Core Members', meta: `${SDC_MEMBERS.length} active members`, href: '#members' },
+                ].map((row) => (
+                  <a
+                    key={row.href}
+                    href={row.href}
+                    className="group flex items-center justify-between gap-4 px-6 py-4 hover:bg-white/[0.08] transition-colors"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-white">{row.label}</p>
+                      <p className="text-xs text-white/60 truncate">{row.meta}</p>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-white/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </section>
