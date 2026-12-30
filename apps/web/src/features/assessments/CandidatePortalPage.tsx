@@ -23,7 +23,7 @@ import { QuestionWorkspace } from './exam-portal/components/QuestionWorkspace';
 import { QuestionPaletteSidebar } from './exam-portal/components/QuestionPaletteSidebar';
 import { ConfirmSubmitModal } from './exam-portal/components/ConfirmSubmitModal';
 import { SystemCheckStage } from './exam-portal/components/SystemCheckStage';
-import { CollaboratorsLogo } from './exam-portal/components/CollaboratorsLogo';
+import { BrandMark } from '@/components/shared/BrandMark';
 import type {
   ExamQuestion,
   ExamStage,
@@ -498,11 +498,6 @@ export const CandidatePortalPage: React.FC = () => {
   ).length;
   const markedCount = questions.filter((q) => Boolean(markedIds[q.id])).length;
 
-  const displayDateLabel = new Date().toLocaleDateString('en-US', {
-    month: 'short',
-    day: '2-digit',
-    year: 'numeric',
-  });
   const examTimingLabel = formatExamTiming((examData as any)?.startedAt);
 
   return (
@@ -521,21 +516,28 @@ export const CandidatePortalPage: React.FC = () => {
           onOpenSubmitModal={() => setIsSubmitModalOpen(true)}
         />
       ) : (
-        <header className="h-14 w-full bg-white px-6 sm:px-10 flex items-center justify-between border-b border-slate-200/80 shrink-0">
-          <div className="flex items-center gap-3.5">
-            <CollaboratorsLogo compact theme="light" />
-            <span className="hidden sm:inline-block h-4 w-px bg-slate-200" />
-            <span className="hidden sm:inline-block text-xs font-medium text-slate-500">
-              Assessment Portal
-            </span>
+        <header className="h-14 w-full bg-white px-6 sm:px-10 lg:px-12 flex items-center justify-between border-b border-black/[0.06] shrink-0">
+          <div className="flex items-center gap-3">
+            <Link to="/" className="inline-flex">
+              <BrandMark size="sm" subtitle="Exam Portal" />
+            </Link>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             {stage !== 'LOGIN' && examData?.candidateName && (
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f2f2f0] border border-[#111111]/20 text-xs font-semibold text-slate-800">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f2f2f0] border border-black/[0.06] text-xs font-medium text-[#111111]">
                 <User className="w-3.5 h-3.5 text-[#111111]" />
                 <span>{examData.candidateName}</span>
               </div>
+            )}
+            {stage === 'LOGIN' && (
+              <Link
+                to="/"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-black/[0.08] bg-[#f7f7f5] px-3.5 text-xs font-medium text-[#111111] hover:bg-[#e8e8e4] transition-colors"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Home
+              </Link>
             )}
           </div>
         </header>
@@ -556,112 +558,75 @@ export const CandidatePortalPage: React.FC = () => {
 
       {/* STAGE 0: EXAM PORTAL CLOSED (No scheduled/published assessment) */}
       {stage === 'LOGIN' && !isExamPortalOpen && (
-        <div className="flex-1 flex items-center justify-center px-6 py-16 bg-[#f7f7f5]">
-          <div className="w-full max-w-lg border border-[#e5e5e0] bg-white p-10 text-center space-y-5">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center bg-[#111111] text-[#e2c28c]">
-              <Clock className="h-6 w-6" />
+        <div className="flex-1 flex items-center justify-center px-6 py-16 bg-[#f2f2f0]">
+          <div className="w-full max-w-md rounded-[28px] border border-black/[0.06] bg-white p-9 text-center space-y-5 shadow-[0_14px_40px_-20px_rgba(17,17,17,0.12)]">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#f2f2f0] text-[#111111]">
+              <Clock className="h-5 w-5" />
             </div>
             <div className="space-y-2">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a7b4f]">
-                Examination Status · Closed
-              </p>
-              <h1 className="font-display text-3xl font-normal text-[#111111]">
-                No examination is currently scheduled.
+              <span className="inline-flex items-center rounded-full bg-[#f2f2f0] px-3 py-0.5 text-[11px] font-medium text-[#6b6b66]">
+                Exam status · Closed
+              </span>
+              <h1 className="text-2xl font-medium tracking-[-0.03em] text-[#111111]">
+                No exam scheduled right now
               </h1>
               <p className="text-sm text-[#6b6b66] leading-relaxed">
-                The Exam Portal opens automatically once an administrator publishes a scheduled
-                assessment for your recruitment drive.
+                This portal opens automatically when an exam is scheduled for your drive.
               </p>
             </div>
-            <div className="pt-2">
+            <div className="pt-1">
               <Link
                 to="/"
-                className="inline-flex h-10 items-center gap-2 bg-[#111111] px-5 text-xs font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#27272a] transition-colors"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-[#111111] px-6 text-xs font-medium text-white hover:bg-[#27272a] transition-colors"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
-                Return to Portal
+                Back to Home
               </Link>
             </div>
           </div>
         </div>
       )}
 
-      {/* STAGE 1: EDITORIAL SPLIT-SCREEN PORTAL (Campus One Inspired) */}
+      {/* STAGE 1: MODERN SPLIT-SCREEN EXAM LOGIN (Matches LoginPage) */}
       {stage === 'LOGIN' && isExamPortalOpen && !showLoginCompat && (
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12">
-          {/* LEFT PANEL (#f2f2f0): Editorial Serif Display + Calm Context */}
-          <section className="lg:col-span-5 bg-[#f2f2f0] border-b lg:border-b-0 lg:border-r border-slate-200/70 px-8 py-12 sm:px-14 lg:px-16 flex flex-col justify-between">
-            <div className="my-auto max-w-md space-y-6">
-              <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-slate-500">
-                THE CONNECTED ASSESSMENT · {displayDateLabel}
-              </div>
-
-              <h1
-                style={{ fontFamily: "'Newsreader', Georgia, serif" }}
-                className="text-4xl sm:text-5xl font-normal text-[#08192e] tracking-[-0.02em] leading-[1.1]"
-              >
-                A fair, focused{' '}
-                <span className="block italic text-[#27272a]">
-                  technical evaluation.
-                </span>
-              </h1>
-
-              <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
-                Technical Assessment Drive — {new Date().getFullYear()}. Sign in with your invited email and passkey to begin.
-              </p>
-
-              <div className="inline-flex items-center gap-2 text-xs text-slate-500 pt-1">
-                <Clock className="w-3.5 h-3.5 text-[#27272a]" />
-                <span>Exam Window:</span>
-                <span className="font-mono text-slate-700">{examTimingLabel}</span>
-              </div>
-            </div>
-
-            <div className="pt-8 text-[11px] tracking-wide text-slate-400">
-              Collaborators · Proctored Examination
-            </div>
-          </section>
-
-          {/* RIGHT PANEL (#f7f7f5): Quiet, Uncluttered Sign-In & Concise Tabbed Rules */}
-          <section className="lg:col-span-7 bg-[#f7f7f5] px-8 py-12 sm:px-14 lg:px-20 flex flex-col justify-between">
-            <div className="w-full max-w-[440px] mx-auto my-auto space-y-8">
+        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 bg-[#f2f2f0]">
+          {/* LEFT PANEL (White): Clean Candidate Sign-In */}
+          <section className="lg:col-span-6 bg-white px-6 sm:px-10 lg:px-14 xl:px-20 py-10 flex flex-col justify-center">
+            <div className="w-full max-w-[400px] mx-auto space-y-6">
               <div className="space-y-2">
-                <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-slate-500">
-                  YOUR ASSESSMENT, SECURED
-                </div>
-                <h2
-                  style={{ fontFamily: "'Newsreader', Georgia, serif" }}
-                  className="text-3xl font-medium text-slate-900 tracking-tight"
-                >
-                  Welcome, candidate.
-                </h2>
+                <h1 className="text-3xl sm:text-[34px] font-medium tracking-[-0.035em] text-[#111111] leading-tight">
+                  Exam sign in
+                </h1>
+                <p className="text-sm text-[#6b6b66]">
+                  Enter your email and exam passkey to begin.
+                </p>
               </div>
 
               {authError && (
-                <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg flex items-start gap-2.5 text-rose-700 text-xs font-medium leading-relaxed">
+                <div className="p-3.5 bg-[#ffe4e6]/75 border border-[#fecdd3] rounded-2xl flex items-start gap-2.5 text-[#be123c] text-xs font-medium leading-relaxed">
                   <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{authError}</span>
                 </div>
               )}
 
               <form onSubmit={handleLogin} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                    Email address
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-medium text-[#111111] pl-1">
+                    Email
                   </label>
                   <input
                     type="email"
                     required
-                    placeholder="name@company.com"
+                    placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#f0f3f7] border border-transparent focus:border-[#27272a]/40 focus:bg-white rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-all"
+                    className="w-full h-12 px-4 bg-[#f7f7f5] border border-black/[0.08] focus:border-[#111111] focus:bg-white focus:ring-2 focus:ring-[#111111]/10 rounded-full text-sm text-[#111111] placeholder:text-[#9a9a94] focus:outline-none transition-all"
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
-                    Access passkey
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-medium text-[#111111] pl-1">
+                    Exam passkey
                   </label>
                   <input
                     type="text"
@@ -669,25 +634,25 @@ export const CandidatePortalPage: React.FC = () => {
                     placeholder="8-character passkey"
                     value={passcode}
                     onChange={(e) => setPasscode(e.target.value.toUpperCase())}
-                    className="w-full px-3.5 py-2.5 bg-[#f0f3f7] border border-transparent focus:border-[#27272a]/40 focus:bg-white rounded-lg text-sm font-mono tracking-widest text-slate-900 placeholder:text-slate-400 placeholder:tracking-normal placeholder:font-sans focus:outline-none transition-all uppercase"
+                    className="w-full h-12 px-4 bg-[#f7f7f5] border border-black/[0.08] focus:border-[#111111] focus:bg-white focus:ring-2 focus:ring-[#111111]/10 rounded-full text-sm font-mono tracking-widest text-[#111111] placeholder:text-[#9a9a94] placeholder:tracking-normal placeholder:font-sans focus:outline-none transition-all uppercase"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isLoggingIn}
-                  className="w-full py-2.5 px-5 bg-[#111111] hover:bg-[#27272a] disabled:opacity-50 text-white rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer mt-2"
+                  className="w-full h-12 px-5 bg-[#111111] hover:bg-[#27272a] disabled:opacity-50 text-white rounded-full text-sm font-medium flex items-center justify-center gap-2 transition-all active:scale-[0.99] cursor-pointer mt-1 shadow-[0_8px_22px_-8px_rgba(17,17,17,0.45)]"
                 >
-                  <span>{isLoggingIn ? 'Verifying...' : 'Sign in to Exam'}</span>
+                  <span>{isLoggingIn ? 'Checking…' : 'Start exam'}</span>
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </form>
 
-              <div className="text-center space-y-2">
+              <div className="text-center space-y-2 pt-1">
                 <button
                   type="button"
                   onClick={() => setShowLoginCompat(true)}
-                  className="text-xs font-medium text-slate-500 hover:text-[#27272a] transition-colors cursor-pointer"
+                  className="text-xs font-medium text-[#6b6b66] hover:text-[#111111] transition-colors cursor-pointer"
                 >
                   Check System Compatibility
                 </button>
@@ -696,24 +661,24 @@ export const CandidatePortalPage: React.FC = () => {
                 </p>
               </div>
 
-              {/* Understated 3-Tab Rules Strip */}
-              <div className="pt-4 border-t border-slate-200/80 space-y-4">
-                <div className="flex items-center gap-6 text-xs font-medium">
+              {/* Simple 3-Tab Info Strip */}
+              <div className="pt-4 border-t border-black/[0.06] space-y-3">
+                <div className="flex items-center gap-1 rounded-full bg-[#f2f2f0] p-1 w-fit">
                   {(
                     [
                       { id: 'instructions', label: 'Instructions' },
-                      { id: 'sections', label: 'Section Wise Detail' },
-                      { id: 'proctoring', label: 'Proctoring Details' },
+                      { id: 'sections', label: 'Sections' },
+                      { id: 'proctoring', label: 'Proctoring' },
                     ] as const
                   ).map((tab) => (
                     <button
                       key={tab.id}
                       type="button"
                       onClick={() => setLoginRightTab(tab.id)}
-                      className={`pb-2 border-b-2 transition-colors cursor-pointer ${
+                      className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                         loginRightTab === tab.id
-                          ? 'border-[#27272a] text-[#27272a] font-semibold'
-                          : 'border-transparent text-slate-400 hover:text-slate-700'
+                          ? 'bg-[#111111] text-white'
+                          : 'text-[#6b6b66] hover:text-[#111111]'
                       }`}
                     >
                       {tab.label}
@@ -722,27 +687,48 @@ export const CandidatePortalPage: React.FC = () => {
                 </div>
 
                 {loginRightTab === 'instructions' && (
-                  <ul className="space-y-1.5 text-xs text-slate-600 leading-relaxed">
-                    <li>• Use your invited email &amp; 8-character passkey to enter.</li>
-                    <li>• Includes MCQ &amp; Coding/Subjective questions with a live server timer.</li>
-                    <li>• Fullscreen mode, live webcam &amp; single-screen lock are mandatory.</li>
+                  <ul className="space-y-1 text-xs text-[#6b6b66] leading-relaxed">
+                    <li>Use your invited email and 8-character passkey.</li>
+                    <li>Includes MCQ and coding/written questions with a timer.</li>
+                    <li>Keep your camera on and stay in fullscreen.</li>
                   </ul>
                 )}
 
                 {loginRightTab === 'sections' && (
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Supports Single/Multi-select MCQ (automated scoring) and Coding/Subjective sections (examiner review). Exact section breakdown loads after sign in.
+                  <p className="text-xs text-[#6b6b66] leading-relaxed">
+                    Section breakdown loads automatically after you sign in.
                   </p>
                 )}
 
                 {loginRightTab === 'proctoring' && (
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Live webcam streams via WebRTC to the examiner console. Tab switches, focus loss, and fullscreen exits are logged for review.
+                  <p className="text-xs text-[#6b6b66] leading-relaxed">
+                    Your webcam stays active during the test. Tab switches and fullscreen exits are logged.
                   </p>
                 )}
               </div>
             </div>
           </section>
+
+          {/* RIGHT PANEL: Matching Framed Visual (Matches LoginPage) */}
+          <aside className="hidden lg:block lg:col-span-6 p-3.5 bg-[#f2f2f0]">
+            <div className="relative h-full w-full min-h-[460px] rounded-[28px] overflow-hidden bg-[#111111] shadow-[0_20px_50px_-24px_rgba(17,17,17,0.3)]">
+              <img
+                src="/login-visual.jpg"
+                alt="Exam Portal"
+                className="h-full w-full object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+              <div className="absolute bottom-9 left-9 right-9 text-white space-y-1.5">
+                <p className="text-xs font-mono text-white/75">{examTimingLabel}</p>
+                <h2 className="text-3xl font-medium tracking-[-0.025em]">
+                  Ready for your test?
+                </h2>
+                <p className="text-sm text-white/80 max-w-sm">
+                  Keep your camera on, stay in fullscreen, and check your system before starting.
+                </p>
+              </div>
+            </div>
+          </aside>
         </div>
       )}
 
