@@ -88,17 +88,17 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh w-full bg-[#f6f7f4] dark:bg-[#0b0e0d] text-slate-900 dark:text-slate-100 antialiased transition-colors flex flex-col">
+    <div className="min-h-dvh w-full bg-[#f1f2f4] dark:bg-[#0f1115] text-slate-900 dark:text-slate-100 antialiased transition-colors flex flex-col">
       <main className="flex-1 w-full grid grid-cols-1 lg:grid-cols-12">
         {/* Left Atrium Brief & Live Workspace Preview */}
-        <section className="relative hidden lg:flex lg:col-span-6 flex-col justify-between p-10 xl:p-14 bg-[#12261d] dark:bg-[#0e1412] border-r border-white/10 overflow-hidden">
+        <section className="relative hidden lg:flex lg:col-span-6 flex-col justify-between p-10 xl:p-14 bg-[#0f172a] dark:bg-[#12151c] border-r border-white/10 overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-emerald-400/10 blur-3xl"
+            className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-blue-500/15 blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-emerald-300/10 blur-3xl"
+            className="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-indigo-500/15 blur-3xl"
           />
 
           <div className="relative z-10">
@@ -109,7 +109,7 @@ export const LoginPage: React.FC = () => {
 
           <div className="relative z-10 space-y-6 max-w-lg">
             <div className="space-y-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/25 bg-blue-500/15 px-3 py-1 text-[11px] font-semibold text-blue-300">
                 <Sparkles className="w-3 h-3" />
                 Run your day in 10 seconds
               </span>
@@ -124,7 +124,7 @@ export const LoginPage: React.FC = () => {
 
             {/* Subtle Atrium Floating Preview Card */}
             <div className="rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-md p-5 space-y-3">
-              <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-300">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-blue-300">
                 <span className="inline-flex items-center gap-1.5">
                   <Target className="w-3.5 h-3.5" />
                   Morning Brief Preview
@@ -148,11 +148,11 @@ export const LoginPage: React.FC = () => {
               </div>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[11px] text-slate-300">
                 <span className="inline-flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-blue-400" />
                   PR Link Verification
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
                   Strict RBAC Access
                 </span>
               </div>
@@ -186,13 +186,13 @@ export const LoginPage: React.FC = () => {
                 type="button"
                 onClick={toggleTheme}
                 aria-label="Toggle color theme"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111614] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] backdrop-blur-md text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
               >
                 {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               </button>
               <Link
                 to="/"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111614] px-3 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] backdrop-blur-md px-3 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Back to Portal
@@ -201,9 +201,9 @@ export const LoginPage: React.FC = () => {
           </div>
 
           <div className="flex-1 flex items-center justify-center px-6 sm:px-10 lg:px-14 py-10">
-            <div className="w-full max-w-[430px] rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#111614] p-7 sm:p-9 shadow-sm space-y-6">
+            <div className="w-full max-w-[430px] rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] backdrop-blur-md p-7 sm:p-9 shadow-sm space-y-6">
               <div className="space-y-1.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#dbe3dc]/70 dark:bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#234d39] dark:text-emerald-300">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#dbeafe]/70 dark:bg-blue-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#2563eb] dark:text-blue-400">
                   <Sparkles className="w-3 h-3" />
                   Member Portal
                 </span>
@@ -232,7 +232,7 @@ export const LoginPage: React.FC = () => {
                   >
                     Work Email
                   </label>
-                  <div className="relative flex items-center h-11 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-black/30 px-3.5 focus-within:border-[#234d39] dark:focus-within:border-emerald-400 focus-within:bg-white dark:focus-within:bg-[#111614] transition-colors">
+                  <div className="relative flex items-center h-11 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-black/30 px-3.5 focus-within:border-[#2563eb] dark:focus-within:border-blue-400 focus-within:bg-white dark:focus-within:bg-[#161920] transition-colors">
                     <Mail className="w-4 h-4 text-slate-400 mr-2.5 shrink-0" />
                     <input
                       type="email"
@@ -254,7 +254,7 @@ export const LoginPage: React.FC = () => {
                   >
                     Password
                   </label>
-                  <div className="relative flex items-center h-11 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-black/30 px-3.5 focus-within:border-[#234d39] dark:focus-within:border-emerald-400 focus-within:bg-white dark:focus-within:bg-[#111614] transition-colors">
+                  <div className="relative flex items-center h-11 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-black/30 px-3.5 focus-within:border-[#2563eb] dark:focus-within:border-blue-400 focus-within:bg-white dark:focus-within:bg-[#161920] transition-colors">
                     <Lock className="w-4 h-4 text-slate-400 mr-2.5 shrink-0" />
                     <input
                       type={showPassword ? 'text' : 'password'}
@@ -283,7 +283,7 @@ export const LoginPage: React.FC = () => {
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="h-4 w-4 rounded accent-[#234d39] dark:accent-emerald-500"
+                      className="h-4 w-4 rounded accent-[#2563eb] dark:accent-blue-500"
                     />
                     <span className="text-slate-600 dark:text-slate-400 font-medium">
                       Keep me signed in
@@ -295,7 +295,7 @@ export const LoginPage: React.FC = () => {
                       e.preventDefault();
                       alert('Please contact your administrator to reset your password.');
                     }}
-                    className="font-semibold text-[#234d39] dark:text-emerald-300 hover:underline"
+                    className="font-semibold text-[#2563eb] dark:text-blue-400 hover:underline"
                   >
                     Forgot password?
                   </a>
@@ -304,7 +304,7 @@ export const LoginPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting || isCheckingSession}
-                  className="mt-2 h-11 w-full rounded-xl bg-[#234d39] dark:bg-emerald-500 hover:bg-[#1c3e2e] dark:hover:bg-emerald-400 text-white dark:text-[#062118] text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="mt-2 h-11 w-full rounded-xl bg-[#2563eb] dark:bg-blue-500 hover:bg-[#1d4ed8] dark:hover:bg-blue-400 text-white dark:text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
@@ -324,7 +324,7 @@ export const LoginPage: React.FC = () => {
                 <span>Taking an assessment?</span>
                 <Link
                   to="/exam-portal"
-                  className="font-semibold text-[#234d39] dark:text-emerald-300 hover:underline"
+                  className="font-semibold text-[#2563eb] dark:text-blue-400 hover:underline"
                 >
                   Open Exam Portal →
                 </Link>

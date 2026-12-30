@@ -64,7 +64,7 @@ export const MentorOversightDashboard: React.FC = () => {
   return (
     <div className="space-y-5 pb-10">
       {/* Compact Analytical Header */}
-      <section className="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#111614] p-5 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <section className="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] backdrop-blur-md p-5 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="space-y-1">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:text-amber-300">
             <Sparkles className="w-3 h-3" />
@@ -81,7 +81,7 @@ export const MentorOversightDashboard: React.FC = () => {
         <div className="flex flex-wrap gap-2 shrink-0">
           <Link
             to="/reviews"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#234d39] dark:bg-emerald-500 px-4 text-xs font-semibold text-white dark:text-[#062118] hover:bg-[#1c3e2e] dark:hover:bg-emerald-400 transition-colors"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#2563eb] dark:bg-blue-500 px-4 text-xs font-semibold text-white dark:text-white hover:bg-[#1d4ed8] dark:hover:bg-blue-400 transition-colors"
           >
             <ClipboardCheck className="w-3.5 h-3.5" />
             Open Review Queue ({prQueue.length})
@@ -98,7 +98,7 @@ export const MentorOversightDashboard: React.FC = () => {
 
       {/* Top Split: Decision Cards (67%) + Risk Ratio Gauge (33%) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <section className="lg:col-span-8 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#111614] shadow-xs overflow-hidden">
+        <section className="lg:col-span-8 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] backdrop-blur-md shadow-xs overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-100 dark:border-white/5 flex items-center justify-between">
             <div>
               <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">PR Approval Cards</h2>
@@ -127,7 +127,7 @@ export const MentorOversightDashboard: React.FC = () => {
                     className="rounded-xl border border-slate-200/90 dark:border-white/10 bg-slate-50/60 dark:bg-white/[0.03] p-4 flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-1">
-                      <p className="text-[11px] font-semibold text-[#234d39] dark:text-emerald-300">
+                      <p className="text-[11px] font-semibold text-[#2563eb] dark:text-blue-400">
                         {task?.projects?.name || 'Project'}
                       </p>
                       <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 line-clamp-2">
@@ -137,7 +137,7 @@ export const MentorOversightDashboard: React.FC = () => {
                     </div>
                     <Link
                       to={`/tasks/${task.id}`}
-                      className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#234d39] dark:bg-emerald-500 text-xs font-semibold text-white dark:text-[#062118] hover:bg-[#1c3e2e] dark:hover:bg-emerald-400 transition-colors"
+                      className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#2563eb] dark:bg-blue-500 text-xs font-semibold text-white dark:text-white hover:bg-[#1d4ed8] dark:hover:bg-blue-400 transition-colors"
                     >
                       Review PR
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -150,7 +150,7 @@ export const MentorOversightDashboard: React.FC = () => {
         </section>
 
         {/* Risk & Verification Health Card */}
-        <section className="lg:col-span-4 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#111614] p-5 shadow-xs space-y-4">
+        <section className="lg:col-span-4 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] backdrop-blur-md p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">Quality Ratio</h2>
             <AlertTriangle className={`w-4 h-4 ${overdue.length > 0 ? 'text-rose-500' : 'text-emerald-500'}`} />
@@ -165,7 +165,7 @@ export const MentorOversightDashboard: React.FC = () => {
             </div>
             <div className="h-2.5 w-full rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden">
               <div
-                className="h-full rounded-full bg-[#234d39] dark:bg-emerald-400"
+                className="h-full rounded-full bg-[#2563eb] dark:bg-emerald-400"
                 style={{ width: `${verificationPct}%` }}
               />
             </div>
@@ -173,7 +173,7 @@ export const MentorOversightDashboard: React.FC = () => {
 
           <div className="grid grid-cols-3 gap-2 text-center pt-1">
             {[
-              { label: 'Verified', value: verified.length, cls: 'text-emerald-600 dark:text-emerald-400' },
+              { label: 'Verified', value: verified.length, cls: 'text-emerald-600 dark:text-blue-400' },
               { label: 'Rework', value: rejected.length, cls: 'text-rose-600 dark:text-rose-400' },
               { label: 'Overdue', value: overdue.length, cls: 'text-amber-600 dark:text-amber-400' },
             ].map((s) => (
@@ -185,11 +185,11 @@ export const MentorOversightDashboard: React.FC = () => {
           </div>
 
           <div className="pt-2 border-t border-slate-100 dark:border-white/5 space-y-2">
-            <Link to="/reports" className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-[#234d39] dark:hover:text-emerald-300">
+            <Link to="/reports" className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-[#2563eb] dark:hover:text-blue-300">
               <span className="inline-flex items-center gap-2"><FileBarChart2 className="w-3.5 h-3.5" /> Team Lead Reports</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
-            <Link to="/leaderboard" className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-[#234d39] dark:hover:text-emerald-300">
+            <Link to="/leaderboard" className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-[#2563eb] dark:hover:text-blue-300">
               <span className="inline-flex items-center gap-2"><Trophy className="w-3.5 h-3.5" /> Leaderboard</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -198,10 +198,10 @@ export const MentorOversightDashboard: React.FC = () => {
       </div>
 
       {/* Squad Progress Comparison */}
-      <section className="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#111614] p-5 shadow-xs space-y-3">
+      <section className="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] backdrop-blur-md p-5 shadow-xs space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">Assigned Squad Progress</h2>
-          <Link to="/teams" className="text-xs font-semibold text-[#234d39] dark:text-emerald-300 hover:underline">
+          <Link to="/teams" className="text-xs font-semibold text-[#2563eb] dark:text-blue-400 hover:underline">
             Manage Leaders →
           </Link>
         </div>
@@ -213,14 +213,14 @@ export const MentorOversightDashboard: React.FC = () => {
               <Link
                 key={s.projectId}
                 to={`/projects/${s.projectId}`}
-                className="rounded-xl border border-slate-200/80 dark:border-white/10 p-4 space-y-2 hover:border-[#234d39]/40 dark:hover:border-emerald-400/40 transition-colors"
+                className="rounded-xl border border-slate-200/80 dark:border-white/10 p-4 space-y-2 hover:border-[#2563eb]/40 dark:hover:border-emerald-400/40 transition-colors"
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-slate-900 dark:text-slate-100 truncate">{s.projectName}</span>
-                  <span className="font-mono font-bold text-[#234d39] dark:text-emerald-300">{s.progressPercent}%</span>
+                  <span className="font-mono font-bold text-[#2563eb] dark:text-blue-400">{s.progressPercent}%</span>
                 </div>
                 <div className="h-2 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden">
-                  <div className="h-full rounded-full bg-[#234d39] dark:bg-emerald-400" style={{ width: `${s.progressPercent}%` }} />
+                  <div className="h-full rounded-full bg-[#2563eb] dark:bg-emerald-400" style={{ width: `${s.progressPercent}%` }} />
                 </div>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   {s.team?.name || 'Squad'} · {s.completedTasks}/{s.totalTasks} verified

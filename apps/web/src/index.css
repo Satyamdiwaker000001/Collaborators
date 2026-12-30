@@ -9,8 +9,8 @@
     color-scheme: light dark;
 
     /* Light Theme Canvas & Surface Tokens (Campus One Editorial) */
-    --app-bg: #f6f7f4;
-    --panel-muted: #eef1eb;
+    --app-bg: #f1f2f4;
+    --panel-muted: #e9ecf1;
     --text-primary: #141c18;
     --text-secondary: #526058;
     --card-bg: #ffffff;
@@ -19,21 +19,21 @@
 
     /* Official Editorial Brand Palette */
     --deep-twilight: #163326;
-    --bright-teal-blue: #234d39;
-    --turquoise-surf: #2f664c;
-    --frosted-blue: #dbe3dc;
-    --light-cyan: #eef1eb;
+    --bright-teal-blue: #2563eb;
+    --turquoise-surf: #3b82f6;
+    --frosted-blue: #dbeafe;
+    --light-cyan: #e9ecf1;
   }
 
   .dark {
     color-scheme: dark;
 
     /* Dark Theme Canvas & Surface Tokens (Atrium Calm Executive Dark) */
-    --app-bg: #0b0e0d;
-    --panel-muted: #131816;
+    --app-bg: #0f1115;
+    --panel-muted: #1b1f27;
     --text-primary: #f1f5f3;
     --text-secondary: #94a39c;
-    --card-bg: #111614;
+    --card-bg: #161920;
     --card-border: rgba(255, 255, 255, 0.08);
     --card-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
 
@@ -92,7 +92,7 @@
   input:-webkit-autofill:active {
     -webkit-box-shadow: 0 0 0 40px #f4f8fa inset !important;
     -webkit-text-fill-color: #1e293b !important;
-    caret-color: #234d39 !important;
+    caret-color: #2563eb !important;
     border-radius: 9999px !important;
     font-family: inherit !important;
   }
@@ -173,7 +173,7 @@ body,
 }
 
 .clay-btn-primary {
-  background: #234d39;
+  background: #2563eb;
   border-radius: 10px;
   border: 1px solid #1a3b2c;
   color: #ffffff;
@@ -192,7 +192,7 @@ body,
 }
 
 .clay-icon-bubble {
-  background: #eef1eb;
+  background: #e9ecf1;
   border-radius: 10px;
   border: 1px solid rgba(35, 77, 57, 0.12);
 }
@@ -203,7 +203,7 @@ body,
 }
 
 .clay-sidebar-active {
-  background: #234d39;
+  background: #2563eb;
   color: #ffffff;
   border: 1px solid #1a3b2c;
   box-shadow: 0 2px 8px -2px rgba(35, 77, 57, 0.28);
@@ -231,7 +231,7 @@ body,
 }
 
 .clay-pill-chip {
-  background: #eef1eb;
+  background: #e9ecf1;
   border-radius: 9999px;
   border: 1px solid rgba(20, 28, 24, 0.08);
 }
@@ -261,7 +261,7 @@ body,
 }
 
 .clay-pill-btn-primary {
-  background: #234d39;
+  background: #2563eb;
   border-radius: 10px;
   border: 1px solid #1a3b2c;
   box-shadow: 0 4px 12px -2px rgba(35, 77, 57, 0.28);
@@ -290,7 +290,7 @@ body,
 }
 
 .clay-feature-icon {
-  background: #eef1eb;
+  background: #e9ecf1;
   border-radius: 12px;
   border: 1px solid rgba(35, 77, 57, 0.12);
 }
@@ -303,7 +303,7 @@ body,
 }
 
 .clay-glass-dome {
-  background: #eef1eb;
+  background: #e9ecf1;
   border: 1px solid rgba(20, 28, 24, 0.08);
 }
 
