@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/Table';
 import { useProjectDocuments, useUploadProjectDocument } from './hooks/useProjects';
+import { useMyLeadScope } from '@/features/tasks/hooks/useTasks';
 import { projectService } from '@/services/api/projectService';
 import { useAuthStore } from '@/features/auth/authStore';
 import { Roles } from '@/types';
@@ -38,7 +39,9 @@ function fileToBase64(file: File): Promise<string> {
 
 export function ProjectDocumentsTab({ projectId }: { projectId: string }) {
   const user = useAuthStore((s) => s.user);
-  const canUpload = user?.role === Roles.ADMIN || user?.role === Roles.MENTOR;
+  const { data: leadScopeData } = useMyLeadScope();
+  const isTeamLeadForProject = Boolean(leadScopeData?.data?.ledProjectIds?.includes(projectId));
+  const canUpload = user?.role === Roles.ADMIN || user?.role === Roles.MENTOR || isTeamLeadForProject;
 
   const { data, isLoading } = useProjectDocuments(projectId);
   const uploadMutation = useUploadProjectDocument(projectId);
