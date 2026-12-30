@@ -4,6 +4,10 @@ import type { Request, Response, NextFunction } from 'express';
 import { postgresProjectRepository } from '../repositories/postgres-project.repository.js';
 import { postgresProjectDocumentRepository } from '../repositories/postgres-project-document.repository.js';
 import { defaultStorageService } from '../../../infrastructure/storage/storage.service.js';
+import {
+  convertDocumentToMarkdown,
+  renderMarkdownToPdf,
+} from '../utils/markdown-pdf.js';
 import { requireAuth, requirePermission, requireRoles } from '../../../common/auth/authorize.middleware.js';
 import { Permissions } from '../../../common/auth/permissions.js';
 import { Roles } from '../../../common/auth/roles.js';
@@ -289,13 +293,13 @@ export function createProjectRouter(): Router {
           return res.status(400).json({ success: false, error: { message: 'Missing required document fields' } });
         }
         const rawBuffer = Buffer.from(contentBase64, 'base64');
-        const normalized = normalizeDocumentToMarkdown(
-          String(title).trim(),
-          String(category).trim(),
-          String(filename).trim(),
-          rawBuffer,
-          contentType || 'application/octet-stream',
-        );
+        const normalized = await convertDocumentToMarkdown({
+          title: String(title).trim(),
+          category: String(category).trim(),
+          filename: String(filename).trim(),
+          content: rawBuffer,
+          contentType: contentType || 'application/octet-stream',
+        });
         const doc = await postgresProjectDocumentRepository.uploadAndRecordDocument({
           projectId,
           category,
@@ -388,9 +392,26 @@ export function createProjectRouter(): Router {
           return res.status(404).json({ success: false, error: { message: 'Document not found' } });
         }
         const { file } = result;
-        const safeName = file.metadata.originalFilename.replace(/["\r\n]/g, '_');
+        const originalName = file.metadata.originalFilename.replace(/["\r\n]/g, '_');
+        const lowerName = originalName.toLowerCase();
+        const isMarkdown =
+          lowerName.endsWith('.md') || (file.metadata.mimeType || '').includes('markdown');
+
+        if (isMarkdown) {
+          const pdfBuffer = renderMarkdownToPdf(
+            file.buffer.toString('utf8'),
+            originalName.replace(/\.md$/i, ''),
+          );
+          const pdfName = `${originalName.replace(/\.[^.]+$/, '') || 'document'}.pdf`;
+          res.setHeader('Content-Type', 'application/pdf');
+          res.setHeader('Content-Disposition', `attachment; filename="${pdfName}"`);
+          res.setHeader('X-Content-Type-Options', 'nosniff');
+          res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+          return res.send(pdfBuffer);
+        }
+
         res.setHeader('Content-Type', file.metadata.mimeType || 'application/octet-stream');
-        res.setHeader('Content-Disposition', `attachment; filename="${safeName}"`);
+        res.setHeader('Content-Disposition', `attachment; filename="${originalName}"`);
         res.setHeader('X-Content-Type-Options', 'nosniff');
         res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
         return res.send(file.buffer);

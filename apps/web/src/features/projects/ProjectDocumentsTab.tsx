@@ -86,7 +86,10 @@ export function ProjectDocumentsTab({ projectId }: { projectId: string }) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = docTitle;
+      const baseName = docTitle.replace(/\.[^.]+$/, '').replace(/[/\\?%*:|"<>]/g, '_') || 'document';
+      link.download = blob.type === 'application/pdf' || docTitle.toLowerCase().endsWith('.md')
+        ? `${baseName}.pdf`
+        : docTitle;
       document.body.appendChild(link);
       link.click();
       link.remove();
