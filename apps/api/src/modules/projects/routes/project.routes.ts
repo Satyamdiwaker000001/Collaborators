@@ -1,12 +1,100 @@
 import { Router } from 'express';
+import { randomUUID } from 'node:crypto';
 import type { Request, Response, NextFunction } from 'express';
 import { postgresProjectRepository } from '../repositories/postgres-project.repository.js';
 import { postgresProjectDocumentRepository } from '../repositories/postgres-project-document.repository.js';
+import { defaultStorageService } from '../../../infrastructure/storage/storage.service.js';
+import {
+  convertDocumentToMarkdown,
+  renderMarkdownToPdf,
+} from '../utils/markdown-pdf.js';
 import { requireAuth, requirePermission, requireRoles } from '../../../common/auth/authorize.middleware.js';
 import { Permissions } from '../../../common/auth/permissions.js';
 import { Roles } from '../../../common/auth/roles.js';
-import { assertProjectAccess, getAccessibleProjectIds } from '../../../common/auth/team-access.service.js';
+import {
+  assertProjectAccess,
+  assertTeamLeadForProject,
+  getAccessibleProjectIds,
+} from '../../../common/auth/team-access.service.js';
 import { z } from 'zod';
+
+interface StoredProjectReport {
+  id: string;
+  projectId: string;
+  submittedBy: string;
+  submittedByName: string;
+  title: string;
+  summary: string;
+  blockers?: string;
+  nextSteps?: string;
+  createdAt: string;
+}
+
+const REPORTS_INDEX_KEY = 'system/project-reports.json';
+
+const submitReportSchema = z.object({
+  title: z.string().trim().min(3, 'Report title is required').max(150),
+  summary: z.string().trim().min(10, 'Please include a short progress summary').max(4000),
+  blockers: z.string().trim().max(2000).optional(),
+  nextSteps: z.string().trim().max(2000).optional(),
+});
+
+async function readReportsIndex(): Promise<StoredProjectReport[]> {
+  try {
+    const file = await defaultStorageService.download('project-documents', REPORTS_INDEX_KEY);
+    if (!file) return [];
+    const parsed = JSON.parse(file.buffer.toString('utf8'));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+async function writeReportsIndex(reports: StoredProjectReport[]): Promise<void> {
+  const buf = Buffer.from(JSON.stringify(reports, null, 2), 'utf8');
+  await defaultStorageService.upload('project-documents', REPORTS_INDEX_KEY, buf, {
+    mimeType: 'application/json',
+    originalFilename: 'project-reports.json',
+    sizeBytes: buf.length,
+  });
+}
+
+function normalizeDocumentToMarkdown(
+  title: string,
+  category: string,
+  filename: string,
+  content: Buffer,
+  contentType: string,
+): { filename: string; content: Buffer; contentType: string } {
+  const lowerName = filename.toLowerCase();
+  const isTextLike =
+    lowerName.endsWith('.md') ||
+    lowerName.endsWith('.txt') ||
+    lowerName.endsWith('.csv') ||
+    lowerName.endsWith('.json') ||
+    contentType.startsWith('text/') ||
+    contentType === 'application/json';
+
+  if (!isTextLike) {
+    return { filename, content, contentType };
+  }
+
+  const rawText = content.toString('utf8').trim();
+  const baseName = filename.replace(/\.[^.]+$/, '') || 'document';
+  const mdFilename = `${baseName}.md`;
+
+  const markdownBody = lowerName.endsWith('.md')
+    ? rawText
+    : lowerName.endsWith('.json') || contentType === 'application/json'
+      ? `# ${title}\n\n**Category:** ${category}\n\n\`\`\`json\n${rawText}\n\`\`\`\n`
+      : `# ${title}\n\n**Category:** ${category}\n\n${rawText}\n`;
+
+  return {
+    filename: mdFilename,
+    content: Buffer.from(markdownBody, 'utf8'),
+    contentType: 'text/markdown; charset=utf-8',
+  };
+}
 
 const createProjectSchema = z.object({
   name: z.string().min(2).max(100),
@@ -188,27 +276,38 @@ export function createProjectRouter(): Router {
     }
   });
 
-  // Upload Project Document (strictly assigned team's mentor or admin)
+  // Upload Project Document (active Team Lead, assigned Mentor, or Admin; text docs auto-convert to .md)
   router.post(
     '/:id/documents',
-    requirePermission({ permission: Permissions.DOCUMENTS_PROJECT_UPLOAD }),
     async (req: Request, res: Response, next: NextFunction) => {
       try {
         const projectId = req.params.id as string;
-        await assertProjectAccess(req.user!, projectId);
+        const user = req.user!;
+        if (user.role === Roles.ADMIN || user.role === Roles.MENTOR) {
+          await assertProjectAccess(user, projectId);
+        } else {
+          await assertTeamLeadForProject(user, projectId);
+        }
         const { category, title, filename, contentBase64, contentType } = req.body;
         if (!category || !title || !filename || !contentBase64) {
           return res.status(400).json({ success: false, error: { message: 'Missing required document fields' } });
         }
-        const buffer = Buffer.from(contentBase64, 'base64');
+        const rawBuffer = Buffer.from(contentBase64, 'base64');
+        const normalized = await convertDocumentToMarkdown({
+          title: String(title).trim(),
+          category: String(category).trim(),
+          filename: String(filename).trim(),
+          content: rawBuffer,
+          contentType: contentType || 'application/octet-stream',
+        });
         const doc = await postgresProjectDocumentRepository.uploadAndRecordDocument({
           projectId,
           category,
           title,
-          filename,
-          content: buffer,
-          contentType: contentType || 'application/octet-stream',
-          uploadedBy: req.user!.id,
+          filename: normalized.filename,
+          content: normalized.content,
+          contentType: normalized.contentType,
+          uploadedBy: user.id,
         });
         return res.status(201).json({ success: true, data: doc });
       } catch (err) {
@@ -216,6 +315,49 @@ export function createProjectRouter(): Router {
       }
     },
   );
+
+  // List Project Reports (strictly assigned team + its mentor + admin)
+  router.get('/:id/reports', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const projectId = req.params.id as string;
+      await assertProjectAccess(req.user!, projectId);
+      const all = await readReportsIndex();
+      const filtered = all
+        .filter((r) => r.projectId === projectId)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      return res.status(200).json({ success: true, data: filtered });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  // Submit Project Report (active Team Lead only)
+  router.post('/:id/reports', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const projectId = req.params.id as string;
+      await assertTeamLeadForProject(req.user!, projectId);
+      const parsed = submitReportSchema.parse(req.body);
+
+      const all = await readReportsIndex();
+      const report: StoredProjectReport = {
+        id: randomUUID(),
+        projectId,
+        submittedBy: req.user!.id,
+        submittedByName: req.user!.email,
+        title: parsed.title,
+        summary: parsed.summary,
+        ...(parsed.blockers ? { blockers: parsed.blockers } : {}),
+        ...(parsed.nextSteps ? { nextSteps: parsed.nextSteps } : {}),
+        createdAt: new Date().toISOString(),
+      };
+      all.push(report);
+      await writeReportsIndex(all);
+
+      return res.status(201).json({ success: true, data: report });
+    } catch (err) {
+      return next(err);
+    }
+  });
 
   // List Project Documents (strictly assigned team + its mentor + admin)
   router.get(
@@ -250,9 +392,26 @@ export function createProjectRouter(): Router {
           return res.status(404).json({ success: false, error: { message: 'Document not found' } });
         }
         const { file } = result;
-        const safeName = file.metadata.originalFilename.replace(/["\r\n]/g, '_');
+        const originalName = file.metadata.originalFilename.replace(/["\r\n]/g, '_');
+        const lowerName = originalName.toLowerCase();
+        const isMarkdown =
+          lowerName.endsWith('.md') || (file.metadata.mimeType || '').includes('markdown');
+
+        if (isMarkdown) {
+          const pdfBuffer = renderMarkdownToPdf(
+            file.buffer.toString('utf8'),
+            originalName.replace(/\.md$/i, ''),
+          );
+          const pdfName = `${originalName.replace(/\.[^.]+$/, '') || 'document'}.pdf`;
+          res.setHeader('Content-Type', 'application/pdf');
+          res.setHeader('Content-Disposition', `attachment; filename="${pdfName}"`);
+          res.setHeader('X-Content-Type-Options', 'nosniff');
+          res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+          return res.send(pdfBuffer);
+        }
+
         res.setHeader('Content-Type', file.metadata.mimeType || 'application/octet-stream');
-        res.setHeader('Content-Disposition', `attachment; filename="${safeName}"`);
+        res.setHeader('Content-Disposition', `attachment; filename="${originalName}"`);
         res.setHeader('X-Content-Type-Options', 'nosniff');
         res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
         return res.send(file.buffer);
