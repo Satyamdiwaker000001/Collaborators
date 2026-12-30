@@ -84,66 +84,68 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh w-full bg-[#f2f2f0] text-[#111111] antialiased flex flex-col">
-      {/* Top Minimal Header */}
-      <header className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 pt-6 flex items-center justify-between gap-3">
-        <Link to="/" className="inline-flex">
-          <BrandMark size="md" subtitle="by SDC · RBCET" />
-        </Link>
+    <div className="min-h-dvh lg:h-dvh lg:overflow-hidden w-full bg-[#f2f2f0] text-[#111111] antialiased flex flex-col">
+      {/* Top Full-Width Header */}
+      <header className="shrink-0 w-full bg-[#f2f2f0]/90 backdrop-blur-md border-b border-black/[0.06]">
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 h-14 flex items-center justify-between gap-3">
+          <Link to="/" className="inline-flex">
+            <BrandMark size="md" subtitle="SDC · RBCET" />
+          </Link>
 
-        <div className="flex items-center gap-2">
-          <Link
-            to="/exam-portal"
-            className="hidden sm:inline-flex h-9 items-center rounded-full border border-black/[0.08] bg-white px-4 text-xs font-medium text-[#111111] hover:bg-[#fafaf8] transition-colors"
-          >
-            Exam Portal
-          </Link>
-          <Link
-            to="/"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 text-xs font-medium text-[#111111] hover:bg-[#fafaf8] transition-colors"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              to="/exam-portal"
+              className="hidden sm:inline-flex h-9 items-center rounded-full border border-black/[0.1] bg-white px-4 text-xs font-medium text-[#111111] hover:bg-[#fafaf8] transition-colors"
+            >
+              Exam Portal
+            </Link>
+            <Link
+              to="/"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-4 text-xs font-medium text-[#111111] hover:bg-[#fafaf8] transition-colors"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back
+            </Link>
+          </div>
         </div>
       </header>
 
-      {/* Unified Architectural Atrium Shell */}
-      <main className="flex-1 flex items-center justify-center px-5 py-8 sm:py-12">
-        <div className="w-full max-w-[940px] rounded-[36px] border border-black/[0.05] bg-white p-3 sm:p-4 shadow-[0_24px_64px_-28px_rgba(17,17,17,0.16)] grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
+      {/* Full-Width Responsive Atrium Shell */}
+      <main className="flex-1 min-h-0 flex items-center justify-center px-5 sm:px-8 lg:px-12 xl:px-16 py-4">
+        <div className="w-full max-w-[1280px] rounded-[30px] border border-black/[0.05] bg-white p-2.5 sm:p-3 shadow-[0_20px_56px_-28px_rgba(17,17,17,0.16)] grid grid-cols-1 lg:grid-cols-12 gap-3">
           {/* Left: Clean Sign-In Panel */}
-          <section className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between gap-8">
-            <div className="space-y-2.5">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#f2f2f0] px-3 py-1 text-[11px] font-medium text-[#6b6b66]">
+          <section className="lg:col-span-6 p-5 sm:p-7 flex flex-col justify-between gap-5">
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#f2f2f0] px-3 py-0.5 text-[11px] font-medium text-[#6b6b66]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#49b65b]" />
                 Workspace access
               </span>
-              <h1 className="text-3xl sm:text-[36px] font-normal tracking-[-0.035em] leading-[1.08] text-[#111111]">
+              <h1 className="text-2xl sm:text-[32px] font-normal tracking-[-0.035em] leading-[1.08] text-[#111111]">
                 Welcome back
               </h1>
-              <p className="text-sm text-[#6b6b66] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#6b6b66]">
                 Sign in with your institutional account to continue to your squad.
               </p>
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-3.5">
               {error && (
-                <div className="rounded-2xl border border-[#fecdd3] bg-[#ffe4e6]/70 px-3.5 py-3 flex items-start gap-2.5">
+                <div className="rounded-2xl border border-[#fecdd3] bg-[#ffe4e6]/70 px-3.5 py-2.5 flex items-start gap-2.5">
                   <AlertCircle className="w-4 h-4 text-[#be123c] shrink-0 mt-0.5" />
                   <p className="text-xs font-medium text-[#be123c] leading-snug">{error}</p>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="space-y-1.5">
+              <form onSubmit={handleSubmit} className="space-y-3">
+                <div className="space-y-1">
                   <label
                     htmlFor="email"
                     className="block text-xs font-medium text-[#111111] pl-1"
                   >
                     Email
                   </label>
-                  <div className="relative flex items-center h-12 rounded-full border border-black/[0.06] bg-[#f7f7f5] px-4 focus-within:bg-white focus-within:border-[#111111]/40 focus-within:ring-2 focus-within:ring-[#111111]/10 transition-all">
-                    <Mail className="w-4 h-4 text-[#6b6b66] mr-3 shrink-0" />
+                  <div className="relative flex items-center h-10 rounded-full border border-black/[0.06] bg-[#f7f7f5] px-4 focus-within:bg-white focus-within:border-[#111111]/40 focus-within:ring-2 focus-within:ring-[#111111]/10 transition-all">
+                    <Mail className="w-4 h-4 text-[#6b6b66] mr-2.5 shrink-0" />
                     <input
                       type="email"
                       id="email"
@@ -157,15 +159,15 @@ export const LoginPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-1">
                   <label
                     htmlFor="password"
                     className="block text-xs font-medium text-[#111111] pl-1"
                   >
                     Password
                   </label>
-                  <div className="relative flex items-center h-12 rounded-full border border-black/[0.06] bg-[#f7f7f5] px-4 focus-within:bg-white focus-within:border-[#111111]/40 focus-within:ring-2 focus-within:ring-[#111111]/10 transition-all">
-                    <Lock className="w-4 h-4 text-[#6b6b66] mr-3 shrink-0" />
+                  <div className="relative flex items-center h-10 rounded-full border border-black/[0.06] bg-[#f7f7f5] px-4 focus-within:bg-white focus-within:border-[#111111]/40 focus-within:ring-2 focus-within:ring-[#111111]/10 transition-all">
+                    <Lock className="w-4 h-4 text-[#6b6b66] mr-2.5 shrink-0" />
                     <input
                       type={showPassword ? 'text' : 'password'}
                       id="password"
@@ -179,7 +181,7 @@ export const LoginPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 text-[#6b6b66] hover:text-[#111111] transition-colors focus:outline-none cursor-pointer"
+                      className="absolute right-3.5 text-[#6b6b66] hover:text-[#111111] transition-colors focus:outline-none cursor-pointer"
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -187,13 +189,13 @@ export const LoginPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-xs px-1 pt-0.5">
+                <div className="flex items-center justify-between text-xs px-1">
                   <label className="flex items-center gap-2 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="h-4 w-4 rounded accent-[#111111]"
+                      className="h-3.5 w-3.5 rounded accent-[#111111]"
                     />
                     <span className="text-[#6b6b66]">Keep me signed in</span>
                   </label>
@@ -212,7 +214,7 @@ export const LoginPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting || isCheckingSession}
-                  className="mt-1 h-12 w-full rounded-full bg-[#111111] hover:bg-[#27272a] text-white text-sm font-medium flex items-center justify-center gap-2 transition-all active:scale-[0.99] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed shadow-[0_8px_22px_-8px_rgba(17,17,17,0.45)]"
+                  className="h-11 w-full rounded-full bg-[#111111] hover:bg-[#27272a] text-white text-sm font-medium flex items-center justify-center gap-2 transition-all active:scale-[0.99] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed shadow-[0_8px_22px_-8px_rgba(17,17,17,0.45)]"
                 >
                   {isSubmitting ? (
                     <>
@@ -241,16 +243,16 @@ export const LoginPage: React.FC = () => {
           </section>
 
           {/* Right: Quiet Tactile Atrium Bento Strip (desktop) */}
-          <aside className="hidden lg:flex lg:col-span-6 rounded-[28px] bg-[#f7f7f5] border border-black/[0.04] p-6 flex-col justify-between gap-5">
+          <aside className="hidden lg:flex lg:col-span-6 rounded-[24px] bg-[#f7f7f5] border border-black/[0.04] p-5 flex-col justify-between gap-3.5">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center rounded-full bg-white border border-black/[0.05] px-3 py-1 text-[11px] font-medium text-[#6b6b66]">
+              <span className="inline-flex items-center rounded-full bg-white border border-black/[0.05] px-3 py-0.5 text-[11px] font-medium text-[#6b6b66]">
                 Software Development Cell
               </span>
               <span className="text-[11px] font-mono text-[#8c8c85]">v2.0</span>
             </div>
 
             {/* Signature Atrium Green Focal Card */}
-            <div className="atrium-grad-green rounded-[26px] p-6 text-[#111111] flex flex-col justify-between min-h-[196px]">
+            <div className="atrium-grad-green rounded-[22px] p-5 text-[#111111] flex flex-col justify-between min-h-[140px]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[#111111]/75">Delivery Pulse</span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-white/75 px-2.5 py-0.5 text-[10px] font-medium text-[#3f6212]">
@@ -259,11 +261,11 @@ export const LoginPage: React.FC = () => {
                 </span>
               </div>
 
-              <div className="space-y-3">
-                <p className="atrium-dot-num text-5xl font-bold leading-none tracking-tight">
+              <div className="space-y-2">
+                <p className="atrium-dot-num text-4xl font-bold leading-none tracking-tight">
                   100%
                 </p>
-                <div className="flex items-end gap-[4px] h-5 opacity-70" aria-hidden="true">
+                <div className="flex items-end gap-[4px] h-4 opacity-70" aria-hidden="true">
                   {Array.from({ length: 28 }).map((_, i) => (
                     <span
                       key={i}
@@ -279,7 +281,7 @@ export const LoginPage: React.FC = () => {
             </div>
 
             {/* Minimal 3-Row Feature List */}
-            <div className="grid grid-cols-1 gap-2.5">
+            <div className="grid grid-cols-1 gap-2">
               {[
                 {
                   icon: CheckCircle2,
@@ -304,12 +306,12 @@ export const LoginPage: React.FC = () => {
                 return (
                   <div
                     key={item.title}
-                    className="rounded-2xl bg-white border border-black/[0.04] px-4 py-3 flex items-center gap-3"
+                    className="rounded-2xl bg-white border border-black/[0.04] px-3.5 py-2.5 flex items-center gap-3"
                   >
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${item.pill}`}
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${item.pill}`}
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className="w-3.5 h-3.5" />
                     </span>
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-[#111111] truncate">{item.title}</p>
@@ -323,7 +325,7 @@ export const LoginPage: React.FC = () => {
         </div>
       </main>
 
-      <footer className="px-5 sm:px-8 pb-6 text-center text-[11px] text-[#8c8c85]">
+      <footer className="shrink-0 w-full px-5 sm:px-8 lg:px-12 xl:px-16 pb-3 pt-1 text-center text-[11px] text-[#8c8c85]">
         © 2026 Collaborators · Software Development Cell · RBCET
       </footer>
     </div>
