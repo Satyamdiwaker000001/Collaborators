@@ -25,6 +25,9 @@ interface TaskFiltersToolbarProps {
   isFiltered: boolean;
 }
 
+const selectClass =
+  'h-9 px-3.5 rounded-full border border-black/[0.08] bg-[#f7f7f5] text-xs font-medium text-[#111111] hover:bg-white focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#111111]/15 cursor-pointer transition-colors';
+
 export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
   search,
   onSearchChange,
@@ -44,72 +47,63 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
   isFiltered,
 }) => {
   return (
-    <div className="glass-surface rounded-2xl p-4 border border-[#e8e8e4] shadow-xs space-y-3 font-sans">
+    <div className="rounded-3xl border border-black/[0.05] bg-white p-4 shadow-[0_2px_12px_-4px_rgba(17,17,17,0.04)] space-y-3">
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
         {/* Search */}
         <div className="relative flex-1 min-w-[240px]">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
           <Input
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search tasks by title, description or deliverable..."
-            className="pl-9 pr-8 h-9 text-xs bg-white/80 border-slate-200 focus:bg-white rounded-xl"
+            leftIcon={<Search className="w-4 h-4" />}
+            className="pr-9 h-10 text-xs"
           />
           {search && (
             <button
+              type="button"
               onClick={() => onSearchChange('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+              aria-label="Clear search"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6b6b66] hover:text-[#111111] cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           )}
         </div>
 
-        {/* View Mode Switcher */}
-        <div className="flex items-center gap-1 p-1 bg-white/70 border border-slate-200 rounded-xl self-start lg:self-auto shrink-0">
-          <button
-            onClick={() => onViewModeChange('all')}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all ${
-              viewMode === 'all'
-                ? 'bg-[#111111] text-white shadow-2xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <LayoutList className="w-3.5 h-3.5" />
-            <span>List View</span>
-          </button>
-          <button
-            onClick={() => onViewModeChange('teams')}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all ${
-              viewMode === 'teams'
-                ? 'bg-[#111111] text-white shadow-2xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <Users2 className="w-3.5 h-3.5" />
-            <span>By Team</span>
-          </button>
-          <button
-            onClick={() => onViewModeChange('members')}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all ${
-              viewMode === 'members'
-                ? 'bg-[#111111] text-white shadow-2xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <User className="w-3.5 h-3.5" />
-            <span>By Contributor</span>
-          </button>
+        {/* View Mode Pill Switcher */}
+        <div className="flex items-center gap-1 p-1 bg-[#f2f2f0] rounded-full self-start lg:self-auto shrink-0">
+          {[
+            { id: 'all' as const, label: 'List', icon: LayoutList },
+            { id: 'teams' as const, label: 'By Team', icon: Users2 },
+            { id: 'members' as const, label: 'By Member', icon: User },
+          ].map((mode) => {
+            const Icon = mode.icon;
+            const active = viewMode === mode.id;
+            return (
+              <button
+                key={mode.id}
+                type="button"
+                onClick={() => onViewModeChange(mode.id)}
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                  active
+                    ? 'bg-[#111111] text-white shadow-xs'
+                    : 'text-[#6b6b66] hover:text-[#111111]'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span>{mode.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* Filter Dropdowns Strip */}
-      <div className="flex items-center gap-2.5 flex-wrap pt-1">
-        {/* Project Filter */}
+      <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-black/[0.05]">
         <select
           value={selectedProjectFilter}
           onChange={(e) => onProjectFilterChange(e.target.value)}
-          className="h-8.5 px-3 rounded-xl border border-slate-200 bg-white/90 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#111111] cursor-pointer"
+          className={selectClass}
         >
           <option value="ALL">All Projects</option>
           {projects.map((p) => (
@@ -119,11 +113,10 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
           ))}
         </select>
 
-        {/* Team Filter */}
         <select
           value={selectedTeamFilter}
           onChange={(e) => onTeamFilterChange(e.target.value)}
-          className="h-8.5 px-3 rounded-xl border border-slate-200 bg-white/90 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#111111] cursor-pointer"
+          className={selectClass}
         >
           <option value="ALL">All Teams</option>
           {teams.map((t) => (
@@ -133,11 +126,10 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
           ))}
         </select>
 
-        {/* Status Filter */}
         <select
           value={statusFilter}
           onChange={(e) => onStatusFilterChange(e.target.value as TaskStatus | '')}
-          className="h-8.5 px-3 rounded-xl border border-slate-200 bg-white/90 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#111111] cursor-pointer"
+          className={selectClass}
         >
           <option value="">All Statuses</option>
           <option value={TaskStatuses.TODO}>To Do</option>
@@ -147,11 +139,10 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
           <option value={TaskStatuses.BLOCKED}>Blocked</option>
         </select>
 
-        {/* Priority Filter */}
         <select
           value={priorityFilter}
           onChange={(e) => onPriorityFilterChange(e.target.value as TaskPriority | '')}
-          className="h-8.5 px-3 rounded-xl border border-slate-200 bg-white/90 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#111111] cursor-pointer"
+          className={selectClass}
         >
           <option value="">All Priorities</option>
           <option value={TaskPriorities.LOW}>Low</option>
@@ -165,9 +156,10 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
             variant="ghost"
             size="sm"
             onClick={onReset}
-            className="h-8.5 text-xs text-rose-600 hover:bg-rose-50 hover:text-rose-700 font-semibold"
+            className="text-xs text-[#be123c] hover:bg-[#ffe4e6]/60 hover:text-[#be123c]"
           >
-            Reset Filters
+            <X className="w-3.5 h-3.5" />
+            Reset
           </Button>
         )}
       </div>
