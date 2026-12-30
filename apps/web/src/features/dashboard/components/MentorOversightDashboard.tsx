@@ -69,7 +69,9 @@ export const MentorOversightDashboard: React.FC = () => {
     <div className="space-y-4 pb-10">
       <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 px-1">
         <div>
-          <p className="text-xs text-[#6b6b66] dark:text-zinc-400">Oversight &amp; Verification · Mentor</p>
+          <p className="text-xs text-[#6b6b66] dark:text-zinc-400">
+            {new Date().toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' })} · Mentor Oversight
+          </p>
           <h1 className="text-3xl sm:text-[34px] font-normal tracking-[-0.03em] text-[#111111] dark:text-white leading-tight mt-0.5">
             {user?.displayName || user?.firstName || 'Mentor'}’s Review Desk
           </h1>

@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { BrandMark } from '@/components/shared/BrandMark';
 
 export interface NavItem {
   label: string;
@@ -122,15 +123,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentRole, isOpen, onClose }
         )}
       >
         {/* Brand Header */}
-        <div className="flex h-16 items-center justify-between px-5 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#111111] dark:bg-white text-white dark:text-[#111111] font-bold text-sm shadow-xs">
-              C
-            </div>
-            <span className="font-semibold tracking-tight text-[#111111] dark:text-white text-sm">
-              Collaborators
-            </span>
-          </div>
+        <div className="flex h-16 items-center justify-between px-4 shrink-0">
+          <BrandMark size="sm" subtitle="SDC · RBCET" />
           <button
             onClick={onClose}
             className="rounded-full p-1.5 text-stone-500 hover:bg-white dark:hover:bg-white/10 hover:text-[#111111] dark:hover:text-white lg:hidden transition-colors"

@@ -105,7 +105,11 @@ export const AdminExecutiveDashboard: React.FC = () => {
       {/* Atrium Top Greeting + Pill Search Row */}
       <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 px-1">
         <div>
-          <p className="text-xs text-[#6b6b66] dark:text-zinc-400">{formatToday()}</p>
+        <div className="flex items-center gap-2">
+          <p className="text-xs font-medium text-[#6b6b66] dark:text-zinc-400">{formatToday()}</p>
+          <span className="text-[#8c8c85] text-xs">·</span>
+          <p className="text-xs text-[#8c8c85] dark:text-zinc-500">Admin Observer</p>
+        </div>
           <h1 className="text-3xl sm:text-[34px] font-normal tracking-[-0.03em] text-[#111111] dark:text-white leading-tight mt-0.5">
             {getGreeting()}, {displayName}
           </h1>

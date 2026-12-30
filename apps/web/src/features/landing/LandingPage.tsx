@@ -4,8 +4,13 @@ import {
   ArrowRight,
   ArrowUpRight,
   Calendar,
+  ClipboardCheck,
+  FolderLock,
+  Layers,
   Menu,
   Search,
+  Target,
+  Users2,
   X,
 } from 'lucide-react';
 import { BrandMark } from '@/components/shared/BrandMark';
@@ -56,24 +61,28 @@ const SYSTEM_MODULES = [
   {
     title: 'Team-scoped workspaces',
     meta: 'Governance',
+    icon: Users2,
     detail:
       'Projects, milestones, and tasks are visible only to assigned team members, their mentor, and administrators.',
   },
   {
     title: 'Document storage',
     meta: 'Security',
+    icon: FolderLock,
     detail:
       'Project specs are stored privately as encrypted Markdown and exported as formatted PDFs after permission checks.',
   },
   {
     title: 'Progress tracker',
     meta: 'Reporting',
+    icon: Target,
     detail:
       'Shows project completion across squads based on mentor-verified tasks without exposing internal work.',
   },
   {
     title: 'Assessment portal',
     meta: 'Admissions',
+    icon: ClipboardCheck,
     detail:
       'Passkey-gated technical exams run in a separate portal with rubric scoring prior to interviews.',
   },
@@ -305,30 +314,47 @@ export const LandingPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right: Honest Directory & Status Card */}
+            {/* Right: Structured Institutional Snapshot Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl border border-black/[0.06] bg-white divide-y divide-black/[0.06] overflow-hidden">
-                <div className="p-5 flex items-center justify-between gap-4">
-                  <span className="text-xs text-[#6b6b66]">Organization</span>
-                  <span className="text-xs font-medium text-[#111111]">RBMI · RBCET · SDC</span>
-                </div>
-                <div className="p-5 flex items-center justify-between gap-4">
-                  <span className="text-xs text-[#6b6b66]">Recruitment drives</span>
-                  <span className="text-xs font-medium text-[#111111] tabular-nums">
-                    {isLoadingDrives ? 'Checking…' : drives.length > 0 ? `${drives.length} open` : 'None open'}
+              <div className="rounded-3xl border border-black/[0.06] bg-white overflow-hidden shadow-[0_12px_36px_-20px_rgba(17,17,17,0.1)]">
+                <div className="px-6 py-4 bg-[#111111] text-white flex items-center justify-between">
+                  <span className="inline-flex items-center gap-2 text-xs font-medium">
+                    <Layers className="w-3.5 h-3.5 text-white/75" />
+                    Platform overview
                   </span>
+                  <span className="font-mono text-[11px] text-white/65">RBCET · SDC</span>
                 </div>
-                <div className="p-5 flex items-center justify-between gap-4">
-                  <span className="text-xs text-[#6b6b66]">Assessment portal</span>
-                  <span className="text-xs font-medium text-[#111111]">
-                    {hasScheduledExam ? 'Exam scheduled' : 'Passkey required'}
-                  </span>
+                <div className="divide-y divide-black/[0.06]">
+                  <div className="px-6 py-4 flex items-center justify-between gap-4">
+                    <span className="text-xs text-[#6b6b66]">Institutional lineage</span>
+                    <span className="text-xs font-medium text-[#111111]">RBMI · RBCET · NC · SDC</span>
+                  </div>
+                  <div className="px-6 py-4 flex items-center justify-between gap-4">
+                    <span className="text-xs text-[#6b6b66]">Open recruitment drives</span>
+                    <span className="text-xs font-medium text-[#111111] tabular-nums">
+                      {isLoadingDrives ? 'Checking…' : drives.length > 0 ? `${drives.length} active` : 'None open'}
+                    </span>
+                  </div>
+                  <div className="px-6 py-4 flex items-center justify-between gap-4">
+                    <span className="text-xs text-[#6b6b66]">Assessment portal</span>
+                    <span className="text-xs font-medium text-[#111111]">
+                      {hasScheduledExam ? 'Exam scheduled' : 'Passkey gated'}
+                    </span>
+                  </div>
+                  <div className="px-6 py-4 flex items-center justify-between gap-4">
+                    <span className="text-xs text-[#6b6b66]">Workspace roles</span>
+                    <span className="text-xs font-medium text-[#111111]">
+                      Admin · Mentor · Lead · Dev
+                    </span>
+                  </div>
                 </div>
-                <div className="p-5 flex items-center justify-between gap-4 bg-[#f7f7f5]">
-                  <span className="text-xs text-[#6b6b66]">Access model</span>
-                  <span className="text-xs font-medium text-[#111111]">
-                    Admin · Mentor · Lead · Dev
-                  </span>
+                <div className="px-6 py-3.5 bg-[#f7f7f5] border-t border-black/[0.06] flex items-center justify-between text-[11px]">
+                  <a href="#drives" className="font-medium text-[#111111] hover:underline">
+                    View drives →
+                  </a>
+                  <Link to="/exam-portal" className="font-medium text-[#6b6b66] hover:text-[#111111]">
+                    Exam portal →
+                  </Link>
                 </div>
               </div>
             </div>
@@ -382,21 +408,30 @@ export const LandingPage: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {SYSTEM_MODULES.map((mod, idx) => (
-                <article
-                  key={mod.title}
-                  className="rounded-3xl border border-black/[0.05] bg-white p-6 sm:p-7 space-y-3"
-                >
-                  <div className="flex items-center justify-between text-[11px] text-[#8c8c85]">
-                    <span className="font-mono tabular-nums">0{idx + 1}</span>
-                    <span>{mod.meta}</span>
-                  </div>
-                  <h3 className="text-lg font-medium tracking-[-0.02em] text-[#111111]">
-                    {mod.title}
-                  </h3>
-                  <p className="text-sm text-[#6b6b66] leading-relaxed">{mod.detail}</p>
-                </article>
-              ))}
+              {SYSTEM_MODULES.map((mod, idx) => {
+                const Icon = mod.icon;
+                return (
+                  <article
+                    key={mod.title}
+                    className="rounded-3xl border border-black/[0.05] bg-white p-6 sm:p-7 space-y-4 hover:border-black/[0.14] transition-colors"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#f2f2f0] text-[#111111]">
+                        <Icon className="w-4 h-4" />
+                      </span>
+                      <span className="font-mono text-[11px] text-[#8c8c85] tabular-nums">
+                        0{idx + 1} · {mod.meta}
+                      </span>
+                    </div>
+                    <div className="space-y-1.5">
+                      <h3 className="text-lg font-medium tracking-[-0.02em] text-[#111111]">
+                        {mod.title}
+                      </h3>
+                      <p className="text-sm text-[#6b6b66] leading-relaxed">{mod.detail}</p>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
