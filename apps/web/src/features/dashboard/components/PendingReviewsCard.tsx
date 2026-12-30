@@ -17,6 +17,9 @@ interface PendingReviewsCardProps {
   title?: string;
   subtitle?: string;
   viewAllHref?: string;
+  viewAllLabel?: string;
+  actionLabel?: string;
+  itemHrefPrefix?: string;
   isLoading?: boolean;
 }
 
@@ -25,6 +28,9 @@ export const PendingReviewsCard: React.FC<PendingReviewsCardProps> = ({
   title = 'Pending Reviews',
   subtitle = 'Work awaiting mentor verification',
   viewAllHref = '/reviews',
+  viewAllLabel = 'Review Queue',
+  actionLabel = 'Review',
+  itemHrefPrefix,
   isLoading = false,
 }) => {
   if (isLoading) {
@@ -44,7 +50,7 @@ export const PendingReviewsCard: React.FC<PendingReviewsCardProps> = ({
               to={viewAllHref}
               className="text-xs font-semibold text-[#234d39] hover:text-[#2f664c] flex items-center gap-1 transition-colors"
             >
-              <span>Review Queue</span>
+              <span>{viewAllLabel}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           )}
@@ -84,10 +90,10 @@ export const PendingReviewsCard: React.FC<PendingReviewsCardProps> = ({
                 </div>
 
                 <Link
-                  to={`${viewAllHref}?reviewId=${rev.id}`}
+                  to={itemHrefPrefix ? `${itemHrefPrefix}/${rev.id}` : `${viewAllHref}?reviewId=${rev.id}`}
                   className="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-white bg-[#234d39] hover:bg-[#2f664c] transition-colors shrink-0 shadow-2xs"
                 >
-                  Review
+                  {actionLabel}
                 </Link>
               </div>
             ))
