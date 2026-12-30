@@ -21,7 +21,9 @@ import { CandidatePortalPage } from '@/features/assessments/CandidatePortalPage'
 import { RecruitmentPage } from '@/features/recruitment/RecruitmentPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { NotificationsPage } from '@/features/notifications/NotificationsPage';
-import { PlannedModulePage } from '@/components/shared/PlannedModulePage';
+import { SubmissionsPage } from '@/features/tasks/SubmissionsPage';
+import { ReviewsPage } from '@/features/tasks/ReviewsPage';
+import { ReportsPage } from '@/features/projects/ReportsPage';
 import { LeaderboardPage } from '@/features/leaderboard/LeaderboardPage';
 import { AnalyticsPage } from '@/features/analytics/AnalyticsPage';
 import { NoticePage } from '@/features/notice/NoticePage';
@@ -202,20 +204,13 @@ export const router = createBrowserRouter([
             ],
           },
 
-          // SUBMISSIONS: (Admin, Mentor, Developer, Candidate)
+          // SUBMISSIONS: (Admin, Mentor, Developer)
           {
             element: <ProtectedRoute allowedRoles={[Roles.ADMIN, Roles.MENTOR, Roles.DEVELOPER]} />,
             children: [
               {
                 path: 'submissions',
-                element: (
-                  <PlannedModulePage
-                    moduleName="Submissions & Artifacts"
-                    category="Workflow & Delivery"
-                    description="Cross-module submission registry for task deliverables and assessment coding attempts."
-                    backendStatus="Task submissions are fully integrated under each individual task route (/tasks/:taskId/submissions). A consolidated standalone submission repository endpoint across all projects is planned."
-                  />
-                ),
+                element: <SubmissionsPage />,
               },
             ],
           },
@@ -226,32 +221,18 @@ export const router = createBrowserRouter([
             children: [
               {
                 path: 'reviews',
-                element: (
-                  <PlannedModulePage
-                    moduleName="Reviews & Approvals"
-                    category="Mentor Oversight"
-                    description="Centralized queue for pending code reviews, scorecards, and submission decisions."
-                    backendStatus="Submission reviews are active on tasks (/tasks/:taskId/reviews) with self-review strictly prohibited. A global cross-team reviewer inbox endpoint is planned."
-                  />
-                ),
+                element: <ReviewsPage />,
               },
             ],
           },
 
-          // INSIGHTS: Reports & Analytics (Admin, Mentor, Developer)
+          // INSIGHTS: Reports (Admin, Mentor, Developer)
           {
             element: <ProtectedRoute allowedRoles={[Roles.ADMIN, Roles.MENTOR, Roles.DEVELOPER]} />,
             children: [
               {
                 path: 'reports',
-                element: (
-                  <PlannedModulePage
-                    moduleName="Reports & Analytics"
-                    category="Performance & Governance"
-                    description="Organizational leaderboards, team velocity, task burndown, and assessment scorecards."
-                    backendStatus="Analytics export permissions are locked in the RBAC matrix (ANALYTICS_LEADERBOARDS_VIEW, REPORTS_ORGANIZATION_EXPORT). Dedicated aggregation endpoints are planned for the reporting engine."
-                  />
-                ),
+                element: <ReportsPage />,
               },
             ],
           },
