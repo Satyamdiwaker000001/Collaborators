@@ -10,6 +10,14 @@ export const taskQueryKeys = {
   detail: (id: string) => [...taskQueryKeys.details(), id] as const,
 };
 
+export function useMyLeadScope() {
+  return useQuery({
+    queryKey: [...taskQueryKeys.all, 'my-lead-scope'] as const,
+    queryFn: () => taskService.getMyLeadScope(),
+    staleTime: 60_000,
+  });
+}
+
 export function useTasks(params?: ListTasksParams) {
   return useQuery({
     queryKey: taskQueryKeys.list(params),

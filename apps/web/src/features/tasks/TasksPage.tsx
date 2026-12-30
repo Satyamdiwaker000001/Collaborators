@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { useTasks, useCreateTask } from './hooks/useTasks';
+import { useTasks, useCreateTask, useMyLeadScope } from './hooks/useTasks';
 import { useProjects } from '@/features/projects/hooks/useProjects';
 import { useTeams } from '@/features/teams/hooks/useTeams';
 import { useUsers } from '@/features/users/hooks/useUsers';
@@ -8,7 +8,6 @@ import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { useAuthStore } from '@/features/auth/authStore';
 import {
   Roles,
   TaskStatuses,
@@ -31,8 +30,8 @@ import {
 } from './components';
 
 export function TasksPage() {
-  const { user } = useAuthStore();
-  const canCreate = user?.role === Roles.ADMIN || user?.role === Roles.MENTOR;
+  const { data: leadScopeData } = useMyLeadScope();
+  const canCreate = Boolean(leadScopeData?.data?.isTeamLead);
 
   // View Mode: 'all' (Flat List) | 'teams' (Grouped by Team) | 'members' (Grouped by Member)
   const [viewMode, setViewMode] = useState<TaskViewMode>('all');
