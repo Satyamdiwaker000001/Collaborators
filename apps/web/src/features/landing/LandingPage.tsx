@@ -465,27 +465,75 @@ export const LandingPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {/* Desktop: Interlocking Chevron Arrow Chain */}
+          <div className="hidden lg:flex items-stretch w-full">
+            {ORGANIZATIONS.map((org, idx) => {
+              const isFirst = idx === 0;
+              const isLast = idx === ORGANIZATIONS.length - 1;
+              const clipPath = isFirst
+                ? 'polygon(0% 0%, calc(100% - 28px) 0%, 100% 50%, calc(100% - 28px) 100%, 0% 100%)'
+                : isLast
+                  ? 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 28px 50%)'
+                  : 'polygon(0% 0%, calc(100% - 28px) 0%, 100% 50%, calc(100% - 28px) 100%, 0% 100%, 28px 50%)';
+
+              const bgColors = [
+                'bg-[#111111] text-white',
+                'bg-[#232724] text-white',
+                'bg-[#145335] text-white',
+                'bg-[#0f5132] text-white',
+              ];
+
+              return (
+                <article
+                  key={org.code}
+                  style={{ clipPath }}
+                  className={`relative flex-1 min-h-[210px] flex flex-col justify-between gap-5 py-7 ${
+                    isFirst ? 'pl-8 pr-12 rounded-l-3xl' : isLast ? 'pl-14 pr-8 rounded-r-3xl' : 'pl-14 pr-12'
+                  } ${!isFirst ? '-ml-5' : ''} ${bgColors[idx] || bgColors[0]} transition-transform duration-200 hover:-translate-y-0.5`}
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex h-8 px-3 items-center justify-center rounded-full bg-white/15 text-[11px] font-semibold tracking-wider text-white">
+                        {org.code}
+                      </span>
+                      <span className="text-[11px] font-medium text-white/65">
+                        0{idx + 1} · {org.tier}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-semibold tracking-[-0.02em] text-white leading-snug">
+                      {org.name}
+                    </h3>
+                  </div>
+                  <p className="text-xs text-white/75 leading-relaxed">{org.summary}</p>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Mobile / Tablet: Stacked Connected Cards with Down Arrows */}
+          <div className="flex flex-col lg:hidden">
             {ORGANIZATIONS.map((org, idx) => (
-              <article
-                key={org.code}
-                className="rounded-3xl bg-white border border-black/[0.05] p-6 flex flex-col justify-between gap-6 shadow-[0_10px_30px_-18px_rgba(17,17,17,0.12)] hover:-translate-y-0.5 hover:border-black/[0.12] transition-all"
-              >
-                <div className="space-y-3">
+              <React.Fragment key={org.code}>
+                <article className="rounded-3xl bg-white border border-black/[0.06] p-6 space-y-3 shadow-[0_8px_24px_-16px_rgba(17,17,17,0.12)]">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-10 px-3.5 items-center justify-center rounded-2xl bg-[#111111] text-white text-xs font-semibold tracking-wide">
+                    <span className="inline-flex h-9 px-3.5 items-center justify-center rounded-full bg-[#111111] text-white text-xs font-semibold tracking-wide">
                       {org.code}
                     </span>
                     <span className="rounded-full bg-[#f3f3ef] px-2.5 py-0.5 text-[10px] font-medium text-[#6b6b66]">
                       0{idx + 1} · {org.tier}
                     </span>
                   </div>
-                  <h3 className="text-base font-semibold tracking-[-0.015em] text-[#111111] pt-1">
+                  <h3 className="text-base font-semibold tracking-[-0.015em] text-[#111111]">
                     {org.name}
                   </h3>
-                </div>
-                <p className="text-xs text-[#6b6b66] leading-relaxed">{org.summary}</p>
-              </article>
+                  <p className="text-xs text-[#6b6b66] leading-relaxed">{org.summary}</p>
+                </article>
+                {idx < ORGANIZATIONS.length - 1 && (
+                  <div className="flex justify-center py-2 text-[#0f5132]" aria-hidden="true">
+                    <ArrowDown className="w-5 h-5" />
+                  </div>
+                )}
+              </React.Fragment>
             ))}
           </div>
         </section>
