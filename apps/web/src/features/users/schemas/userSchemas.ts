@@ -10,7 +10,7 @@ export const inviteUserSchema = z.object({
   bio: z.string().trim().max(1000).optional(),
   joiningDate: z.string().min(1, 'Joining date is required'),
   role: z.enum([Roles.MENTOR, Roles.DEVELOPER] as [Role, ...Role[]], {
-    errorMap: () => ({ message: 'Please select an eligible role (Mentor, Developer, Candidate)' }),
+    error: 'Please select an eligible role (Mentor or Developer)',
   }),
 });
 
