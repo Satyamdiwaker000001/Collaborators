@@ -29,105 +29,116 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
       a.status === 'SHORTLISTED' ||
       a.status === 'ASSESSMENT_PENDING' ||
       a.status === 'ASSESSMENT_COMPLETED' ||
-      a.status === 'SELECTED'
+      a.status === 'SELECTED',
   ).length;
 
   const inExamCount = applications.filter(
-    (a) => a.status === 'ASSESSMENT_PENDING' || a.status === 'ASSESSMENT_COMPLETED'
+    (a) => a.status === 'ASSESSMENT_PENDING' || a.status === 'ASSESSMENT_COMPLETED',
   ).length;
 
   const recruitedCount = applications.filter((a) => a.status === 'SELECTED').length;
-
   const yieldRate = totalApps > 0 ? ((recruitedCount / totalApps) * 100).toFixed(1) : '0.0';
 
   return (
-    <div className="space-y-6">
-      {/* Overview Header */}
-      <div className="glass-surface rounded-2xl border border-[#e8e8e4] p-5 shadow-xs">
-        <h2 className="text-base font-extrabold text-slate-900 tracking-tight">
-          Recruitment Workspace Overview
+    <div className="space-y-5">
+      {/* Header */}
+      <div className="px-1">
+        <h2 className="text-2xl sm:text-3xl font-normal tracking-[-0.03em] text-[#111111] dark:text-stone-100 leading-tight">
+          Recruitment Overview
         </h2>
-        <p className="text-xs text-slate-500 mt-0.5">
-          Real-time candidate pipeline health and recruitment drive activity.
+        <p className="text-sm text-[#6b6b66] dark:text-zinc-400 mt-1">
+          Candidate pipeline health and active intake drive activity.
         </p>
+      </div>
 
-        {/* 4 Pipeline Stat Cards */}
-        <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-2xs">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-              Total Applications
-            </span>
-            <div className="text-2xl font-black text-slate-900 mt-1">{totalApps}</div>
-            <span className="text-[11px] text-slate-400 mt-0.5 block">Across all hiring drives</span>
+      {/* Atrium Hero KPI Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="atrium-grad-green rounded-3xl p-5 text-[#111111] flex flex-col justify-between min-h-[132px]">
+          <span className="text-xs font-medium text-[#111111]/75">Total Applications</span>
+          <div>
+            <div className="atrium-dot-num text-3xl font-bold tabular-nums">{totalApps}</div>
+            <span className="text-[11px] text-[#111111]/65 mt-0.5 block">Across all drives</span>
           </div>
+        </div>
 
-          <div className="p-4 rounded-xl bg-[#f2f2f0] border border-[#e8e8e4]/80 shadow-2xs">
-            <span className="text-[10px] font-bold text-[#111111] uppercase tracking-wider">
-              Screened & Shortlisted
+        <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-5 flex flex-col justify-between min-h-[132px]">
+          <span className="text-xs font-medium text-[#6b6b66] dark:text-zinc-400">Shortlisted</span>
+          <div>
+            <div className="text-3xl font-normal tracking-[-0.03em] text-[#111111] dark:text-stone-100 tabular-nums">
+              {shortlistedCount}
+            </div>
+            <span className="text-[11px] text-[#6b6b66] dark:text-zinc-400 mt-0.5 block">
+              Qualified for exam
             </span>
-            <div className="text-2xl font-black text-[#111111] mt-1">{shortlistedCount}</div>
-            <span className="text-[11px] text-[#111111] mt-0.5 block">Qualified for technical round</span>
           </div>
+        </div>
 
-          <div className="p-4 rounded-xl bg-[#f2f2f0] border border-[#e8e8e4]/80 shadow-2xs">
-            <span className="text-[10px] font-bold text-[#111111] uppercase tracking-wider">
-              Assessment & Evaluation
+        <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-5 flex flex-col justify-between min-h-[132px]">
+          <span className="text-xs font-medium text-[#6b6b66] dark:text-zinc-400">In Evaluation</span>
+          <div>
+            <div className="text-3xl font-normal tracking-[-0.03em] text-[#111111] dark:text-stone-100 tabular-nums">
+              {inExamCount}
+            </div>
+            <span className="text-[11px] text-[#6b6b66] dark:text-zinc-400 mt-0.5 block">
+              Exam or review
             </span>
-            <div className="text-2xl font-black text-[#111111] mt-1">{inExamCount}</div>
-            <span className="text-[11px] text-[#111111] mt-0.5 block">In test or review</span>
           </div>
+        </div>
 
-          <div className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/80 shadow-2xs">
-            <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">
-              Recruited Developers
-            </span>
-            <div className="text-2xl font-black text-emerald-700 mt-1">{recruitedCount}</div>
-            <span className="text-[11px] text-emerald-600 mt-0.5 block">Yield ratio: {yieldRate}%</span>
+        <div className="atrium-grad-violet rounded-3xl p-5 text-white flex flex-col justify-between min-h-[132px]">
+          <span className="text-xs font-medium text-white/85">Selected</span>
+          <div>
+            <div className="atrium-dot-num text-3xl font-bold tabular-nums">{recruitedCount}</div>
+            <span className="text-[11px] text-white/80 mt-0.5 block">Yield: {yieldRate}%</span>
           </div>
         </div>
       </div>
 
       {/* Active Drives Snapshot */}
-      <div className="glass-surface rounded-2xl border border-[#e8e8e4] p-5 shadow-xs">
-        <div className="flex items-center justify-between pb-3 border-b border-[#e8e8e4]/60">
+      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-6 space-y-4">
+        <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Briefcase className="w-4.5 h-4.5 text-[#111111]" />
-            <h3 className="text-sm font-extrabold text-slate-900">Active Recruitment Drives</h3>
+            <Briefcase className="w-4 h-4 text-[#111111] dark:text-stone-100" />
+            <h3 className="text-sm font-medium text-[#111111] dark:text-stone-100">
+              Active Recruitment Drives
+            </h3>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('drives')}
-            className="text-xs font-bold text-[#111111] hover:text-[#3f3f46] transition-colors cursor-pointer"
+            className="rounded-full border border-black/[0.08] dark:border-white/10 px-3.5 py-1 text-xs font-medium text-[#111111] dark:text-white hover:bg-[#f2f2f0] dark:hover:bg-white/10 transition-colors cursor-pointer"
           >
-            View All Drives &rarr;
+            View all drives
           </button>
         </div>
 
         {activeDrives.length === 0 ? (
-          <div className="py-8 text-center text-xs text-slate-500">
-            No active open drives right now. Go to <strong>Drives</strong> to publish an intake drive.
+          <div className="rounded-2xl bg-[#f7f7f5] dark:bg-white/[0.04] py-8 px-4 text-center text-xs text-[#6b6b66] dark:text-zinc-400">
+            No active open drives right now. Go to <strong className="text-[#111111] dark:text-white">Drives</strong> to publish an intake drive.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {activeDrives.map((drive) => {
               const driveApps = applications.filter((a) => a.drive_id === drive.id);
               return (
                 <div
                   key={drive.id}
-                  className="p-4 rounded-xl bg-white border border-slate-200 flex items-center justify-between hover:border-[#b7c9bd] hover:shadow-xs transition-all"
+                  className="p-4 rounded-2xl bg-[#f7f7f5] dark:bg-white/[0.04] border border-black/[0.04] dark:border-white/10 flex items-center justify-between gap-3"
                 >
-                  <div>
-                    <h4 className="text-xs font-extrabold text-slate-900">{drive.name}</h4>
-                    <span className="text-[11px] text-slate-500 font-medium">
-                      {driveApps.length} candidate applications submitted
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-medium text-[#111111] dark:text-stone-100 truncate">
+                      {drive.name}
+                    </h4>
+                    <span className="text-xs text-[#6b6b66] dark:text-zinc-400">
+                      {driveApps.length} applications
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => onNavigate('applications', drive.id)}
-                    className="inline-flex items-center gap-1 px-3 py-1 text-xs font-bold text-[#111111] bg-[#f2f2f0] hover:bg-[#e8e8e4] rounded-lg transition-colors cursor-pointer"
+                    className="inline-flex h-8 shrink-0 items-center gap-1.5 px-3.5 text-xs font-medium text-white dark:text-[#111111] bg-[#111111] dark:bg-white hover:bg-[#27272a] dark:hover:bg-stone-200 rounded-full transition-colors cursor-pointer"
                   >
-                    <span>Manage</span>
+                    Manage
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -137,18 +148,18 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         )}
       </div>
 
-      {/* Quick Action Funnel Stepper */}
-      <div className="glass-surface rounded-2xl border border-[#e8e8e4] p-5 shadow-xs">
-        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">
-          Recruitment Workflow Pipeline
+      {/* Pipeline Quick Steps */}
+      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-6 space-y-3">
+        <h3 className="text-xs font-medium text-[#8c8c85] dark:text-zinc-400">
+          Pipeline stages
         </h3>
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
           {[
-            { id: 'drives', label: '1. Drives', desc: 'Create & Publish', icon: Briefcase },
-            { id: 'applications', label: '2. Applications', desc: 'Screen Profiles', icon: Users },
-            { id: 'assessments', label: '3. Assessments', desc: 'Conduct Exams', icon: FileCheck2 },
-            { id: 'evaluation', label: '4. Evaluation', desc: 'Scores & Interview', icon: Award },
-            { id: 'selection', label: '5. Final Selection', desc: 'Provision Devs', icon: ShieldCheck },
+            { id: 'drives', label: 'Drives', desc: 'Create & publish', icon: Briefcase },
+            { id: 'applications', label: 'Applications', desc: 'Screen profiles', icon: Users },
+            { id: 'assessment', label: 'Assessments', desc: 'Conduct exams', icon: FileCheck2 },
+            { id: 'evaluation', label: 'Evaluation', desc: 'Scores & review', icon: Award },
+            { id: 'selection', label: 'Selection', desc: 'Provision devs', icon: ShieldCheck },
           ].map((step) => {
             const Icon = step.icon;
             return (
@@ -156,11 +167,11 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                 key={step.id}
                 type="button"
                 onClick={() => onNavigate(step.id)}
-                className="p-3 rounded-xl bg-white/80 border border-slate-200 text-left hover:border-[#b7c9bd] hover:shadow-2xs transition-all cursor-pointer group"
+                className="p-4 rounded-2xl bg-[#f7f7f5] dark:bg-white/[0.04] border border-black/[0.04] dark:border-white/10 text-left hover:border-black/[0.14] dark:hover:border-white/20 transition-all cursor-pointer"
               >
-                <Icon className="w-4 h-4 text-[#111111] group-hover:scale-110 transition-transform mb-1.5" />
-                <div className="text-xs font-bold text-slate-900">{step.label}</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">{step.desc}</div>
+                <Icon className="w-4 h-4 text-[#111111] dark:text-stone-200 mb-2" />
+                <p className="text-xs font-medium text-[#111111] dark:text-stone-100">{step.label}</p>
+                <p className="text-[11px] text-[#6b6b66] dark:text-zinc-400 mt-0.5">{step.desc}</p>
               </button>
             );
           })}

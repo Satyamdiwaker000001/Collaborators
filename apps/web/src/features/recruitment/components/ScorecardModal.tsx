@@ -112,17 +112,17 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <Award className="w-5 h-5 text-[#111111]" />
-              <h2 className="text-base font-bold text-slate-900 tracking-tight">
+              <h2 className="text-base font-bold text-[#111111] dark:text-stone-100 tracking-tight">
                 Candidate Assessment Scorecard
               </h2>
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-[#6b6b66] dark:text-zinc-400 mt-1">
               Objective technical grading and question-level evaluation details
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+            className="p-1 rounded-lg text-slate-400 hover:text-[#6b6b66] dark:text-zinc-300 hover:bg-slate-100 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -133,8 +133,8 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
           {/* Candidate & Assessment Meta Banner */}
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <h3 className="text-sm font-bold text-slate-900">{candidateName}</h3>
-              <p className="text-xs text-slate-500 font-mono">{candidateEmail}</p>
+              <h3 className="text-sm font-bold text-[#111111] dark:text-stone-100">{candidateName}</h3>
+              <p className="text-xs text-[#6b6b66] dark:text-zinc-400 font-mono">{candidateEmail}</p>
               {driveTitle && (
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#111111] mt-1">
                   <Briefcase className="w-3.5 h-3.5" />
@@ -144,7 +144,7 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
             </div>
 
             <div className="sm:text-right space-y-1">
-              <span className="text-xs font-semibold text-slate-500">Assessment:</span>
+              <span className="text-xs font-semibold text-[#6b6b66] dark:text-zinc-400">Assessment:</span>
               <p className="text-sm font-bold text-slate-800">{assessmentTitle}</p>
               {submittedAt && (
                 <div className="flex items-center sm:justify-end gap-1 text-[11px] text-slate-400">
@@ -161,7 +161,7 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                 Total Score
               </span>
-              <div className="text-2xl font-black text-slate-900 mt-1">
+              <div className="text-2xl font-semibold tracking-[-0.02em] text-[#111111] dark:text-stone-100 mt-1">
                 {obtainedMarks} <span className="text-sm font-semibold text-slate-400">/ {totalMarks}</span>
               </div>
             </div>
@@ -170,7 +170,7 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                 Percentage
               </span>
-              <div className="text-2xl font-black text-[#111111] mt-1">
+              <div className="text-2xl font-semibold tracking-[-0.02em] text-[#111111] mt-1">
                 {percentage}%
               </div>
             </div>
@@ -196,14 +196,14 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
           {/* Question Breakdown Section */}
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+              <h4 className="text-xs font-bold text-[#111111] dark:text-stone-100 uppercase tracking-wider flex items-center gap-1.5">
                 <FileCheck2 className="w-4 h-4 text-[#111111]" />
                 Question-Wise Breakdown ({questionDetails.length > 0 ? questionDetails.length : 'Automated Objective Scoring'})
               </h4>
             </div>
 
             {questionDetails.length === 0 ? (
-              <div className="p-6 rounded-xl bg-slate-50 border border-slate-200 text-center space-y-1 text-xs text-slate-500">
+              <div className="p-6 rounded-xl bg-slate-50 border border-slate-200 text-center space-y-1 text-xs text-[#6b6b66] dark:text-zinc-400">
                 <HelpCircle className="w-6 h-6 mx-auto text-slate-400 mb-1" />
                 <p className="font-semibold text-slate-700">Detailed itemized questions not logged in this session.</p>
                 <p>Overall objective evaluation was verified with total marks {obtainedMarks} / {totalMarks}.</p>
@@ -224,7 +224,7 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
                         <span className="text-[11px] font-bold text-slate-400 uppercase">
                           Question {idx + 1}
                         </span>
-                        <p className="text-xs font-bold text-slate-900">{q.questionText}</p>
+                        <p className="text-xs font-bold text-[#111111] dark:text-stone-100">{q.questionText}</p>
                       </div>
                       <div className="text-right shrink-0">
                         <span
@@ -241,15 +241,15 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
                     </div>
 
                     <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-                      <div className="p-2 rounded-lg bg-white/80 border border-slate-200/60">
-                        <span className="font-semibold text-slate-500">Candidate Choice:</span>
+                      <div className="p-2 rounded-full bg-white/80 border border-slate-200/60">
+                        <span className="font-semibold text-[#6b6b66] dark:text-zinc-400">Candidate Choice:</span>
                         <p className="text-slate-800 font-medium mt-0.5">
                           {q.candidateAnswers?.length ? q.candidateAnswers.join(', ') : '(No answer selected)'}
                         </p>
                       </div>
 
-                      <div className="p-2 rounded-lg bg-white/80 border border-slate-200/60">
-                        <span className="font-semibold text-slate-500">Correct Answer:</span>
+                      <div className="p-2 rounded-full bg-white/80 border border-slate-200/60">
+                        <span className="font-semibold text-[#6b6b66] dark:text-zinc-400">Correct Answer:</span>
                         <p className="text-slate-800 font-medium mt-0.5">
                           {q.correctAnswers?.length ? q.correctAnswers.join(', ') : 'Verified Answer Key'}
                         </p>
@@ -262,8 +262,8 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
           </div>
 
           {/* Per-Candidate Interview & Final Marksheet Input */}
-          <div className="p-5 rounded-2xl bg-[#f2f2f0]/70 border border-[#e8e8e4] space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e8e8e4] pb-3">
+          <div className="p-5 rounded-2xl bg-[#f2f2f0]/70 border border-black/[0.06] dark:border-white/10 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-black/[0.06] dark:border-white/10 pb-3">
               <div>
                 <h3 className="text-sm font-bold text-[#111111] flex items-center gap-2">
                   <Award className="w-4 h-4 text-[#111111]" />
@@ -274,10 +274,10 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-lg bg-white border border-[#e8e8e4] text-xs font-bold text-[#111111]">
+                <span className="px-2.5 py-1 rounded-full bg-white border border-black/[0.06] dark:border-white/10 text-xs font-bold text-[#111111]">
                   Interview: {totalInterviewScore}/100
                 </span>
-                <span className="px-2.5 py-1 rounded-lg bg-[#111111] text-white text-xs font-bold">
+                <span className="px-2.5 py-1 rounded-full bg-[#111111] text-white text-xs font-bold">
                   Combined: {combinedScore}%
                 </span>
               </div>
@@ -290,7 +290,7 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
                 { label: 'Communication', value: commScore, setter: setCommScore },
                 { label: 'System / Domain', value: domainScore, setter: setDomainScore },
               ].map((item) => (
-                <div key={item.label} className="bg-white p-3 rounded-xl border border-[#e8e8e4] space-y-1.5">
+                <div key={item.label} className="bg-white p-3 rounded-xl border border-black/[0.06] dark:border-white/10 space-y-1.5">
                   <label className="text-[11px] font-semibold text-[#6b6b66] block">
                     {item.label} (0–25)
                   </label>
@@ -300,7 +300,7 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
                     max={25}
                     value={item.value}
                     onChange={(e) => item.setter(Math.min(25, Math.max(0, Number(e.target.value) || 0)))}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#eef2f7] text-sm font-bold text-[#111111] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#111111]/20"
+                    className="w-full px-2.5 py-1.5 rounded-full bg-[#eef2f7] text-sm font-bold text-[#111111] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#111111]/20"
                   />
                 </div>
               ))}
@@ -314,7 +314,7 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
                 <select
                   value={recommendation}
                   onChange={(e) => setRecommendation(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-white border border-[#e8e8e4] text-xs font-semibold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/20"
+                  className="w-full px-3 py-2 rounded-full bg-white border border-black/[0.06] dark:border-white/10 text-xs font-semibold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/20"
                 >
                   <option value="RECOMMENDED">RECOMMENDED</option>
                   <option value="HOLD">HOLD</option>
@@ -330,7 +330,7 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Key strengths, coding clarity, or interview remarks..."
-                  className="w-full px-3 py-2 rounded-lg bg-white border border-[#e8e8e4] text-xs text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/20"
+                  className="w-full px-3 py-2 rounded-full bg-white border border-black/[0.06] dark:border-white/10 text-xs text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/20"
                 />
               </div>
             </div>

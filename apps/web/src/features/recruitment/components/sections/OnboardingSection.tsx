@@ -47,17 +47,17 @@ export const OnboardingSection: React.FC<OnboardingSectionProps> = ({
   return (
     <div className="space-y-5">
       {/* Onboarding Header */}
-      <div className="glass-surface rounded-2xl border border-[#e8e8e4] bg-gradient-to-r from-purple-50/40 via-white to-sky-50/40 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] bg-gradient-to-r from-purple-50/40 via-white to-sky-50/40 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#111111] text-white shadow-2xs">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#111111] text-white shadow-2xs">
               <ShieldCheck className="w-4 h-4" />
             </div>
-            <h2 className="text-sm font-black text-slate-900 tracking-tight">
+            <h2 className="text-sm font-semibold tracking-[-0.02em] text-[#111111] dark:text-stone-100 tracking-tight">
               Developer Onboarding & Internal Accounts
             </h2>
           </div>
-          <p className="text-xs text-slate-500 mt-1 max-w-xl">
+          <p className="text-xs text-[#6b6b66] dark:text-zinc-400 mt-1 max-w-xl">
             Directory of recruited candidates provisioned as internal Developers with official credentials and synchronized with the Members directory.
           </p>
         </div>
@@ -82,10 +82,10 @@ export const OnboardingSection: React.FC<OnboardingSectionProps> = ({
           icon={<UserCheck className="w-6 h-6 text-[#111111]" />}
         />
       ) : (
-        <div className="glass-surface rounded-2xl border border-[#e8e8e4] overflow-hidden shadow-xs">
+        <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#f2f2f0] border-b border-[#e8e8e4] text-[#111111] font-bold uppercase tracking-wider text-[10px]">
+              <thead className="bg-[#f2f2f0] border-b border-black/[0.06] dark:border-white/10 text-[#111111] font-bold uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="py-3 px-4">Developer Profile</th>
                   <th className="py-3 px-4">Origin Candidate Email</th>
@@ -107,9 +107,9 @@ export const OnboardingSection: React.FC<OnboardingSectionProps> = ({
 
                   return (
                     <tr key={app.id} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3 px-4 font-bold text-slate-900">
+                      <td className="py-3 px-4 font-bold text-[#111111] dark:text-stone-100">
                         <div className="flex items-center gap-2">
-                          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#e8e8e4] text-[#111111] font-black text-xs">
+                          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#e8e8e4] text-[#111111] font-semibold tracking-[-0.02em] text-xs">
                             {candidate?.full_name?.charAt(0) || 'D'}
                           </div>
                           <div>
@@ -121,7 +121,7 @@ export const OnboardingSection: React.FC<OnboardingSectionProps> = ({
                         </div>
                       </td>
 
-                      <td className="py-3 px-4 font-mono text-slate-500 text-[11px]">
+                      <td className="py-3 px-4 font-mono text-[#6b6b66] dark:text-zinc-400 text-[11px]">
                         {candidate?.email}
                       </td>
 
@@ -148,13 +148,13 @@ export const OnboardingSection: React.FC<OnboardingSectionProps> = ({
                       </td>
 
                       <td className="py-3 px-4">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#e8e8e4] text-[#111111] border border-[#e8e8e4]">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#e8e8e4] text-[#111111] border border-black/[0.06] dark:border-white/10">
                           DEVELOPER
                         </span>
                       </td>
 
                       <td className="py-3 px-4 text-right">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d] dark:bg-lime-400/15 dark:text-lime-300 dark:border-lime-400/20">
                           Active & Synchronized
                         </span>
                       </td>

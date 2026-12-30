@@ -195,18 +195,18 @@ export const FinalSelectedSection: React.FC<FinalSelectedSectionProps> = ({
       />
 
       {/* Recruitment Status Header Bar */}
-      <div className="glass-surface rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50/40 via-white to-sky-50/40 p-5 shadow-xs">
+      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] border border-emerald-200 bg-gradient-to-r from-emerald-50/40 via-white to-sky-50/40 p-5 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-2xs">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-white shadow-2xs">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
-              <h2 className="text-sm font-black text-slate-900 tracking-tight">
+              <h2 className="text-sm font-semibold tracking-[-0.02em] text-[#111111] dark:text-stone-100 tracking-tight">
                 Final Selection & Developer Provisioning
               </h2>
             </div>
-            <p className="text-xs text-slate-500 mt-1 max-w-xl">
+            <p className="text-xs text-[#6b6b66] dark:text-zinc-400 mt-1 max-w-xl">
               Confirm final recruitment of qualified merit candidates. Authorized execution provisions official internal Developer accounts and updates the Members directory.
             </p>
           </div>
@@ -217,7 +217,7 @@ export const FinalSelectedSection: React.FC<FinalSelectedSectionProps> = ({
                 type="button"
                 onClick={() => setIsConfirmModalOpen(true)}
                 disabled={selectedAppIds.length === 0 || isRecruiting}
-                className="inline-flex items-center gap-2 px-5 py-2 text-xs font-black text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 rounded-xl shadow-xs transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold tracking-[-0.02em] text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 rounded-xl shadow-xs transition-all cursor-pointer"
               >
                 <UserCheck className="w-4 h-4" />
                 <span>
@@ -239,22 +239,22 @@ export const FinalSelectedSection: React.FC<FinalSelectedSectionProps> = ({
         <div className="mt-4 pt-4 border-t border-emerald-100 grid grid-cols-2 sm:grid-cols-3 gap-3">
           <div className="p-3 rounded-xl bg-white/80 border border-slate-200/80">
             <span className="text-[10px] font-bold text-slate-400 uppercase">Eligible for Selection</span>
-            <div className="text-lg font-black text-slate-900 mt-0.5">{eligibleCandidates.length}</div>
+            <div className="text-lg font-semibold tracking-[-0.02em] text-[#111111] dark:text-stone-100 mt-0.5">{eligibleCandidates.length}</div>
           </div>
-          <div className="p-3 rounded-xl bg-[#f2f2f0] border border-[#e8e8e4]/80">
+          <div className="p-3 rounded-xl bg-[#f2f2f0] border border-black/[0.06] dark:border-white/10/80">
             <span className="text-[10px] font-bold text-[#111111] uppercase">Selected via Checkbox</span>
-            <div className="text-lg font-black text-[#111111] mt-0.5">{selectedAppIds.length}</div>
+            <div className="text-lg font-semibold tracking-[-0.02em] text-[#111111] mt-0.5">{selectedAppIds.length}</div>
           </div>
-          <div className="p-3 rounded-xl bg-[#f2f2f0] border border-[#e8e8e4]/80">
+          <div className="p-3 rounded-xl bg-[#f2f2f0] border border-black/[0.06] dark:border-white/10/80">
             <span className="text-[10px] font-bold text-[#111111] uppercase">Active Recruited Developers</span>
-            <div className="text-lg font-black text-[#111111] mt-0.5">{provisionedCandidates.length}</div>
+            <div className="text-lg font-semibold tracking-[-0.02em] text-[#111111] mt-0.5">{provisionedCandidates.length}</div>
           </div>
         </div>
       </div>
 
       {/* Part A: Eligible Qualified Candidates Awaiting Recruitment */}
-      <div className="glass-surface rounded-2xl border border-[#e8e8e4] overflow-hidden shadow-xs">
-        <div className="px-5 py-3.5 bg-[#e8e8e4]/30 border-b border-[#e8e8e4] flex items-center justify-between">
+      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] overflow-hidden shadow-xs">
+        <div className="px-5 py-3.5 bg-[#f2f2f0]/70 dark:bg-white/[0.06] border-b border-black/[0.06] dark:border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[#111111]" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
@@ -275,13 +275,13 @@ export const FinalSelectedSection: React.FC<FinalSelectedSectionProps> = ({
         </div>
 
         {eligibleCandidates.length === 0 ? (
-          <div className="p-8 text-center text-xs text-slate-500">
+          <div className="p-8 text-center text-xs text-[#6b6b66] dark:text-zinc-400">
             No candidates awaiting final confirmation. Candidates must score &ge; cutoff in Merit List to qualify.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50/60 border-b border-slate-100 text-slate-500 font-bold uppercase text-[10px]">
+              <thead className="bg-slate-50/60 border-b border-slate-100 text-[#6b6b66] dark:text-zinc-400 font-bold uppercase text-[10px]">
                 <tr>
                   <th className="py-2.5 px-4 w-10">Select</th>
                   <th className="py-2.5 px-4">Candidate Profile</th>
@@ -309,26 +309,26 @@ export const FinalSelectedSection: React.FC<FinalSelectedSectionProps> = ({
                           className="w-4 h-4 text-[#111111] rounded-sm cursor-pointer"
                         />
                       </td>
-                      <td className="py-3 px-4 font-bold text-slate-900">
+                      <td className="py-3 px-4 font-bold text-[#111111] dark:text-stone-100">
                         <div>{c.candidateName}</div>
                         <div className="text-[11px] font-normal text-slate-400 font-mono">
                           {c.candidateEmail}
                         </div>
                       </td>
                       <td className="py-3 px-4">
-                        <span className="font-extrabold text-[#111111]">{c.finalScore}</span>
+                        <span className="font-medium tracking-[-0.015em] text-[#111111]">{c.finalScore}</span>
                       </td>
                       <td className="py-3 px-4 font-bold text-slate-700">
                         {c.finalPercentage}%
                       </td>
                       <td className="py-3 px-4">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d] dark:bg-lime-400/15 dark:text-lime-300 dark:border-lime-400/20">
                           <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                           QUALIFIED
                         </span>
                       </td>
                       <td className="py-3 px-4 text-right">
-                        <span className="text-[11px] font-semibold text-slate-500">
+                        <span className="text-[11px] font-semibold text-[#6b6b66] dark:text-zinc-400">
                           Ready for Provisioning
                         </span>
                       </td>
@@ -342,8 +342,8 @@ export const FinalSelectedSection: React.FC<FinalSelectedSectionProps> = ({
       </div>
 
       {/* Part B: Already Recruited & Provisioned Developers */}
-      <div className="glass-surface rounded-2xl border border-[#e8e8e4] overflow-hidden shadow-xs">
-        <div className="px-5 py-3.5 bg-[#f2f2f0] border-b border-[#e8e8e4] flex items-center justify-between">
+      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] overflow-hidden shadow-xs">
+        <div className="px-5 py-3.5 bg-[#f2f2f0] border-b border-black/[0.06] dark:border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#111111]" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#111111]">
@@ -356,13 +356,13 @@ export const FinalSelectedSection: React.FC<FinalSelectedSectionProps> = ({
         </div>
 
         {provisionedCandidates.length === 0 ? (
-          <div className="p-8 text-center text-xs text-slate-500">
+          <div className="p-8 text-center text-xs text-[#6b6b66] dark:text-zinc-400">
             No candidates recruited yet from this drive. Select eligible candidates above to recruit.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50/60 border-b border-slate-100 text-slate-500 font-bold uppercase text-[10px]">
+              <thead className="bg-slate-50/60 border-b border-slate-100 text-[#6b6b66] dark:text-zinc-400 font-bold uppercase text-[10px]">
                 <tr>
                   <th className="py-2.5 px-4">Developer</th>
                   <th className="py-2.5 px-4">Candidate Origin Email</th>
@@ -375,15 +375,15 @@ export const FinalSelectedSection: React.FC<FinalSelectedSectionProps> = ({
               <tbody className="divide-y divide-slate-100">
                 {provisionedCandidates.map((dev) => (
                   <tr key={dev.applicationId} className="hover:bg-slate-50/70 transition-colors">
-                    <td className="py-3 px-4 font-bold text-slate-900">
+                    <td className="py-3 px-4 font-bold text-[#111111] dark:text-stone-100">
                       <div className="flex items-center gap-2">
-                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#e8e8e4] text-[#111111] font-extrabold text-[10px]">
+                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#e8e8e4] text-[#111111] font-medium tracking-[-0.015em] text-[10px]">
                           {dev.candidateName.charAt(0)}
                         </div>
                         <span>{dev.candidateName}</span>
                       </div>
                     </td>
-                    <td className="py-3 px-4 font-mono text-slate-500 text-[11px]">
+                    <td className="py-3 px-4 font-mono text-[#6b6b66] dark:text-zinc-400 text-[11px]">
                       {dev.candidateEmail}
                     </td>
                     <td className="py-3 px-4 font-mono font-bold text-[#111111] text-[11px]">
@@ -411,11 +411,11 @@ export const FinalSelectedSection: React.FC<FinalSelectedSectionProps> = ({
                     <td className="py-3 px-4 font-mono font-bold text-slate-700">
                       {dev.developerCode}
                     </td>
-                    <td className="py-3 px-4 text-slate-500 text-[11px]">
+                    <td className="py-3 px-4 text-[#6b6b66] dark:text-zinc-400 text-[11px]">
                       {new Date(dev.provisionedAt).toLocaleDateString()}
                     </td>
                     <td className="py-3 px-4 text-right">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#e8e8e4] text-[#111111] border border-[#e8e8e4]">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#e8e8e4] text-[#111111] border border-black/[0.06] dark:border-white/10">
                         <CheckCircle2 className="w-3 h-3 text-[#111111]" />
                         PROVISIONED
                       </span>
@@ -431,16 +431,16 @@ export const FinalSelectedSection: React.FC<FinalSelectedSectionProps> = ({
       {/* Explicit Final Confirmation Modal */}
       {isConfirmModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-lg rounded-2xl bg-white border border-[#e8e8e4] shadow-2xl p-6 space-y-4">
+          <div className="w-full max-w-lg rounded-2xl bg-white border border-black/[0.06] dark:border-white/10 shadow-2xl p-6 space-y-4">
             <div className="flex items-center gap-3">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 shadow-xs">
                 <UserCheck className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-extrabold text-base text-slate-900">
+                <h3 className="font-medium tracking-[-0.015em] text-base text-[#111111] dark:text-stone-100">
                   Confirm Final Recruitment & Provisioning
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-[#6b6b66] dark:text-zinc-400 mt-0.5">
                   Drive:{' '}
                   <span className="font-bold text-slate-800">
                     {activeDrive?.name || 'Recruitment Drive'}
@@ -456,7 +456,7 @@ export const FinalSelectedSection: React.FC<FinalSelectedSectionProps> = ({
               </div>
               <p className="text-xs text-amber-700 leading-relaxed">
                 You are about to recruit{' '}
-                <strong className="font-black text-amber-900">{selectedAppIds.length} candidate(s)</strong>.
+                <strong className="font-semibold tracking-[-0.02em] text-amber-900">{selectedAppIds.length} candidate(s)</strong>.
                 Internal Developer accounts with official organization credentials will be provisioned, and they will immediately become visible in the Members directory.
               </p>
             </div>
@@ -473,7 +473,7 @@ export const FinalSelectedSection: React.FC<FinalSelectedSectionProps> = ({
                     className="flex items-center justify-between text-xs py-1 border-b border-slate-100 last:border-none"
                   >
                     <span className="font-bold text-slate-800">{c.candidateName}</span>
-                    <span className="text-slate-500 font-mono text-[11px]">{c.candidateEmail}</span>
+                    <span className="text-[#6b6b66] dark:text-zinc-400 font-mono text-[11px]">{c.candidateEmail}</span>
                   </div>
                 ))}
             </div>
@@ -482,7 +482,7 @@ export const FinalSelectedSection: React.FC<FinalSelectedSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setIsConfirmModalOpen(false)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl"
+                className="px-4 py-2 text-xs font-bold text-[#6b6b66] dark:text-zinc-300 hover:bg-slate-100 rounded-xl"
               >
                 Cancel
               </button>
@@ -490,7 +490,7 @@ export const FinalSelectedSection: React.FC<FinalSelectedSectionProps> = ({
                 type="button"
                 onClick={handleExecuteRecruitment}
                 disabled={isRecruiting}
-                className="px-5 py-2 text-xs font-black text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-colors"
+                className="px-5 py-2 text-xs font-semibold tracking-[-0.02em] text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-colors"
               >
                 {isRecruiting ? 'Provisioning Accounts...' : 'Confirm & Recruit Developer(s)'}
               </button>

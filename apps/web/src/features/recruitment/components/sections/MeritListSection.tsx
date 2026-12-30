@@ -234,18 +234,18 @@ export const MeritListSection: React.FC<MeritListSectionProps> = ({
       />
 
       {/* Admin Merit Qualification Configuration Bar */}
-      <div className="glass-surface rounded-2xl border border-[#e8e8e4] bg-gradient-to-r from-indigo-50/40 via-white to-sky-50/40 p-5 shadow-xs">
+      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] bg-gradient-to-r from-indigo-50/40 via-white to-sky-50/40 p-5 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#111111] text-white shadow-2xs">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#111111] text-white shadow-2xs">
                 <Sliders className="w-4 h-4" />
               </div>
-              <h3 className="text-sm font-black text-slate-900 tracking-tight">
+              <h3 className="text-sm font-semibold tracking-[-0.02em] text-[#111111] dark:text-stone-100 tracking-tight">
                 Admin Merit Qualification Rule
               </h3>
               {activeRule && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d] dark:bg-lime-400/15 dark:text-lime-300 dark:border-lime-400/20">
                   Applied: Cutoff &ge; {activeRule.cutoffValue}
                   {activeRule.cutoffType === 'PERCENTAGE' ? '%' : ' Marks'}
                 </span>
@@ -257,11 +257,11 @@ export const MeritListSection: React.FC<MeritListSectionProps> = ({
           {isAdmin && (
             <div className="flex items-center gap-3 flex-wrap">
               <div className="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-slate-200 shadow-2xs">
-                <span className="text-xs font-bold text-slate-600">Metric:</span>
+                <span className="text-xs font-bold text-[#6b6b66] dark:text-zinc-300">Metric:</span>
                 <select
                   value={cutoffType}
                   onChange={(e) => setCutoffType(e.target.value as any)}
-                  className="text-xs font-bold text-slate-900 bg-transparent focus:outline-hidden"
+                  className="text-xs font-bold text-[#111111] dark:text-stone-100 bg-transparent focus:outline-hidden"
                 >
                   <option value="PERCENTAGE">Percentage (%)</option>
                   <option value="SCORE">Raw Score Marks</option>
@@ -269,7 +269,7 @@ export const MeritListSection: React.FC<MeritListSectionProps> = ({
               </div>
 
               <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-2xs">
-                <span className="text-xs font-bold text-slate-600">Cutoff:</span>
+                <span className="text-xs font-bold text-[#6b6b66] dark:text-zinc-300">Cutoff:</span>
                 <input
                   type="number"
                   min="0"
@@ -277,7 +277,7 @@ export const MeritListSection: React.FC<MeritListSectionProps> = ({
                   step="1"
                   value={cutoffValue}
                   onChange={(e) => setCutoffValue(Number(e.target.value))}
-                  className="w-16 text-xs font-black text-[#111111] focus:outline-hidden text-center border-b border-[#e8e8e4]"
+                  className="w-16 text-xs font-semibold tracking-[-0.02em] text-[#111111] focus:outline-hidden text-center border-b border-black/[0.06] dark:border-white/10"
                 />
                 <span className="text-xs font-bold text-slate-400">
                   {cutoffType === 'PERCENTAGE' ? '%' : 'pts'}
@@ -305,31 +305,31 @@ export const MeritListSection: React.FC<MeritListSectionProps> = ({
         )}
 
         {/* Qualification Summary Counter Cards */}
-        <div className="mt-4 pt-4 border-t border-[#e8e8e4]/80 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="mt-4 pt-4 border-t border-black/[0.06] dark:border-white/10/80 grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="p-2.5 rounded-xl bg-white/80 border border-slate-200/80">
             <span className="text-[10px] font-bold text-slate-400 uppercase">Total Evaluated</span>
-            <div className="text-base font-black text-slate-900">{summary.total}</div>
+            <div className="text-base font-semibold tracking-[-0.02em] text-[#111111] dark:text-stone-100">{summary.total}</div>
           </div>
           <div className="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80">
             <span className="text-[10px] font-bold text-emerald-600 uppercase">Qualified</span>
-            <div className="text-base font-black text-emerald-700">{summary.qualified}</div>
+            <div className="text-base font-semibold tracking-[-0.02em] text-emerald-700">{summary.qualified}</div>
           </div>
           <div className="p-2.5 rounded-xl bg-rose-50/80 border border-rose-200/80">
             <span className="text-[10px] font-bold text-rose-600 uppercase">Not Qualified</span>
-            <div className="text-base font-black text-rose-700">{summary.notQualified}</div>
+            <div className="text-base font-semibold tracking-[-0.02em] text-rose-700">{summary.notQualified}</div>
           </div>
           <div className="p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/80">
             <span className="text-[10px] font-bold text-slate-400 uppercase">Pending Marks</span>
-            <div className="text-base font-black text-slate-500">{summary.pending}</div>
+            <div className="text-base font-semibold tracking-[-0.02em] text-[#6b6b66] dark:text-zinc-400">{summary.pending}</div>
           </div>
         </div>
       </div>
 
       {/* Toolbar: Search, Filters & Selection CTA */}
-      <div className="glass-surface rounded-2xl border border-[#e8e8e4] p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Trophy className="w-4.5 h-4.5 text-amber-500" />
-          <h2 className="text-sm font-extrabold text-slate-900">
+          <h2 className="text-sm font-medium tracking-[-0.015em] text-[#111111] dark:text-stone-100">
             Official Merit Ranking List ({filteredRanked.length})
           </h2>
         </div>
@@ -363,7 +363,7 @@ export const MeritListSection: React.FC<MeritListSectionProps> = ({
           <button
             type="button"
             onClick={() => onNavigateToSelection(selectedDriveId)}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold text-white bg-[#111111] hover:bg-[#3f3f46] rounded-xl shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold text-white bg-[#111111] hover:bg-[#27272a] rounded-xl shadow-xs transition-colors cursor-pointer"
           >
             <span>Proceed to Selection ({summary.qualified})</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -375,7 +375,7 @@ export const MeritListSection: React.FC<MeritListSectionProps> = ({
       {isLoading ? (
         <div className="space-y-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="p-4 rounded-xl border border-slate-200 glass-surface">
+            <div key={i} className="p-4 rounded-xl border border-slate-200 bg-white dark:bg-[#161619] border border-black/[0.05] dark:border-white/10">
               <Skeleton className="h-5 w-1/3 rounded-md" />
               <Skeleton className="h-4 w-1/2 mt-2 rounded-md" />
             </div>
@@ -388,10 +388,10 @@ export const MeritListSection: React.FC<MeritListSectionProps> = ({
           icon={<Trophy className="w-6 h-6 text-amber-500" />}
         />
       ) : (
-        <div className="glass-surface rounded-2xl border border-[#e8e8e4] overflow-hidden shadow-xs">
+        <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#e8e8e4]/40 border-b border-[#e8e8e4] text-slate-600 font-bold uppercase tracking-wider text-[10px]">
+              <thead className="bg-[#e8e8e4]/40 border-b border-black/[0.06] dark:border-white/10 text-[#6b6b66] dark:text-zinc-300 font-bold uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="py-3 px-4">Rank</th>
                   <th className="py-3 px-4">Candidate</th>
@@ -415,18 +415,18 @@ export const MeritListSection: React.FC<MeritListSectionProps> = ({
                     }`}
                   >
                     {/* Rank */}
-                    <td className="py-3 px-4 font-black">
+                    <td className="py-3 px-4 font-semibold tracking-[-0.02em]">
                       <div className="flex items-center gap-1.5">
                         {c.rank === 1 && <Trophy className="w-4 h-4 text-amber-500" />}
                         <span
-                          className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-black ${
+                          className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold tracking-[-0.02em] ${
                             c.rank === 1
                               ? 'bg-amber-100 text-amber-800'
                               : c.rank === 2
                               ? 'bg-slate-200 text-slate-700'
                               : c.rank === 3
                               ? 'bg-amber-50 text-amber-700'
-                              : 'bg-slate-100 text-slate-500'
+                              : 'bg-slate-100 text-[#6b6b66] dark:text-zinc-400'
                           }`}
                         >
                           #{c.rank}
@@ -435,7 +435,7 @@ export const MeritListSection: React.FC<MeritListSectionProps> = ({
                     </td>
 
                     {/* Candidate */}
-                    <td className="py-3 px-4 font-bold text-slate-900">
+                    <td className="py-3 px-4 font-bold text-[#111111] dark:text-stone-100">
                       <div>{c.candidateName}</div>
                       <div className="text-[11px] font-normal text-slate-400 font-mono">
                         {c.candidateEmail}
@@ -445,7 +445,7 @@ export const MeritListSection: React.FC<MeritListSectionProps> = ({
                     {/* Assessment Marks */}
                     <td className="py-3 px-4">
                       {c.assessmentMarks !== null ? (
-                        <span className="font-extrabold text-slate-800">{c.assessmentMarks}</span>
+                        <span className="font-medium tracking-[-0.015em] text-slate-800">{c.assessmentMarks}</span>
                       ) : (
                         <span className="text-slate-400 italic">-</span>
                       )}
@@ -454,7 +454,7 @@ export const MeritListSection: React.FC<MeritListSectionProps> = ({
                     {/* Interview Marks */}
                     <td className="py-3 px-4">
                       {c.interviewMarks !== null ? (
-                        <span className="font-extrabold text-slate-800">{c.interviewMarks}</span>
+                        <span className="font-medium tracking-[-0.015em] text-slate-800">{c.interviewMarks}</span>
                       ) : (
                         <span className="text-slate-400 italic">-</span>
                       )}
@@ -462,7 +462,7 @@ export const MeritListSection: React.FC<MeritListSectionProps> = ({
 
                     {/* Final Score */}
                     <td className="py-3 px-4">
-                      <span className="font-black text-[#111111] text-sm bg-[#f2f2f0] px-2 py-0.5 rounded-md border border-[#e8e8e4]">
+                      <span className="font-semibold tracking-[-0.02em] text-[#111111] text-sm bg-[#f2f2f0] px-2 py-0.5 rounded-md border border-black/[0.06] dark:border-white/10">
                         {c.finalScore}
                       </span>
                     </td>
@@ -475,17 +475,17 @@ export const MeritListSection: React.FC<MeritListSectionProps> = ({
                     {/* Qualification Status Badge */}
                     <td className="py-3 px-4 text-right">
                       {c.qualificationStatus === 'QUALIFIED' ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d] dark:bg-lime-400/15 dark:text-lime-300 dark:border-lime-400/20">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                           QUALIFIED
                         </span>
                       ) : c.qualificationStatus === 'NOT_QUALIFIED' ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-300">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#ffe4e6] text-[#be123c] border border-[#fecdd3] dark:bg-rose-400/15 dark:text-rose-300 dark:border-rose-400/20">
                           <XCircle className="w-3.5 h-3.5 text-rose-600" />
                           NOT QUALIFIED
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-300">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-[#6b6b66] dark:text-zinc-300 border border-slate-300">
                           <Clock className="w-3.5 h-3.5" />
                           PENDING EVAL
                         </span>

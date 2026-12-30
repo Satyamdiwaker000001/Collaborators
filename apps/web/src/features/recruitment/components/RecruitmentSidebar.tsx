@@ -56,22 +56,19 @@ export const RecruitmentSidebar: React.FC<RecruitmentSidebarProps> = ({
 
   return (
     <aside className="w-full lg:w-64 shrink-0">
-      <div className="glass-surface rounded-2xl border border-[#e8e8e4] dark:border-white/10 p-4 shadow-xs">
-        {/* Header Title */}
-        <div className="pb-3 border-b border-[#e8e8e4] dark:border-white/10">
-          <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#111111] dark:bg-[#3f3f46] animate-pulse" />
-            Recruitment Management
+      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-4 shadow-[0_2px_12px_-4px_rgba(17,17,17,0.04)]">
+        <div className="pb-3.5 border-b border-black/[0.06] dark:border-white/10 px-1">
+          <h2 className="text-sm font-medium tracking-[-0.02em] text-[#111111] dark:text-stone-100">
+            Recruitment Pipeline
           </h2>
-          <div className="mt-1 flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#111111] dark:text-[#3f3f46] bg-[#e8e8e4]/60 dark:bg-sky-950/70 px-2 py-0.5 rounded-md">
-              WORKSPACE
+          <div className="mt-1.5 flex items-center justify-between">
+            <span className="text-[10px] font-medium uppercase tracking-wider text-[#6b6b66] dark:text-zinc-300 bg-[#f2f2f0] dark:bg-white/10 px-2.5 py-0.5 rounded-full">
+              Workspace
             </span>
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 font-semibold">10 Stages</span>
+            <span className="text-[11px] text-[#8c8c85] dark:text-zinc-500">10 stages</span>
           </div>
         </div>
 
-        {/* Navigation Items List */}
         <nav className="mt-3 space-y-1" aria-label="Recruitment stages">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -83,24 +80,26 @@ export const RecruitmentSidebar: React.FC<RecruitmentSidebarProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectSection(item.id)}
-                className={`w-full flex items-center justify-between px-3 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer text-left ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-medium rounded-full transition-all cursor-pointer text-left ${
                   isActive
-                    ? 'bg-[#111111] dark:bg-[#111111] text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-[#e8e8e4]/30 dark:hover:bg-slate-800/60'
+                    ? 'bg-[#111111] dark:bg-white text-white dark:text-[#111111]'
+                    : 'text-[#6b6b66] dark:text-zinc-300 hover:text-[#111111] dark:hover:text-white hover:bg-[#f2f2f0] dark:hover:bg-white/[0.06]'
                 }`}
               >
                 <div className="flex items-center gap-2.5 truncate">
                   <Icon
                     className={`w-4 h-4 shrink-0 ${
-                      isActive ? 'text-white' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'
+                      isActive ? 'text-current' : 'text-[#8c8c85] dark:text-zinc-500'
                     }`}
                   />
                   <span className="truncate">{item.label}</span>
                 </div>
                 {count > 0 && (
                   <span
-                    className={`ml-2 px-1.5 py-0.2 rounded-full text-[10px] font-extrabold shrink-0 ${
-                      isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                    className={`ml-2 min-w-[20px] h-5 px-1.5 rounded-full text-[10px] font-medium inline-flex items-center justify-center shrink-0 tabular-nums ${
+                      isActive
+                        ? 'bg-white/20 text-white dark:bg-black/15 dark:text-[#111111]'
+                        : 'bg-[#f2f2f0] dark:bg-white/10 text-[#6b6b66] dark:text-zinc-300'
                     }`}
                   >
                     {count}

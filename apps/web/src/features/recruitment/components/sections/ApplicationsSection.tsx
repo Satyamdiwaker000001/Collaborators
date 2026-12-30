@@ -117,42 +117,42 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
     switch (status) {
       case 'SHORTLISTED':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d] dark:bg-lime-400/15 dark:text-lime-300 dark:border-lime-400/20">
             <CheckCircle2 className="w-3 h-3 text-emerald-600" />
             Shortlisted
           </span>
         );
       case 'REJECTED':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800 border border-rose-300">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ffe4e6] text-[#be123c] border border-[#fecdd3] dark:bg-rose-400/15 dark:text-rose-300 dark:border-rose-400/20">
             <XCircle className="w-3 h-3 text-rose-600" />
             Rejected
           </span>
         );
       case 'ASSESSMENT_PENDING':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#e8e8e4] text-[#111111] border border-[#e8e8e4]">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#e8e8e4] text-[#111111] border border-black/[0.06] dark:border-white/10">
             <Clock className="w-3 h-3 text-[#111111]" />
             Assessment Pending
           </span>
         );
       case 'ASSESSMENT_COMPLETED':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#e8e8e4] text-[#111111] border border-[#e8e8e4]">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#e8e8e4] text-[#111111] border border-black/[0.06] dark:border-white/10">
             <ShieldCheck className="w-3 h-3 text-[#111111]" />
             Exam Submitted
           </span>
         );
       case 'SELECTED':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#e8e8e4] text-[#111111] border border-[#e8e8e4]">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#e8e8e4] text-[#111111] border border-black/[0.06] dark:border-white/10">
             <Sparkles className="w-3 h-3 text-[#111111]" />
             Recruited
           </span>
         );
       case 'UNDER_REVIEW':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#fef3c7] text-[#b45309] border border-[#fde68a] dark:bg-amber-400/15 dark:text-amber-300 dark:border-amber-400/20">
             <Clock className="w-3 h-3 text-amber-600" />
             Under Review
           </span>
@@ -171,7 +171,7 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
     const score = ats.totalScore;
     let badgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
     if (score >= 75) badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200 font-bold';
-    else if (score >= 50) badgeClass = 'bg-[#f2f2f0] text-[#111111] border-[#e8e8e4] font-bold';
+    else if (score >= 50) badgeClass = 'bg-[#f2f2f0] text-[#111111] border-black/[0.06] dark:border-white/10 font-bold';
 
     return (
       <span className={`px-2 py-0.5 rounded-md text-[10px] border ${badgeClass}`}>
@@ -183,24 +183,24 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
   return (
     <div className="space-y-5">
       {/* 1. Header & Context Selector Area */}
-      <div className="glass-surface rounded-2xl border border-[#e8e8e4] p-5 shadow-xs space-y-4">
+      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-5 shadow-xs space-y-4">
         {/* Title and Subtitle */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 className="text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
+            <h1 className="text-lg font-semibold tracking-[-0.02em] text-[#111111] dark:text-stone-100 tracking-tight flex items-center gap-2">
               <Users className="w-5 h-5 text-[#111111]" />
               {title}
             </h1>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">{description}</p>
+            <p className="text-xs text-[#6b6b66] dark:text-zinc-400 font-medium mt-0.5">{description}</p>
           </div>
 
           {/* Selected Drive Selector */}
           <div className="flex flex-col sm:items-end">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-medium tracking-[-0.015em] uppercase tracking-wider text-slate-400">
               Selected Drive
             </span>
             <div className="relative mt-1">
-              <div className="flex items-center gap-2 bg-white border border-[#b7c9bd] rounded-xl px-3 py-1.5 shadow-2xs hover:border-[#111111] transition-colors">
+              <div className="flex items-center gap-2 bg-white border border-black/[0.1] dark:border-white/15 rounded-xl px-3 py-1.5 shadow-2xs hover:border-[#111111] transition-colors">
                 <Briefcase className="w-3.5 h-3.5 text-[#111111] shrink-0" />
                 <select
                   value={selectedDriveId || activeDrive?.id || ''}
@@ -226,7 +226,7 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
         {/* 2. Search & Filter Bar */}
         <div className="pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex-1 max-w-md">
-            <label className="block text-[11px] font-bold text-slate-600 mb-1">
+            <label className="block text-[11px] font-bold text-[#6b6b66] dark:text-zinc-300 mb-1">
               Search candidates
             </label>
             <div className="relative">
@@ -242,7 +242,7 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setSearch('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#6b6b66] dark:text-zinc-300 cursor-pointer"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -252,7 +252,7 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
 
           <div className="flex items-end gap-2">
             <div>
-              <label className="block text-[11px] font-bold text-slate-600 mb-1">
+              <label className="block text-[11px] font-bold text-[#6b6b66] dark:text-zinc-300 mb-1">
                 Filter Status
               </label>
               <div className="flex items-center gap-1.5">
@@ -278,15 +278,15 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
       </div>
 
       {/* 3. Candidate List Section */}
-      <div className="glass-surface rounded-2xl border border-[#e8e8e4] overflow-hidden shadow-xs">
-        <div className="px-5 py-3.5 bg-gradient-to-r from-[#e8e8e4]/50 to-white border-b border-[#e8e8e4] flex items-center justify-between">
+      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] overflow-hidden shadow-xs">
+        <div className="px-5 py-3.5 bg-gradient-to-r from-[#e8e8e4]/50 to-white border-b border-black/[0.06] dark:border-white/10 flex items-center justify-between">
           <div>
-            <h2 className="text-xs font-black uppercase tracking-wider text-slate-800">
+            <h2 className="text-xs font-semibold tracking-[-0.02em] uppercase tracking-wider text-slate-800">
               Candidate list
             </h2>
-            <p className="text-[11px] text-slate-500 font-medium">Profile · Status · Action</p>
+            <p className="text-[11px] text-[#6b6b66] dark:text-zinc-400 font-medium">Profile · Status · Action</p>
           </div>
-          <span className="text-[11px] font-bold text-[#111111] bg-white px-2.5 py-0.5 rounded-full border border-[#b7c9bd] shadow-2xs">
+          <span className="text-[11px] font-bold text-[#111111] bg-white px-2.5 py-0.5 rounded-full border border-black/[0.1] dark:border-white/15 shadow-2xs">
             {filteredApplications.length} candidates
           </span>
         </div>
@@ -315,7 +315,7 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#e8e8e4]/30 border-b border-[#e8e8e4] text-slate-600 font-extrabold uppercase tracking-wider text-[10px]">
+              <thead className="bg-[#f2f2f0]/70 dark:bg-white/[0.06] border-b border-black/[0.06] dark:border-white/10 text-[#6b6b66] dark:text-zinc-300 font-medium tracking-[-0.015em] uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="py-3 px-4">Profile</th>
                   <th className="py-3 px-4">Status</th>
@@ -345,11 +345,11 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
                       {/* 1. Profile Column */}
                       <td className="py-3.5 px-4">
                         <div className="space-y-1">
-                          <div className="font-black text-slate-900 text-xs flex items-center gap-2">
+                          <div className="font-semibold tracking-[-0.02em] text-[#111111] dark:text-stone-100 text-xs flex items-center gap-2">
                             <span>{candidate?.full_name || 'Anonymous Candidate'}</span>
                             {renderAtsScore(app)}
                           </div>
-                          <div className="text-[11px] text-slate-500 font-medium">
+                          <div className="text-[11px] text-[#6b6b66] dark:text-zinc-400 font-medium">
                             {candidate?.email}
                           </div>
                           <div className="flex items-center gap-2 pt-0.5 text-[10px] text-slate-400">
@@ -375,7 +375,7 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
                           <button
                             type="button"
                             onClick={() => setSelectedCandidateApp(app)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold text-[#111111] bg-[#e8e8e4]/60 hover:bg-[#e8e8e4] border border-[#b7c9bd] rounded-xl transition-all cursor-pointer shadow-2xs"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium tracking-[-0.015em] text-[#111111] bg-[#f2f2f0] dark:bg-white/10 hover:bg-[#e8e8e4] border border-black/[0.1] dark:border-white/15 rounded-xl transition-all cursor-pointer shadow-2xs"
                           >
                             <Eye className="w-3.5 h-3.5 text-[#111111]" />
                             <span>Candidate details → Review</span>
@@ -386,7 +386,7 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
                             <button
                               type="button"
                               onClick={() => onNavigateToAssessments(selectedDriveId || app.drive_id)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-white bg-[#111111] hover:bg-[#3f3f46] rounded-xl shadow-xs transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-white bg-[#111111] hover:bg-[#27272a] rounded-xl shadow-xs transition-colors cursor-pointer"
                             >
                               <span>Assign Exam</span>
                               <ArrowRight className="w-3 h-3" />
@@ -441,7 +441,7 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
       {/* Candidate Detail View Modal / Drawer */}
       {selectedCandidateApp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/40 backdrop-blur-xs overflow-y-auto">
-          <div className="w-full max-w-4xl max-h-[92vh] rounded-2xl bg-white border border-[#e8e8e4] shadow-2xl overflow-y-auto">
+          <div className="w-full max-w-4xl max-h-[92vh] rounded-2xl bg-white border border-black/[0.06] dark:border-white/10 shadow-2xl overflow-y-auto">
             <CandidateDetailView
               application={selectedCandidateApp}
               onClose={() => setSelectedCandidateApp(null)}
@@ -461,7 +461,7 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
       {/* Status Confirmation Dialog with Reviewer Notes */}
       {confirmModal && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl bg-white border border-[#e8e8e4] shadow-2xl p-6 space-y-4 animate-in fade-in zoom-in-95 duration-200">
+          <div className="w-full max-w-md rounded-2xl bg-white border border-black/[0.06] dark:border-white/10 shadow-2xl p-6 space-y-4 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center gap-3">
               <div
                 className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
@@ -477,18 +477,18 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
                 )}
               </div>
               <div>
-                <h3 className="text-sm font-extrabold text-slate-900">
+                <h3 className="text-sm font-medium tracking-[-0.015em] text-[#111111] dark:text-stone-100">
                   {confirmModal.targetStatus === 'SHORTLISTED'
                     ? 'Shortlist Candidate'
                     : 'Reject Candidate'}
                 </h3>
-                <p className="text-xs text-slate-500 font-medium">
+                <p className="text-xs text-[#6b6b66] dark:text-zinc-400 font-medium">
                   {confirmModal.candidateName}
                 </p>
               </div>
             </div>
 
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-[#6b6b66] dark:text-zinc-300">
               {confirmModal.targetStatus === 'SHORTLISTED'
                 ? 'Candidate will be approved for assessment assignment in this drive.'
                 : 'Candidate will be marked as rejected and excluded from further recruitment rounds.'}
@@ -512,7 +512,7 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
                 type="button"
                 onClick={() => setConfirmModal(null)}
                 disabled={isUpdating}
-                className="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-800 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 text-xs font-semibold text-[#6b6b66] dark:text-zinc-300 hover:text-slate-800 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
               >
                 Cancel
               </button>

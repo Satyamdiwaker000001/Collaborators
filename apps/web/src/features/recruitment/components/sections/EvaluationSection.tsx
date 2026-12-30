@@ -143,16 +143,16 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
       />
 
       {/* Toolbar: Heading, Search & Merit CTA */}
-      <div className="glass-surface rounded-2xl border border-[#e8e8e4] p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#f2f2f0] text-[#111111] border border-[#e8e8e4]">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#f2f2f0] text-[#111111] border border-black/[0.06] dark:border-white/10">
             <Award className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#6b6b66] dark:text-zinc-400">
               Evaluation & Interview Workspace
             </h2>
-            <span className="text-sm font-extrabold text-slate-900">
+            <span className="text-sm font-medium tracking-[-0.015em] text-[#111111] dark:text-stone-100">
               Technical Assessment & Interview Marks ({filteredCandidates.length})
             </span>
           </div>
@@ -171,7 +171,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
             {search && (
               <button
                 onClick={() => setSearch('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#6b6b66] dark:text-zinc-300"
               >
                 <X className="w-3 h-3" />
               </button>
@@ -193,7 +193,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
       {isLoading ? (
         <div className="space-y-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="p-4 rounded-xl border border-slate-200 glass-surface">
+            <div key={i} className="p-4 rounded-xl border border-slate-200 bg-white dark:bg-[#161619] border border-black/[0.05] dark:border-white/10">
               <Skeleton className="h-5 w-1/3 rounded-md" />
               <Skeleton className="h-4 w-1/2 mt-2 rounded-md" />
             </div>
@@ -206,10 +206,10 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
           icon={<Award className="w-6 h-6 text-[#111111]" />}
         />
       ) : (
-        <div className="glass-surface rounded-2xl border border-[#e8e8e4] overflow-hidden shadow-xs">
+        <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#e8e8e4]/40 border-b border-[#e8e8e4] text-slate-600 font-bold uppercase tracking-wider text-[10px]">
+              <thead className="bg-[#e8e8e4]/40 border-b border-black/[0.06] dark:border-white/10 text-[#6b6b66] dark:text-zinc-300 font-bold uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="py-3 px-4">Candidate</th>
                   <th className="py-3 px-4">Assessment Score</th>
@@ -274,7 +274,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                   return (
                     <tr key={app.id} className="hover:bg-slate-50/70 transition-colors">
                       {/* Candidate Column */}
-                      <td className="py-3 px-4 font-bold text-slate-900">
+                      <td className="py-3 px-4 font-bold text-[#111111] dark:text-stone-100">
                         <div>{candidate?.full_name || 'Anonymous Candidate'}</div>
                         <div className="text-[11px] font-normal text-slate-400 font-mono">
                           {candidate?.email}
@@ -285,7 +285,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                       <td className="py-3 px-4">
                         {assessmentMarks !== null ? (
                           <div>
-                            <span className="font-extrabold text-slate-900 text-sm">
+                            <span className="font-medium tracking-[-0.015em] text-[#111111] dark:text-stone-100 text-sm">
                               {assessmentMarks}
                             </span>
                             <span className="text-[11px] text-slate-400"> / {maxAssessmentMarks}</span>
@@ -303,7 +303,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                       {/* Exam Status Badge */}
                       <td className="py-3 px-4">
                         {latestAssignment ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#f2f2f0] text-[#111111] border border-[#e8e8e4]">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#f2f2f0] text-[#111111] border border-black/[0.06] dark:border-white/10">
                             {latestAssignment.status}
                           </span>
                         ) : (
@@ -338,7 +338,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                       {/* Interview Marks */}
                       <td className="py-3 px-4">
                         {interviewMarks !== null ? (
-                          <span className="font-extrabold text-slate-900 text-sm">
+                          <span className="font-medium tracking-[-0.015em] text-[#111111] dark:text-stone-100 text-sm">
                             {interviewMarks} / 100
                           </span>
                         ) : latestInterview ? (
@@ -350,7 +350,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
 
                       {/* Final Combined Marks */}
                       <td className="py-3 px-4">
-                        <span className="font-black text-[#111111] text-sm bg-[#f2f2f0] px-2.5 py-1 rounded-lg border border-[#e8e8e4]">
+                        <span className="font-semibold tracking-[-0.02em] text-[#111111] text-sm bg-[#f2f2f0] px-2.5 py-1 rounded-lg border border-black/[0.06] dark:border-white/10">
                           {finalMarks}
                         </span>
                       </td>
@@ -362,7 +362,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                           <button
                             type="button"
                             onClick={() => setSelectedEvaluation(matchingEval)}
-                            className="px-2.5 py-1 text-xs font-bold text-[#111111] bg-[#f2f2f0] hover:bg-[#e8e8e4] border border-[#e8e8e4] rounded-lg transition-colors cursor-pointer"
+                            className="px-2.5 py-1 text-xs font-bold text-[#111111] bg-[#f2f2f0] hover:bg-[#e8e8e4] border border-black/[0.06] dark:border-white/10 rounded-lg transition-colors cursor-pointer"
                           >
                             Scorecard
                           </button>
@@ -450,22 +450,22 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
       {/* Schedule Interview Modal */}
       {schedulingApp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl bg-white border border-[#e8e8e4] shadow-2xl p-6 space-y-4">
+          <div className="w-full max-w-md rounded-2xl bg-white border border-black/[0.06] dark:border-white/10 shadow-2xl p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-[#111111]" />
-                <h3 className="font-extrabold text-sm text-slate-900">Schedule Candidate Interview</h3>
+                <h3 className="font-medium tracking-[-0.015em] text-sm text-[#111111] dark:text-stone-100">Schedule Candidate Interview</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSchedulingApp(null)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-slate-400 hover:text-[#6b6b66] dark:text-zinc-300"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="text-xs text-slate-500">
+            <div className="text-xs text-[#6b6b66] dark:text-zinc-400">
               Candidate:{' '}
               <span className="font-bold text-slate-800">
                 {schedulingApp.candidates?.full_name} ({schedulingApp.candidates?.email})
@@ -528,14 +528,14 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setSchedulingApp(null)}
-                  className="px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="px-3 py-1.5 text-xs font-bold text-[#6b6b66] dark:text-zinc-300 hover:bg-slate-100 rounded-xl"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isScheduling}
-                  className="px-4 py-1.5 text-xs font-bold text-white bg-[#111111] hover:bg-[#3f3f46] rounded-xl shadow-xs"
+                  className="px-4 py-1.5 text-xs font-bold text-white bg-[#111111] hover:bg-[#27272a] rounded-xl shadow-xs"
                 >
                   {isScheduling ? 'Scheduling...' : 'Save Schedule'}
                 </button>
@@ -548,22 +548,22 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
       {/* Interview Marking Modal */}
       {markingInterview && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl bg-white border border-[#e8e8e4] shadow-2xl p-6 space-y-4">
+          <div className="w-full max-w-md rounded-2xl bg-white border border-black/[0.06] dark:border-white/10 shadow-2xl p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
                 <Award className="w-5 h-5 text-emerald-600" />
-                <h3 className="font-extrabold text-sm text-slate-900">Record Interview Marks</h3>
+                <h3 className="font-medium tracking-[-0.015em] text-sm text-[#111111] dark:text-stone-100">Record Interview Marks</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setMarkingInterview(null)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-slate-400 hover:text-[#6b6b66] dark:text-zinc-300"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="text-xs text-slate-500">
+            <div className="text-xs text-[#6b6b66] dark:text-zinc-400">
               Candidate: <span className="font-bold text-slate-800">{markingInterview.candidateName}</span>
             </div>
 
@@ -571,7 +571,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
               <div>
                 <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
                   <span>Interview Marks / Score (Scale 0 - 100)</span>
-                  <span className="text-sm font-black text-emerald-600">{interviewRating} / 100</span>
+                  <span className="text-sm font-semibold tracking-[-0.02em] text-emerald-600">{interviewRating} / 100</span>
                 </div>
                 <input
                   type="range"
@@ -615,7 +615,7 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setMarkingInterview(null)}
-                  className="px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="px-3 py-1.5 text-xs font-bold text-[#6b6b66] dark:text-zinc-300 hover:bg-slate-100 rounded-xl"
                 >
                   Cancel
                 </button>
