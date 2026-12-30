@@ -78,16 +78,16 @@ export function AnalyticsPage() {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
-      {/* Header — Clearly positioned as EXECUTIVE PERFORMANCE DIAGNOSTICS */}
-      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 border-b border-[#e8e8e4] pb-5">
-        <div className="space-y-1.5">
-          <p className="text-[11px] font-semibold text-[#111111]">
-            Admin &amp; Mentor Intelligence · Diagnostics
-          </p>
-          <h1 className="text-2xl font-black tracking-tight text-slate-900">
+      {/* Header */}
+      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 pb-2">
+        <div className="space-y-1">
+          <span className="inline-flex items-center rounded-full bg-[#ede9fe] text-[#6d28d9] dark:bg-violet-400/15 dark:text-violet-300 px-3 py-0.5 text-[11px] font-medium">
+            Admin &amp; Mentor Intelligence
+          </span>
+          <h1 className="text-3xl font-normal tracking-[-0.03em] text-[#111111] dark:text-stone-100">
             Performance Analytics
           </h1>
-          <p className="text-xs text-slate-500 max-w-xl">
+          <p className="text-sm text-[#6b6b66] dark:text-zinc-400 max-w-xl">
             Identify review bottlenecks, rework rates, overdue risk, and priority workload across
             delivery cycles using live database task states.
           </p>

@@ -175,165 +175,208 @@ body,
 }
 
 /* ============================================================== */
-/* Editorial Luxury Design Tokens (Campus One Inspired)           */
+/* True Atrium Legacy Class Bridges (Light & Dark Adaptive)       */
 /* ============================================================== */
 .clay-stat-card {
-  background: #ffffff;
-  border-radius: 14px;
-  border: 1px solid rgba(20, 28, 24, 0.09);
-  box-shadow: 0 2px 10px -2px rgba(20, 28, 24, 0.04);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border-radius: 24px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
   transition: all 0.2s ease;
 }
 
 .clay-stat-card:hover {
   transform: translateY(-1px);
-  border-color: rgba(35, 77, 57, 0.22);
-  box-shadow: 0 8px 20px -6px rgba(20, 28, 24, 0.08);
+  border-color: rgba(17, 17, 17, 0.14);
+}
+
+.dark .clay-stat-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
 }
 
 .clay-btn-primary {
-  background: #2563eb;
-  border-radius: 10px;
-  border: 1px solid #1a3b2c;
+  background: #111111;
+  border-radius: 9999px;
+  border: 1px solid transparent;
   color: #ffffff;
   font-weight: 500;
-  box-shadow: 0 2px 6px -1px rgba(35, 77, 57, 0.22);
+  box-shadow: 0 2px 6px -1px rgba(17, 17, 17, 0.18);
   transition: all 0.18s ease;
 }
 
 .clay-btn-primary:hover {
-  background: #1a3b2c;
-  box-shadow: 0 4px 12px -2px rgba(35, 77, 57, 0.3);
+  background: #27272a;
+}
+
+.dark .clay-btn-primary {
+  background: #ffffff;
+  color: #111111;
+}
+
+.dark .clay-btn-primary:hover {
+  background: #e4e4e7;
 }
 
 .clay-btn-primary:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .clay-icon-bubble {
-  background: #e9ecf1;
-  border-radius: 10px;
-  border: 1px solid rgba(35, 77, 57, 0.12);
+  background: var(--light-cyan);
+  border-radius: 9999px;
+  border: 1px solid var(--card-border);
 }
 
 .clay-pill-badge {
   border-radius: 9999px;
-  border: 1px solid rgba(35, 77, 57, 0.15);
+  border: 1px solid var(--card-border);
 }
 
 .clay-sidebar-active {
-  background: #2563eb;
+  background: #111111;
   color: #ffffff;
-  border: 1px solid #1a3b2c;
-  box-shadow: 0 2px 8px -2px rgba(35, 77, 57, 0.28);
+  border: 1px solid transparent;
+  border-radius: 9999px;
+}
+
+.dark .clay-sidebar-active {
+  background: #ffffff;
+  color: #111111;
 }
 
 .glass-container {
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--card-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(20, 28, 24, 0.08);
-  box-shadow: 0 12px 30px -10px rgba(20, 28, 24, 0.06);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
 }
 
 .clay-card {
-  background: #ffffff;
-  border-radius: 16px;
-  border: 1px solid rgba(20, 28, 24, 0.09);
-  box-shadow: 0 4px 16px -4px rgba(20, 28, 24, 0.05);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border-radius: 24px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
   transition: all 0.2s ease;
 }
 
 .clay-card:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px -6px rgba(20, 28, 24, 0.08);
+  border-color: rgba(17, 17, 17, 0.12);
+}
+
+.dark .clay-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .clay-pill-chip {
-  background: #e9ecf1;
+  background: var(--light-cyan);
   border-radius: 9999px;
-  border: 1px solid rgba(20, 28, 24, 0.08);
+  border: 1px solid var(--card-border);
 }
 
 .clay-auth-card {
-  background: #fafaf9;
-  border-radius: 20px;
-  border: 1px solid rgba(20, 28, 24, 0.09);
-  box-shadow: 0 16px 40px -12px rgba(20, 28, 24, 0.08);
+  background: var(--card-bg);
+  border-radius: 28px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
 }
 
 .clay-pill-input {
-  background: #eef2f7;
-  border-radius: 10px;
+  background: #f7f7f5;
+  border-radius: 9999px;
+  border: 1px solid var(--card-border);
+  transition: all 0.18s ease;
+}
+
+.dark .clay-pill-input {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.clay-pill-input:hover {
+  border-color: rgba(17, 17, 17, 0.14);
+}
+
+.dark .clay-pill-input:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.clay-pill-input:focus-within {
+  background: var(--card-bg);
+  border-color: rgba(17, 17, 17, 0.4);
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
+}
+
+.dark .clay-pill-input:focus-within {
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+
+.clay-pill-btn-primary {
+  background: #111111;
+  color: #ffffff;
+  border-radius: 9999px;
   border: 1px solid transparent;
   transition: all 0.18s ease;
 }
 
-.clay-pill-input:hover {
-  background: #e7edf5;
-}
-
-.clay-pill-input:focus-within {
-  background: #ffffff;
-  border-color: rgba(35, 77, 57, 0.4);
-  box-shadow: 0 0 0 3px rgba(35, 77, 57, 0.1);
-}
-
-.clay-pill-btn-primary {
-  background: #2563eb;
-  border-radius: 10px;
-  border: 1px solid #1a3b2c;
-  box-shadow: 0 4px 12px -2px rgba(35, 77, 57, 0.28);
-  transition: all 0.18s ease;
-}
-
 .clay-pill-btn-primary:hover:not(:disabled) {
-  background: #1a3b2c;
+  background: #27272a;
+}
+
+.dark .clay-pill-btn-primary {
+  background: #ffffff;
+  color: #111111;
+}
+
+.dark .clay-pill-btn-primary:hover:not(:disabled) {
+  background: #e4e4e7;
 }
 
 .clay-pill-btn-primary:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .clay-feature-card {
-  background: #ffffff;
-  border-radius: 16px;
-  border: 1px solid rgba(20, 28, 24, 0.08);
-  box-shadow: 0 4px 14px -4px rgba(20, 28, 24, 0.05);
+  background: var(--card-bg);
+  border-radius: 24px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .clay-feature-card:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px -6px rgba(20, 28, 24, 0.09);
 }
 
 .clay-feature-icon {
-  background: #e9ecf1;
-  border-radius: 12px;
-  border: 1px solid rgba(35, 77, 57, 0.12);
+  background: var(--light-cyan);
+  border-radius: 9999px;
+  border: 1px solid var(--card-border);
 }
 
 .clay-scene-base {
-  background: #fafaf9;
-  border-radius: 24px;
-  border: 1px solid rgba(20, 28, 24, 0.08);
-  box-shadow: 0 20px 40px -12px rgba(20, 28, 24, 0.08);
+  background: var(--card-bg);
+  border-radius: 28px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
 }
 
 .clay-glass-dome {
-  background: #e9ecf1;
-  border: 1px solid rgba(20, 28, 24, 0.08);
+  background: var(--light-cyan);
+  border: 1px solid var(--card-border);
 }
 
 .clay-panel-card {
-  background: #ffffff;
-  border-radius: 16px;
-  border: 1px solid rgba(20, 28, 24, 0.08);
-  box-shadow: 0 8px 20px -6px rgba(20, 28, 24, 0.06);
+  background: var(--card-bg);
+  border-radius: 24px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
   transition: transform 0.25s ease;
 }
 
 .clay-panel-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }

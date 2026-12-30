@@ -14,61 +14,63 @@ export const MemberOverviewCards: React.FC<MemberOverviewCardsProps> = ({
   invited,
   suspended,
 }) => {
-  const cards = [
-    {
-      title: 'Total Members',
-      value: total,
-      label: 'Registered Colleagues',
-      icon: Users,
-      color: 'text-[#111111]',
-      bg: 'bg-[#e8e8e4]/40 border-[#e8e8e4]',
-    },
+  const secondary = [
     {
       title: 'Active Accounts',
       value: active,
-      label: 'Operational & Verified',
+      label: 'Verified & operational',
       icon: UserCheck,
-      color: 'text-emerald-700',
-      bg: 'bg-emerald-50/60 border-emerald-100',
+      pill: 'bg-[#ecfccb] text-[#3f6212] dark:bg-lime-400/15 dark:text-lime-300',
     },
     {
       title: 'Pending Invites',
       value: invited,
-      label: 'Awaiting Activation',
+      label: 'Awaiting activation',
       icon: Clock,
-      color: 'text-amber-700',
-      bg: 'bg-amber-50/60 border-amber-100',
+      pill: 'bg-[#fef3c7] text-[#b45309] dark:bg-amber-400/15 dark:text-amber-300',
     },
     {
       title: 'Suspended',
       value: suspended,
-      label: 'Access Restricted',
+      label: 'Access restricted',
       icon: ShieldAlert,
-      color: 'text-rose-700',
-      bg: 'bg-rose-50/60 border-rose-100',
+      pill: 'bg-[#ffe4e6] text-[#be123c] dark:bg-rose-400/15 dark:text-rose-300',
     },
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {cards.map((c) => {
+    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="atrium-grad-green rounded-3xl p-5 text-[#111111] flex flex-col justify-between min-h-[124px]">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-[#111111]/75">Total Members</span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/60">
+            <Users className="w-3.5 h-3.5" />
+          </span>
+        </div>
+        <div>
+          <p className="atrium-dot-num text-3xl font-bold tracking-tight mt-2">{total}</p>
+          <p className="text-[11px] text-[#111111]/65 mt-0.5">Registered colleagues</p>
+        </div>
+      </div>
+
+      {secondary.map((c) => {
         const Icon = c.icon;
         return (
           <div
             key={c.title}
-            className={`flex flex-col justify-between p-4 rounded-2xl border ${c.bg} transition-all`}
+            className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-5 flex flex-col justify-between min-h-[124px]"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                {c.title}
+              <span className="text-xs font-medium text-[#6b6b66] dark:text-zinc-400">{c.title}</span>
+              <span className={`flex h-7 w-7 items-center justify-center rounded-full ${c.pill}`}>
+                <Icon className="w-3.5 h-3.5" />
               </span>
-              <Icon className={`w-4 h-4 ${c.color}`} />
             </div>
-            <div className="mt-3">
-              <span className="text-2xl font-black tracking-tight text-slate-900">
+            <div>
+              <p className="text-3xl font-normal tracking-[-0.03em] text-[#111111] dark:text-stone-100 mt-2">
                 {c.value}
-              </span>
-              <p className="text-[11px] text-slate-500 font-medium mt-0.5">{c.label}</p>
+              </p>
+              <p className="text-[11px] text-[#6b6b66] dark:text-zinc-400 mt-0.5">{c.label}</p>
             </div>
           </div>
         );

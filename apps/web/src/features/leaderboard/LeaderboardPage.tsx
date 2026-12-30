@@ -92,11 +92,11 @@ export function LeaderboardPage() {
 
       {/* 3. Live Team Goal Progress Standings (Connected to Tracker) */}
       {!isLoading && teamStandings.length > 0 && (
-        <div className="rounded-2xl border border-[#e8e8e4] bg-white p-5 space-y-4">
+        <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Target className="w-4 h-4 text-[#111111]" />
-              <h2 className="text-sm font-bold text-slate-900">
+              <Target className="w-4 h-4 text-[#111111] dark:text-stone-100" />
+              <h2 className="text-sm font-medium tracking-[-0.01em] text-[#111111] dark:text-stone-100">
                 Team Progress Standings (Live Tracker)
               </h2>
             </div>

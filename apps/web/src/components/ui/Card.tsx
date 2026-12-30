@@ -11,8 +11,9 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          'clay-card p-6 select-none',
-          hover && 'cursor-pointer hover:-translate-y-1',
+          'rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-6 text-[#111111] dark:text-stone-100 shadow-[0_2px_12px_-4px_rgba(17,17,17,0.05)] dark:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.65)] transition-all duration-200',
+          hover &&
+            'cursor-pointer hover:-translate-y-0.5 hover:border-black/[0.12] dark:hover:border-white/20 hover:shadow-[0_10px_28px_-10px_rgba(17,17,17,0.1)] dark:hover:shadow-[0_16px_38px_-12px_rgba(0,0,0,0.8)]',
           className,
         )}
         {...props}
@@ -28,11 +29,17 @@ export const CardHeader: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ cla
 );
 
 export const CardTitle: React.FC<React.HTMLAttributes<HTMLHeadingElement>> = ({ className, ...props }) => (
-  <h3 className={cn('text-base font-semibold leading-tight text-slate-900', className)} {...props} />
+  <h3
+    className={cn(
+      'text-base font-medium leading-tight tracking-[-0.02em] text-[#111111] dark:text-stone-100',
+      className,
+    )}
+    {...props}
+  />
 );
 
 export const CardDescription: React.FC<React.HTMLAttributes<HTMLParagraphElement>> = ({ className, ...props }) => (
-  <p className={cn('text-xs text-slate-500', className)} {...props} />
+  <p className={cn('text-xs text-[#6b6b66] dark:text-zinc-400 leading-relaxed', className)} {...props} />
 );
 
 export const CardContent: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className, ...props }) => (
@@ -40,5 +47,8 @@ export const CardContent: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ cl
 );
 
 export const CardFooter: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className, ...props }) => (
-  <div className={cn('mt-4 flex items-center pt-3 border-t border-slate-100', className)} {...props} />
+  <div
+    className={cn('mt-4 flex items-center pt-4 border-t border-black/[0.06] dark:border-white/10', className)}
+    {...props}
+  />
 );

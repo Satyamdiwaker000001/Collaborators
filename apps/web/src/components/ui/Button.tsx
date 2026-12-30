@@ -23,27 +23,26 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
-    // 8px-based standardized enterprise button hierarchy
     const baseStyles =
-      'inline-flex items-center justify-center font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 select-none disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none active:scale-[0.99]';
+      'inline-flex items-center justify-center font-medium rounded-full transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/30 dark:focus-visible:ring-white/30 focus-visible:ring-offset-1 focus-visible:ring-offset-transparent select-none disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none active:scale-[0.98] cursor-pointer';
 
     const variants = {
       primary:
-        'bg-[#111111] text-white hover:bg-[#1a3b2c] active:bg-[#142d22] focus:ring-[#111111] shadow-2xs border border-transparent',
+        'bg-[#111111] text-white hover:bg-[#27272a] dark:bg-white dark:text-[#111111] dark:hover:bg-stone-200 border border-transparent shadow-xs',
       secondary:
-        'bg-[#f2f2f0] text-slate-800 hover:bg-[#e2e7dd] active:bg-[#d6ddd0] focus:ring-slate-400 border border-transparent',
+        'bg-[#f2f2f0] text-[#111111] hover:bg-[#e8e8e4] dark:bg-white/10 dark:text-stone-100 dark:hover:bg-white/15 border border-black/[0.04] dark:border-white/10',
       outline:
-        'border border-slate-300 bg-white text-slate-700 hover:bg-[#fafaf9] hover:text-slate-900 active:bg-slate-100 focus:ring-[#111111] shadow-2xs',
+        'border border-black/[0.1] dark:border-white/15 bg-white dark:bg-[#161619] text-[#111111] dark:text-stone-100 hover:bg-[#f7f7f5] dark:hover:bg-white/5 shadow-[0_1px_2px_rgba(17,17,17,0.03)]',
       ghost:
-        'text-slate-600 hover:bg-[#f2f2f0] hover:text-slate-900 active:bg-slate-200 focus:ring-slate-400 border border-transparent',
+        'text-[#6b6b66] dark:text-zinc-400 hover:bg-[#f2f2f0] dark:hover:bg-white/10 hover:text-[#111111] dark:hover:text-white border border-transparent',
       danger:
-        'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 focus:ring-rose-500 shadow-2xs border border-transparent',
+        'bg-rose-600 text-white hover:bg-rose-700 dark:bg-rose-500 dark:hover:bg-rose-600 border border-transparent shadow-xs',
     };
 
     const sizes = {
-      sm: 'h-8 px-2.5 text-xs gap-1.5', // 32px
-      md: 'h-9 px-3.5 text-sm gap-2',   // 36px (Standard enterprise form height)
-      lg: 'h-10 px-4 text-sm gap-2',    // 40px
+      sm: 'h-8 px-3.5 text-xs gap-1.5',
+      md: 'h-9 px-4 text-sm gap-2',
+      lg: 'h-11 px-6 text-sm gap-2',
     };
 
     return (

@@ -14,11 +14,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const inputId = id || props.name;
 
     return (
-      <div className="w-full space-y-1">
+      <div className="w-full space-y-1.5">
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-xs font-medium text-slate-700 select-none"
+            className="block text-xs font-medium text-[#111111] dark:text-stone-200 select-none pl-1"
           >
             {label}
             {props.required && <span className="text-rose-500 ml-0.5">*</span>}
@@ -26,7 +26,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
         <div className="relative flex items-center">
           {leftIcon && (
-            <div className="absolute left-2.5 flex items-center pointer-events-none text-slate-400">
+            <div className="absolute left-3.5 flex items-center pointer-events-none text-[#6b6b66] dark:text-zinc-400">
               {leftIcon}
             </div>
           )}
@@ -34,22 +34,22 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             className={cn(
-              'flex h-9 w-full rounded-lg border border-transparent bg-[#eef2f7] px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#111111]/20 focus:border-[#111111] transition-colors disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400',
-              leftIcon && 'pl-8',
-              rightIcon && 'pr-8',
-              error && 'border-rose-400 focus:border-rose-500 focus:ring-rose-500 text-rose-900 placeholder:text-rose-300',
+              'flex h-10 w-full rounded-full border border-black/[0.06] dark:border-white/10 bg-[#f7f7f5] dark:bg-black/30 px-4 py-2 text-sm text-[#111111] dark:text-stone-100 placeholder:text-[#8c8c85] dark:placeholder:text-zinc-500 focus:bg-white dark:focus:bg-[#1c1c20] focus:outline-none focus:ring-2 focus:ring-[#111111]/15 dark:focus:ring-white/20 focus:border-[#111111]/40 dark:focus:border-white/30 transition-all disabled:cursor-not-allowed disabled:opacity-50',
+              leftIcon && 'pl-10',
+              rightIcon && 'pr-10',
+              error && 'border-rose-400 dark:border-rose-500/70 focus:border-rose-500 focus:ring-rose-500/20 text-rose-900 dark:text-rose-200 placeholder:text-rose-300',
               className,
             )}
             {...props}
           />
           {rightIcon && (
-            <div className="absolute right-2.5 flex items-center pointer-events-none text-slate-400">
+            <div className="absolute right-3.5 flex items-center pointer-events-none text-[#6b6b66] dark:text-zinc-400">
               {rightIcon}
             </div>
           )}
         </div>
-        {error && <p className="text-xs text-rose-600 font-medium tracking-tight">{error}</p>}
-        {helperText && !error && <p className="text-xs text-slate-500">{helperText}</p>}
+        {error && <p className="text-xs text-rose-600 dark:text-rose-400 font-medium pl-1 tracking-tight">{error}</p>}
+        {helperText && !error && <p className="text-xs text-[#6b6b66] dark:text-zinc-400 pl-1">{helperText}</p>}
       </div>
     );
   },
