@@ -104,10 +104,10 @@ export const TeamChangeRequestsPanel: React.FC<{
   };
 
   return (
-    <section className="rounded-xl border border-slate-200/90 bg-white shadow-xs overflow-hidden">
-      <div className="px-5 py-4 border-b border-slate-100">
-        <h2 className="text-sm font-bold text-slate-900">Team Change Requests</h2>
-        <p className="text-[11px] text-slate-500 mt-0.5">
+    <section className="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#111614] shadow-xs overflow-hidden">
+      <div className="px-5 py-4 border-b border-slate-100 dark:border-white/5">
+        <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">Team Change Requests</h2>
+        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
           Request full team, single/multiple member changes, or team leader assignment from Admin.
         </p>
       </div>

@@ -28,19 +28,20 @@
   .dark {
     color-scheme: dark;
 
-    /* Dark Theme Canvas & Surface Tokens (Cyberpunk / Modern Twilight Tech) */
-    --app-bg: #090e17;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --card-bg: rgba(15, 23, 42, 0.82);
-    --card-border: rgba(56, 189, 248, 0.22);
-    --card-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
+    /* Dark Theme Canvas & Surface Tokens (Atrium Calm Executive Dark) */
+    --app-bg: #0b0e0d;
+    --panel-muted: #131816;
+    --text-primary: #f1f5f3;
+    --text-secondary: #94a39c;
+    --card-bg: #111614;
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
 
-    --deep-twilight: #2f664c;
-    --bright-teal-blue: #2f664c;
-    --turquoise-surf: #2f664c;
-    --frosted-blue: #234d39;
-    --light-cyan: rgba(56, 189, 248, 0.15);
+    --deep-twilight: #10b981;
+    --bright-teal-blue: #34d399;
+    --turquoise-surf: #6ee7b7;
+    --frosted-blue: #152b22;
+    --light-cyan: rgba(52, 211, 153, 0.12);
   }
 
   *, *::before, *::after {
