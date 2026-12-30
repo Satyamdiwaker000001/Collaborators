@@ -1,5 +1,6 @@
 import type { IStorageService } from './storage.interface.js';
 import { LocalStorageAdapter } from './local-storage.adapter.js';
+import { SupabaseStorageAdapter } from './supabase-storage.adapter.js';
 import type {
   StorageActor,
   StorageBucket,
@@ -174,4 +175,16 @@ export class StorageService implements IStorageService {
   }
 }
 
-export const defaultStorageService = new StorageService();
+function createDefaultStorageAdapter(): IStorageService {
+  const hasSupabase =
+    Boolean(process.env.SUPABASE_URL?.trim()) &&
+    Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY?.trim());
+  const useLocalExplicitly = process.env.STORAGE_DRIVER === 'local';
+
+  if (hasSupabase && !useLocalExplicitly) {
+    return new SupabaseStorageAdapter();
+  }
+  return new LocalStorageAdapter();
+}
+
+export const defaultStorageService = new StorageService(createDefaultStorageAdapter());
