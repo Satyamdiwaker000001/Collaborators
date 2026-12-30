@@ -345,22 +345,24 @@ export const LandingPage: React.FC = () => {
 
       <main className="flex-1">
         {/* 2. HERO SECTION */}
-        <section className="w-full px-5 sm:px-8 lg:px-14 pt-12 sm:pt-16 pb-16 sm:pb-24 space-y-12">
-          <div className="max-w-3xl mx-auto text-center space-y-5">
-            <span className="inline-flex items-center rounded-full bg-[#ecfdf5] border border-[#bbf7d0] px-4 py-1 text-xs font-medium text-[#0f5132]">
-              Software Development Cell · RBCET
-            </span>
+        <section className="w-full px-5 sm:px-8 lg:px-14 pt-16 sm:pt-24 pb-12 sm:pb-16 bg-[#fbfbf9]">
+          <div className="max-w-5xl space-y-8">
+            <div className="space-y-4">
+              <p className="text-xs font-medium tracking-[0.04em] text-[#0f5132]">
+                Software Development Cell · RBCET
+              </p>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-semibold tracking-[-0.04em] leading-[1.03] text-[#111111]">
-              Collaborators
-            </h1>
+              <h1 className="text-5xl sm:text-6xl lg:text-[72px] font-semibold tracking-[-0.04em] leading-[1.02] text-[#111111]">
+                Collaborators
+              </h1>
 
-            <p className="text-base sm:text-lg text-[#6b6b66] leading-relaxed max-w-2xl mx-auto">
-              A student engineering cell under Nucleus Cell and RBMI Group of Institutions, building
-              real campus software in mentored teams.
-            </p>
+              <p className="text-base sm:text-xl text-[#6b6b66] leading-relaxed max-w-2xl">
+                A student engineering cell under Nucleus Cell and RBMI Group of Institutions,
+                building real campus software in mentored teams.
+              </p>
+            </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3">
               {hasLiveDrive && (
                 <a
                   href="#apply"
@@ -393,13 +395,20 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Clean Full-Width Hero Showcase Photo */}
-          <div className="w-full h-[280px] sm:h-[400px] lg:h-[500px] rounded-[32px] overflow-hidden bg-[#111111] shadow-[0_28px_70px_-32px_rgba(17,17,17,0.3)]">
-            <img
-              src="/login-visual.jpg"
-              alt="Software Development Cell workspace at RBCET"
-              className="h-full w-full object-cover object-center"
-            />
+          {/* Clean Grounded Fact Strip (replaces giant photo) */}
+          <div className="mt-14 pt-8 border-t border-black/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10 max-w-4xl">
+            <div className="space-y-1">
+              <p className="text-xs text-[#8c8c85]">Unit</p>
+              <p className="text-sm font-medium text-[#111111]">Software Development Cell</p>
+            </div>
+            <div className="space-y-1">
+              <p className="text-xs text-[#8c8c85]">Institution</p>
+              <p className="text-sm font-medium text-[#111111]">RBCET · RBMI Group</p>
+            </div>
+            <div className="space-y-1">
+              <p className="text-xs text-[#8c8c85]">Society</p>
+              <p className="text-sm font-medium text-[#111111]">Nucleus Cell</p>
+            </div>
           </div>
         </section>
 
