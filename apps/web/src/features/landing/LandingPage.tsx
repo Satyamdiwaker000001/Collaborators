@@ -449,22 +449,6 @@ export const LandingPage: React.FC = () => {
               )}
             </div>
           </div>
-
-          {/* Clean Grounded Fact Strip (replaces giant photo) */}
-          <div className="mt-14 pt-8 border-t border-black/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10 max-w-4xl">
-            <div className="space-y-1">
-              <p className="text-xs text-[#8c8c85]">Unit</p>
-              <p className="text-sm font-medium text-[#111111]">Software Development Cell</p>
-            </div>
-            <div className="space-y-1">
-              <p className="text-xs text-[#8c8c85]">Institution</p>
-              <p className="text-sm font-medium text-[#111111]">RBCET · RBMI Group</p>
-            </div>
-            <div className="space-y-1">
-              <p className="text-xs text-[#8c8c85]">Society</p>
-              <p className="text-sm font-medium text-[#111111]">Nucleus Cell</p>
-            </div>
-          </div>
         </section>
 
         {/* ORGANIZATIONS: RBMI · RBCET · Nucleus Cell · SDC */}
