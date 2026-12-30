@@ -119,7 +119,7 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={toggleTheme}
           aria-label={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}
           title={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}
-          className="relative rounded-lg p-2 text-slate-500 dark:text-slate-400 hover:bg-[#eef1eb] dark:hover:bg-slate-800 hover:text-[#234d39] dark:hover:text-[#2f664c] transition-all cursor-pointer"
+          className="relative rounded-lg p-2 text-slate-500 dark:text-slate-400 hover:bg-[#f2f2f0] dark:hover:bg-slate-800 hover:text-[#111111] dark:hover:text-[#3f3f46] transition-all cursor-pointer"
         >
           {resolvedTheme === 'dark' ? (
             <Sun className="w-4 h-4 text-amber-400 animate-in spin-in-180 duration-300" />
@@ -135,14 +135,14 @@ export const Header: React.FC<HeaderProps> = ({
           aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ''}`}
           className={`relative rounded-lg p-2 transition-all cursor-pointer ${
             location.pathname.startsWith('/notifications')
-              ? 'bg-[#eef1eb] text-[#234d39] ring-1 ring-[#234d39]/20'
-              : 'text-slate-500 hover:bg-[#eef1eb] hover:text-[#234d39]'
+              ? 'bg-[#f2f2f0] text-[#111111] ring-1 ring-[#111111]/20'
+              : 'text-slate-500 hover:bg-[#f2f2f0] hover:text-[#111111]'
           }`}
         >
           <Bell className="w-4 h-4" />
           {unreadCount > 0 && (
             <span
-              className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#234d39] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white shadow-xs"
+              className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#111111] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white shadow-xs"
               title={`${unreadCount} unread`}
             >
               {unreadCount > 99 ? '99+' : unreadCount}
@@ -157,12 +157,12 @@ export const Header: React.FC<HeaderProps> = ({
           trigger={
             <button
               type="button"
-              className="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 hover:bg-[#dbe3dc]/30 transition-colors cursor-pointer text-left border border-transparent hover:border-[#b7c9bd]/40"
+              className="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 hover:bg-[#e8e8e4]/30 transition-colors cursor-pointer text-left border border-transparent hover:border-[#b7c9bd]/40"
             >
               <Avatar
                 size="sm"
                 name={user?.displayName || user?.email || 'Admin'}
-                className="bg-gradient-to-tr from-[#234d39] to-[#2f664c] text-white font-medium shadow-xs"
+                className="bg-gradient-to-tr from-[#111111] to-[#3f3f46] text-white font-medium shadow-xs"
               />
               <div className="hidden text-left md:block">
                 <span className="block text-xs font-semibold text-slate-800 leading-tight">

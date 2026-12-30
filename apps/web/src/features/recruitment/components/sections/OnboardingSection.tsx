@@ -47,10 +47,10 @@ export const OnboardingSection: React.FC<OnboardingSectionProps> = ({
   return (
     <div className="space-y-5">
       {/* Onboarding Header */}
-      <div className="glass-surface rounded-2xl border border-[#dbe3dc] bg-gradient-to-r from-purple-50/40 via-white to-sky-50/40 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="glass-surface rounded-2xl border border-[#e8e8e4] bg-gradient-to-r from-purple-50/40 via-white to-sky-50/40 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#234d39] text-white shadow-2xs">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#111111] text-white shadow-2xs">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <h2 className="text-sm font-black text-slate-900 tracking-tight">
@@ -79,13 +79,13 @@ export const OnboardingSection: React.FC<OnboardingSectionProps> = ({
         <EmptyState
           title="No provisioned developers yet"
           description="Candidates will appear here after final recruitment confirmation and account provisioning."
-          icon={<UserCheck className="w-6 h-6 text-[#234d39]" />}
+          icon={<UserCheck className="w-6 h-6 text-[#111111]" />}
         />
       ) : (
-        <div className="glass-surface rounded-2xl border border-[#dbe3dc] overflow-hidden shadow-xs">
+        <div className="glass-surface rounded-2xl border border-[#e8e8e4] overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#eef1eb] border-b border-[#dbe3dc] text-[#234d39] font-bold uppercase tracking-wider text-[10px]">
+              <thead className="bg-[#f2f2f0] border-b border-[#e8e8e4] text-[#111111] font-bold uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="py-3 px-4">Developer Profile</th>
                   <th className="py-3 px-4">Origin Candidate Email</th>
@@ -109,7 +109,7 @@ export const OnboardingSection: React.FC<OnboardingSectionProps> = ({
                     <tr key={app.id} className="hover:bg-slate-50/70 transition-colors">
                       <td className="py-3 px-4 font-bold text-slate-900">
                         <div className="flex items-center gap-2">
-                          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#dbe3dc] text-[#234d39] font-black text-xs">
+                          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#e8e8e4] text-[#111111] font-black text-xs">
                             {candidate?.full_name?.charAt(0) || 'D'}
                           </div>
                           <div>
@@ -125,7 +125,7 @@ export const OnboardingSection: React.FC<OnboardingSectionProps> = ({
                         {candidate?.email}
                       </td>
 
-                      <td className="py-3 px-4 font-mono font-bold text-[#234d39] text-[11px]">
+                      <td className="py-3 px-4 font-mono font-bold text-[#111111] text-[11px]">
                         <div className="flex items-center gap-1.5">
                           <span>{officialEmail}</span>
                           <button
@@ -148,7 +148,7 @@ export const OnboardingSection: React.FC<OnboardingSectionProps> = ({
                       </td>
 
                       <td className="py-3 px-4">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#dbe3dc] text-[#234d39] border border-[#dbe3dc]">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#e8e8e4] text-[#111111] border border-[#e8e8e4]">
                           DEVELOPER
                         </span>
                       </td>

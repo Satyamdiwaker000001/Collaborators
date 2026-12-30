@@ -14,16 +14,16 @@ export const TeamHeader: React.FC<TeamHeaderProps> = ({
   onCreateOpen,
 }) => {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#dbe3dc]/50">
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#e8e8e4]/50">
       <div>
         <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-lg bg-[#dbe3dc] text-[#234d39]">
+          <div className="p-1.5 rounded-lg bg-[#e8e8e4] text-[#111111]">
             <Users2 className="w-5 h-5" />
           </div>
           <h1 className="text-2xl font-black tracking-tight text-slate-900">
             Teams & Squads
           </h1>
-          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#dbe3dc] text-[#234d39]">
+          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#e8e8e4] text-[#111111]">
             {totalCount} Total
           </span>
         </div>

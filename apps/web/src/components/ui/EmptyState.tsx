@@ -24,14 +24,14 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-2xl border border-[#dbe3dc] bg-white/70 backdrop-blur-xs text-center transition-all shadow-xs',
+        'flex flex-col items-center justify-center rounded-2xl border border-[#e8e8e4] bg-white/70 backdrop-blur-xs text-center transition-all shadow-xs',
         compact ? 'p-6' : 'p-10 sm:p-12',
         className
       )}
     >
       <div
         className={cn(
-          'flex items-center justify-center rounded-2xl bg-[#dbe3dc]/60 text-[#234d39] clay-icon-bubble mb-3.5',
+          'flex items-center justify-center rounded-2xl bg-[#e8e8e4]/60 text-[#111111] clay-icon-bubble mb-3.5',
           compact ? 'h-10 w-10' : 'h-13 w-13'
         )}
       >
@@ -75,8 +75,8 @@ export const EmptyTableState: React.FC<EmptyTableStateProps> = ({
     <tr>
       <td colSpan={colSpan} className="py-12 px-4 text-center">
         <div className="flex flex-col items-center justify-center max-w-md mx-auto space-y-2.5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#dbe3dc]/50 text-[#234d39] clay-icon-bubble">
-            {icon || <Inbox className="w-5 h-5 text-[#234d39]" />}
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#e8e8e4]/50 text-[#111111] clay-icon-bubble">
+            {icon || <Inbox className="w-5 h-5 text-[#111111]" />}
           </div>
           <div>
             <h4 className="text-xs font-bold text-slate-900">{title}</h4>
@@ -86,7 +86,7 @@ export const EmptyTableState: React.FC<EmptyTableStateProps> = ({
             <button
               type="button"
               onClick={onAction}
-              className="mt-2 text-xs font-bold text-[#234d39] hover:text-[#2f664c] underline decoration-[#b7c9bd] underline-offset-2 transition-colors cursor-pointer"
+              className="mt-2 text-xs font-bold text-[#111111] hover:text-[#3f3f46] underline decoration-[#b7c9bd] underline-offset-2 transition-colors cursor-pointer"
             >
               {actionLabel}
             </button>

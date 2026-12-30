@@ -103,9 +103,9 @@ export const SettingsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-1 border-b border-[#dbe3dc] pb-4">
-        <h1 className="font-display text-3xl font-normal tracking-tight text-[#141c18]">Settings &amp; Preferences</h1>
-        <p className="text-xs text-[#526058]">
+      <div className="flex flex-col gap-1 border-b border-[#e8e8e4] pb-4">
+        <h1 className="font-display text-3xl font-normal tracking-tight text-[#111111]">Settings &amp; Preferences</h1>
+        <p className="text-xs text-[#6b6b66]">
           Personal profile details, authenticated principal information, and active system sessions.
         </p>
       </div>
@@ -169,7 +169,7 @@ export const SettingsPage: React.FC = () => {
             </div>
             <div className="flex items-center justify-between py-1.5 border-b border-slate-100">
               <span className="text-slate-500">Session Mode</span>
-              <span className="font-mono text-[#234d39] font-medium">Signed HttpOnly + Bearer</span>
+              <span className="font-mono text-[#111111] font-medium">Signed HttpOnly + Bearer</span>
             </div>
             <div className="flex items-center justify-between py-1.5">
               <span className="text-slate-500">Session Expires</span>
@@ -182,11 +182,11 @@ export const SettingsPage: React.FC = () => {
       </div>
 
       {/* Active Sessions & Device Management */}
-      <Card className="border-[#dbe3dc] shadow-xs">
+      <Card className="border-[#e8e8e4] shadow-xs">
         <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <Monitor className="w-5 h-5 text-[#234d39]" />
+              <Monitor className="w-5 h-5 text-[#111111]" />
               <CardTitle>Active Sessions &amp; Devices</CardTitle>
             </div>
             <CardDescription>
@@ -219,13 +219,13 @@ export const SettingsPage: React.FC = () => {
         </CardHeader>
         <CardContent>
           {loadingSessions && sessions.length === 0 ? (
-            <p className="text-xs text-[#526058] py-4">Loading active sessions...</p>
+            <p className="text-xs text-[#6b6b66] py-4">Loading active sessions...</p>
           ) : sessions.length === 0 ? (
-            <p className="text-xs text-[#526058] py-4">
+            <p className="text-xs text-[#6b6b66] py-4">
               No tracked sessions found. Your current principal session is active.
             </p>
           ) : (
-            <div className="divide-y divide-[#dbe3dc]/70">
+            <div className="divide-y divide-[#e8e8e4]/70">
               {sessions.map((s) => (
                 <div
                   key={s.sessionId}
@@ -233,14 +233,14 @@ export const SettingsPage: React.FC = () => {
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-semibold text-[#141c18]">
+                      <span className="text-sm font-semibold text-[#111111]">
                         {formatDeviceLabel(s.userAgent)}
                       </span>
                       {s.isCurrent && <Badge variant="primary">Current Session</Badge>}
                       {s.rememberMe && <Badge variant="outline">7-Day Remember Me</Badge>}
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#526058]">
-                      <span>IP: <code className="font-mono text-[#141c18]">{s.ipAddress}</code></span>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#6b6b66]">
+                      <span>IP: <code className="font-mono text-[#111111]">{s.ipAddress}</code></span>
                       <span className="inline-flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         Last active: {new Date(s.lastActiveAt).toLocaleString()}

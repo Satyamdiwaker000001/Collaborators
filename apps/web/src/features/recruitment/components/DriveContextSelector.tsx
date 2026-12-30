@@ -56,16 +56,16 @@ export const DriveContextSelector: React.FC<DriveContextSelectorProps> = ({
 
   if (!drives || drives.length === 0) {
     return (
-      <div className={`flex items-center justify-between p-3.5 rounded-xl border border-dashed border-[#b7c9bd] bg-[#dbe3dc]/20 ${className}`}>
+      <div className={`flex items-center justify-between p-3.5 rounded-xl border border-dashed border-[#b7c9bd] bg-[#e8e8e4]/20 ${className}`}>
         <div className="flex items-center gap-2.5">
-          <Briefcase className="w-4 h-4 text-[#234d39]" />
+          <Briefcase className="w-4 h-4 text-[#111111]" />
           <span className="text-xs font-medium text-slate-600">No recruitment drives available yet.</span>
         </div>
         {onCreateDriveClick && (
           <button
             onClick={onCreateDriveClick}
             type="button"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-[#234d39] hover:bg-[#2f664c] rounded-lg shadow-xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-[#111111] hover:bg-[#3f3f46] rounded-lg shadow-xs transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             Create First Drive
@@ -76,9 +76,9 @@ export const DriveContextSelector: React.FC<DriveContextSelectorProps> = ({
   }
 
   return (
-    <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-[#dbe3dc] bg-white/80 backdrop-blur-xs shadow-2xs ${className}`}>
+    <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-[#e8e8e4] bg-white/80 backdrop-blur-xs shadow-2xs ${className}`}>
       <div className="flex items-center gap-3 min-w-0">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#dbe3dc] text-[#234d39]">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#e8e8e4] text-[#111111]">
           <Briefcase className="w-4.5 h-4.5" />
         </div>
         <div className="min-w-0 flex-1">
@@ -90,7 +90,7 @@ export const DriveContextSelector: React.FC<DriveContextSelectorProps> = ({
             <select
               value={selectedDriveId || selectedDrive?.id || ''}
               onChange={(e) => onSelectDrive(e.target.value)}
-              className="w-full sm:w-auto min-w-[240px] max-w-full font-bold text-sm text-slate-900 bg-transparent pr-8 py-0.5 border-b border-transparent hover:border-[#b7c9bd] focus:outline-hidden focus:border-[#234d39] cursor-pointer truncate transition-colors"
+              className="w-full sm:w-auto min-w-[240px] max-w-full font-bold text-sm text-slate-900 bg-transparent pr-8 py-0.5 border-b border-transparent hover:border-[#b7c9bd] focus:outline-hidden focus:border-[#111111] cursor-pointer truncate transition-colors"
             >
               {drives.map((drive) => (
                 <option key={drive.id} value={drive.id}>
@@ -119,7 +119,7 @@ export const DriveContextSelector: React.FC<DriveContextSelectorProps> = ({
           <button
             onClick={onCreateDriveClick}
             type="button"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#234d39] bg-[#dbe3dc]/50 hover:bg-[#dbe3dc] border border-[#b7c9bd] rounded-lg transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#111111] bg-[#e8e8e4]/50 hover:bg-[#e8e8e4] border border-[#b7c9bd] rounded-lg transition-colors cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">New Drive</span>

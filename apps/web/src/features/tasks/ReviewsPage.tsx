@@ -30,16 +30,16 @@ export function ReviewsPage() {
 
   return (
     <div className="space-y-5 max-w-7xl mx-auto pb-12">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#dbe3dc]/50">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#e8e8e4]/50">
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
-            <div className="p-1.5 rounded-lg bg-[#dbe3dc] text-[#234d39]">
+            <div className="p-1.5 rounded-lg bg-[#e8e8e4] text-[#111111]">
               <ClipboardCheck className="w-5 h-5" />
             </div>
             <h1 className="text-2xl font-black tracking-tight text-slate-900">
               Reviews &amp; Approvals
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#dbe3dc] text-[#234d39]">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#e8e8e4] text-[#111111]">
               {pendingTasks.length} Pending
             </span>
           </div>
@@ -56,7 +56,7 @@ export function ReviewsPage() {
           type="button"
           onClick={() => setTab('pending')}
           className={`h-8 rounded-lg px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
-            tab === 'pending' ? 'bg-[#234d39] text-white' : 'text-slate-600 hover:bg-slate-50'
+            tab === 'pending' ? 'bg-[#111111] text-white' : 'text-slate-600 hover:bg-slate-50'
           }`}
         >
           Pending Queue ({pendingTasks.length})
@@ -65,7 +65,7 @@ export function ReviewsPage() {
           type="button"
           onClick={() => setTab('reviewed')}
           className={`h-8 rounded-lg px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
-            tab === 'reviewed' ? 'bg-[#234d39] text-white' : 'text-slate-600 hover:bg-slate-50'
+            tab === 'reviewed' ? 'bg-[#111111] text-white' : 'text-slate-600 hover:bg-slate-50'
           }`}
         >
           Reviewed History ({reviewedTasks.length})
@@ -131,7 +131,7 @@ export function ReviewsPage() {
 
                 <Link
                   to={`/tasks/${task.id}`}
-                  className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#234d39] px-3 text-xs font-semibold text-white hover:bg-[#1c3e2e] transition-colors self-start sm:self-auto"
+                  className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#111111] px-3 text-xs font-semibold text-white hover:bg-[#27272a] transition-colors self-start sm:self-auto"
                 >
                   {isMentor && tab === 'pending' ? 'Review PR' : 'View'}
                   <ArrowRight className="w-3.5 h-3.5" />

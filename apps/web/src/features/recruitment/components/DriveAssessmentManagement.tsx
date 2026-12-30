@@ -399,10 +399,10 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
   return (
     <div className="space-y-6">
       {/* 1. Drive Selection Ribbon */}
-      <div className="glass-surface rounded-2xl p-4 sm:p-5 border border-[#dbe3dc] shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="glass-surface rounded-2xl p-4 sm:p-5 border border-[#e8e8e4] shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Award className="w-5 h-5 text-[#234d39]" />
+            <Award className="w-5 h-5 text-[#111111]" />
             <h2 className="text-base font-bold text-slate-900">
               Drive Assessment & Examination Designer
             </h2>
@@ -466,9 +466,9 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
       </div>
 
       {/* 2. Shortlisted Candidates Overview Card for the Selected Drive */}
-      <div className="glass-surface rounded-2xl p-4 border border-[#dbe3dc] shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-gradient-to-r from-sky-50/50 via-white to-sky-50/30">
+      <div className="glass-surface rounded-2xl p-4 border border-[#e8e8e4] shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-gradient-to-r from-sky-50/50 via-white to-sky-50/30">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#dbe3dc] flex items-center justify-center text-[#234d39] font-bold">
+          <div className="w-10 h-10 rounded-xl bg-[#e8e8e4] flex items-center justify-center text-[#111111] font-bold">
             <Users className="w-5 h-5" />
           </div>
           <div>
@@ -480,7 +480,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
             </div>
             <p className="text-xs text-slate-500">
               Shortlisted Candidates Qualified for Assessment Round:{' '}
-              <strong className="text-[#234d39] font-bold">{shortlistedCandidates.length}</strong>
+              <strong className="text-[#111111] font-bold">{shortlistedCandidates.length}</strong>
             </p>
           </div>
         </div>
@@ -507,8 +507,8 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
       {/* 3. SUB-VIEW: LIST ASSESSMENTS & ASSIGN */}
       {mode === 'list' && (
         <div className="space-y-4">
-          <div className="glass-surface rounded-2xl border border-[#dbe3dc] shadow-xs overflow-hidden">
-            <div className="p-4 border-b border-[#dbe3dc] flex items-center justify-between">
+          <div className="glass-surface rounded-2xl border border-[#e8e8e4] shadow-xs overflow-hidden">
+            <div className="p-4 border-b border-[#e8e8e4] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold text-slate-900">
                   Assessments for {currentDrive?.name || 'Drive'}
@@ -517,7 +517,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                   Manage exam question papers, review section time limits & marks, publish, and assign to qualified candidates.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#234d39] bg-[#dbe3dc]/50 px-2.5 py-1 rounded-full border border-[#b7c9bd]">
+              <span className="text-xs font-bold text-[#111111] bg-[#e8e8e4]/50 px-2.5 py-1 rounded-full border border-[#b7c9bd]">
                 {driveAssessments.length} Configured
               </span>
             </div>
@@ -546,7 +546,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
               <div className="overflow-x-auto no-scrollbar">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#dbe3dc] bg-[#dbe3dc]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                    <tr className="border-b border-[#e8e8e4] bg-[#e8e8e4]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
                       <th className="py-3 px-5">Assessment Title</th>
                       <th className="py-3 px-4">Status</th>
                       <th className="py-3 px-4">Questions</th>
@@ -556,7 +556,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                       <th className="py-3 px-5 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#dbe3dc]/40 text-xs text-slate-700">
+                  <tbody className="divide-y divide-[#e8e8e4]/40 text-xs text-slate-700">
                     {driveAssessments.map((a) => (
                       <tr key={a.id} className="hover:bg-white/80 transition-colors">
                         <td className="py-3 px-5 font-bold text-slate-900">
@@ -704,15 +704,15 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
           </div>
 
           {/* Assigned Candidate Passcodes & Exam Portal Registry */}
-          <div className="glass-surface rounded-2xl border border-[#dbe3dc] shadow-xs overflow-hidden">
-            <div className="p-4 border-b border-[#dbe3dc] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div className="glass-surface rounded-2xl border border-[#e8e8e4] shadow-xs overflow-hidden">
+            <div className="p-4 border-b border-[#e8e8e4] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
                 <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <UserPlus className="w-4 h-4 text-[#234d39]" />
+                  <UserPlus className="w-4 h-4 text-[#111111]" />
                   <span>Assigned Candidate Exam Passkeys & Access Codes</span>
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Candidate logs into <code className="bg-[#eef1eb] text-[#234d39] px-1.5 py-0.5 rounded font-mono font-bold">/exam-portal</code> using their registered email and secure passkey.
+                  Candidate logs into <code className="bg-[#f2f2f0] text-[#111111] px-1.5 py-0.5 rounded font-mono font-bold">/exam-portal</code> using their registered email and secure passkey.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -725,7 +725,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                       onClick={() => handleExportPasskeys('all', 'xlsx')}
                       className="cursor-pointer"
                     >
-                      <FileSpreadsheet className="w-3.5 h-3.5 mr-1.5 text-[#234d39]" />
+                      <FileSpreadsheet className="w-3.5 h-3.5 mr-1.5 text-[#111111]" />
                       {exportingFormat === 'xlsx' ? 'Exporting...' : 'Download Excel (.xlsx)'}
                     </Button>
                     <Button
@@ -740,7 +740,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                     </Button>
                   </>
                 )}
-                <span className="text-xs font-bold text-[#234d39] bg-[#dbe3dc]/50 px-2.5 py-1 rounded-full border border-[#b7c9bd]">
+                <span className="text-xs font-bold text-[#111111] bg-[#e8e8e4]/50 px-2.5 py-1 rounded-full border border-[#b7c9bd]">
                   {assignments.length} Assigned Candidates
                 </span>
               </div>
@@ -754,7 +754,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
               <div className="overflow-x-auto no-scrollbar">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#dbe3dc] bg-[#dbe3dc]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                    <tr className="border-b border-[#e8e8e4] bg-[#e8e8e4]/20 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
                       <th className="py-3 px-5">Candidate</th>
                       <th className="py-3 px-4">Exam Access Passkey</th>
                       <th className="py-3 px-4">Status</th>
@@ -762,7 +762,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                       <th className="py-3 px-5 text-right">Portal Link</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#dbe3dc]/40 text-xs text-slate-700">
+                  <tbody className="divide-y divide-[#e8e8e4]/40 text-xs text-slate-700">
                     {assignments.map((asgn: any) => (
                       <tr key={asgn.id} className="hover:bg-white/80 transition-colors">
                         <td className="py-3 px-5 font-bold text-slate-900">
@@ -770,7 +770,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                           <div className="text-[11px] font-normal text-slate-400 font-mono">{asgn.candidateEmail}</div>
                         </td>
                         <td className="py-3 px-4">
-                          <span className="font-mono text-xs font-black tracking-wider bg-[#eef1eb] text-[#234d39] border border-[#dbe3dc] px-2.5 py-1 rounded-lg">
+                          <span className="font-mono text-xs font-black tracking-wider bg-[#f2f2f0] text-[#111111] border border-[#e8e8e4] px-2.5 py-1 rounded-lg">
                             {asgn.accessPasscode}
                           </span>
                         </td>
@@ -780,7 +780,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                               asgn.status === 'SUBMITTED'
                                 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                 : asgn.status === 'IN_PROGRESS'
-                                ? 'bg-[#eef1eb] text-[#234d39] border-[#dbe3dc]'
+                                ? 'bg-[#f2f2f0] text-[#111111] border-[#e8e8e4]'
                                 : 'bg-amber-50 text-amber-700 border-amber-200'
                             }`}
                           >
@@ -793,7 +793,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                         <td className="py-3 px-5 text-right">
                           <button
                             onClick={() => window.open('/exam-portal', '_blank')}
-                            className="px-2.5 py-1 rounded text-xs font-bold text-[#234d39] bg-[#eef1eb] hover:bg-[#dbe3dc] border border-[#dbe3dc] cursor-pointer"
+                            className="px-2.5 py-1 rounded text-xs font-bold text-[#111111] bg-[#f2f2f0] hover:bg-[#e8e8e4] border border-[#e8e8e4] cursor-pointer"
                           >
                             Open /exam-portal ➔
                           </button>
@@ -819,8 +819,8 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
           )}
 
           {/* Assessment Meta & Global Rules */}
-          <div className="glass-surface rounded-2xl border border-[#dbe3dc] p-5 shadow-xs space-y-4">
-            <div className="border-b border-[#dbe3dc]/60 pb-3">
+          <div className="glass-surface rounded-2xl border border-[#e8e8e4] p-5 shadow-xs space-y-4">
+            <div className="border-b border-[#e8e8e4]/60 pb-3">
               <h3 className="text-sm font-bold text-slate-900">
                 1. General Exam Configuration ({currentDrive?.name})
               </h3>
@@ -851,7 +851,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                   Total Exam Duration
                 </span>
                 <span className="text-lg font-bold text-slate-800 flex items-center gap-1.5 mt-0.5">
-                  <Clock className="w-4 h-4 text-[#234d39]" />
+                  <Clock className="w-4 h-4 text-[#111111]" />
                   {totalDurationMinutes} Minutes ({sections.length} Sections)
                 </span>
               </div>
@@ -866,11 +866,11 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                 onChange={(e) => setPassingPercentage(parseFloat(e.target.value) || 50)}
               />
 
-              <div className="p-3 rounded-xl bg-[#dbe3dc]/40 border border-[#b7c9bd] flex flex-col justify-center">
-                <span className="text-[10px] font-bold text-[#234d39] uppercase tracking-wider">
+              <div className="p-3 rounded-xl bg-[#e8e8e4]/40 border border-[#b7c9bd] flex flex-col justify-center">
+                <span className="text-[10px] font-bold text-[#111111] uppercase tracking-wider">
                   Derived Total Marks
                 </span>
-                <span className="text-xl font-black text-[#234d39]">
+                <span className="text-xl font-black text-[#111111]">
                   {totalCalculatedMarks} pts ({totalQuestionsCount} Qs)
                 </span>
               </div>
@@ -889,7 +889,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <Layers className="w-5 h-5 text-[#234d39]" />
+                  <Layers className="w-5 h-5 text-[#111111]" />
                   <span>Exam Sections ({sections.length} Configured)</span>
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -911,9 +911,9 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                   className="glass-surface rounded-2xl border-2 border-[#b7c9bd]/70 p-5 shadow-xs space-y-5 bg-gradient-to-b from-white to-sky-50/20"
                 >
                   {/* Section Header Controls */}
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-[#dbe3dc]">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-[#e8e8e4]">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-[#234d39] text-white text-xs font-black flex items-center justify-center">
+                      <div className="w-7 h-7 rounded-lg bg-[#111111] text-white text-xs font-black flex items-center justify-center">
                         {String.fromCharCode(65 + sIdx)}
                       </div>
                       <div>
@@ -949,7 +949,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                   </div>
 
                   {/* Section Meta Inputs: Name & Section Duration */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#dbe3dc]/30 p-3.5 rounded-xl border border-[#b7c9bd]/60">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#e8e8e4]/30 p-3.5 rounded-xl border border-[#b7c9bd]/60">
                     <div className="sm:col-span-2">
                       <Input
                         label="Section Name / Title"
@@ -984,10 +984,10 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                     {section.questions.map((q, qIdx) => (
                       <div
                         key={q.id}
-                        className="bg-white rounded-xl border border-[#dbe3dc] p-4 shadow-2xs space-y-4"
+                        className="bg-white rounded-xl border border-[#e8e8e4] p-4 shadow-2xs space-y-4"
                       >
                         <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                          <span className="text-xs font-bold text-[#234d39] flex items-center gap-1.5">
+                          <span className="text-xs font-bold text-[#111111] flex items-center gap-1.5">
                             <span>Q{qIdx + 1}.</span>
                             <span className="text-slate-500 font-normal">
                               ({section.title || `Section ${String.fromCharCode(65 + sIdx)}`})
@@ -1102,7 +1102,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                                         });
                                       }
                                     }}
-                                    className="h-4 w-4 text-[#234d39] focus:ring-[#234d39] rounded"
+                                    className="h-4 w-4 text-[#111111] focus:ring-[#111111] rounded"
                                   />
                                   <span className="font-mono text-xs font-bold text-slate-500">{opt.id})</span>
                                   <Input
@@ -1127,7 +1127,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
             })}
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#dbe3dc]">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#e8e8e4]">
             <Button type="button" variant="secondary" onClick={() => setMode('list')}>
               Cancel
             </Button>
@@ -1148,8 +1148,8 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
             </div>
           )}
 
-          <div className="glass-surface rounded-2xl border border-[#dbe3dc] p-5 shadow-xs space-y-4">
-            <div className="border-b border-[#dbe3dc]/60 pb-3">
+          <div className="glass-surface rounded-2xl border border-[#e8e8e4] p-5 shadow-xs space-y-4">
+            <div className="border-b border-[#e8e8e4]/60 pb-3">
               <h3 className="text-sm font-bold text-slate-900">
                 Upload Question Paper File ({currentDrive?.name})
               </h3>
@@ -1207,7 +1207,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
             />
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#dbe3dc]">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#e8e8e4]">
             <Button type="button" variant="secondary" onClick={() => setMode('list')}>
               Cancel
             </Button>
@@ -1280,7 +1280,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                 <p className="text-xs text-emerald-700">
                   Share these credentials with the candidate:
                 </p>
-                <div className="bg-white p-3 rounded-lg border border-emerald-300 font-mono text-sm font-bold text-[#234d39] inline-block px-6">
+                <div className="bg-white p-3 rounded-lg border border-emerald-300 font-mono text-sm font-bold text-[#111111] inline-block px-6">
                   {assignPasscode}
                 </div>
                 <p className="text-[11px] text-slate-500">
@@ -1326,13 +1326,13 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
                     )
                 );
                 return (
-                  <div className="p-3.5 rounded-xl bg-[#eef1eb] border border-[#dbe3dc] space-y-2">
+                  <div className="p-3.5 rounded-xl bg-[#f2f2f0] border border-[#e8e8e4] space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <div>
-                        <p className="text-xs font-bold text-[#141c18]">
+                        <p className="text-xs font-bold text-[#111111]">
                           Bulk Auto-Generate Passkeys
                         </p>
-                        <p className="text-[11px] text-[#526058]">
+                        <p className="text-[11px] text-[#6b6b66]">
                           Generate passkeys for all {unassignedList.length} unassigned shortlisted candidates at once and export Excel/CSV.
                         </p>
                       </div>

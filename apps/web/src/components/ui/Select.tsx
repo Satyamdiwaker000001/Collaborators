@@ -31,7 +31,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             ref={ref}
             id={selectId}
             className={cn(
-              'flex h-10 w-full appearance-none rounded-lg border border-transparent bg-[#eef2f7] dark:bg-slate-800/80 px-3 py-2 pr-8 text-sm text-[#141c18] dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#234d39]/20 focus:border-[#234d39] transition-all disabled:cursor-not-allowed disabled:opacity-50',
+              'flex h-10 w-full appearance-none rounded-lg border border-transparent bg-[#eef2f7] dark:bg-[#1c1c20] px-3 py-2 pr-8 text-sm text-[#111111] dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#111111]/20 focus:border-[#111111] transition-all disabled:cursor-not-allowed disabled:opacity-50',
               error && 'border-rose-400 focus:border-rose-500 focus:ring-rose-500',
               className,
             )}

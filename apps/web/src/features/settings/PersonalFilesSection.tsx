@@ -123,7 +123,7 @@ export const PersonalFilesSection: React.FC = () => {
         </div>
         <label className="inline-flex items-center">
           <input type="file" onChange={handleUpload} className="hidden" disabled={uploading} />
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#234d39] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer hover:bg-[#1b3c2c] transition-colors">
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#111111] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer hover:bg-[#1b3c2c] transition-colors">
             <Upload className="w-3.5 h-3.5" />
             {uploading ? 'Uploading...' : 'Upload File'}
           </span>
@@ -132,19 +132,19 @@ export const PersonalFilesSection: React.FC = () => {
       <CardContent className="space-y-3">
         {errorMsg && <p className="text-xs text-rose-600">{errorMsg}</p>}
         {loading ? (
-          <p className="text-xs text-[#526058] py-3">Loading personal files...</p>
+          <p className="text-xs text-[#6b6b66] py-3">Loading personal files...</p>
         ) : files.length === 0 ? (
-          <p className="text-xs text-[#526058] py-3">No personal files uploaded yet.</p>
+          <p className="text-xs text-[#6b6b66] py-3">No personal files uploaded yet.</p>
         ) : (
-          <div className="divide-y divide-[#dbe3dc]/70">
+          <div className="divide-y divide-[#e8e8e4]/70">
             {files.map((item) => (
               <div
                 key={item.id}
                 className="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
               >
                 <div>
-                  <p className="text-xs font-semibold text-[#141c18]">{item.filename}</p>
-                  <p className="text-[11px] text-[#526058]">
+                  <p className="text-xs font-semibold text-[#111111]">{item.filename}</p>
+                  <p className="text-[11px] text-[#6b6b66]">
                     {formatBytes(item.sizeBytes)} · {new Date(item.uploadedAt).toLocaleDateString()}
                   </p>
                 </div>

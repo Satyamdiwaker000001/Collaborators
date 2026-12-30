@@ -52,16 +52,16 @@ export function ProgressTrackerPage() {
   return (
     <div className="space-y-5 max-w-7xl mx-auto pb-12">
       {/* Header matching MemberHeader / TeamHeader */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#dbe3dc]/50">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#e8e8e4]/50">
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
-            <div className="p-1.5 rounded-lg bg-[#dbe3dc] text-[#234d39]">
+            <div className="p-1.5 rounded-lg bg-[#e8e8e4] text-[#111111]">
               <Target className="w-5 h-5" />
             </div>
             <h1 className="text-2xl font-black tracking-tight text-slate-900">
               Progress Tracker
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#dbe3dc] text-[#234d39]">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#e8e8e4] text-[#111111]">
               {summary.totalProjects} Tracked
             </span>
           </div>
@@ -78,13 +78,13 @@ export function ProgressTrackerPage() {
               to="/analytics"
               className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs transition-colors"
             >
-              <BarChart3 className="w-4 h-4 text-[#234d39]" />
+              <BarChart3 className="w-4 h-4 text-[#111111]" />
               Analytics
             </Link>
           )}
           <Link
             to="/leaderboard"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#234d39] px-4 text-xs font-semibold text-white hover:bg-[#1c3e2e] shadow-sm transition-colors"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#111111] px-4 text-xs font-semibold text-white hover:bg-[#27272a] shadow-sm transition-colors"
           >
             <Trophy className="w-4 h-4" />
             View Leaderboard
@@ -97,7 +97,7 @@ export function ProgressTrackerPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: 'Tracked Projects', value: summary.totalProjects, sub: 'Active goal boards', color: 'text-slate-900' },
-          { label: 'Avg Goal Completion', value: `${summary.avgProgress}%`, sub: 'Overall team progress', color: 'text-[#234d39]' },
+          { label: 'Avg Goal Completion', value: `${summary.avgProgress}%`, sub: 'Overall team progress', color: 'text-[#111111]' },
           { label: 'Verified Deliverables', value: summary.completedTasks, sub: 'Mentor-approved tasks', color: 'text-emerald-700' },
           { label: 'Remaining Work', value: summary.remainingTasks, sub: 'Open deliverables', color: 'text-amber-700' },
         ].map((kpi) => (
@@ -124,7 +124,7 @@ export function ProgressTrackerPage() {
               onClick={() => setStatusFilter(st)}
               className={`h-8 rounded-lg px-3 text-xs font-semibold transition-colors cursor-pointer ${
                 statusFilter === st
-                  ? 'bg-[#234d39] text-white'
+                  ? 'bg-[#111111] text-white'
                   : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
               }`}
             >
@@ -137,7 +137,7 @@ export function ProgressTrackerPage() {
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as 'progress_desc' | 'progress_asc')}
           aria-label="Sort tracked projects"
-          className="h-8 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 focus:border-[#234d39] focus:outline-none"
+          className="h-8 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 focus:border-[#111111] focus:outline-none"
         >
           <option value="progress_desc">Closest to Goal</option>
           <option value="progress_asc">Needs Attention First</option>
@@ -168,11 +168,11 @@ export function ProgressTrackerPage() {
             return (
               <article
                 key={item.projectId}
-                className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs flex flex-col justify-between gap-4 hover:border-[#234d39]/40 hover:shadow-sm transition-all"
+                className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs flex flex-col justify-between gap-4 hover:border-[#111111]/40 hover:shadow-sm transition-all"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-[11px] font-semibold text-[#234d39] truncate">
+                    <p className="text-[11px] font-semibold text-[#111111] truncate">
                       {item.team?.name || 'Unassigned Team'}
                       {item.currentPhase ? ` · ${item.currentPhase}` : ''}
                     </p>
@@ -186,7 +186,7 @@ export function ProgressTrackerPage() {
                         ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                         : isBehind
                         ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                        : 'bg-[#dbe3dc]/60 text-[#234d39]'
+                        : 'bg-[#e8e8e4]/60 text-[#111111]'
                     }`}
                   >
                     {isDone ? 'Goal Reached' : isBehind ? 'Needs Focus' : item.status}
@@ -203,7 +203,7 @@ export function ProgressTrackerPage() {
                   <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all ${
-                        isDone ? 'bg-emerald-600' : isBehind ? 'bg-amber-500' : 'bg-[#234d39]'
+                        isDone ? 'bg-emerald-600' : isBehind ? 'bg-amber-500' : 'bg-[#111111]'
                       }`}
                       style={{ width: `${item.progressPercent}%` }}
                     />

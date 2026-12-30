@@ -38,17 +38,17 @@ export const PendingReviewsCard: React.FC<PendingReviewsCardProps> = ({
   }
 
   return (
-    <div className="glass-surface rounded-2xl p-6 shadow-xs flex flex-col justify-between h-[300px] border border-[#dbe3dc]">
+    <div className="glass-surface rounded-2xl p-6 shadow-xs flex flex-col justify-between h-[300px] border border-[#e8e8e4]">
       <div>
-        <div className="flex items-center justify-between pb-3 border-b border-[#dbe3dc]/60">
+        <div className="flex items-center justify-between pb-3 border-b border-[#e8e8e4]/60">
           <div className="flex items-center gap-2">
-            <FileCheck className="w-4 h-4 text-[#234d39]" />
+            <FileCheck className="w-4 h-4 text-[#111111]" />
             <h3 className="text-sm font-bold text-slate-900">{title}</h3>
           </div>
           {viewAllHref && (
             <Link
               to={viewAllHref}
-              className="text-xs font-semibold text-[#234d39] hover:text-[#2f664c] flex items-center gap-1 transition-colors"
+              className="text-xs font-semibold text-[#111111] hover:text-[#3f3f46] flex items-center gap-1 transition-colors"
             >
               <span>{viewAllLabel}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -56,7 +56,7 @@ export const PendingReviewsCard: React.FC<PendingReviewsCardProps> = ({
           )}
         </div>
 
-        <div className="divide-y divide-[#dbe3dc]/40 mt-1 max-h-[195px] overflow-y-auto no-scrollbar pr-1">
+        <div className="divide-y divide-[#e8e8e4]/40 mt-1 max-h-[195px] overflow-y-auto no-scrollbar pr-1">
           {reviews.length > 0 ? (
             reviews.map((rev) => (
               <div key={rev.id} className="py-2.5 flex items-center justify-between gap-3">
@@ -91,7 +91,7 @@ export const PendingReviewsCard: React.FC<PendingReviewsCardProps> = ({
 
                 <Link
                   to={itemHrefPrefix ? `${itemHrefPrefix}/${rev.id}` : `${viewAllHref}?reviewId=${rev.id}`}
-                  className="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-white bg-[#234d39] hover:bg-[#2f664c] transition-colors shrink-0 shadow-2xs"
+                  className="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-white bg-[#111111] hover:bg-[#3f3f46] transition-colors shrink-0 shadow-2xs"
                 >
                   {actionLabel}
                 </Link>
@@ -108,7 +108,7 @@ export const PendingReviewsCard: React.FC<PendingReviewsCardProps> = ({
         </div>
       </div>
 
-      <div className="pt-2 border-t border-[#dbe3dc]/40 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+      <div className="pt-2 border-t border-[#e8e8e4]/40 flex items-center justify-between text-[11px] text-slate-500 font-medium">
         <span>{reviews.length} Pending {reviews.length === 1 ? 'Submission' : 'Submissions'}</span>
         <span className="text-slate-400">{subtitle}</span>
       </div>

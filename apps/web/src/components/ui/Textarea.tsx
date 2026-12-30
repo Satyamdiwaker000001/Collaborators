@@ -23,7 +23,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           id={textareaId}
           rows={rows}
           className={cn(
-            'flex w-full rounded-lg border border-transparent bg-[#eef2f7] dark:bg-slate-800/80 px-3 py-2 text-sm text-[#141c18] dark:text-slate-100 placeholder:text-[#707d75] focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#234d39]/20 focus:border-[#234d39] transition-all disabled:cursor-not-allowed disabled:opacity-50',
+            'flex w-full rounded-lg border border-transparent bg-[#eef2f7] dark:bg-[#1c1c20] px-3 py-2 text-sm text-[#111111] dark:text-slate-100 placeholder:text-[#707d75] focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#111111]/20 focus:border-[#111111] transition-all disabled:cursor-not-allowed disabled:opacity-50',
             error && 'border-rose-500 focus:border-rose-500 focus:ring-rose-500',
             className,
           )}

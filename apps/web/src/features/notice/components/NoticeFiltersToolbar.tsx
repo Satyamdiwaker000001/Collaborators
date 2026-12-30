@@ -49,7 +49,7 @@ export const NoticeFiltersToolbar: React.FC<NoticeFiltersToolbarProps> = ({
       ];
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-[#dbe3dc] bg-white p-3.5 shadow-xs">
+    <div className="flex flex-col gap-3 rounded-2xl border border-[#e8e8e4] bg-white p-3.5 shadow-xs">
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         {/* Search */}
         <div className="relative flex-1 min-w-[200px]">
@@ -70,7 +70,7 @@ export const NoticeFiltersToolbar: React.FC<NoticeFiltersToolbarProps> = ({
               onClick={() => onTabChange(t.id)}
               className={`px-3 py-1 text-xs font-bold rounded-md whitespace-nowrap transition-colors ${
                 tab === t.id
-                  ? 'bg-white text-[#234d39] shadow-xs'
+                  ? 'bg-white text-[#111111] shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -92,7 +92,7 @@ export const NoticeFiltersToolbar: React.FC<NoticeFiltersToolbarProps> = ({
               onClick={() => onCategoryChange(c.id)}
               className={`px-2.5 py-0.5 rounded-full text-xs font-medium transition-all ${
                 category === c.id
-                  ? 'bg-[#234d39] text-white font-bold'
+                  ? 'bg-[#111111] text-white font-bold'
                   : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
               }`}
             >

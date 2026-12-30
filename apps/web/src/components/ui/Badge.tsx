@@ -13,8 +13,8 @@ export const Badge: React.FC<BadgeProps> = ({
   ...props
 }) => {
   const variants = {
-    default: 'bg-[#eef1eb] text-[#3a4a41] border-[#dbe3dc]',
-    primary: 'bg-[#eef1eb] text-[#234d39] border-[#b7c9bd]',
+    default: 'bg-[#f2f2f0] text-[#3a4a41] border-[#e8e8e4]',
+    primary: 'bg-[#f2f2f0] text-[#111111] border-[#b7c9bd]',
     success: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     warning: 'bg-amber-50 text-amber-800 border-amber-200',
     danger: 'bg-rose-50 text-rose-700 border-rose-200',

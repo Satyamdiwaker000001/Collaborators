@@ -422,7 +422,7 @@ export function AssessmentsPage() {
                   <TableRow key={a.id} className="hover:bg-slate-50/75 transition-colors">
                     <TableCell>
                       <div className="flex items-center gap-2.5">
-                        <div className="p-2 rounded bg-[#eef1eb] text-[#234d39]">
+                        <div className="p-2 rounded bg-[#f2f2f0] text-[#111111]">
                           <Award className="w-4 h-4" />
                         </div>
                         <div>
@@ -605,9 +605,9 @@ export function AssessmentsPage() {
               </div>
 
               {selectedDriveId && (
-                <div className="p-3.5 rounded-xl border border-[#dbe3dc] bg-[#eef1eb] flex items-center justify-between">
+                <div className="p-3.5 rounded-xl border border-[#e8e8e4] bg-[#f2f2f0] flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <Users className="w-4 h-4 text-[#234d39]" />
+                    <Users className="w-4 h-4 text-[#111111]" />
                     <div>
                       <span className="text-xs font-bold text-slate-900 block">
                         Eligible Shortlisted Candidates Pool: {eligibleCandidates.length}
@@ -617,7 +617,7 @@ export function AssessmentsPage() {
                       </span>
                     </div>
                   </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#dbe3dc] text-[#234d39] border border-[#b7c9bd]">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#e8e8e4] text-[#111111] border border-[#b7c9bd]">
                     Screening Qualified
                   </span>
                 </div>
@@ -641,9 +641,9 @@ export function AssessmentsPage() {
                   value={passingPercentage}
                   onChange={(e) => setPassingPercentage(parseFloat(e.target.value) || 50)}
                 />
-                <div className="p-3 rounded-lg border border-[#dbe3dc] bg-[#eef1eb] flex flex-col justify-center">
-                  <span className="text-[10px] font-bold text-[#234d39] uppercase tracking-wider">Derived Total Marks</span>
-                  <span className="text-xl font-bold text-[#234d39]">{calculatedTotalMarks} pts</span>
+                <div className="p-3 rounded-lg border border-[#e8e8e4] bg-[#f2f2f0] flex flex-col justify-center">
+                  <span className="text-[10px] font-bold text-[#111111] uppercase tracking-wider">Derived Total Marks</span>
+                  <span className="text-xl font-bold text-[#111111]">{calculatedTotalMarks} pts</span>
                 </div>
               </div>
 
@@ -890,7 +890,7 @@ export function AssessmentsPage() {
                       };
                       reader.readAsText(file);
                     }}
-                    className="text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#dbe3dc] file:text-[#234d39] hover:file:bg-[#b7c9bd]/50 cursor-pointer"
+                    className="text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#e8e8e4] file:text-[#111111] hover:file:bg-[#b7c9bd]/50 cursor-pointer"
                   />
                 </div>
               </div>
@@ -928,7 +928,7 @@ export function AssessmentsPage() {
             <select
               value={selectedMonitoringAssessmentId}
               onChange={(e) => setSelectedMonitoringAssessmentId(e.target.value)}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-800 focus:outline-none focus:border-[#dbe3dc]"
+              className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-800 focus:outline-none focus:border-[#e8e8e4]"
             >
               <option value="ALL">All Live Assessments ({invigilations.length} feeds)</option>
               {assessments
@@ -970,7 +970,7 @@ export function AssessmentsPage() {
             <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Users className="w-4 h-4 text-[#234d39]" />
+                  <Users className="w-4 h-4 text-[#111111]" />
                   Assigned Candidate Exam Passcodes
                 </CardTitle>
                 <CardDescription>
@@ -986,7 +986,7 @@ export function AssessmentsPage() {
                     onClick={() => handleExportPasskeys(selectedMonitoringAssessmentId === 'ALL' ? 'all' : selectedMonitoringAssessmentId, 'xlsx')}
                     className="cursor-pointer"
                   >
-                    <FileSpreadsheet className="w-3.5 h-3.5 mr-1.5 text-[#234d39]" />
+                    <FileSpreadsheet className="w-3.5 h-3.5 mr-1.5 text-[#111111]" />
                     {exportingFormat === 'xlsx' ? 'Exporting...' : 'Download Excel (.xlsx)'}
                   </Button>
                   <Button
@@ -1031,7 +1031,7 @@ export function AssessmentsPage() {
                           <span className="font-mono text-xs text-slate-600">{asgn.assessmentId.slice(0, 8)}...</span>
                         </TableCell>
                         <TableCell>
-                          <span className="font-mono text-xs font-bold bg-[#eef1eb] text-[#234d39] border border-[#dbe3dc] px-2 py-0.5 rounded">
+                          <span className="font-mono text-xs font-bold bg-[#f2f2f0] text-[#111111] border border-[#e8e8e4] px-2 py-0.5 rounded">
                             {asgn.accessPasscode}
                           </span>
                         </TableCell>
@@ -1130,7 +1130,7 @@ export function AssessmentsPage() {
                 <p className="text-xs text-emerald-700">
                   Provide these credentials to the candidate to take the exam:
                 </p>
-                <div className="bg-white p-3 rounded-lg border border-emerald-300 font-mono text-sm font-bold text-[#234d39] inline-block px-6">
+                <div className="bg-white p-3 rounded-lg border border-emerald-300 font-mono text-sm font-bold text-[#111111] inline-block px-6">
                   {assignSuccessPasscode}
                 </div>
                 <p className="text-[11px] text-slate-500">
@@ -1168,10 +1168,10 @@ export function AssessmentsPage() {
               className="space-y-4 py-2"
             >
               {shortlistedCandidates.length > 0 && (
-                <div className="p-3.5 rounded-xl bg-[#eef1eb] border border-[#dbe3dc] flex items-center justify-between gap-2">
+                <div className="p-3.5 rounded-xl bg-[#f2f2f0] border border-[#e8e8e4] flex items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-bold text-[#141c18]">Bulk Auto-Generate Passkeys</p>
-                    <p className="text-[11px] text-[#526058]">
+                    <p className="text-xs font-bold text-[#111111]">Bulk Auto-Generate Passkeys</p>
+                    <p className="text-[11px] text-[#6b6b66]">
                       Generate passkeys for all {shortlistedCandidates.length} shortlisted candidates at once &amp; download Excel/CSV.
                     </p>
                   </div>
@@ -1283,7 +1283,7 @@ export function AssessmentsPage() {
             <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-3">
               <div>
                 <CardTitle className="text-base flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-[#234d39]" />
+                  <FileText className="w-4 h-4 text-[#111111]" />
                   Candidate Applications Intake & Screening
                 </CardTitle>
                 <CardDescription>
@@ -1292,8 +1292,8 @@ export function AssessmentsPage() {
               </div>
 
               {selectedAppIds.length > 0 && (
-                <div className="flex items-center gap-2 bg-[#eef1eb] border border-[#dbe3dc] px-3 py-1.5 rounded-lg text-xs">
-                  <span className="font-semibold text-[#234d39]">{selectedAppIds.length} Selected</span>
+                <div className="flex items-center gap-2 bg-[#f2f2f0] border border-[#e8e8e4] px-3 py-1.5 rounded-lg text-xs">
+                  <span className="font-semibold text-[#111111]">{selectedAppIds.length} Selected</span>
                   <Button
                     size="sm"
                     variant="primary"
@@ -1358,7 +1358,7 @@ export function AssessmentsPage() {
                             className="text-slate-500 hover:text-slate-800"
                           >
                             {selectedAppIds.length === filteredApplications.length ? (
-                              <CheckSquare className="w-4 h-4 text-[#234d39]" />
+                              <CheckSquare className="w-4 h-4 text-[#111111]" />
                             ) : (
                               <Square className="w-4 h-4" />
                             )}
@@ -1384,7 +1384,7 @@ export function AssessmentsPage() {
                                 className="text-slate-500 hover:text-slate-800"
                               >
                                 {isSelected ? (
-                                  <CheckSquare className="w-4 h-4 text-[#234d39]" />
+                                  <CheckSquare className="w-4 h-4 text-[#111111]" />
                                 ) : (
                                   <Square className="w-4 h-4" />
                                 )}
@@ -1418,7 +1418,7 @@ export function AssessmentsPage() {
                                 href={app.resumeUrlOrRef}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-xs text-[#234d39] hover:underline"
+                                className="inline-flex items-center gap-1 text-xs text-[#111111] hover:underline"
                               >
                                 <span>View Document</span>
                                 <ExternalLink className="w-3 h-3" />
@@ -1528,7 +1528,7 @@ export function AssessmentsPage() {
                 {inspectingApp.skills.map((s, idx) => (
                   <span
                     key={idx}
-                    className="px-2 py-0.5 bg-[#eef1eb] border border-[#dbe3dc] text-[#234d39] rounded text-xs"
+                    className="px-2 py-0.5 bg-[#f2f2f0] border border-[#e8e8e4] text-[#111111] rounded text-xs"
                   >
                     {s}
                   </span>
@@ -1542,7 +1542,7 @@ export function AssessmentsPage() {
                 href={inspectingApp.resumeUrlOrRef}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 p-2 rounded border border-slate-200 bg-white text-[#234d39] hover:bg-slate-50 font-medium"
+                className="inline-flex items-center gap-1.5 p-2 rounded border border-slate-200 bg-white text-[#111111] hover:bg-slate-50 font-medium"
               >
                 <FileText className="w-4 h-4" />
                 <span>Open Authorized Resume Reference</span>
