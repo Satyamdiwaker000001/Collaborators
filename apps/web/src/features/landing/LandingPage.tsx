@@ -94,7 +94,39 @@ const SDC_MEMBERS: ReadonlyArray<{
   { id: 'SDC-08', initials: 'M8', name: 'Member Eight', role: 'CI/CD Specialist', division: 'DevOps', github: 'https://github.com' },
 ];
 
+const ORGANIZATIONS = [
+  {
+    code: 'RBMI',
+    tier: 'Parent Group',
+    name: 'RBMI Group of Institutions',
+    summary:
+      'Academic group overseeing degree programs, faculty governance, and institutional initiatives.',
+  },
+  {
+    code: 'RBCET',
+    tier: 'Engineering Institute',
+    name: 'RBCET',
+    summary:
+      'Campus housing computer science labs, faculty mentors, and student engineering teams.',
+  },
+  {
+    code: 'NC',
+    tier: 'Technical Society',
+    name: 'Nucleus Cell',
+    summary:
+      'Central student society coordinating technical cells, reviews, and recruitment cycles.',
+  },
+  {
+    code: 'SDC',
+    tier: 'Engineering Unit',
+    name: 'Software Development Cell',
+    summary:
+      'Student unit maintaining Collaborators and delivering internal software with mentor oversight.',
+  },
+] as const;
+
 const NAV_LINKS = [
+  { href: '#organizations', label: 'Organizations' },
   { href: '#head', label: 'Head' },
   { href: '#founders', label: 'Founders' },
   { href: '#members', label: 'Members' },
@@ -432,6 +464,45 @@ export const LandingPage: React.FC = () => {
               <p className="text-xs text-[#8c8c85]">Society</p>
               <p className="text-sm font-medium text-[#111111]">Nucleus Cell</p>
             </div>
+          </div>
+        </section>
+
+        {/* ORGANIZATIONS: RBMI · RBCET · Nucleus Cell · SDC */}
+        <section id="organizations" className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-20 bg-[#f3f3ef] space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-[#0f5132]">Institutional Hierarchy</p>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#111111]">
+                Organizations
+              </h2>
+            </div>
+            <p className="text-sm text-[#6b6b66] max-w-sm">
+              From parent institution down to the Software Development Cell.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {ORGANIZATIONS.map((org, idx) => (
+              <article
+                key={org.code}
+                className="rounded-3xl bg-white border border-black/[0.05] p-6 flex flex-col justify-between gap-6 shadow-[0_10px_30px_-18px_rgba(17,17,17,0.12)] hover:-translate-y-0.5 hover:border-black/[0.12] transition-all"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex h-10 px-3.5 items-center justify-center rounded-2xl bg-[#111111] text-white text-xs font-semibold tracking-wide">
+                      {org.code}
+                    </span>
+                    <span className="rounded-full bg-[#f3f3ef] px-2.5 py-0.5 text-[10px] font-medium text-[#6b6b66]">
+                      0{idx + 1} · {org.tier}
+                    </span>
+                  </div>
+                  <h3 className="text-base font-semibold tracking-[-0.015em] text-[#111111] pt-1">
+                    {org.name}
+                  </h3>
+                </div>
+                <p className="text-xs text-[#6b6b66] leading-relaxed">{org.summary}</p>
+              </article>
+            ))}
           </div>
         </section>
 
