@@ -100,9 +100,20 @@ export function TaskDetailPage() {
   const detail: TaskDetailResponse = data.data;
   const { task, subtasks = [], submissions = [], comments = [] } = detail;
 
-  const isMentorOrAdmin = user?.role === Roles.ADMIN || user?.role === Roles.MENTOR;
+  const isMentor = user?.role === Roles.MENTOR;
+  const isMentorOrAdmin = user?.role === Roles.ADMIN || isMentor;
   const isDeveloper = user?.role === Roles.DEVELOPER;
-  const isAssignee = task.assigneeId === user?.id || (task as any).developerId === user?.id;
+  const isAssignee =
+    task.assigneeId === user?.id ||
+    (task as any).developerId === user?.id ||
+    (Array.isArray((task as any).task_assignments) &&
+      (task as any).task_assignments.some(
+        (a: any) =>
+          a?.developer_user_id === user?.id ||
+          a?.users_task_assignments_developer_user_idTousers?.id === user?.id,
+      ));
+  const isTaskVerified = (task.status as string) === 'VERIFIED' || task.status === TaskStatuses.COMPLETED;
+  const isTaskPending = (task.status as string) === 'PENDING' || task.status === TaskStatuses.TODO;
 
   const handleStatusChange = (newStatus: TaskStatus) => {
     updateStatus({ taskId: task.id, status: newStatus });
@@ -155,10 +166,10 @@ export function TaskDetailPage() {
       setIsSubmittingWork(true);
       setActionErrorMsg('');
       await taskService.submitWork(task.id, formData);
-      setActionSuccessMsg('Deliverable submitted successfully! Task moved to review queue.');
-      refetch();
+      setActionSuccessMsg('PR link submitted successfully! Task sent to your mentor for review.');
+      await refetch();
     } catch (err: any) {
-      setActionErrorMsg(err?.response?.data?.message || err?.message || 'Failed to submit work.');
+      setActionErrorMsg(err?.error?.message || err?.response?.data?.message || err?.message || 'Failed to submit work.');
     } finally {
       setIsSubmittingWork(false);
     }
@@ -264,7 +275,7 @@ export function TaskDetailPage() {
               </>
             )}
 
-            {task.status === TaskStatuses.TODO && (
+            {isTaskPending && (isDeveloper || isAssignee) && (
               <Button
                 variant="primary"
                 size="sm"
@@ -273,17 +284,6 @@ export function TaskDetailPage() {
                 className="clay-btn-primary px-3 text-xs font-bold"
               >
                 Start Work
-              </Button>
-            )}
-            {task.status === TaskStatuses.IN_PROGRESS && (
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => handleStatusChange(TaskStatuses.IN_REVIEW)}
-                disabled={isUpdatingStatus}
-                className="text-xs font-bold"
-              >
-                Move to Review
               </Button>
             )}
             <Link to={`/projects/${task.projectId}`}>
@@ -364,19 +364,20 @@ export function TaskDetailPage() {
             </div>
 
             {/* Submission / Review Panels based on Role & State */}
-            {task.status !== TaskStatuses.COMPLETED && (
+            {!isTaskVerified && (
               <>
-                {/* Developer Work Submission Panel */}
+                {/* Developer Work Submission Panel (PR Link) */}
                 {(isDeveloper || isAssignee) && (
                   <TaskSubmissionPanel
                     taskId={task.id}
                     isSubmitting={isSubmittingWork}
+                    isResubmission={(task.status as string) === 'REJECTED' || submissions.length > 0}
                     onSubmit={handleSubmitWork}
                   />
                 )}
 
-                {/* Mentor / Admin Quality Review Panel (When submissions exist) */}
-                {isMentorOrAdmin && submissions.length > 0 && (
+                {/* Mentor-only Quality Review Panel (Admin is observer) */}
+                {isMentor && submissions.length > 0 && (
                   <TaskReviewPanel
                     taskId={task.id}
                     submissionId={submissions[0]!.id}

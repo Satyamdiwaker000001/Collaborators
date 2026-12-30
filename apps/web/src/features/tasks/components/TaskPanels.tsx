@@ -17,11 +17,13 @@ import {
 interface TaskSubmissionPanelProps {
   taskId: string;
   isSubmitting?: boolean;
+  isResubmission?: boolean;
   onSubmit: (data: { content: string; artifactsUrl?: string }) => void;
 }
 
 export const TaskSubmissionPanel: React.FC<TaskSubmissionPanelProps> = ({
   isSubmitting = false,
+  isResubmission = false,
   onSubmit,
 }) => {
   const [content, setContent] = useState('');
@@ -30,14 +32,29 @@ export const TaskSubmissionPanel: React.FC<TaskSubmissionPanelProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const trimmedUrl = artifactsUrl.trim();
+    if (!trimmedUrl) {
+      setError('Please paste your Pull Request (PR) link.');
+      return;
+    }
+    try {
+      const parsed = new URL(trimmedUrl);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        setError('PR link must start with http:// or https://');
+        return;
+      }
+    } catch {
+      setError('Please enter a valid PR URL (e.g. https://github.com/org/repo/pull/12).');
+      return;
+    }
     if (!content.trim()) {
-      setError('Please provide a description of the work completed.');
+      setError('Please provide a short summary of your work.');
       return;
     }
     setError('');
     onSubmit({
       content: content.trim(),
-      artifactsUrl: artifactsUrl.trim() || undefined,
+      artifactsUrl: trimmedUrl,
     });
   };
 
@@ -45,7 +62,9 @@ export const TaskSubmissionPanel: React.FC<TaskSubmissionPanelProps> = ({
     <div className="glass-surface rounded-2xl p-6 border border-[#dbe3dc] shadow-xs space-y-4">
       <div className="flex items-center gap-2 pb-3 border-b border-[#dbe3dc]/60">
         <Send className="w-4 h-4 text-[#234d39]" />
-        <h3 className="text-sm font-bold text-slate-900">Submit Work for Review</h3>
+        <h3 className="text-sm font-bold text-slate-900">
+          {isResubmission ? 'Resubmit PR Link for Review' : 'Submit PR Link for Review'}
+        </h3>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4 font-sans">
@@ -56,25 +75,26 @@ export const TaskSubmissionPanel: React.FC<TaskSubmissionPanelProps> = ({
           </div>
         )}
 
+        <Input
+          label="Pull Request (PR) Link"
+          placeholder="https://github.com/org/repo/pull/123"
+          value={artifactsUrl}
+          onChange={(e) => setArtifactsUrl(e.target.value)}
+          required
+        />
+
         <Textarea
-          label="Deliverable Description & Notes"
-          placeholder="Summary of changes, PR links, instructions to test..."
+          label="Work Summary & Notes"
+          placeholder="Briefly describe what you implemented and how to verify it..."
           rows={3}
           value={content}
           onChange={(e) => setContent(e.target.value)}
           required
         />
 
-        <Input
-          label="Artifacts / PR / Demo URL"
-          placeholder="https://github.com/... or Figma link"
-          value={artifactsUrl}
-          onChange={(e) => setArtifactsUrl(e.target.value)}
-        />
-
         <div className="flex items-center justify-between pt-2">
           <p className="text-[11px] text-slate-500">
-            Submitting will advance task to <strong>IN_REVIEW</strong>.
+            Submitting sets status to <strong>SUBMITTED</strong> for mentor review.
           </p>
           <Button
             type="submit"
@@ -83,7 +103,7 @@ export const TaskSubmissionPanel: React.FC<TaskSubmissionPanelProps> = ({
             disabled={isSubmitting}
             className="clay-btn-primary px-4 py-2 text-xs font-bold"
           >
-            {isSubmitting ? 'Submitting...' : 'Submit Work'}
+            {isSubmitting ? 'Submitting...' : isResubmission ? 'Resubmit PR' : 'Submit PR'}
           </Button>
         </div>
       </form>

@@ -225,6 +225,25 @@ export function createTaskRouter(): Router {
       await assertProjectAccess(req.user!, existing.project_id);
 
       const parsed = submitWorkSchema.parse(req.body);
+      const prUrl = (parsed.repositoryUrl ?? parsed.artifactsUrl ?? '').trim();
+      if (!prUrl) {
+        return res.status(400).json({
+          success: false,
+          error: { message: 'Pull Request (PR) link is required' },
+        });
+      }
+      try {
+        const u = new URL(prUrl);
+        if (u.protocol !== 'http:' && u.protocol !== 'https:') {
+          throw new Error('Invalid protocol');
+        }
+      } catch {
+        return res.status(400).json({
+          success: false,
+          error: { message: 'Pull Request (PR) link must be a valid http:// or https:// URL' },
+        });
+      }
+
       const last = await prisma.task_submissions.findFirst({
         where: { task_id: taskId },
         orderBy: { submission_no: 'desc' },
@@ -237,7 +256,7 @@ export function createTaskRouter(): Router {
           submitted_by: req.user!.id,
           submission_no: last ? last.submission_no + 1 : 1,
           description: parsed.description ?? parsed.content ?? null,
-          repository_url: parsed.repositoryUrl ?? parsed.artifactsUrl ?? null,
+          repository_url: prUrl,
           commit_sha: parsed.commitSha ?? null,
         },
       });
