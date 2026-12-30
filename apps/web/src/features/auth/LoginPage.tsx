@@ -8,14 +8,22 @@ import {
   ArrowLeft,
   ArrowRight,
   AlertCircle,
+  Sparkles,
+  Sun,
+  Moon,
+  CheckCircle2,
+  ShieldCheck,
+  Target,
 } from 'lucide-react';
 import { useAuthStore } from './authStore';
+import { useThemeStore } from '@/stores/themeStore';
 import { apiClient } from '@/services/api/client';
 import { CollaboratorsLogo } from '@/features/assessments/exam-portal/components/CollaboratorsLogo';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const { setUser, checkSession } = useAuthStore();
+  const { theme, toggleTheme } = useThemeStore();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -80,95 +88,139 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh w-full bg-[#faf9f6] text-[#1a1a1a] antialiased selection:bg-[#0b2545] selection:text-white flex flex-col">
-      {/* Main Split Institutional Layout */}
+    <div className="min-h-dvh w-full bg-[#f1f2f4] dark:bg-[#0f1115] text-slate-900 dark:text-slate-100 antialiased transition-colors flex flex-col">
       <main className="flex-1 w-full grid grid-cols-1 lg:grid-cols-12">
-        {/* Left Photographic Institutional Panel */}
-        <section className="relative hidden lg:flex lg:col-span-6 flex-col justify-between bg-[#0b2545] text-white overflow-hidden">
-          <img
-            src="/images/sdc-hero-lab.jpg"
-            alt="Software Development Cell research lab"
-            className="absolute inset-0 h-full w-full object-cover object-center"
+        {/* Left Atrium Brief & Live Workspace Preview */}
+        <section className="relative hidden lg:flex lg:col-span-6 flex-col justify-between p-10 xl:p-14 bg-[#0f172a] dark:bg-[#12151c] border-r border-white/10 overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-blue-500/15 blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#08192e]/95 via-[#08192e]/68 to-[#08192e]/50"
+            className="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-indigo-500/15 blur-3xl"
           />
 
-          {/* Institutional Logo Mark */}
-          <div className="relative z-10 p-10 xl:p-14">
+          <div className="relative z-10">
             <Link to="/" className="inline-flex">
               <CollaboratorsLogo theme="dark" subtitle="Software Development Cell" />
             </Link>
           </div>
 
-          {/* Editorial Copy & Lineage */}
-          <div className="relative z-10 p-10 xl:p-14 space-y-6">
-            <div className="space-y-4 max-w-lg">
-              <p className="border-l-2 border-[#c8a45e] pl-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#e2c28c]">
-                Authorized Member Access
-              </p>
-              <h1 className="font-display text-4xl xl:text-[46px] font-normal leading-[1.06] tracking-[-0.025em] text-white">
-                Great work happens when squads move with discipline.
+          <div className="relative z-10 space-y-6 max-w-lg">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/25 bg-blue-500/15 px-3 py-1 text-[11px] font-semibold text-blue-300">
+                <Sparkles className="w-3 h-3" />
+                Run your day in 10 seconds
+              </span>
+              <h1 className="text-4xl xl:text-[42px] font-black leading-[1.08] tracking-tight text-white">
+                One calm workspace for every squad.
               </h1>
-              <p className="text-[14px] leading-[1.65] text-slate-200 max-w-[46ch]">
-                Sign in with your institutional credentials to access assigned team projects,
-                encrypted documents, and the shared progress tracker.
+              <p className="text-sm leading-relaxed text-slate-300">
+                Role-smart dashboards for Admins, Mentors, Team Leads, and Developers —
+                with encrypted documents, PR verification, and live goal tracking.
               </p>
             </div>
 
-            <div className="border-t border-white/20 pt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-300">
-              <span>RBMI Group</span>
-              <span>RBCET</span>
-              <span>Nucleus Cell</span>
-              <span>SDC</span>
+            {/* Subtle Atrium Floating Preview Card */}
+            <div className="rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-md p-5 space-y-3">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-blue-300">
+                <span className="inline-flex items-center gap-1.5">
+                  <Target className="w-3.5 h-3.5" />
+                  Morning Brief Preview
+                </span>
+                <span className="font-mono text-white/60">Live Sync</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2.5">
+                {[
+                  { label: 'Projects', value: 'Isolated' },
+                  { label: 'Docs Vault', value: 'Encrypted' },
+                  { label: 'Reviews', value: 'Mentor-led' },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded-xl border border-white/10 bg-black/20 p-3"
+                  >
+                    <p className="text-[10px] text-slate-400">{item.label}</p>
+                    <p className="text-xs font-bold text-white mt-0.5">{item.value}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[11px] text-slate-300">
+                <span className="inline-flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-blue-400" />
+                  PR Link Verification
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
+                  Strict RBAC Access
+                </span>
+              </div>
             </div>
+          </div>
+
+          <div className="relative z-10 flex flex-wrap items-center gap-x-6 gap-y-1 text-[11px] font-medium text-slate-400">
+            <span>RBMI Group</span>
+            <span>·</span>
+            <span>RBCET</span>
+            <span>·</span>
+            <span>Nucleus Cell</span>
+            <span>·</span>
+            <span>SDC</span>
           </div>
         </section>
 
-        {/* Right Sign-In Column */}
-        <section className="lg:col-span-6 flex flex-col justify-between bg-[#faf9f6]">
-          {/* Mobile Brand Header & Back Link */}
+        {/* Right Atrium Sign-In Surface */}
+        <section className="lg:col-span-6 flex flex-col justify-between">
           <div className="flex items-center justify-between px-6 sm:px-10 lg:px-14 pt-6">
             <Link to="/" className="inline-flex lg:hidden">
-              <CollaboratorsLogo compact theme="light" subtitle="SDC · RBCET" />
+              <CollaboratorsLogo
+                compact
+                theme={theme === 'dark' ? 'dark' : 'light'}
+                subtitle="SDC · RBCET"
+              />
             </Link>
 
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#5c5a55] hover:text-[#0b2545] transition-colors lg:ml-auto"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Back to Portal
-            </Link>
+            <div className="flex items-center gap-2 ml-auto">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label="Toggle color theme"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] backdrop-blur-md text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+              >
+                {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </button>
+              <Link
+                to="/"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] backdrop-blur-md px-3 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back to Portal
+              </Link>
+            </div>
           </div>
 
-          {/* Auth Form Container */}
           <div className="flex-1 flex items-center justify-center px-6 sm:px-10 lg:px-14 py-10">
-            <div className="w-full max-w-[440px] border border-[#d6d3cc] bg-white p-8 sm:p-10 space-y-6">
-              {/* Form Brand Heading */}
-              <div className="space-y-2 border-b border-[#eceae4] pb-5">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center bg-[#0b2545] text-[#e2c28c] font-display text-base font-semibold">
-                    C
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a7b4f]">
-                    Member Portal · Sign In
-                  </span>
-                </div>
-                <h2 className="font-display text-3xl sm:text-[34px] font-normal tracking-[-0.02em] text-[#0b2545] pt-1">
-                  Welcome back.
+            <div className="w-full max-w-[430px] rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] backdrop-blur-md p-7 sm:p-9 shadow-sm space-y-6">
+              <div className="space-y-1.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#dbeafe]/70 dark:bg-blue-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#2563eb] dark:text-blue-400">
+                  <Sparkles className="w-3 h-3" />
+                  Member Portal
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-slate-100 pt-1">
+                  Welcome back
                 </h2>
-                <p className="text-[13px] text-[#5c5a55]">
-                  Enter your verified institutional email and password.
+                <p className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400">
+                  Sign in with your verified email and password to open your workspace.
                 </p>
               </div>
 
-              {/* Error Banner */}
               {error && (
-                <div className="border border-rose-300 bg-rose-50 p-3 flex items-start gap-2.5">
-                  <AlertCircle className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" />
-                  <p className="text-[12px] font-medium text-rose-800 leading-snug">{error}</p>
+                <div className="rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 p-3 flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                  <p className="text-xs font-medium text-rose-700 dark:text-rose-300 leading-snug">
+                    {error}
+                  </p>
                 </div>
               )}
 
@@ -176,12 +228,12 @@ export const LoginPage: React.FC = () => {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="email"
-                    className="block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#3d3b37]"
+                    className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
                   >
                     Work Email
                   </label>
-                  <div className="relative flex items-center h-12 border border-[#d6d3cc] bg-[#faf9f6] px-3.5 focus-within:border-[#0b2545] focus-within:bg-white transition-colors">
-                    <Mail className="w-4 h-4 text-[#5c5a55] mr-3 shrink-0" />
+                  <div className="relative flex items-center h-11 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-black/30 px-3.5 focus-within:border-[#2563eb] dark:focus-within:border-blue-400 focus-within:bg-white dark:focus-within:bg-[#161920] transition-colors">
+                    <Mail className="w-4 h-4 text-slate-400 mr-2.5 shrink-0" />
                     <input
                       type="email"
                       id="email"
@@ -190,7 +242,7 @@ export const LoginPage: React.FC = () => {
                       placeholder="name@collaborators.org"
                       required
                       autoComplete="email"
-                      className="w-full bg-transparent text-[14px] text-[#0b2545] placeholder:text-[#8c8982] focus:outline-none"
+                      className="w-full bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -198,12 +250,12 @@ export const LoginPage: React.FC = () => {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="password"
-                    className="block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#3d3b37]"
+                    className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
                   >
                     Password
                   </label>
-                  <div className="relative flex items-center h-12 border border-[#d6d3cc] bg-[#faf9f6] px-3.5 focus-within:border-[#0b2545] focus-within:bg-white transition-colors">
-                    <Lock className="w-4 h-4 text-[#5c5a55] mr-3 shrink-0" />
+                  <div className="relative flex items-center h-11 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-black/30 px-3.5 focus-within:border-[#2563eb] dark:focus-within:border-blue-400 focus-within:bg-white dark:focus-within:bg-[#161920] transition-colors">
+                    <Lock className="w-4 h-4 text-slate-400 mr-2.5 shrink-0" />
                     <input
                       type={showPassword ? 'text' : 'password'}
                       id="password"
@@ -212,12 +264,12 @@ export const LoginPage: React.FC = () => {
                       placeholder="Enter your password"
                       required
                       autoComplete="current-password"
-                      className="w-full bg-transparent text-[14px] text-[#0b2545] placeholder:text-[#8c8982] focus:outline-none pr-8"
+                      className="w-full bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none pr-8"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3.5 text-[#5c5a55] hover:text-[#0b2545] focus:outline-none cursor-pointer"
+                      className="absolute right-3.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 focus:outline-none cursor-pointer"
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -225,23 +277,25 @@ export const LoginPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-[12px] pt-1">
+                <div className="flex items-center justify-between text-xs pt-0.5">
                   <label className="flex items-center gap-2 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="h-4 w-4 accent-[#0b2545] border-[#d6d3cc]"
+                      className="h-4 w-4 rounded accent-[#2563eb] dark:accent-blue-500"
                     />
-                    <span className="text-[#4a4843] font-medium">Keep me signed in</span>
+                    <span className="text-slate-600 dark:text-slate-400 font-medium">
+                      Keep me signed in
+                    </span>
                   </label>
                   <a
                     href="#forgot"
                     onClick={(e) => {
                       e.preventDefault();
-                      alert('Please contact your administrator to reset credentials.');
+                      alert('Please contact your administrator to reset your password.');
                     }}
-                    className="font-semibold text-[#0b2545] hover:text-[#9a7b4f] transition-colors"
+                    className="font-semibold text-[#2563eb] dark:text-blue-400 hover:underline"
                   >
                     Forgot password?
                   </a>
@@ -250,11 +304,11 @@ export const LoginPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting || isCheckingSession}
-                  className="mt-2 h-12 w-full bg-[#0b2545] hover:bg-[#133863] text-white text-[12px] font-semibold uppercase tracking-[0.08em] flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="mt-2 h-11 w-full rounded-xl bg-[#2563eb] dark:bg-blue-500 hover:bg-[#1d4ed8] dark:hover:bg-blue-400 text-white dark:text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
-                      <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <span className="w-4 h-4 border-2 border-current/30 border-t-current rounded-full animate-spin" />
                       <span>Signing in…</span>
                     </>
                   ) : (
@@ -266,11 +320,11 @@ export const LoginPage: React.FC = () => {
                 </button>
               </form>
 
-              <div className="border-t border-[#eceae4] pt-4 text-[12px] text-[#5c5a55] flex items-center justify-between">
+              <div className="border-t border-slate-100 dark:border-white/5 pt-4 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
                 <span>Taking an assessment?</span>
                 <Link
                   to="/exam-portal"
-                  className="font-semibold text-[#0b2545] hover:text-[#9a7b4f] transition-colors"
+                  className="font-semibold text-[#2563eb] dark:text-blue-400 hover:underline"
                 >
                   Open Exam Portal →
                 </Link>
@@ -278,8 +332,7 @@ export const LoginPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Minimal Institutional Footer */}
-          <footer className="px-6 sm:px-10 lg:px-14 pb-6 text-center lg:text-left font-mono text-[10px] uppercase tracking-[0.1em] text-[#7c7972]">
+          <footer className="px-6 sm:px-10 lg:px-14 pb-6 text-center lg:text-left text-[11px] text-slate-400">
             © 2026 Collaborators · Software Development Cell · RBCET
           </footer>
         </section>

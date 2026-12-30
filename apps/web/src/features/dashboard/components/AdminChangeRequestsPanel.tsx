@@ -65,7 +65,7 @@ export const AdminChangeRequestsPanel: React.FC = () => {
   const pendingCount = requests.filter((r) => r.status === 'PENDING').length;
 
   return (
-    <section className="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#111614] shadow-xs overflow-hidden">
+    <section className="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] backdrop-blur-md shadow-xs overflow-hidden">
       <div className="px-5 py-4 border-b border-slate-100 dark:border-white/5 flex items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Team Change Requests</h3>
@@ -73,7 +73,7 @@ export const AdminChangeRequestsPanel: React.FC = () => {
             Escalations submitted by mentors for approval
           </p>
         </div>
-        <span className="rounded-full bg-[#dbe3dc] dark:bg-emerald-500/15 px-2.5 py-0.5 text-xs font-bold text-[#234d39] dark:text-emerald-300 tabular-nums">
+        <span className="rounded-full bg-[#dbeafe] dark:bg-blue-500/15 px-2.5 py-0.5 text-xs font-bold text-[#2563eb] dark:text-blue-400 tabular-nums">
           {pendingCount} Pending
         </span>
       </div>
@@ -120,14 +120,14 @@ export const AdminChangeRequestsPanel: React.FC = () => {
                       setNoteById((prev) => ({ ...prev, [req.id]: e.target.value }))
                     }
                     placeholder="Optional admin note…"
-                    className="flex-1 h-8 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800 focus:border-[#234d39] focus:outline-none"
+                    className="flex-1 h-8 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800 focus:border-[#2563eb] focus:outline-none"
                   />
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       disabled={busyId === req.id}
                       onClick={() => handleDecision(req.id, 'APPROVED')}
-                      className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#234d39] px-3 text-xs font-semibold text-white hover:bg-[#1c3e2e] cursor-pointer disabled:opacity-50"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#2563eb] px-3 text-xs font-semibold text-white hover:bg-[#1d4ed8] cursor-pointer disabled:opacity-50"
                     >
                       <Check className="w-3.5 h-3.5" />
                       Approve
@@ -145,7 +145,7 @@ export const AdminChangeRequestsPanel: React.FC = () => {
                 </div>
               ) : (
                 req.adminNote && (
-                  <p className="text-[11px] font-medium text-[#234d39]">
+                  <p className="text-[11px] font-medium text-[#2563eb]">
                     Admin note: {req.adminNote}
                   </p>
                 )

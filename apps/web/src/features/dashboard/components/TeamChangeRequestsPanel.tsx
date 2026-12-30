@@ -104,7 +104,7 @@ export const TeamChangeRequestsPanel: React.FC<{
   };
 
   return (
-    <section className="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#111614] shadow-xs overflow-hidden">
+    <section className="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] backdrop-blur-md shadow-xs overflow-hidden">
       <div className="px-5 py-4 border-b border-slate-100 dark:border-white/5">
         <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">Team Change Requests</h2>
         <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
@@ -123,7 +123,7 @@ export const TeamChangeRequestsPanel: React.FC<{
                 value={teamId}
                 onChange={(e) => setTeamId(e.target.value)}
                 disabled={teams.length === 0}
-                className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-800 focus:border-[#234d39] focus:outline-none"
+                className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-800 focus:border-[#2563eb] focus:outline-none"
               >
                 {teams.length === 0 ? (
                   <option value="">No teams assigned</option>
@@ -143,7 +143,7 @@ export const TeamChangeRequestsPanel: React.FC<{
               <select
                 value={requestType}
                 onChange={(e) => setRequestType(e.target.value as ChangeRequestType)}
-                className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-800 focus:border-[#234d39] focus:outline-none"
+                className="w-full h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-800 focus:border-[#2563eb] focus:outline-none"
               >
                 {REQUEST_TYPE_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -163,7 +163,7 @@ export const TeamChangeRequestsPanel: React.FC<{
               value={details}
               onChange={(e) => setDetails(e.target.value)}
               placeholder="e.g. Replace member name or propose new team leader"
-              className="w-full h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800 focus:border-[#234d39] focus:outline-none"
+              className="w-full h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800 focus:border-[#2563eb] focus:outline-none"
             />
           </div>
 
@@ -176,7 +176,7 @@ export const TeamChangeRequestsPanel: React.FC<{
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="Explain why this team change is needed…"
-              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#234d39] focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#2563eb] focus:outline-none"
             />
           </div>
 
@@ -186,7 +186,7 @@ export const TeamChangeRequestsPanel: React.FC<{
           <button
             type="submit"
             disabled={submitting || teams.length === 0}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#234d39] px-4 text-xs font-semibold text-white hover:bg-[#1c3e2e] transition-colors cursor-pointer disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#2563eb] px-4 text-xs font-semibold text-white hover:bg-[#1d4ed8] transition-colors cursor-pointer disabled:opacity-50"
           >
             <Send className="w-3.5 h-3.5" />
             {submitting ? 'Submitting…' : 'Send Request to Admin'}
@@ -226,7 +226,7 @@ export const TeamChangeRequestsPanel: React.FC<{
                   {req.details && <p className="text-[11px] text-slate-700">{req.details}</p>}
                   <p className="text-[11px] text-slate-500">{req.reason}</p>
                   {req.adminNote && (
-                    <p className="text-[11px] text-[#234d39] font-medium pt-0.5">
+                    <p className="text-[11px] text-[#2563eb] font-medium pt-0.5">
                       Admin: {req.adminNote}
                     </p>
                   )}
