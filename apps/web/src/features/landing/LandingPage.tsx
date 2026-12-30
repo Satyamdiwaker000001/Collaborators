@@ -39,17 +39,40 @@ const HEAD_OF_SDC = {
   github: 'https://github.com/Satyamdiwaker000001/Collaborators',
 };
 
-const FOUNDER_OF_SDC = {
-  initials: 'FS',
-  photoUrl: '' as string, // e.g. '/team/founder.jpg'
-  name: 'Founder Name',
-  role: 'Founder, Software Development Cell',
-  term: 'Cohort 2022–26',
-  department: 'Nucleus Cell · RBCET',
-  email: 'founder.sdc@collaborators.org',
-  bio: 'Established the Software Development Cell and built the Collaborators platform to give student developers a structured environment to ship real campus software.',
-  github: 'https://github.com/Satyamdiwaker000001',
-};
+const FOUNDERS_OF_SDC = [
+  {
+    initials: 'F1',
+    photoUrl: '' as string, // e.g. '/team/founder-1.jpg'
+    name: 'Founder One',
+    role: 'Co-Founder & Lead Architect',
+    term: 'Cohort 2022–26',
+    github: 'https://github.com/Satyamdiwaker000001',
+  },
+  {
+    initials: 'F2',
+    photoUrl: '' as string, // e.g. '/team/founder-2.jpg'
+    name: 'Founder Two',
+    role: 'Co-Founder & Engineering Lead',
+    term: 'Cohort 2022–26',
+    github: 'https://github.com',
+  },
+  {
+    initials: 'F3',
+    photoUrl: '' as string, // e.g. '/team/founder-3.jpg'
+    name: 'Founder Three',
+    role: 'Co-Founder & Product Lead',
+    term: 'Cohort 2022–26',
+    github: 'https://github.com',
+  },
+  {
+    initials: 'F4',
+    photoUrl: '' as string, // e.g. '/team/founder-4.jpg'
+    name: 'Founder Four',
+    role: 'Co-Founder & Operations Lead',
+    term: 'Cohort 2022–26',
+    github: 'https://github.com',
+  },
+] as const;
 
 const MEMBER_DIVISIONS = ['All', 'Frontend', 'Backend', 'UI/UX', 'DevOps'] as const;
 
@@ -73,7 +96,7 @@ const SDC_MEMBERS: ReadonlyArray<{
 
 const NAV_LINKS = [
   { href: '#head', label: 'Head' },
-  { href: '#founder', label: 'Founder' },
+  { href: '#founders', label: 'Founders' },
   { href: '#members', label: 'Members' },
   { href: '#apply', label: 'Apply' },
 ] as const;
@@ -459,55 +482,65 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        {/* 4. FOUNDER OF SOFTWARE DEVELOPMENT CELL */}
-        <section id="founder" className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-24 bg-[#f3f3ef]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <div className="lg:col-span-7 space-y-5 max-w-2xl order-2 lg:order-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center rounded-full bg-white px-3.5 py-1 text-xs font-medium text-[#6b6b66]">
-                  Founder of Software Development Cell
-                </span>
-                <span className="inline-flex items-center rounded-full bg-[#111111] px-3 py-1 text-[11px] font-medium text-white">
-                  {FOUNDER_OF_SDC.term}
-                </span>
-              </div>
-              <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.035em] text-[#111111] leading-tight">
-                {FOUNDER_OF_SDC.name}
+        {/* 4. FOUNDERS OF SOFTWARE DEVELOPMENT CELL (4 Founders) */}
+        <section id="founders" className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-24 bg-[#f3f3ef] space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-[#0f5132]">Founding Team</p>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#111111]">
+                Founders of Software Development Cell
               </h2>
-              <p className="text-sm font-medium text-[#0f5132]">{FOUNDER_OF_SDC.department}</p>
-              <p className="text-base text-[#52524e] leading-relaxed">{FOUNDER_OF_SDC.bio}</p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-3">
-                <a
-                  href={`mailto:${FOUNDER_OF_SDC.email}`}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-xs font-medium text-[#111111] hover:bg-[#e7e7e2] transition-colors"
-                >
-                  <Mail className="w-3.5 h-3.5" />
-                  {FOUNDER_OF_SDC.email}
-                </a>
-                {FOUNDER_OF_SDC.github && (
-                  <a
-                    href={FOUNDER_OF_SDC.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-5 text-xs font-medium text-[#111111] hover:bg-[#e7e7e2] transition-colors"
-                  >
-                    GitHub
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                )}
-              </div>
             </div>
+            <p className="text-sm text-[#6b6b66] max-w-sm">
+              The four founding members who established SDC and built Collaborators at RBCET.
+            </p>
+          </div>
 
-            <div className="lg:col-span-5 max-w-md w-full mx-auto lg:ml-auto order-1 lg:order-2">
-              <PortraitCard
-                photoUrl={FOUNDER_OF_SDC.photoUrl}
-                initials={FOUNDER_OF_SDC.initials}
-                name={FOUNDER_OF_SDC.name}
-                badge="Founder · SDC"
-                tone="dark"
-              />
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {FOUNDERS_OF_SDC.map((f) => (
+              <article
+                key={f.initials}
+                className="group rounded-3xl bg-white border border-black/[0.05] p-5 flex flex-col gap-5 shadow-[0_10px_30px_-18px_rgba(17,17,17,0.14)] hover:-translate-y-0.5 hover:border-black/[0.12] transition-all"
+              >
+                <div className="relative aspect-[4/4] w-full rounded-2xl overflow-hidden bg-gradient-to-br from-[#ecece7] via-[#f5f5f2] to-[#e2e2dc] flex items-center justify-center">
+                  {f.photoUrl ? (
+                    <img
+                      src={f.photoUrl}
+                      alt={f.name}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  ) : (
+                    <span className="h-16 w-16 rounded-full bg-[#111111] text-white flex items-center justify-center text-lg font-medium shadow-xs">
+                      {f.initials}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex-1 flex flex-col justify-between gap-4">
+                  <div className="space-y-1">
+                    <span className="inline-flex items-center rounded-full bg-[#f3f3ef] px-2.5 py-0.5 text-[10px] font-medium text-[#6b6b66]">
+                      {f.term}
+                    </span>
+                    <h3 className="text-lg font-semibold tracking-[-0.02em] text-[#111111] pt-1">
+                      {f.name}
+                    </h3>
+                    <p className="text-xs text-[#6b6b66]">{f.role}</p>
+                  </div>
+
+                  {f.github && (
+                    <a
+                      href={f.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center justify-between pt-3 border-t border-black/[0.06] text-xs font-medium text-[#6b6b66] group-hover:text-[#111111] transition-colors"
+                    >
+                      <span>GitHub profile</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
