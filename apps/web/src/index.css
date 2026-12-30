@@ -8,40 +8,40 @@
     --font-display: 'Newsreader', Georgia, Cambria, "Times New Roman", Times, serif;
     color-scheme: light dark;
 
-    /* Light Theme Canvas & Surface Tokens (Campus One Editorial) */
-    --app-bg: #f1f2f4;
-    --panel-muted: #e9ecf1;
-    --text-primary: #141c18;
-    --text-secondary: #526058;
+    /* Light Theme Canvas & Surface Tokens (True Atrium Palette) */
+    --app-bg: #f2f2f0;
+    --panel-muted: #e8e8e4;
+    --text-primary: #111111;
+    --text-secondary: #6b6b66;
     --card-bg: #ffffff;
-    --card-border: rgba(20, 28, 24, 0.08);
-    --card-shadow: 0 4px 16px -4px rgba(20, 28, 24, 0.05);
+    --card-border: rgba(17, 17, 17, 0.06);
+    --card-shadow: 0 2px 12px -4px rgba(17, 17, 17, 0.04);
 
-    /* Official Editorial Brand Palette */
-    --deep-twilight: #163326;
-    --bright-teal-blue: #2563eb;
-    --turquoise-surf: #3b82f6;
-    --frosted-blue: #dbeafe;
-    --light-cyan: #e9ecf1;
+    /* Atrium Monochrome Ink + Pastel Accents */
+    --deep-twilight: #111111;
+    --bright-teal-blue: #111111;
+    --turquoise-surf: #49b65b;
+    --frosted-blue: #ecfccb;
+    --light-cyan: #f2f2f0;
   }
 
   .dark {
     color-scheme: dark;
 
-    /* Dark Theme Canvas & Surface Tokens (Atrium Calm Executive Dark) */
-    --app-bg: #0f1115;
-    --panel-muted: #1b1f27;
-    --text-primary: #f1f5f3;
-    --text-secondary: #94a39c;
-    --card-bg: #161920;
+    /* Dark Theme Canvas & Surface Tokens (True Atrium Dark) */
+    --app-bg: #0e0e10;
+    --panel-muted: #18181b;
+    --text-primary: #f5f5f4;
+    --text-secondary: #a1a1aa;
+    --card-bg: #161619;
     --card-border: rgba(255, 255, 255, 0.08);
-    --card-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+    --card-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
 
-    --deep-twilight: #10b981;
-    --bright-teal-blue: #34d399;
-    --turquoise-surf: #6ee7b7;
-    --frosted-blue: #152b22;
-    --light-cyan: rgba(52, 211, 153, 0.12);
+    --deep-twilight: #ffffff;
+    --bright-teal-blue: #ffffff;
+    --turquoise-surf: #63c96e;
+    --frosted-blue: #1c2c1e;
+    --light-cyan: rgba(255, 255, 255, 0.08);
   }
 
   *, *::before, *::after {
@@ -81,8 +81,27 @@
   }
 
   h1, .font-display {
-    font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    font-family: var(--font-sans);
+    letter-spacing: -0.03em;
+  }
+
+  .atrium-grad-green {
+    background: radial-gradient(circle at 20% 15%, #e7f6b8 0%, #7ad87c 48%, #47b95c 100%);
+  }
+
+  .atrium-grad-orange {
+    background: radial-gradient(circle at 18% 15%, #c5d0dc 0%, #f59460 42%, #f15a1c 100%);
+  }
+
+  .atrium-grad-violet {
+    background: radial-gradient(circle at 18% 15%, #f5f3ff 0%, #c4b5fd 55%, #7c3aed 100%);
+  }
+
+  .atrium-dot-num {
+    font-family: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
   }
 
   /* Prevent browser default autofill blue tint */

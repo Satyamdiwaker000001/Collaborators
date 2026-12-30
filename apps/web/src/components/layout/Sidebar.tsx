@@ -117,23 +117,23 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentRole, isOpen, onClose }
       {/* Fixed Left Sidebar Container with Clean Modern Light/Dark Theme */}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-60 flex-col bg-white/90 dark:bg-[#12151c]/95 backdrop-blur-md text-slate-800 dark:text-slate-100 transition-all lg:static lg:translate-x-0 shrink-0 select-none overflow-hidden border-r border-slate-200/80 dark:border-white/10',
+          'fixed inset-y-0 left-0 z-50 flex w-60 flex-col bg-[#f2f2f0] dark:bg-[#0e0e10] text-[#111111] dark:text-stone-100 transition-all lg:static lg:translate-x-0 shrink-0 select-none overflow-hidden border-r border-black/[0.06] dark:border-white/10',
           isOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
         {/* Brand Header */}
-        <div className="flex h-16 items-center justify-between px-6 border-b border-slate-200/70 dark:border-white/10 shrink-0">
+        <div className="flex h-16 items-center justify-between px-5 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563eb] text-white font-bold text-sm shadow-xs">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#111111] dark:bg-white text-white dark:text-[#111111] font-bold text-sm shadow-xs">
               C
             </div>
-            <span className="font-bold tracking-tight text-slate-900 dark:text-white text-sm">
+            <span className="font-semibold tracking-tight text-[#111111] dark:text-white text-sm">
               Collaborators
             </span>
           </div>
           <button
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-[#2563eb] lg:hidden transition-colors"
+            className="rounded-full p-1.5 text-stone-500 hover:bg-white dark:hover:bg-white/10 hover:text-[#111111] dark:hover:text-white lg:hidden transition-colors"
             aria-label="Close sidebar"
           >
             <X className="w-4 h-4" />
@@ -141,7 +141,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentRole, isOpen, onClose }
         </div>
 
         {/* Navigation Items */}
-        <nav className="flex-1 overflow-y-auto no-scrollbar px-3 py-4 space-y-1">
+        <nav className="flex-1 overflow-y-auto no-scrollbar px-3 py-2 space-y-1">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -151,10 +151,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentRole, isOpen, onClose }
                 onClick={onClose}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium transition-all duration-150',
+                    'flex items-center gap-3 rounded-full px-3.5 py-2.5 text-xs font-medium transition-all duration-150',
                     isActive
-                      ? 'bg-[#2563eb] text-white font-semibold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white',
+                      ? 'bg-[#111111] dark:bg-white text-white dark:text-[#111111] font-semibold shadow-sm'
+                      : 'text-[#6b6b66] dark:text-zinc-400 hover:bg-white dark:hover:bg-white/[0.06] hover:text-[#111111] dark:hover:text-white',
                   )
                 }
               >
