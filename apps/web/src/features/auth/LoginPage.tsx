@@ -100,7 +100,7 @@ export const LoginPage: React.FC = () => {
               Sign in
             </h1>
             <p className="text-sm text-[#6b6b66]">
-              Use your registered email and password.
+              Enter your email and password to continue.
             </p>
           </div>
 
@@ -203,14 +203,23 @@ export const LoginPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Right: Pure Full-Bleed Visual (Zero Text Clutter) */}
+      {/* Right: Clean Studio Visual with Simple Caption */}
       <aside className="hidden lg:block lg:col-span-6 p-3 bg-white">
-        <div className="h-full w-full rounded-[24px] overflow-hidden bg-[#f2f2f0]">
+        <div className="relative h-full w-full rounded-[24px] overflow-hidden bg-[#f2f2f0]">
           <img
             src="/login-visual.jpg"
             alt="Software Development Cell workspace"
             className="h-full w-full object-cover object-center"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+          <div className="absolute bottom-8 left-8 right-8 text-white space-y-1.5">
+            <h2 className="text-2xl font-medium tracking-[-0.02em]">
+              Welcome back
+            </h2>
+            <p className="text-sm text-white/80">
+              Sign in to view your teams, tasks, and updates.
+            </p>
+          </div>
         </div>
       </aside>
     </div>
