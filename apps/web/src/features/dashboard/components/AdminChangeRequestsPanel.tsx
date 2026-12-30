@@ -65,15 +65,15 @@ export const AdminChangeRequestsPanel: React.FC = () => {
   const pendingCount = requests.filter((r) => r.status === 'PENDING').length;
 
   return (
-    <section className="rounded-xl border border-slate-200/90 bg-white shadow-xs overflow-hidden">
-      <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
+    <section className="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#111614] shadow-xs overflow-hidden">
+      <div className="px-5 py-4 border-b border-slate-100 dark:border-white/5 flex items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-bold text-slate-900">Team Change Requests</h3>
-          <p className="text-[11px] text-slate-500 mt-0.5">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Team Change Requests</h3>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
             Escalations submitted by mentors for approval
           </p>
         </div>
-        <span className="rounded-full bg-[#dbe3dc] px-2.5 py-0.5 text-xs font-bold text-[#234d39] tabular-nums">
+        <span className="rounded-full bg-[#dbe3dc] dark:bg-emerald-500/15 px-2.5 py-0.5 text-xs font-bold text-[#234d39] dark:text-emerald-300 tabular-nums">
           {pendingCount} Pending
         </span>
       </div>
