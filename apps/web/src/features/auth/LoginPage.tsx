@@ -5,37 +5,15 @@ import {
   EyeOff,
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   AlertCircle,
-  Calendar,
-  ClipboardCheck,
-  KeyRound,
 } from 'lucide-react';
 import { useAuthStore } from './authStore';
 import { apiClient } from '@/services/api/client';
 import { BrandMark } from '@/components/shared/BrandMark';
-import {
-  usePublicOpenDrives,
-  usePublicPortalStatus,
-} from '@/features/landing/hooks/usePublicRecruitment';
-import type { PublicRecruitmentDrive } from '@/services/api/publicRecruitmentService';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const { setUser, checkSession } = useAuthStore();
-
-  const { data: drivesResponse, isLoading: isLoadingDrives } = usePublicOpenDrives();
-  const { data: portalStatus } = usePublicPortalStatus();
-
-  const drives: PublicRecruitmentDrive[] = Array.isArray(drivesResponse)
-    ? drivesResponse
-    : Array.isArray((drivesResponse as any)?.data)
-      ? (drivesResponse as any).data
-      : [];
-
-  const hasScheduledExam =
-    portalStatus?.hasScheduledExam ||
-    drives.some((d) => d.phase === 'ASSESSMENT' || d.hasScheduledExam);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -101,7 +79,7 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="min-h-dvh w-full bg-white text-[#111111] antialiased grid grid-cols-1 lg:grid-cols-12">
-      {/* Left: Full-Height White Sign-In Surface */}
+      {/* Left: Full-Height Sign-In Surface */}
       <section className="lg:col-span-6 flex flex-col justify-between px-6 sm:px-10 lg:px-14 xl:px-20 py-6 lg:py-8">
         <div className="flex items-center justify-between gap-4">
           <Link to="/" className="inline-flex">
@@ -219,103 +197,20 @@ export const LoginPage: React.FC = () => {
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6b6b66] pt-4 border-t border-black/[0.06]">
           <span>© 2026 Collaborators</span>
-          <span className="text-[#8c8c85]">Software Development Cell · RBCET</span>
+          <Link to="/exam-portal" className="font-medium text-[#111111] hover:underline">
+            Exam Portal →
+          </Link>
         </div>
       </section>
 
-      {/* Right: Warm Atrium Live Utility Panel (real backend data & practical actions) */}
-      <aside className="hidden lg:flex lg:col-span-6 bg-[#f2f2f0] border-l border-black/[0.06] flex-col justify-between px-10 xl:px-14 py-8">
-        <div className="flex items-center justify-between text-xs text-[#6b6b66]">
-          <span>Portal Status</span>
-          <Link to="/" className="font-medium text-[#111111] hover:underline">
-            View public page →
-          </Link>
-        </div>
-
-        <div className="w-full max-w-md mx-auto space-y-3">
-          {/* Live Recruitment Drives */}
-          <div className="rounded-3xl border border-black/[0.06] bg-white p-5 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 text-xs font-medium text-[#111111]">
-                <Calendar className="w-4 h-4 text-[#6b6b66]" />
-                Recruitment Drives
-              </span>
-              <span className="rounded-full bg-[#f2f2f0] px-2.5 py-0.5 text-[11px] font-medium text-[#6b6b66] tabular-nums">
-                {isLoadingDrives ? '…' : drives.length > 0 ? `${drives.length} open` : 'Closed'}
-              </span>
-            </div>
-
-            {isLoadingDrives ? (
-              <div className="h-10 rounded-xl bg-[#f2f2f0] animate-pulse" />
-            ) : drives.length === 0 ? (
-              <p className="text-xs text-[#6b6b66]">
-                No drives are accepting applications right now.
-              </p>
-            ) : (
-              <div className="space-y-2">
-                {drives.slice(0, 2).map((d) => (
-                  <div
-                    key={d.id}
-                    className="flex items-center justify-between gap-3 rounded-2xl bg-[#f7f7f5] px-3.5 py-2.5"
-                  >
-                    <span className="text-xs font-medium text-[#111111] truncate">{d.name}</span>
-                    {d.closes_at && (
-                      <span className="text-[11px] text-[#6b6b66] shrink-0">
-                        {new Date(d.closes_at).toLocaleDateString()}
-                      </span>
-                    )}
-                  </div>
-                ))}
-                <Link
-                  to="/#drives"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#111111] hover:underline pt-1"
-                >
-                  Apply on public page
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            )}
-          </div>
-
-          {/* Exam Portal Quick Entry */}
-          <Link
-            to="/exam-portal"
-            className="group rounded-3xl border border-black/[0.06] bg-white p-5 flex items-center justify-between gap-4 hover:border-black/[0.16] transition-colors"
-          >
-            <div className="flex items-center gap-3.5 min-w-0">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#f2f2f0] text-[#111111]">
-                <ClipboardCheck className="w-4 h-4" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-[#111111]">Candidate Exam Portal</p>
-                <p className="text-xs text-[#6b6b66]">
-                  {hasScheduledExam
-                    ? 'Assessment scheduled — enter passkey'
-                    : 'Enter with your exam passkey'}
-                </p>
-              </div>
-            </div>
-            <ArrowUpRight className="w-4 h-4 text-[#6b6b66] group-hover:text-[#111111] shrink-0" />
-          </Link>
-
-          {/* Practical Account Help */}
-          <div className="rounded-3xl border border-black/[0.06] bg-white p-5 flex items-start gap-3.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#f2f2f0] text-[#111111]">
-              <KeyRound className="w-4 h-4" />
-            </span>
-            <div className="space-y-1">
-              <p className="text-sm font-medium text-[#111111]">Need account access?</p>
-              <p className="text-xs text-[#6b6b66] leading-relaxed">
-                Member accounts are issued by your SDC administrator. Password resets are also
-                handled by admin or inside Settings after login.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between text-xs text-[#6b6b66]">
-          <span>RBMI Group of Institutions</span>
-          <span>Nucleus Cell</span>
+      {/* Right: Pure Full-Bleed Visual (Zero Text Clutter) */}
+      <aside className="hidden lg:block lg:col-span-6 p-3 bg-white">
+        <div className="h-full w-full rounded-[24px] overflow-hidden bg-[#f2f2f0]">
+          <img
+            src="/login-visual.jpg"
+            alt="Software Development Cell workspace"
+            className="h-full w-full object-cover object-center"
+          />
         </div>
       </aside>
     </div>
