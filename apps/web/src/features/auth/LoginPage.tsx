@@ -1,31 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, ArrowRight, ArrowUpRight, Eye, EyeOff } from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { useAuthStore } from './authStore';
 import { apiClient } from '@/services/api/client';
 import { BrandMark } from '@/components/shared/BrandMark';
-import {
-  usePublicOpenDrives,
-  usePublicPortalStatus,
-} from '@/features/landing/hooks/usePublicRecruitment';
-import type { PublicRecruitmentDrive } from '@/services/api/publicRecruitmentService';
+import { usePublicPortalStatus } from '@/features/landing/hooks/usePublicRecruitment';
+
+const inputCls =
+  'h-11 w-full rounded-xl border border-black/[0.08] bg-[#f7f7f5] px-3.5 text-sm text-[#111111] placeholder:text-[#9a9a94] focus:bg-white focus:border-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/10 transition-all';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const { setUser, checkSession } = useAuthStore();
-
-  const { data: drivesRes, isLoading: loadingDrives } = usePublicOpenDrives();
   const { data: portalStatus } = usePublicPortalStatus();
-
-  const drives: PublicRecruitmentDrive[] = Array.isArray(drivesRes)
-    ? drivesRes
-    : Array.isArray((drivesRes as any)?.data)
-      ? (drivesRes as any).data
-      : [];
-
-  const hasScheduledExam =
-    portalStatus?.hasScheduledExam ||
-    drives.some((d) => d.phase === 'ASSESSMENT' || d.hasScheduledExam);
+  const hasScheduledExam = Boolean(portalStatus?.hasScheduledExam);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -90,211 +78,169 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh w-full bg-white text-[#09090b] antialiased flex flex-col justify-between selection:bg-[#09090b] selection:text-white">
-      {/* Row 1: Exposed Top Bar */}
-      <header className="w-full h-14 border-b border-[#e4e4e7] grid grid-cols-12 items-center">
-        <Link
-          to="/"
-          className="col-span-6 lg:col-span-4 h-full px-5 sm:px-8 flex items-center border-r border-[#e4e4e7]"
-        >
-          <BrandMark size="sm" />
-        </Link>
-        <div className="hidden lg:flex lg:col-span-5 h-full px-8 items-center border-r border-[#e4e4e7] font-mono text-[11px] tracking-[0.06em] text-[#71717a]">
-          AUTH / SIGN IN
-        </div>
-        <div className="col-span-6 lg:col-span-3 h-full flex items-center justify-end">
-          <Link
-            to="/"
-            className="h-full px-6 flex items-center gap-2 font-mono text-[11px] tracking-[0.05em] text-[#09090b] hover:bg-[#f4f4f5] transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            HOME
+    <div className="min-h-dvh w-full bg-[#fbfbf9] text-[#111111] antialiased flex flex-col">
+      {/* Frosted Top Navbar (matches LandingPage) */}
+      <header className="shrink-0 w-full bg-[#fbfbf9]/85 backdrop-blur-md border-b border-black/[0.05]">
+        <div className="w-full px-5 sm:px-8 lg:px-14 h-16 flex items-center justify-between gap-4">
+          <Link to="/" className="inline-flex shrink-0">
+            <BrandMark size="md" subtitle="SDC · RBCET" />
           </Link>
+
+          <div className="flex items-center gap-2">
+            {hasScheduledExam && (
+              <Link
+                to="/exam-portal"
+                className="hidden sm:inline-flex h-9 items-center rounded-full px-4 text-xs font-medium text-[#6b6b66] hover:text-[#111111] hover:bg-black/[0.04] transition-colors"
+              >
+                Exam Portal
+              </Link>
+            )}
+            <Link
+              to="/"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-4 text-xs font-medium text-[#111111] hover:bg-[#f3f3ef] transition-colors"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Home
+            </Link>
+          </div>
         </div>
       </header>
 
-      {/* Row 2: 3-Column Exposed Blueprint Grid */}
-      <main className="flex-1 w-full grid grid-cols-1 lg:grid-cols-12">
-        {/* Left 4 Cols: Heading & Simple Context */}
-        <section className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#e4e4e7] p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
-          <div className="space-y-4">
-            <p className="font-mono text-[11px] tracking-[0.08em] text-[#1d4ed8]">
-              [ MEMBER ACCESS ]
-            </p>
-            <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.04em] leading-[1] text-[#09090b]">
-              Sign in
-            </h1>
-            <p className="text-sm text-[#52525b] leading-relaxed max-w-xs">
-              Enter your email and password to continue to your account.
-            </p>
+      {/* Editorial 2-Column Main (matches LandingPage Hero + Apply Form) */}
+      <main className="flex-1 w-full px-5 sm:px-8 lg:px-14 py-12 sm:py-16 flex items-center">
+        <div className="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          {/* Left: Clean Heading & Unit Info */}
+          <div className="lg:col-span-6 space-y-6">
+            <div className="space-y-4">
+              <p className="text-xs font-medium tracking-[0.04em] text-[#0f5132]">
+                Software Development Cell · RBCET
+              </p>
+              <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.04em] leading-[1.05] text-[#111111]">
+                Welcome back
+              </h1>
+              <p className="text-base text-[#6b6b66] leading-relaxed max-w-md">
+                Sign in with your email and password to view your teams, tasks, and updates.
+              </p>
+            </div>
+
+            <div className="hidden lg:grid grid-cols-2 gap-6 pt-6 border-t border-black/[0.08] max-w-md">
+              <div className="space-y-0.5">
+                <p className="text-xs text-[#8c8c85]">Institution</p>
+                <p className="text-sm font-medium text-[#111111]">RBCET · RBMI Group</p>
+              </div>
+              <div className="space-y-0.5">
+                <p className="text-xs text-[#8c8c85]">Society</p>
+                <p className="text-sm font-medium text-[#111111]">Nucleus Cell</p>
+              </div>
+            </div>
           </div>
 
-          <div className="hidden lg:block font-mono text-[11px] text-[#71717a] space-y-2 border-t border-[#e4e4e7] pt-5">
-            <div className="flex items-center justify-between">
-              <span>UNIT</span>
-              <span className="text-[#09090b]">SDC · RBCET</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span>SOCIETY</span>
-              <span className="text-[#09090b]">NUCLEUS CELL</span>
-            </div>
-          </div>
-        </section>
-
-        {/* Middle 5 Cols: Flush Underline/Borderless-Feel Form */}
-        <section className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#e4e4e7] p-6 sm:p-10 lg:p-12 flex items-center">
-          <form onSubmit={handleSubmit} className="w-full max-w-md space-y-6">
-            {error && (
-              <div className="border border-rose-300 bg-rose-50 px-4 py-3 flex items-start gap-2.5 text-rose-800">
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                <p className="text-xs font-medium leading-snug">{error}</p>
+          {/* Right: Crisp White Rounded Form Card (matches LandingPage Apply Card) */}
+          <div className="lg:col-span-6">
+            <div className="w-full max-w-md lg:ml-auto rounded-[28px] border border-black/[0.06] bg-white p-7 sm:p-8 shadow-[0_18px_50px_-24px_rgba(17,17,17,0.12)] space-y-5">
+              <div className="space-y-1">
+                <h2 className="text-xl font-semibold tracking-[-0.025em] text-[#111111]">
+                  Sign in
+                </h2>
+                <p className="text-xs text-[#6b6b66]">
+                  Enter your account details below.
+                </p>
               </div>
-            )}
 
-            <div className="space-y-2">
-              <label
-                htmlFor="email"
-                className="block font-mono text-[10px] tracking-[0.08em] text-[#71717a]"
-              >
-                EMAIL ADDRESS
-              </label>
-              <input
-                type="email"
-                id="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@collaborators.org"
-                required
-                autoComplete="email"
-                className="h-12 w-full border border-[#d4d4d8] bg-white px-4 text-sm text-[#09090b] placeholder:text-[#a1a1aa] focus:border-[#09090b] focus:outline-none transition-colors"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label
-                  htmlFor="password"
-                  className="block font-mono text-[10px] tracking-[0.08em] text-[#71717a]"
-                >
-                  PASSWORD
-                </label>
-                <button
-                  type="button"
-                  onClick={() =>
-                    alert('Please contact your administrator to reset your password.')
-                  }
-                  className="font-mono text-[10px] tracking-[0.04em] text-[#71717a] hover:text-[#09090b] cursor-pointer"
-                >
-                  FORGOT?
-                </button>
-              </div>
-              <div className="relative">
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  id="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter password"
-                  required
-                  autoComplete="current-password"
-                  className="h-12 w-full border border-[#d4d4d8] bg-white pl-4 pr-11 text-sm text-[#09090b] placeholder:text-[#a1a1aa] focus:border-[#09090b] focus:outline-none transition-colors"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#71717a] hover:text-[#09090b] cursor-pointer"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
-
-            <label className="flex items-center gap-2.5 text-xs text-[#52525b] cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={rememberMe}
-                onChange={(e) => setRememberMe(e.target.checked)}
-                className="h-4 w-4 accent-[#09090b]"
-              />
-              <span>Keep me signed in</span>
-            </label>
-
-            <button
-              type="submit"
-              disabled={isSubmitting || isCheckingSession}
-              className="h-12 w-full bg-[#09090b] hover:bg-[#1d4ed8] text-white font-mono text-xs tracking-[0.06em] flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-            >
-              {isSubmitting ? (
-                <>
-                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>SIGNING IN...</span>
-                </>
-              ) : (
-                <>
-                  <span>SIGN IN</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
+              {error && (
+                <div className="rounded-xl border border-[#fecdd3] bg-[#ffe4e6]/75 px-4 py-3 flex items-start gap-2.5 text-[#be123c] text-xs font-medium">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{error}</span>
+                </div>
               )}
-            </button>
-          </form>
-        </section>
 
-        {/* Right 3 Cols: Live Utility Rail */}
-        <aside className="lg:col-span-3 flex flex-col divide-y divide-[#e4e4e7] bg-[#fafafa]">
-          <div className="p-6 sm:p-8 space-y-2">
-            <p className="font-mono text-[10px] tracking-[0.08em] text-[#a1a1aa]">
-              RECRUITMENT
-            </p>
-            <p className="text-lg font-medium text-[#09090b] tabular-nums">
-              {loadingDrives ? 'Checking…' : drives.length > 0 ? `${drives.length} open` : 'Closed'}
-            </p>
-            <p className="text-xs text-[#52525b]">
-              {drives.length > 0
-                ? 'Applications are live on the main page.'
-                : 'No drives are open right now.'}
-            </p>
-          </div>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="space-y-1.5">
+                  <label htmlFor="email" className="block text-xs font-medium text-[#111111]">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@collaborators.org"
+                    required
+                    autoComplete="email"
+                    className={inputCls}
+                  />
+                </div>
 
-          <Link
-            to="/exam-portal"
-            className="p-6 sm:p-8 space-y-2 hover:bg-[#09090b] hover:text-white transition-colors group"
-          >
-            <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.08em] text-[#a1a1aa] group-hover:text-white/60">
-              <span>EXAM PORTAL</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <label htmlFor="password" className="block text-xs font-medium text-[#111111]">
+                      Password
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        alert('Please contact your administrator to reset your password.')
+                      }
+                      className="text-xs text-[#6b6b66] hover:text-[#111111] transition-colors cursor-pointer"
+                    >
+                      Forgot password?
+                    </button>
+                  </div>
+                  <div className="relative">
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      id="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Enter password"
+                      required
+                      autoComplete="current-password"
+                      className={`${inputCls} pr-10`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((v) => !v)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6b6b66] hover:text-[#111111] transition-colors cursor-pointer"
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                <label className="flex items-center gap-2 text-xs text-[#6b6b66] cursor-pointer select-none pt-0.5">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="h-3.5 w-3.5 rounded accent-[#111111]"
+                  />
+                  <span>Keep me signed in</span>
+                </label>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting || isCheckingSession}
+                  className="h-11 w-full rounded-full bg-[#111111] hover:bg-[#27272a] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <span>{isSubmitting ? 'Signing in…' : 'Sign in'}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </form>
             </div>
-            <p className="text-lg font-medium">
-              {hasScheduledExam ? 'Scheduled' : 'Passkey entry'}
-            </p>
-            <p className="text-xs text-[#52525b] group-hover:text-white/75">
-              Taking a test? Open the exam portal directly.
-            </p>
-          </Link>
-
-          <div className="p-6 sm:p-8 space-y-2 mt-auto">
-            <p className="font-mono text-[10px] tracking-[0.08em] text-[#a1a1aa]">
-              NEED HELP?
-            </p>
-            <p className="text-xs text-[#52525b] leading-relaxed">
-              Accounts and password resets are managed by your administrator.
-            </p>
           </div>
-        </aside>
+        </div>
       </main>
 
-      {/* Row 3: Exposed Baseline Footer */}
-      <footer className="w-full h-12 border-t border-[#e4e4e7] grid grid-cols-12 items-center font-mono text-[10px] tracking-[0.06em] text-[#71717a]">
-        <div className="col-span-6 lg:col-span-4 px-5 sm:px-8 border-r border-[#e4e4e7] h-full flex items-center">
-          © 2026 COLLABORATORS
-        </div>
-        <div className="hidden lg:flex lg:col-span-5 px-8 border-r border-[#e4e4e7] h-full items-center">
-          RBMI GROUP OF INSTITUTIONS
-        </div>
-        <div className="col-span-6 lg:col-span-3 px-5 sm:px-8 h-full flex items-center justify-end">
-          <Link to="/exam-portal" className="hover:text-[#09090b]">
-            EXAM PORTAL ↗
-          </Link>
+      {/* Footer (matches LandingPage) */}
+      <footer className="shrink-0 w-full px-5 sm:px-8 lg:px-14 py-6 border-t border-black/[0.06] bg-white">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#8c8c85]">
+          <span>© 2026 Collaborators · SDC, RBCET · RBMI</span>
+          {hasScheduledExam && (
+            <Link to="/exam-portal" className="font-medium text-[#111111] hover:underline">
+              Exam Portal
+            </Link>
+          )}
         </div>
       </footer>
     </div>
