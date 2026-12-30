@@ -132,17 +132,18 @@ export function ProjectsPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Projects</h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Track initiatives, parent teams, milestones, developer allocations, and task deliverables.
+          <h1 className="text-3xl font-normal tracking-[-0.03em] text-[#111111] dark:text-stone-100 leading-tight">
+            Projects
+          </h1>
+          <p className="text-sm text-[#6b6b66] dark:text-zinc-400 mt-1">
+            Initiatives, assigned squads, milestones, documents, and reports.
           </p>
         </div>
         {isAdmin && (
           <div>
-            <Button variant="primary" onClick={() => setIsCreateOpen(true)} className="w-full sm:w-auto">
-              <Plus className="mr-1.5 h-4 w-4" />
+            <Button variant="primary" onClick={() => setIsCreateOpen(true)} icon={<Plus className="h-4 w-4" />} className="w-full sm:w-auto">
               Create Project
             </Button>
           </div>
@@ -150,7 +151,7 @@ export function ProjectsPage() {
       </div>
 
       {/* Toolbar */}
-      <div className="flex flex-col gap-3 rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-3.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
           <div className="w-full sm:max-w-xs">
             <Input
@@ -226,7 +227,7 @@ export function ProjectsPage() {
               ) : projects.length === 0 ? (
                 <EmptyTableState
                   colSpan={6}
-                  icon={<FolderKanban className="w-5 h-5 text-[#234d39]" />}
+                  icon={<FolderKanban className="w-5 h-5 text-[#111111]" />}
                   title="No projects found"
                   description="No projects match your active search or have been provisioned yet."
                   actionLabel={isAdmin ? 'Create New Project' : undefined}

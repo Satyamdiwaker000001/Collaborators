@@ -185,11 +185,11 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
   return (
     <div className="space-y-6">
       {/* Section Toolbar: Header, Search, Filters, and New Drive CTA */}
-      <div className="glass-surface rounded-2xl border border-[#dbe3dc] p-5 shadow-xs">
+      <div className="glass-surface rounded-2xl border border-[#e8e8e4] p-5 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h2 className="text-base font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-              <Briefcase className="w-4.5 h-4.5 text-[#234d39]" />
+              <Briefcase className="w-4.5 h-4.5 text-[#111111]" />
               Recruitment Drives Directory
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -204,7 +204,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
                 type="button"
                 onClick={() => setViewMode('cards')}
                 className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
-                  viewMode === 'cards' ? 'bg-white text-[#234d39] shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                  viewMode === 'cards' ? 'bg-white text-[#111111] shadow-xs' : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
                 Cards
@@ -213,7 +213,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
                 type="button"
                 onClick={() => setViewMode('table')}
                 className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
-                  viewMode === 'table' ? 'bg-white text-[#234d39] shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                  viewMode === 'table' ? 'bg-white text-[#111111] shadow-xs' : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
                 Table
@@ -224,7 +224,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
               <button
                 onClick={handleOpenCreateModal}
                 type="button"
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#234d39] hover:bg-[#2f664c] rounded-xl shadow-xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#111111] hover:bg-[#3f3f46] rounded-xl shadow-xs transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Create New Drive</span>
@@ -234,7 +234,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
         </div>
 
         {/* Filter Bar */}
-        <div className="mt-4 pt-4 border-t border-[#dbe3dc]/60 flex flex-col sm:flex-row items-center gap-3">
+        <div className="mt-4 pt-4 border-t border-[#e8e8e4]/60 flex flex-col sm:flex-row items-center gap-3">
           <div className="relative flex-1 w-full">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -242,7 +242,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
               placeholder="Search drives by name or role description..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:border-[#234d39] focus:ring-1 focus:ring-[#234d39] transition-all"
+              className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-hidden focus:border-[#111111] focus:ring-1 focus:ring-[#111111] transition-all"
             />
             {search && (
               <button
@@ -259,7 +259,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="text-xs font-bold text-slate-700 bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-hidden focus:border-[#234d39]"
+              className="text-xs font-bold text-slate-700 bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-hidden focus:border-[#111111]"
             >
               <option value="ALL">All Statuses ({drives.length})</option>
               <option value="OPEN">Open (Live Intake)</option>
@@ -293,7 +293,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
               ? 'Try modifying your search query or status filter.'
               : 'Create your first hiring drive to start accepting candidate applications.'
           }
-          icon={<Briefcase className="w-6 h-6 text-[#234d39]" />}
+          icon={<Briefcase className="w-6 h-6 text-[#111111]" />}
           actionLabel={isAdmin ? 'Create First Drive' : undefined}
           onAction={isAdmin ? handleOpenCreateModal : undefined}
         />
@@ -305,11 +305,11 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
             return (
               <div
                 key={drive.id}
-                className="glass-surface rounded-2xl border border-[#dbe3dc] p-5 shadow-xs flex flex-col justify-between hover:border-[#b7c9bd] hover:shadow-md transition-all group"
+                className="glass-surface rounded-2xl border border-[#e8e8e4] p-5 shadow-xs flex flex-col justify-between hover:border-[#b7c9bd] hover:shadow-md transition-all group"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm font-extrabold text-slate-900 group-hover:text-[#234d39] transition-colors line-clamp-1">
+                    <h3 className="text-sm font-extrabold text-slate-900 group-hover:text-[#111111] transition-colors line-clamp-1">
                       {drive.name}
                     </h3>
                     <div className="flex items-center gap-2 shrink-0">
@@ -351,7 +351,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
 
                   <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-500">
                     <div className="flex items-center gap-1.5">
-                      <Users className="w-3.5 h-3.5 text-[#234d39]" />
+                      <Users className="w-3.5 h-3.5 text-[#111111]" />
                       <span className="font-bold text-slate-800">{appCount}</span> Applications
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -396,7 +396,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigateToApplications(drive.id)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-white bg-[#234d39] hover:bg-[#2f664c] rounded-lg shadow-xs transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-white bg-[#111111] hover:bg-[#3f3f46] rounded-lg shadow-xs transition-all cursor-pointer"
                   >
                     <span>Candidates</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -408,10 +408,10 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
         </div>
       ) : (
         /* Table View */
-        <div className="glass-surface rounded-2xl border border-[#dbe3dc] overflow-hidden shadow-xs">
+        <div className="glass-surface rounded-2xl border border-[#e8e8e4] overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#dbe3dc]/40 border-b border-[#dbe3dc] text-slate-600 font-bold uppercase tracking-wider text-[10px]">
+              <thead className="bg-[#e8e8e4]/40 border-b border-[#e8e8e4] text-slate-600 font-bold uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="py-3 px-4">Drive Title</th>
                   <th className="py-3 px-4">Status</th>
@@ -460,7 +460,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
                         <button
                           type="button"
                           onClick={() => onNavigateToApplications(drive.id)}
-                          className="px-3 py-1 text-xs font-bold text-white bg-[#234d39] hover:bg-[#2f664c] rounded-lg shadow-xs"
+                          className="px-3 py-1 text-xs font-bold text-white bg-[#111111] hover:bg-[#3f3f46] rounded-lg shadow-xs"
                         >
                           View Pipeline
                         </button>
@@ -477,10 +477,10 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
       {/* Create / Edit Drive Modal Dialog */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-2xl bg-white border border-[#dbe3dc] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 bg-gradient-to-r from-[#dbe3dc]/30 to-transparent">
+          <div className="w-full max-w-lg rounded-2xl bg-white border border-[#e8e8e4] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 bg-gradient-to-r from-[#e8e8e4]/30 to-transparent">
               <div className="flex items-center gap-2">
-                <Briefcase className="w-5 h-5 text-[#234d39]" />
+                <Briefcase className="w-5 h-5 text-[#111111]" />
                 <h3 className="font-extrabold text-slate-900 text-sm">
                   {editingDrive ? 'Edit Recruitment Drive' : 'Create Recruitment Drive'}
                 </h3>
@@ -510,7 +510,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
                   placeholder="e.g. FullStack Software Engineer - Batch 2026"
                   value={driveName}
                   onChange={(e) => setDriveName(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#234d39] focus:ring-1 focus:ring-[#234d39]"
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#111111] focus:ring-1 focus:ring-[#111111]"
                   required
                 />
               </div>
@@ -524,7 +524,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
                   value={driveDescription}
                   onChange={(e) => setDriveDescription(e.target.value)}
                   rows={3}
-                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#234d39] focus:ring-1 focus:ring-[#234d39]"
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#111111] focus:ring-1 focus:ring-[#111111]"
                 />
               </div>
 
@@ -535,7 +535,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
                     type="datetime-local"
                     value={driveOpensAt}
                     onChange={(e) => setDriveOpensAt(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#234d39]"
+                    className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#111111]"
                   />
                 </div>
                 <div>
@@ -544,7 +544,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
                     type="datetime-local"
                     value={driveClosesAt}
                     onChange={(e) => setDriveClosesAt(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#234d39]"
+                    className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#111111]"
                   />
                 </div>
               </div>
@@ -554,7 +554,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
                 <select
                   value={driveStatusToSet}
                   onChange={(e) => setDriveStatusToSet(e.target.value as any)}
-                  className="w-full px-3 py-2 text-xs font-bold text-slate-800 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#234d39]"
+                  className="w-full px-3 py-2 text-xs font-bold text-slate-800 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#111111]"
                 >
                   <option value="OPEN">OPEN (Publish immediately for public candidate intake)</option>
                   <option value="DRAFT">DRAFT (Keep internal, do not accept public applications)</option>
@@ -572,7 +572,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
                 <button
                   type="submit"
                   disabled={isCreating}
-                  className="px-5 py-2 text-xs font-bold text-white bg-[#234d39] hover:bg-[#2f664c] rounded-xl shadow-xs transition-colors disabled:opacity-50"
+                  className="px-5 py-2 text-xs font-bold text-white bg-[#111111] hover:bg-[#3f3f46] rounded-xl shadow-xs transition-colors disabled:opacity-50"
                 >
                   {isCreating ? 'Saving...' : editingDrive ? 'Update Drive' : 'Create Drive'}
                 </button>
@@ -585,7 +585,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
       {/* Status Change Confirmation Modal */}
       {statusConfirmTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl bg-white border border-[#dbe3dc] shadow-2xl p-6 space-y-4">
+          <div className="w-full max-w-md rounded-2xl bg-white border border-[#e8e8e4] shadow-2xl p-6 space-y-4">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 border border-amber-200">
                 <AlertCircle className="w-5 h-5" />
@@ -625,7 +625,7 @@ export const DrivesSection: React.FC<DrivesSectionProps> = ({
                 type="button"
                 onClick={handleConfirmStatusChange}
                 disabled={isUpdatingStatus}
-                className="px-4 py-1.5 text-xs font-bold text-white bg-[#234d39] hover:bg-[#2f664c] rounded-xl shadow-xs"
+                className="px-4 py-1.5 text-xs font-bold text-white bg-[#111111] hover:bg-[#3f3f46] rounded-xl shadow-xs"
               >
                 {isUpdatingStatus ? 'Updating...' : 'Confirm'}
               </button>

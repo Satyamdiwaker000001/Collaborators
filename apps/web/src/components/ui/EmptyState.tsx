@@ -24,28 +24,28 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-2xl border border-[#dbe3dc] bg-white/70 backdrop-blur-xs text-center transition-all shadow-xs',
+        'flex flex-col items-center justify-center rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] text-center transition-all shadow-[0_2px_12px_-4px_rgba(17,17,17,0.04)] dark:shadow-none',
         compact ? 'p-6' : 'p-10 sm:p-12',
-        className
+        className,
       )}
     >
       <div
         className={cn(
-          'flex items-center justify-center rounded-2xl bg-[#dbe3dc]/60 text-[#234d39] clay-icon-bubble mb-3.5',
-          compact ? 'h-10 w-10' : 'h-13 w-13'
+          'flex items-center justify-center rounded-full bg-[#f2f2f0] dark:bg-white/10 text-[#111111] dark:text-white mb-4',
+          compact ? 'h-10 w-10' : 'h-12 w-12',
         )}
       >
-        {icon || <Inbox className={compact ? 'w-5 h-5' : 'w-6 h-6'} />}
+        {icon || <Inbox className={compact ? 'w-5 h-5' : 'w-5 h-5'} />}
       </div>
-      <h3 className="text-sm font-bold text-slate-900 tracking-tight">{title}</h3>
+      <h3 className="text-sm font-medium text-[#111111] dark:text-stone-100 tracking-[-0.01em]">{title}</h3>
       {description && (
-        <p className="mt-1.5 text-xs text-slate-500 max-w-sm leading-relaxed">{description}</p>
+        <p className="mt-1.5 text-xs text-[#6b6b66] dark:text-zinc-400 max-w-sm leading-relaxed">{description}</p>
       )}
       {actionLabel && onAction && (
         <button
           type="button"
           onClick={onAction}
-          className="mt-4 clay-btn-primary px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+          className="mt-5 rounded-full bg-[#111111] dark:bg-white text-white dark:text-[#111111] hover:bg-[#27272a] dark:hover:bg-stone-200 px-5 py-2 text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           {actionLabel}
         </button>
@@ -75,18 +75,18 @@ export const EmptyTableState: React.FC<EmptyTableStateProps> = ({
     <tr>
       <td colSpan={colSpan} className="py-12 px-4 text-center">
         <div className="flex flex-col items-center justify-center max-w-md mx-auto space-y-2.5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#dbe3dc]/50 text-[#234d39] clay-icon-bubble">
-            {icon || <Inbox className="w-5 h-5 text-[#234d39]" />}
+          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f2f2f0] dark:bg-white/10 text-[#111111] dark:text-white">
+            {icon || <Inbox className="w-5 h-5" />}
           </div>
           <div>
-            <h4 className="text-xs font-bold text-slate-900">{title}</h4>
-            <p className="text-[11px] text-slate-500 mt-0.5 leading-normal">{description}</p>
+            <h4 className="text-xs font-medium text-[#111111] dark:text-stone-100">{title}</h4>
+            <p className="text-[11px] text-[#6b6b66] dark:text-zinc-400 mt-0.5 leading-normal">{description}</p>
           </div>
           {actionLabel && onAction && (
             <button
               type="button"
               onClick={onAction}
-              className="mt-2 text-xs font-bold text-[#234d39] hover:text-[#2f664c] underline decoration-[#b7c9bd] underline-offset-2 transition-colors cursor-pointer"
+              className="mt-2 rounded-full bg-[#f2f2f0] dark:bg-white/10 px-4 py-1.5 text-xs font-medium text-[#111111] dark:text-white hover:bg-[#e8e8e4] dark:hover:bg-white/15 transition-colors cursor-pointer"
             >
               {actionLabel}
             </button>

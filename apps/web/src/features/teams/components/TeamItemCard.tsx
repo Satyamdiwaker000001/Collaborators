@@ -27,76 +27,65 @@ export const TeamItemCard: React.FC<TeamItemCardProps> = ({
   });
 
   return (
-    <div className="group relative rounded-xl border border-slate-200/80 bg-white p-4 transition-all duration-200 hover:border-[#b7c9bd] hover:shadow-sm">
-      {/* =========================================================================
-          DESKTOP PRESENTATION (Row Layout)
-      ========================================================================== */}
+    <div className="group relative rounded-3xl border border-black/[0.05] bg-white p-5 transition-all duration-200 hover:border-black/[0.14] hover:shadow-[0_10px_28px_-14px_rgba(17,17,17,0.12)]">
+      {/* Desktop Row */}
       <div className="hidden lg:flex items-center justify-between gap-4">
-        {/* Left: Identity & Info */}
-        <div className="flex items-center gap-3.5 min-w-[320px] max-w-[420px]">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#234d39] to-[#163326] text-white font-black text-sm shadow-xs">
+        <div className="flex items-center gap-3.5 min-w-[300px] max-w-[420px]">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#111111] text-white font-medium text-sm">
             {team.name.charAt(0).toUpperCase()}
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <Link
                 to={`/teams/${team.id}`}
-                className="font-bold text-sm text-slate-900 group-hover:text-[#234d39] transition-colors truncate block"
+                className="font-medium text-sm tracking-[-0.01em] text-[#111111] hover:underline truncate block"
               >
                 {team.name}
               </Link>
-              <span className="font-mono text-[11px] font-bold text-slate-600 bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded shrink-0">
+              <span className="font-mono text-[10px] font-medium text-[#6b6b66] bg-[#f2f2f0] px-2.5 py-0.5 rounded-full shrink-0">
                 {team.code || 'NO-CODE'}
               </span>
             </div>
             {team.description ? (
-              <p className="text-xs text-slate-500 truncate mt-0.5 max-w-sm">
+              <p className="text-xs text-[#6b6b66] truncate mt-0.5 max-w-sm">
                 {team.description}
               </p>
             ) : (
-              <p className="text-xs text-slate-400 italic mt-0.5">No squad description provided</p>
+              <p className="text-xs text-[#8c8c85] mt-0.5">No squad description provided</p>
             )}
           </div>
         </div>
 
-        {/* Center-Left: Allocations (Developers & Mentors) */}
-        <div className="flex items-center gap-6 shrink-0">
-          <div className="flex items-center gap-1.5 text-xs text-slate-600">
-            <Users className="w-3.5 h-3.5 text-sky-600" />
-            <span className="font-bold text-slate-900">{memberCount}</span>
-            <span className="text-[11px] text-slate-400">
+        <div className="flex items-center gap-5 shrink-0">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#dbeafe]/60 px-3 py-1 text-xs">
+            <Users className="w-3.5 h-3.5 text-[#1d4ed8]" />
+            <span className="font-medium text-[#111111]">{memberCount}</span>
+            <span className="text-[11px] text-[#1d4ed8]/80">
               {memberCount === 1 ? 'Dev' : 'Devs'}
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs text-slate-600">
-            <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
-            <span className="font-bold text-slate-900">{mentorCount}</span>
-            <span className="text-[11px] text-slate-400">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#ede9fe]/70 px-3 py-1 text-xs">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#6d28d9]" />
+            <span className="font-medium text-[#111111]">{mentorCount}</span>
+            <span className="text-[11px] text-[#6d28d9]/80">
               {mentorCount === 1 ? 'Mentor' : 'Mentors'}
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs text-slate-400">
-            <Calendar className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-[11px]">{createdDate}</span>
+          <div className="flex items-center gap-1.5 text-[11px] text-[#8c8c85]">
+            <Calendar className="w-3.5 h-3.5" />
+            <span>{createdDate}</span>
           </div>
         </div>
 
-        {/* Center-Right: Status */}
-        <div className="shrink-0 w-28 text-center">
+        <div className="shrink-0 w-24 text-center">
           <TeamStatusBadge status={team.status} />
         </div>
 
-        {/* Right: Actions */}
         <div className="flex items-center justify-end gap-2 shrink-0">
           <Link to={`/teams/${team.id}`}>
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-8 px-2.5 text-xs font-semibold hover:border-[#234d39] hover:text-[#234d39]"
-            >
-              <Eye className="w-3.5 h-3.5 mr-1" />
+            <Button variant="outline" size="sm" icon={<Eye className="w-3.5 h-3.5" />}>
               Manage
             </Button>
           </Link>
@@ -107,34 +96,30 @@ export const TeamItemCard: React.FC<TeamItemCardProps> = ({
               size="sm"
               onClick={() => onArchive(team.id)}
               disabled={isArchiving}
-              className="h-8 px-2 text-xs text-rose-600 hover:text-rose-700 hover:bg-rose-50"
+              className="text-[#be123c] hover:bg-[#ffe4e6]/70 hover:text-[#be123c]"
               title="Archive Team"
             >
-              <Archive className="w-3.5 h-3.5 mr-1" />
-              Archive
+              <Archive className="w-3.5 h-3.5" />
             </Button>
           )}
         </div>
       </div>
 
-      {/* =========================================================================
-          MOBILE / TABLET PRESENTATION (Stacked Card Layout)
-      ========================================================================== */}
+      {/* Mobile / Tablet Card */}
       <div className="flex flex-col gap-3 lg:hidden">
-        {/* Top Header */}
         <div className="flex items-start justify-between gap-2.5">
-          <div className="flex items-start gap-3 min-w-0">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#234d39] to-[#163326] text-white font-black text-xs shadow-xs mt-0.5">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#111111] text-white font-medium text-xs">
               {team.name.charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0">
               <Link
                 to={`/teams/${team.id}`}
-                className="font-bold text-sm text-slate-900 group-hover:text-[#234d39] transition-colors block truncate"
+                className="font-medium text-sm text-[#111111] block truncate"
               >
                 {team.name}
               </Link>
-              <span className="font-mono text-[10px] font-bold text-slate-600 bg-slate-100 border border-slate-200/80 px-1.5 py-0.5 rounded inline-block mt-0.5">
+              <span className="font-mono text-[10px] font-medium text-[#6b6b66] bg-[#f2f2f0] px-2 py-0.5 rounded-full inline-block mt-0.5">
                 {team.code || 'NO-CODE'}
               </span>
             </div>
@@ -142,42 +127,30 @@ export const TeamItemCard: React.FC<TeamItemCardProps> = ({
           <TeamStatusBadge status={team.status} />
         </div>
 
-        {/* Description */}
         {team.description ? (
-          <p className="text-xs text-slate-500 line-clamp-2">{team.description}</p>
+          <p className="text-xs text-[#6b6b66] line-clamp-2">{team.description}</p>
         ) : (
-          <p className="text-xs text-slate-400 italic">No squad description provided</p>
+          <p className="text-xs text-[#8c8c85]">No squad description provided</p>
         )}
 
-        {/* Allocations & Created Date */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1 text-slate-600">
-              <Users className="w-3.5 h-3.5 text-sky-600" />
-              <span className="font-bold text-slate-900">{memberCount}</span>
-              <span className="text-[10px] text-slate-400">Devs</span>
-            </div>
-            <div className="flex items-center gap-1 text-slate-600">
-              <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
-              <span className="font-bold text-slate-900">{mentorCount}</span>
-              <span className="text-[10px] text-slate-400">Mentors</span>
-            </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-black/[0.05] text-xs">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#dbeafe]/60 px-2.5 py-0.5 text-[11px] text-[#1d4ed8]">
+              <Users className="w-3 h-3" /> {memberCount}
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#ede9fe]/70 px-2.5 py-0.5 text-[11px] text-[#6d28d9]">
+              <ShieldCheck className="w-3 h-3" /> {mentorCount}
+            </span>
           </div>
-          <span className="text-[10px] text-slate-400 flex items-center gap-1">
+          <span className="text-[11px] text-[#8c8c85] flex items-center gap-1">
             <Calendar className="w-3 h-3" />
             {createdDate}
           </span>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <div className="flex items-center justify-end gap-2 pt-2">
           <Link to={`/teams/${team.id}`} className="flex-1 sm:flex-initial">
-            <Button
-              variant="outline"
-              size="sm"
-              className="w-full text-xs font-semibold hover:border-[#234d39] hover:text-[#234d39]"
-            >
-              <Eye className="w-3.5 h-3.5 mr-1" />
+            <Button variant="outline" size="sm" className="w-full" icon={<Eye className="w-3.5 h-3.5" />}>
               Manage Squad
             </Button>
           </Link>
@@ -187,9 +160,9 @@ export const TeamItemCard: React.FC<TeamItemCardProps> = ({
               size="sm"
               onClick={() => onArchive(team.id)}
               disabled={isArchiving}
-              className="text-xs text-rose-600 hover:text-rose-700 hover:bg-rose-50"
+              className="text-[#be123c] hover:bg-[#ffe4e6]/70"
             >
-              <Archive className="w-3.5 h-3.5 mr-1" />
+              <Archive className="w-3.5 h-3.5" />
               Archive
             </Button>
           )}

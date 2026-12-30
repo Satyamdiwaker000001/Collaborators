@@ -31,7 +31,7 @@ export const NoticeItemCard: React.FC<NoticeItemCardProps> = ({
       return {
         label: 'Task',
         icon: CheckSquare,
-        color: 'text-[#234d39]',
+        color: 'text-[#111111]',
         bg: 'bg-sky-50 border-sky-200',
       };
     }
@@ -80,7 +80,7 @@ export const NoticeItemCard: React.FC<NoticeItemCardProps> = ({
     <div
       className={`group relative rounded-2xl border p-4 transition-all duration-200 ${
         isUnread
-          ? 'bg-white border-[#b7c9bd] shadow-sm hover:border-[#234d39]'
+          ? 'bg-white border-[#b7c9bd] shadow-sm hover:border-[#111111]'
           : 'bg-white/80 border-slate-200/80 hover:border-slate-300'
       }`}
     >
@@ -105,11 +105,11 @@ export const NoticeItemCard: React.FC<NoticeItemCardProps> = ({
                 {createdDate}
               </span>
               {isUnread && (
-                <span className="h-2 w-2 rounded-full bg-[#234d39] animate-pulse" title="Unread Notice" />
+                <span className="h-2 w-2 rounded-full bg-[#111111] animate-pulse" title="Unread Notice" />
               )}
             </div>
 
-            <h3 className="font-bold text-sm text-slate-900 group-hover:text-[#234d39] transition-colors">
+            <h3 className="font-bold text-sm text-slate-900 group-hover:text-[#111111] transition-colors">
               {notice.title}
             </h3>
 
@@ -129,7 +129,7 @@ export const NoticeItemCard: React.FC<NoticeItemCardProps> = ({
               size="sm"
               onClick={() => onMarkRead(notice.id)}
               disabled={isMarkingRead}
-              className="h-8 px-2.5 text-xs text-[#234d39] hover:bg-[#dbe3dc]/40"
+              className="h-8 px-2.5 text-xs text-[#111111] hover:bg-[#e8e8e4]/40"
               title="Acknowledge & Mark Read"
             >
               <Check className="w-3.5 h-3.5 mr-1" />

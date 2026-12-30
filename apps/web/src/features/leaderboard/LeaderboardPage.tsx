@@ -92,17 +92,17 @@ export function LeaderboardPage() {
 
       {/* 3. Live Team Goal Progress Standings (Connected to Tracker) */}
       {!isLoading && teamStandings.length > 0 && (
-        <div className="rounded-2xl border border-[#dbe3dc] bg-white p-5 space-y-4">
+        <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Target className="w-4 h-4 text-[#234d39]" />
-              <h2 className="text-sm font-bold text-slate-900">
+              <Target className="w-4 h-4 text-[#111111] dark:text-stone-100" />
+              <h2 className="text-sm font-medium tracking-[-0.01em] text-[#111111] dark:text-stone-100">
                 Team Progress Standings (Live Tracker)
               </h2>
             </div>
             <Link
               to="/tracker"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#234d39] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#111111] hover:underline"
             >
               Open Full Tracker
               <ArrowRight className="w-3.5 h-3.5" />
@@ -118,13 +118,13 @@ export function LeaderboardPage() {
                   <span className="text-xs font-bold text-slate-900 truncate">
                     {team.teamName}
                   </span>
-                  <span className="font-mono text-xs font-bold text-[#234d39]">
+                  <span className="font-mono text-xs font-bold text-[#111111]">
                     {team.progressPercent}%
                   </span>
                 </div>
                 <div className="h-2 w-full rounded-full bg-slate-200 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#234d39] transition-all"
+                    className="h-full rounded-full bg-[#111111] transition-all"
                     style={{ width: `${team.progressPercent}%` }}
                   />
                 </div>
@@ -164,7 +164,7 @@ export function LeaderboardPage() {
 
       {/* 6. Ranked Contributor Table */}
       {isLoading ? (
-        <div className="p-6 rounded-2xl bg-white border border-[#dbe3dc] space-y-3">
+        <div className="p-6 rounded-2xl bg-white border border-[#e8e8e4] space-y-3">
           {Array.from({ length: 5 }).map((_, idx) => (
             <div key={`leaderboard-skeleton-${idx}`} className="flex items-center justify-between py-2">
               <div className="flex items-center gap-3">
@@ -176,8 +176,8 @@ export function LeaderboardPage() {
           ))}
         </div>
       ) : filteredDevelopers.length === 0 ? (
-        <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl border border-dashed border-[#dbe3dc] bg-white shadow-xs">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#dbe3dc]/50 text-[#234d39] mb-3">
+        <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl border border-dashed border-[#e8e8e4] bg-white shadow-xs">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e8e8e4]/50 text-[#111111] mb-3">
             <Trophy className="w-6 h-6" />
           </div>
           <h3 className="text-sm font-bold text-slate-900">No ranked contributors found</h3>

@@ -19,9 +19,12 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     const selectId = id || props.name;
 
     return (
-      <div className="w-full space-y-1">
+      <div className="w-full space-y-1.5">
         {label && (
-          <label htmlFor={selectId} className="block text-xs font-medium text-slate-700 select-none">
+          <label
+            htmlFor={selectId}
+            className="block text-xs font-medium text-[#111111] dark:text-stone-200 select-none pl-1"
+          >
             {label}
             {props.required && <span className="text-rose-500 ml-0.5">*</span>}
           </label>
@@ -31,8 +34,8 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             ref={ref}
             id={selectId}
             className={cn(
-              'flex h-10 w-full appearance-none rounded-lg border border-transparent bg-[#eef2f7] dark:bg-slate-800/80 px-3 py-2 pr-8 text-sm text-[#141c18] dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#234d39]/20 focus:border-[#234d39] transition-all disabled:cursor-not-allowed disabled:opacity-50',
-              error && 'border-rose-400 focus:border-rose-500 focus:ring-rose-500',
+              'flex h-10 w-full appearance-none rounded-full border border-black/[0.06] dark:border-white/10 bg-[#f7f7f5] dark:bg-black/30 px-4 py-2 pr-9 text-sm text-[#111111] dark:text-stone-100 focus:bg-white dark:focus:bg-[#1c1c20] focus:outline-none focus:ring-2 focus:ring-[#111111]/15 dark:focus:ring-white/20 focus:border-[#111111]/40 dark:focus:border-white/30 transition-all disabled:cursor-not-allowed disabled:opacity-50',
+              error && 'border-rose-400 dark:border-rose-500/70 focus:border-rose-500 focus:ring-rose-500/20',
               className,
             )}
             {...props}
@@ -48,11 +51,11 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
               </option>
             ))}
           </select>
-          <div className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400">
+          <div className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6b6b66] dark:text-zinc-400">
             <ChevronDown className="w-4 h-4" />
           </div>
         </div>
-        {error && <p className="text-xs text-rose-600 font-medium tracking-tight">{error}</p>}
+        {error && <p className="text-xs text-rose-600 dark:text-rose-400 font-medium pl-1 tracking-tight">{error}</p>}
       </div>
     );
   },

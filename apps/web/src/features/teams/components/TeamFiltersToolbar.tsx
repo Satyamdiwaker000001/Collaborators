@@ -22,44 +22,38 @@ export const TeamFiltersToolbar: React.FC<TeamFiltersToolbarProps> = ({
   isFiltered,
 }) => {
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-[#dbe3dc] bg-white p-3.5 shadow-xs">
+    <div className="rounded-3xl border border-black/[0.05] bg-white p-3.5 shadow-[0_2px_12px_-4px_rgba(17,17,17,0.04)]">
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        {/* Search */}
         <div className="relative flex-1 min-w-[200px]">
           <Input
-            placeholder="Search teams by name, unique code, or purpose..."
+            placeholder="Search teams by name, code, or purpose..."
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            leftIcon={<Search className="h-4 w-4 text-slate-400" />}
-            className="h-9 text-xs bg-slate-50/50"
+            leftIcon={<Search className="h-4 w-4" />}
+            className="h-10 text-xs"
           />
         </div>
 
-        {/* Filters */}
         <div className="flex flex-wrap items-center gap-2">
-          {/* Status Filter */}
-          <div className="w-full sm:w-36">
-            <select
-              value={statusFilter}
-              onChange={(e) => onStatusFilterChange(e.target.value as TeamStatus | '')}
-              className="w-full h-9 px-2.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#234d39] cursor-pointer"
-            >
-              <option value="">All Statuses</option>
-              <option value={TeamStatuses.ACTIVE}>Active</option>
-              <option value={TeamStatuses.INACTIVE}>Inactive</option>
-              <option value={TeamStatuses.ARCHIVED}>Archived</option>
-            </select>
-          </div>
+          <select
+            value={statusFilter}
+            onChange={(e) => onStatusFilterChange(e.target.value as TeamStatus | '')}
+            className="h-10 px-4 rounded-full border border-black/[0.08] bg-[#f7f7f5] text-xs font-medium text-[#111111] hover:bg-white focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#111111]/15 cursor-pointer transition-colors"
+          >
+            <option value="">All Statuses</option>
+            <option value={TeamStatuses.ACTIVE}>Active</option>
+            <option value={TeamStatuses.INACTIVE}>Inactive</option>
+            <option value={TeamStatuses.ARCHIVED}>Archived</option>
+          </select>
 
-          {/* Reset Action */}
           {isFiltered && (
             <Button
               variant="ghost"
               size="sm"
               onClick={onReset}
-              className="h-9 px-2.5 text-xs text-slate-500 hover:text-slate-800 shrink-0"
+              className="text-xs text-[#6b6b66] hover:text-[#111111]"
             >
-              <X className="w-3.5 h-3.5 mr-1" />
+              <X className="w-3.5 h-3.5" />
               Reset
             </Button>
           )}

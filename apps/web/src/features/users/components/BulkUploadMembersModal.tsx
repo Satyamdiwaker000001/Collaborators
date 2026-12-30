@@ -151,19 +151,19 @@ export const BulkUploadMembersModal: React.FC<BulkUploadMembersModalProps> = ({
             )}
 
             <div className="flex items-center justify-between gap-2">
-              <label className="text-xs font-semibold text-[#141c18]">
+              <label className="text-xs font-semibold text-[#111111]">
                 Upload File (CSV, Excel, PDF, Word, TXT, JSON)
               </label>
               <input
                 type="file"
                 accept=".csv,.xlsx,.pdf,.docx,.txt,.json"
                 onChange={handleFileUpload}
-                className="text-xs text-[#526058] file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#eef1eb] file:text-[#234d39] hover:file:bg-[#dbe3dc] cursor-pointer"
+                className="text-xs text-[#6b6b66] file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#f2f2f0] file:text-[#111111] hover:file:bg-[#e8e8e4] cursor-pointer"
               />
             </div>
 
             {selectedFile && (
-              <div className="p-2.5 rounded-lg bg-[#eef1eb] border border-[#dbe3dc] text-xs text-[#234d39] flex items-center justify-between">
+              <div className="p-2.5 rounded-lg bg-[#f2f2f0] border border-[#e8e8e4] text-xs text-[#111111] flex items-center justify-between">
                 <span>Selected file: <strong>{selectedFile.name}</strong></span>
                 <button
                   type="button"
@@ -176,16 +176,16 @@ export const BulkUploadMembersModal: React.FC<BulkUploadMembersModalProps> = ({
             )}
 
             <div>
-              <label className="text-xs font-semibold text-[#141c18] block mb-1">
+              <label className="text-xs font-semibold text-[#111111] block mb-1">
                 Or Paste CSV Rows (email,firstName,lastName,role)
               </label>
               <textarea
                 rows={6}
                 value={csvText}
                 onChange={(e) => setCsvText(e.target.value)}
-                className="w-full rounded-lg border border-[#dbe3dc] bg-[#eef2f7] p-3 font-mono text-xs text-[#141c18] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#234d39]/20"
+                className="w-full rounded-lg border border-[#e8e8e4] bg-[#eef2f7] p-3 font-mono text-xs text-[#111111] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#111111]/20"
               />
-              <p className="text-[11px] text-[#526058] mt-1">
+              <p className="text-[11px] text-[#6b6b66] mt-1">
                 Detected <strong>{parsedRows.length}</strong> valid member rows (Role: DEVELOPER or MENTOR).
               </p>
             </div>

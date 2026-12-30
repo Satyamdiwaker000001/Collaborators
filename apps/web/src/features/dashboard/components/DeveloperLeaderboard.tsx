@@ -31,21 +31,21 @@ export const DeveloperLeaderboard: React.FC<DeveloperLeaderboardProps> = ({
     if (rank === 1) return 'bg-amber-100 text-amber-800 border-amber-200';
     if (rank === 2) return 'bg-slate-200 text-slate-700 border-slate-300';
     if (rank === 3) return 'bg-amber-50 text-amber-900 border-amber-200';
-    return 'bg-[#dbe3dc]/50 text-[#234d39] border-[#b7c9bd]';
+    return 'bg-[#e8e8e4]/50 text-[#111111] border-[#b7c9bd]';
   };
 
   return (
-    <div className="glass-surface rounded-2xl p-6 shadow-xs flex flex-col justify-between h-[300px] border border-[#dbe3dc]">
+    <div className="glass-surface rounded-2xl p-6 shadow-xs flex flex-col justify-between h-[300px] border border-[#e8e8e4]">
       <div>
-        <div className="flex items-center justify-between pb-3 border-b border-[#dbe3dc]/60">
+        <div className="flex items-center justify-between pb-3 border-b border-[#e8e8e4]/60">
           <div className="flex items-center gap-2">
-            <Trophy className="w-4 h-4 text-[#234d39]" />
+            <Trophy className="w-4 h-4 text-[#111111]" />
             <h3 className="text-sm font-bold text-slate-900">{title}</h3>
           </div>
           {viewAllHref && (
             <Link
               to={viewAllHref}
-              className="text-xs font-semibold text-[#234d39] hover:text-[#2f664c] flex items-center gap-1 transition-colors"
+              className="text-xs font-semibold text-[#111111] hover:text-[#3f3f46] flex items-center gap-1 transition-colors"
             >
               <span>View Leaderboard</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -54,7 +54,7 @@ export const DeveloperLeaderboard: React.FC<DeveloperLeaderboardProps> = ({
         </div>
 
         {/* Ranked Developers List */}
-        <div className="divide-y divide-[#dbe3dc]/40 mt-1 max-h-[195px] overflow-y-auto no-scrollbar pr-1">
+        <div className="divide-y divide-[#e8e8e4]/40 mt-1 max-h-[195px] overflow-y-auto no-scrollbar pr-1">
           {developers.length > 0 ? (
             developers.slice(0, 5).map((dev) => (
               <div key={dev.rank} className="py-2.5 flex items-center justify-between gap-3">
@@ -77,8 +77,8 @@ export const DeveloperLeaderboard: React.FC<DeveloperLeaderboardProps> = ({
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <Award className="w-3.5 h-3.5 text-[#234d39]" />
-                  <span className="text-xs font-extrabold text-[#234d39]">
+                  <Award className="w-3.5 h-3.5 text-[#111111]" />
+                  <span className="text-xs font-extrabold text-[#111111]">
                     {dev.score} pts
                   </span>
                 </div>
@@ -95,7 +95,7 @@ export const DeveloperLeaderboard: React.FC<DeveloperLeaderboardProps> = ({
         </div>
       </div>
 
-      <div className="pt-2 border-t border-[#dbe3dc]/40 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+      <div className="pt-2 border-t border-[#e8e8e4]/40 flex items-center justify-between text-[11px] text-slate-500 font-medium">
         <span>Verified Performance Ranking</span>
         <span className="text-slate-400">Collaborators Points Engine</span>
       </div>

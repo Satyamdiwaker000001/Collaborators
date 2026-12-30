@@ -30,9 +30,9 @@ export const OverdueTasksCard: React.FC<OverdueTasksCardProps> = ({
   }
 
   return (
-    <div className="glass-surface rounded-2xl p-6 shadow-xs flex flex-col justify-between h-[300px] border border-[#dbe3dc]">
+    <div className="glass-surface rounded-2xl p-6 shadow-xs flex flex-col justify-between h-[300px] border border-[#e8e8e4]">
       <div>
-        <div className="flex items-center justify-between pb-3 border-b border-[#dbe3dc]/60">
+        <div className="flex items-center justify-between pb-3 border-b border-[#e8e8e4]/60">
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-rose-600" />
             <h3 className="text-sm font-bold text-slate-900">{title}</h3>
@@ -40,7 +40,7 @@ export const OverdueTasksCard: React.FC<OverdueTasksCardProps> = ({
           {viewAllHref && (
             <Link
               to={viewAllHref}
-              className="text-xs font-semibold text-[#234d39] hover:text-[#2f664c] flex items-center gap-1 transition-colors"
+              className="text-xs font-semibold text-[#111111] hover:text-[#3f3f46] flex items-center gap-1 transition-colors"
             >
               <span>View Tasks</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -72,7 +72,7 @@ export const OverdueTasksCard: React.FC<OverdueTasksCardProps> = ({
               {breakdown.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between py-1 text-xs border-b border-[#dbe3dc]/30 last:border-none"
+                  className="flex items-center justify-between py-1 text-xs border-b border-[#e8e8e4]/30 last:border-none"
                 >
                   <span className="text-slate-700 font-medium truncate max-w-[220px]">
                     {item.projectName}
@@ -88,7 +88,7 @@ export const OverdueTasksCard: React.FC<OverdueTasksCardProps> = ({
         )}
       </div>
 
-      <div className="pt-2 border-t border-[#dbe3dc]/40 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+      <div className="pt-2 border-t border-[#e8e8e4]/40 flex items-center justify-between text-[11px] text-slate-500 font-medium">
         <span>Delivery Risk Monitor</span>
         <span className="text-slate-400">{subtitle}</span>
       </div>

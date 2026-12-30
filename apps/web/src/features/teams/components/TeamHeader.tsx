@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus, Users2 } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 interface TeamHeaderProps {
@@ -14,35 +14,30 @@ export const TeamHeader: React.FC<TeamHeaderProps> = ({
   onCreateOpen,
 }) => {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#dbe3dc]/50">
+    <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
       <div>
-        <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-lg bg-[#dbe3dc] text-[#234d39]">
-            <Users2 className="w-5 h-5" />
-          </div>
-          <h1 className="text-2xl font-black tracking-tight text-slate-900">
+        <div className="flex items-center gap-3 flex-wrap">
+          <h1 className="text-3xl font-normal tracking-[-0.03em] text-[#111111] dark:text-stone-100 leading-tight">
             Teams & Squads
           </h1>
-          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#dbe3dc] text-[#234d39]">
-            {totalCount} Total
+          <span className="inline-flex items-center rounded-full bg-white dark:bg-[#161619] border border-black/[0.06] dark:border-white/10 px-3 py-1 text-xs font-medium text-[#6b6b66] dark:text-zinc-300">
+            {totalCount} total
           </span>
         </div>
-        <p className="text-xs text-slate-500 font-medium mt-1">
-          Manage organizational teams, mentor allocations, developer rosters, and project governance boundaries.
+        <p className="text-sm text-[#6b6b66] dark:text-zinc-400 mt-1">
+          Mentor allocations, developer rosters, and project governance boundaries.
         </p>
       </div>
 
       {canCreate && (
-        <div className="flex items-center gap-2">
-          <Button
-            variant="primary"
-            onClick={onCreateOpen}
-            className="w-full sm:w-auto shadow-sm"
-          >
-            <Plus className="mr-1.5 h-4 w-4" />
-            Create Team
-          </Button>
-        </div>
+        <Button
+          variant="primary"
+          onClick={onCreateOpen}
+          icon={<Plus className="h-4 w-4" />}
+          className="w-full sm:w-auto shrink-0"
+        >
+          Create Team
+        </Button>
       )}
     </div>
   );

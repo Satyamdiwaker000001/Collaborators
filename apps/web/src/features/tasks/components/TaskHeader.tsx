@@ -14,18 +14,18 @@ export const TaskHeader: React.FC<TaskHeaderProps> = ({
   onCreateOpen,
 }) => {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#dbe3dc]/50">
+    <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
       <div>
-        <div className="flex items-center gap-2.5">
-          <h1 className="text-2xl font-black tracking-tight text-slate-900">
-            Tasks Directory
+        <div className="flex items-center gap-3 flex-wrap">
+          <h1 className="text-3xl font-normal tracking-[-0.03em] text-[#111111] dark:text-stone-100 leading-tight">
+            Tasks
           </h1>
-          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#dbe3dc] text-[#234d39]">
-            {totalCount} Total
+          <span className="inline-flex items-center rounded-full bg-white dark:bg-[#161619] border border-black/[0.06] dark:border-white/10 px-3 py-1 text-xs font-medium text-[#6b6b66] dark:text-zinc-300">
+            {totalCount} total
           </span>
         </div>
-        <p className="text-xs text-slate-500 font-medium mt-1">
-          Track project milestones, sprint deliverables, assignments, and review pipelines.
+        <p className="text-sm text-[#6b6b66] dark:text-zinc-400 mt-1">
+          Deliverables, pull request links, and mentor verification pipelines.
         </p>
       </div>
 
@@ -33,10 +33,10 @@ export const TaskHeader: React.FC<TaskHeaderProps> = ({
         <Button
           variant="primary"
           onClick={onCreateOpen}
-          className="clay-btn-primary px-4 py-2 text-xs font-bold inline-flex items-center gap-2 shadow-xs shrink-0 self-start sm:self-auto"
+          icon={<Plus className="w-4 h-4" />}
+          className="shrink-0 self-start sm:self-auto"
         >
-          <Plus className="w-4 h-4" />
-          <span>Create Task</span>
+          Create Task
         </Button>
       )}
     </div>

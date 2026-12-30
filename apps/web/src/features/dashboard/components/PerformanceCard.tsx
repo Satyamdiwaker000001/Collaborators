@@ -28,11 +28,11 @@ export const PerformanceCard: React.FC<PerformanceCardProps> = ({
   }
 
   return (
-    <div className="glass-surface rounded-2xl p-6 shadow-xs flex flex-col justify-between h-[300px] border border-[#dbe3dc]">
+    <div className="glass-surface rounded-2xl p-6 shadow-xs flex flex-col justify-between h-[300px] border border-[#e8e8e4]">
       <div>
-        <div className="flex items-center justify-between pb-3 border-b border-[#dbe3dc]/60">
+        <div className="flex items-center justify-between pb-3 border-b border-[#e8e8e4]/60">
           <div className="flex items-center gap-2">
-            <Award className="w-4 h-4 text-[#234d39]" />
+            <Award className="w-4 h-4 text-[#111111]" />
             <h3 className="text-sm font-bold text-slate-900">{title}</h3>
           </div>
           <span className="text-xs font-semibold text-slate-500">Verified Metrics</span>
@@ -50,7 +50,7 @@ export const PerformanceCard: React.FC<PerformanceCardProps> = ({
               {metrics.map((m, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-xl bg-white/60 border border-[#dbe3dc]/70 flex flex-col justify-between"
+                  className="p-3.5 rounded-xl bg-white/60 border border-[#e8e8e4]/70 flex flex-col justify-between"
                 >
                   <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">
                     {m.label}
@@ -73,7 +73,7 @@ export const PerformanceCard: React.FC<PerformanceCardProps> = ({
         </div>
       </div>
 
-      <div className="pt-2 border-t border-[#dbe3dc]/40 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+      <div className="pt-2 border-t border-[#e8e8e4]/40 flex items-center justify-between text-[11px] text-slate-500 font-medium">
         <span>Verified System Activity</span>
         <span className="text-slate-400">Strictly Non-Fabricated Data</span>
       </div>

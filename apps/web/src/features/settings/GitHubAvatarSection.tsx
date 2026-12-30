@@ -86,7 +86,7 @@ export const GitHubAvatarSection: React.FC = () => {
     <Card className="border-slate-200/90 shadow-xs">
       <CardHeader>
         <div className="flex items-center gap-2">
-          <Github className="w-5 h-5 text-[#234d39]" />
+          <Github className="w-5 h-5 text-[#111111]" />
           <CardTitle>Live GitHub Profile Photo</CardTitle>
         </div>
         <CardDescription>

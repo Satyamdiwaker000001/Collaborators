@@ -73,7 +73,7 @@ export const AdminChangeRequestsPanel: React.FC = () => {
             Escalations submitted by mentors for approval
           </p>
         </div>
-        <span className="rounded-full bg-[#dbeafe] dark:bg-blue-500/15 px-2.5 py-0.5 text-xs font-bold text-[#2563eb] dark:text-blue-400 tabular-nums">
+        <span className="rounded-full bg-[#dbeafe] dark:bg-blue-500/15 px-2.5 py-0.5 text-xs font-bold text-[#111111] dark:text-blue-400 tabular-nums">
           {pendingCount} Pending
         </span>
       </div>
@@ -120,14 +120,14 @@ export const AdminChangeRequestsPanel: React.FC = () => {
                       setNoteById((prev) => ({ ...prev, [req.id]: e.target.value }))
                     }
                     placeholder="Optional admin note…"
-                    className="flex-1 h-8 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800 focus:border-[#2563eb] focus:outline-none"
+                    className="flex-1 h-8 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800 focus:border-[#111111] focus:outline-none"
                   />
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       disabled={busyId === req.id}
                       onClick={() => handleDecision(req.id, 'APPROVED')}
-                      className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#2563eb] px-3 text-xs font-semibold text-white hover:bg-[#1d4ed8] cursor-pointer disabled:opacity-50"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#111111] px-3 text-xs font-semibold text-white hover:bg-[#1d4ed8] cursor-pointer disabled:opacity-50"
                     >
                       <Check className="w-3.5 h-3.5" />
                       Approve
@@ -145,7 +145,7 @@ export const AdminChangeRequestsPanel: React.FC = () => {
                 </div>
               ) : (
                 req.adminNote && (
-                  <p className="text-[11px] font-medium text-[#2563eb]">
+                  <p className="text-[11px] font-medium text-[#111111]">
                     Admin note: {req.adminNote}
                   </p>
                 )

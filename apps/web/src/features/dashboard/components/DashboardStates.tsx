@@ -15,10 +15,10 @@ export const DashboardLoadingSkeleton: React.FC<SkeletonCardProps> = ({
 }) => {
   return (
     <div
-      className={`glass-surface rounded-2xl p-6 border border-[#dbe3dc] shadow-xs animate-pulse flex flex-col justify-between ${className}`}
+      className={`glass-surface rounded-2xl p-6 border border-[#e8e8e4] shadow-xs animate-pulse flex flex-col justify-between ${className}`}
     >
       <div className="space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-[#dbe3dc]/40">
+        <div className="flex items-center justify-between pb-3 border-b border-[#e8e8e4]/40">
           <div className="h-4 w-32 bg-slate-200 rounded-md" />
           <div className="h-3 w-16 bg-slate-200 rounded-md" />
         </div>
@@ -61,15 +61,15 @@ export const DashboardEmptyState: React.FC<EmptyStateProps> = ({
 }) => {
   return (
     <div className={`flex flex-col items-center justify-center text-center px-4 ${className}`}>
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#dbe3dc]/50 text-[#234d39] mb-2.5">
-        <Icon className="w-5 h-5 text-[#234d39]" />
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e8e8e4]/50 text-[#111111] mb-2.5">
+        <Icon className="w-5 h-5 text-[#111111]" />
       </div>
       <h4 className="text-xs font-bold text-slate-800 tracking-tight">{title}</h4>
       <p className="text-[11px] text-slate-500 max-w-xs mt-1 leading-relaxed">{description}</p>
       {actionText && onAction && (
         <button
           onClick={onAction}
-          className="mt-3 px-3 py-1.5 rounded-lg bg-[#234d39] hover:bg-[#2f664c] text-white text-[11px] font-semibold transition-colors"
+          className="mt-3 px-3 py-1.5 rounded-lg bg-[#111111] hover:bg-[#3f3f46] text-white text-[11px] font-semibold transition-colors"
         >
           {actionText}
         </button>

@@ -78,16 +78,16 @@ export function ReportsPage() {
 
   return (
     <div className="space-y-5 max-w-7xl mx-auto pb-12">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#dbe3dc]/50">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#e8e8e4]/50">
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
-            <div className="p-1.5 rounded-lg bg-[#dbe3dc] text-[#234d39]">
+            <div className="p-1.5 rounded-lg bg-[#e8e8e4] text-[#111111]">
               <FileBarChart2 className="w-5 h-5" />
             </div>
             <h1 className="text-2xl font-black tracking-tight text-slate-900">
               Project Progress Reports
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#dbe3dc] text-[#234d39]">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#e8e8e4] text-[#111111]">
               {reports.length} Total
             </span>
           </div>
@@ -98,7 +98,7 @@ export function ReportsPage() {
 
         <Link
           to="/projects"
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#234d39] px-4 text-xs font-semibold text-white hover:bg-[#1c3e2e] shadow-sm transition-colors shrink-0"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#111111] px-4 text-xs font-semibold text-white hover:bg-[#27272a] shadow-sm transition-colors shrink-0"
         >
           Go to Projects
           <ArrowRight className="w-3.5 h-3.5" />
@@ -124,11 +124,11 @@ export function ReportsPage() {
           {reports.map((report) => (
             <article
               key={report.id}
-              className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs space-y-2.5 hover:border-[#234d39]/40 transition-colors"
+              className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs space-y-2.5 hover:border-[#111111]/40 transition-colors"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                 <div>
-                  <span className="text-[11px] font-semibold text-[#234d39]">
+                  <span className="text-[11px] font-semibold text-[#111111]">
                     {report.projectName}
                   </span>
                   <h2 className="text-base font-bold text-slate-900">{report.title}</h2>
@@ -148,7 +148,7 @@ export function ReportsPage() {
                 </p>
               )}
               {report.nextSteps && (
-                <p className="text-xs text-[#234d39]">
+                <p className="text-xs text-[#111111]">
                   <strong>Next Steps:</strong> {report.nextSteps}
                 </p>
               )}

@@ -109,7 +109,7 @@ export const LiveCctvSurveillanceGrid: React.FC<LiveCctvSurveillanceGridProps> =
                 setCurrentPage(1);
               }}
               placeholder="Search candidate email..."
-              className="pl-8 pr-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-[#dbe3dc] w-44"
+              className="pl-8 pr-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-[#e8e8e4] w-44"
             />
           </div>
 
@@ -119,7 +119,7 @@ export const LiveCctvSurveillanceGrid: React.FC<LiveCctvSurveillanceGridProps> =
               setStatusFilter(e.target.value as StatusFilter);
               setCurrentPage(1);
             }}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-[#dbe3dc]"
+            className="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-[#e8e8e4]"
           >
             <option value="ALL">All Feeds ({sessions.length})</option>
             <option value="ACTIVE">Active Only</option>
@@ -142,7 +142,7 @@ export const LiveCctvSurveillanceGrid: React.FC<LiveCctvSurveillanceGridProps> =
                 }}
                 className={`px-2 py-1 rounded text-[11px] font-mono transition-colors cursor-pointer ${
                   pageSize === preset.size
-                    ? 'bg-[#234d39] text-white font-semibold'
+                    ? 'bg-[#111111] text-white font-semibold'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -246,7 +246,7 @@ export const LiveCctvSurveillanceGrid: React.FC<LiveCctvSurveillanceGridProps> =
                       onClick={() => setCurrentPage(pageNum)}
                       className={`w-8 h-8 rounded-lg font-mono text-xs border transition-colors cursor-pointer ${
                         pageNum === currentPage
-                          ? 'bg-[#234d39] border-indigo-600 text-white font-bold'
+                          ? 'bg-[#111111] border-indigo-600 text-white font-bold'
                           : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
                       }`}
                     >

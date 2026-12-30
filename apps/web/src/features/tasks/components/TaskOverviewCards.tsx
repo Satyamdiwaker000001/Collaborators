@@ -1,6 +1,5 @@
 import React from 'react';
 import { CheckSquare, Clock, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/Card';
 
 interface TaskOverviewCardsProps {
   totalCount: number;
@@ -19,87 +18,65 @@ export const TaskOverviewCards: React.FC<TaskOverviewCardsProps> = ({
   overdueCount,
   isLoading = false,
 }) => {
+  const show = (val: number) => (isLoading ? '—' : val);
+
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
-      <Card className="clay-stat-card border border-[#dbe3dc] shadow-xs">
-        <CardContent className="p-4 flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-              Total Tasks
-            </p>
-            <p className="text-2xl font-black text-slate-900 mt-1">
-              {isLoading ? '—' : totalCount}
-            </p>
-          </div>
-          <div className="p-2.5 rounded-xl bg-[#dbe3dc]/60 text-[#234d39] clay-icon-bubble shrink-0">
-            <CheckSquare className="h-5 w-5 text-[#234d39]" />
-          </div>
-        </CardContent>
-      </Card>
+    <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="atrium-grad-green rounded-3xl p-5 text-[#111111] flex flex-col justify-between min-h-[120px]">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-[#111111]/75">Total Tasks</span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/60">
+            <CheckSquare className="w-3.5 h-3.5" />
+          </span>
+        </div>
+        <p className="atrium-dot-num text-3xl font-bold tracking-tight mt-3">{show(totalCount)}</p>
+      </div>
 
-      <Card className="clay-stat-card border border-[#dbe3dc] shadow-xs">
-        <CardContent className="p-4 flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-              In Progress
-            </p>
-            <p className="text-2xl font-black text-[#234d39] mt-1">
-              {isLoading ? '—' : inProgressCount}
-            </p>
-          </div>
-          <div className="p-2.5 rounded-xl bg-[#dbe3dc]/60 text-[#234d39] clay-icon-bubble shrink-0">
-            <Clock className="h-5 w-5 text-[#234d39]" />
-          </div>
-        </CardContent>
-      </Card>
+      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-5 flex flex-col justify-between min-h-[120px]">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-[#6b6b66] dark:text-zinc-400">In Progress</span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#dbeafe] text-[#1d4ed8] dark:bg-blue-400/15 dark:text-blue-300">
+            <Clock className="w-3.5 h-3.5" />
+          </span>
+        </div>
+        <p className="text-3xl font-normal tracking-[-0.03em] text-[#111111] dark:text-stone-100 mt-3">
+          {show(inProgressCount)}
+        </p>
+      </div>
 
-      <Card className="clay-stat-card border border-[#dbe3dc] shadow-xs">
-        <CardContent className="p-4 flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-              In Review
-            </p>
-            <p className="text-2xl font-black text-amber-700 mt-1">
-              {isLoading ? '—' : inReviewCount}
-            </p>
-          </div>
-          <div className="p-2.5 rounded-xl bg-amber-50 text-amber-600 border border-amber-200 shrink-0">
-            <AlertCircle className="h-5 w-5 text-amber-600" />
-          </div>
-        </CardContent>
-      </Card>
+      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-5 flex flex-col justify-between min-h-[120px]">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-[#6b6b66] dark:text-zinc-400">In Review</span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#fef3c7] text-[#b45309] dark:bg-amber-400/15 dark:text-amber-300">
+            <AlertCircle className="w-3.5 h-3.5" />
+          </span>
+        </div>
+        <p className="text-3xl font-normal tracking-[-0.03em] text-[#111111] dark:text-stone-100 mt-3">
+          {show(inReviewCount)}
+        </p>
+      </div>
 
-      <Card className="clay-stat-card border border-[#dbe3dc] shadow-xs">
-        <CardContent className="p-4 flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-              Completed
-            </p>
-            <p className="text-2xl font-black text-emerald-700 mt-1">
-              {isLoading ? '—' : completedCount}
-            </p>
-          </div>
-          <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 shrink-0">
-            <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-          </div>
-        </CardContent>
-      </Card>
+      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-5 flex flex-col justify-between min-h-[120px]">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-[#6b6b66] dark:text-zinc-400">Verified</span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ecfccb] text-[#3f6212] dark:bg-lime-400/15 dark:text-lime-300">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+          </span>
+        </div>
+        <p className="text-3xl font-normal tracking-[-0.03em] text-[#111111] dark:text-stone-100 mt-3">
+          {show(completedCount)}
+        </p>
+      </div>
 
-      <Card className="clay-stat-card border border-rose-200 shadow-xs col-span-2 lg:col-span-1">
-        <CardContent className="p-4 flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-semibold text-rose-600 uppercase tracking-wider">
-              Overdue
-            </p>
-            <p className="text-2xl font-black text-rose-600 mt-1">
-              {isLoading ? '—' : overdueCount}
-            </p>
-          </div>
-          <div className="p-2.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 shrink-0">
-            <AlertCircle className="h-5 w-5 text-rose-600" />
-          </div>
-        </CardContent>
-      </Card>
+      <div className="atrium-grad-orange rounded-3xl p-5 text-white flex flex-col justify-between min-h-[120px] col-span-2 lg:col-span-1">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-white/85">Overdue</span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/25">
+            <AlertCircle className="w-3.5 h-3.5" />
+          </span>
+        </div>
+        <p className="atrium-dot-num text-3xl font-bold tracking-tight mt-3">{show(overdueCount)}</p>
+      </div>
     </div>
   );
 };

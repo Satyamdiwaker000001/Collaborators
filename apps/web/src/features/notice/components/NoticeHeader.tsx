@@ -1,5 +1,5 @@
 import React from 'react';
-import { Megaphone, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 interface NoticeHeaderProps {
@@ -18,42 +18,39 @@ export const NoticeHeader: React.FC<NoticeHeaderProps> = ({
   onCreateNotice,
 }) => {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#dbe3dc]/50">
+    <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
       <div>
-        <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-lg bg-[#dbe3dc] text-[#234d39]">
-            <Megaphone className="w-5 h-5" />
-          </div>
-          <h1 className="text-2xl font-black tracking-tight text-slate-900">
-            Notice & Bulletin Board
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <h1 className="text-3xl font-normal tracking-[-0.03em] text-[#111111] dark:text-stone-100 leading-tight">
+            Notice Board
           </h1>
-          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#dbe3dc] text-[#234d39]">
-            {totalCount} Total
+          <span className="inline-flex items-center rounded-full bg-white dark:bg-[#161619] border border-black/[0.06] dark:border-white/10 px-3 py-1 text-xs font-medium text-[#6b6b66] dark:text-zinc-300">
+            {totalCount} total
           </span>
           {activeCount > 0 && (
-            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-              {activeCount} Active
+            <span className="inline-flex items-center rounded-full bg-[#ecfccb] text-[#3f6212] dark:bg-lime-400/15 dark:text-lime-300 px-3 py-1 text-xs font-medium">
+              {activeCount} active
             </span>
           )}
           {isAdmin && draftCount > 0 && (
-            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
-              {draftCount} Drafts
+            <span className="inline-flex items-center rounded-full bg-[#fef3c7] text-[#b45309] dark:bg-amber-400/15 dark:text-amber-300 px-3 py-1 text-xs font-medium">
+              {draftCount} drafts
             </span>
           )}
         </div>
-        <p className="text-xs text-slate-500 font-medium mt-1">
-          Official organization announcements, delivery milestone releases, squad updates, and platform broadcasts.
+        <p className="text-sm text-[#6b6b66] dark:text-zinc-400 mt-1">
+          Official announcements, milestone releases, and platform broadcasts.
         </p>
       </div>
 
       {isAdmin && onCreateNotice && (
         <Button
-          size="sm"
+          variant="primary"
           onClick={onCreateNotice}
-          className="bg-[#234d39] hover:bg-[#1a3b2c] text-white font-bold gap-2 self-start sm:self-auto shadow-xs"
+          icon={<Plus className="w-4 h-4" />}
+          className="self-start sm:self-auto shrink-0"
         >
-          <Plus className="w-4 h-4" />
-          <span>New Bulletin</span>
+          New Bulletin
         </Button>
       )}
     </div>

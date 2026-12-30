@@ -29,7 +29,7 @@ export const TeamVelocityDrilldownModal: React.FC<TeamVelocityDrilldownModalProp
         {/* Header Block */}
         <div className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#dbe3dc] text-[#234d39] font-black text-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e8e8e4] text-[#111111] font-black text-sm">
               <Users2 className="w-5 h-5" />
             </div>
             <div>
@@ -37,7 +37,7 @@ export const TeamVelocityDrilldownModal: React.FC<TeamVelocityDrilldownModalProp
               <span className="text-xs text-slate-500">{team.activeMembers} Allocated Developers</span>
             </div>
           </div>
-          <span className="text-sm font-black text-[#234d39] bg-white px-3 py-1 rounded-xl border border-[#dbe3dc]">
+          <span className="text-sm font-black text-[#111111] bg-white px-3 py-1 rounded-xl border border-[#e8e8e4]">
             {team.completionRate}% Velocity
           </span>
         </div>

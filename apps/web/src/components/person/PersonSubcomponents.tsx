@@ -58,7 +58,7 @@ export const PersonIdentity: React.FC<PersonIdentityProps> = ({
           {email}
         </span>
         {subtext && (
-          <span className="text-[11px] text-[#234d39] font-semibold truncate mt-0.5">
+          <span className="text-[11px] text-[#111111] font-semibold truncate mt-0.5">
             {subtext}
           </span>
         )}
@@ -159,7 +159,7 @@ export const PersonSkills: React.FC<PersonSkillsProps> = ({
       {visibleSkills.map((s, idx) => (
         <span
           key={idx}
-          className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#dbe3dc]/60 text-[#234d39] border border-[#dbe3dc]"
+          className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#e8e8e4]/60 text-[#111111] border border-[#e8e8e4]"
         >
           {s.name}
         </span>

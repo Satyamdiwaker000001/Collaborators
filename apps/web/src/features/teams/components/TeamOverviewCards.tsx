@@ -16,69 +16,70 @@ export const TeamOverviewCards: React.FC<TeamOverviewCardsProps> = ({
   totalMentors,
   archivedTeams,
 }) => {
-  const cards = [
-    {
-      title: 'Total Teams',
-      value: totalTeams,
-      label: 'Registered Squads',
-      icon: Users2,
-      color: 'text-[#234d39]',
-      bg: 'bg-[#dbe3dc]/40 border-[#dbe3dc]',
-    },
+  const secondary = [
     {
       title: 'Active Squads',
       value: activeTeams,
-      label: 'Operational Teams',
+      label: 'Operational teams',
       icon: ShieldCheck,
-      color: 'text-emerald-700',
-      bg: 'bg-emerald-50/60 border-emerald-100',
+      pill: 'bg-[#ecfccb] text-[#3f6212] dark:bg-lime-400/15 dark:text-lime-300',
     },
     {
-      title: 'Active Developers',
+      title: 'Developers',
       value: totalMembers,
-      label: 'Allocated Engineers',
+      label: 'Allocated engineers',
       icon: UserCheck,
-      color: 'text-sky-700',
-      bg: 'bg-sky-50/60 border-sky-100',
+      pill: 'bg-[#dbeafe] text-[#1d4ed8] dark:bg-blue-400/15 dark:text-blue-300',
     },
     {
-      title: 'Active Mentors',
+      title: 'Mentors',
       value: totalMentors,
-      label: 'Supervising Leads',
+      label: 'Supervising leads',
       icon: ShieldCheck,
-      color: 'text-indigo-700',
-      bg: 'bg-indigo-50/60 border-indigo-100',
+      pill: 'bg-[#ede9fe] text-[#6d28d9] dark:bg-violet-400/15 dark:text-violet-300',
     },
     {
-      title: 'Archived Teams',
+      title: 'Archived',
       value: archivedTeams,
-      label: 'Inactive Workspaces',
+      label: 'Inactive squads',
       icon: Archive,
-      color: 'text-slate-600',
-      bg: 'bg-slate-50 border-slate-200/80',
+      pill: 'bg-[#f2f2f0] text-[#6b6b66] dark:bg-white/10 dark:text-zinc-300',
     },
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-      {cards.map((c) => {
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="atrium-grad-green rounded-3xl p-5 text-[#111111] flex flex-col justify-between min-h-[124px]">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-[#111111]/75">Total Teams</span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/60">
+            <Users2 className="w-3.5 h-3.5" />
+          </span>
+        </div>
+        <div>
+          <p className="atrium-dot-num text-3xl font-bold tracking-tight mt-2">{totalTeams}</p>
+          <p className="text-[11px] text-[#111111]/65 mt-0.5">Registered squads</p>
+        </div>
+      </div>
+
+      {secondary.map((c) => {
         const Icon = c.icon;
         return (
           <div
             key={c.title}
-            className={`flex flex-col justify-between p-3.5 rounded-xl border ${c.bg} transition-all`}
+            className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-5 flex flex-col justify-between min-h-[124px]"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                {c.title}
+              <span className="text-xs font-medium text-[#6b6b66] dark:text-zinc-400">{c.title}</span>
+              <span className={`flex h-7 w-7 items-center justify-center rounded-full ${c.pill}`}>
+                <Icon className="w-3.5 h-3.5" />
               </span>
-              <Icon className={`w-4 h-4 ${c.color}`} />
             </div>
-            <div className="mt-2.5">
-              <span className="text-2xl font-black tracking-tight text-slate-900">
+            <div>
+              <p className="text-3xl font-normal tracking-[-0.03em] text-[#111111] dark:text-stone-100 mt-2">
                 {c.value}
-              </span>
-              <p className="text-[10px] text-slate-500 font-medium mt-0.5">{c.label}</p>
+              </p>
+              <p className="text-[11px] text-[#6b6b66] dark:text-zinc-400 mt-0.5">{c.label}</p>
             </div>
           </div>
         );

@@ -20,8 +20,8 @@ export const AnalyticsOverviewCards: React.FC<AnalyticsOverviewCardsProps> = ({
       value: totalTasks,
       label: 'Scoped Sprints & Tasks',
       icon: BarChart3,
-      color: 'text-[#234d39]',
-      bg: 'bg-[#dbe3dc]/40 border-[#dbe3dc]',
+      color: 'text-[#111111]',
+      bg: 'bg-[#e8e8e4]/40 border-[#e8e8e4]',
     },
     {
       title: 'Completion Rate',

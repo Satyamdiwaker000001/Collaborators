@@ -1,5 +1,4 @@
 import React from 'react';
-import { Trophy } from 'lucide-react';
 
 interface LeaderboardHeaderProps {
   totalRanked: number;
@@ -7,27 +6,24 @@ interface LeaderboardHeaderProps {
 
 export const LeaderboardHeader: React.FC<LeaderboardHeaderProps> = ({ totalRanked }) => {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#dbe3dc]/50">
+    <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
       <div>
-        <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-lg bg-[#dbe3dc] text-[#234d39]">
-            <Trophy className="w-5 h-5" />
-          </div>
-          <h1 className="text-2xl font-black tracking-tight text-slate-900">
-            Developer Leaderboard
+        <div className="flex items-center gap-3 flex-wrap">
+          <h1 className="text-3xl font-normal tracking-[-0.03em] text-[#111111] dark:text-stone-100 leading-tight">
+            Leaderboard
           </h1>
-          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#dbe3dc] text-[#234d39]">
-            {totalRanked} Ranked
+          <span className="inline-flex items-center rounded-full bg-white dark:bg-[#161619] border border-black/[0.06] dark:border-white/10 px-3 py-1 text-xs font-medium text-[#6b6b66] dark:text-zinc-300">
+            {totalRanked} ranked
           </span>
         </div>
-        <p className="text-xs text-slate-500 font-medium mt-1">
-          Performance recognition, verified sprint contributions, deliverable achievements, and squad velocity standings.
+        <p className="text-sm text-[#6b6b66] dark:text-zinc-400 mt-1">
+          Verified sprint contributions, delivery velocity, and squad standings.
         </p>
       </div>
 
-      <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/80">
-        <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-        <span>Scored by Delivery Velocity & Priority</span>
+      <div className="inline-flex items-center gap-2 text-xs font-medium text-[#3f6212] dark:text-lime-300 bg-[#ecfccb] dark:bg-lime-400/15 border border-[#d9f99d] dark:border-lime-400/20 px-3.5 py-1.5 rounded-full self-start sm:self-auto">
+        <span className="h-2 w-2 rounded-full bg-[#49b65b] animate-pulse" />
+        <span>Live Tracker Standings</span>
       </div>
     </div>
   );

@@ -115,7 +115,7 @@ export const MentorDashboardView: React.FC = () => {
             </div>
             <Link
               to="/tasks"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#234d39] hover:text-[#2f664c] transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#111111] hover:text-[#3f3f46] transition-colors"
             >
               All Tasks
               <ArrowRight className="w-3.5 h-3.5" />
@@ -155,7 +155,7 @@ export const MentorDashboardView: React.FC = () => {
                     </div>
                     <Link
                       to={`/tasks/${task.id}`}
-                      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#234d39] px-3 text-[11px] font-semibold text-white hover:bg-[#1c3e2e] transition-colors self-start sm:self-auto"
+                      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#111111] px-3 text-[11px] font-semibold text-white hover:bg-[#27272a] transition-colors self-start sm:self-auto"
                     >
                       Review
                       <ArrowRight className="w-3 h-3" />
@@ -215,7 +215,7 @@ export const MentorDashboardView: React.FC = () => {
                   className="px-5 py-3 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#234d39]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#111111]">
                       <Icon className="w-4 h-4" />
                     </span>
                     <div className="min-w-0">
@@ -241,7 +241,7 @@ export const MentorDashboardView: React.FC = () => {
             </div>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#234d39] hover:text-[#2f664c] transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#111111] hover:text-[#3f3f46] transition-colors"
             >
               Manage Projects
               <ArrowRight className="w-3.5 h-3.5" />
@@ -273,12 +273,12 @@ export const MentorDashboardView: React.FC = () => {
                       <span className="text-xs font-semibold text-slate-900 truncate">
                         {project.name}
                       </span>
-                      <span className="text-xs font-bold text-[#234d39] tabular-nums">
+                      <span className="text-xs font-bold text-[#111111] tabular-nums">
                         {pct}%
                       </span>
                     </div>
                     <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
-                      <div className="h-full rounded-full bg-[#234d39]" style={{ width: `${pct}%` }} />
+                      <div className="h-full rounded-full bg-[#111111]" style={{ width: `${pct}%` }} />
                     </div>
                     <div className="flex items-center justify-between text-[11px] text-slate-500">
                       <span>{project.status}</span>

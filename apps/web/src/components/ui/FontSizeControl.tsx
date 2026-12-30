@@ -33,9 +33,9 @@ export const FontSizeControl: React.FC<FontSizeControlProps> = ({ variant = 'lig
   const isDark = variant === 'dark';
   const wrapClass = isDark
     ? 'border-white/20 bg-white/5 text-slate-200'
-    : 'border-[#d6d3cc] bg-[#faf9f6] text-[#3d3b37]';
-  const dividerClass = isDark ? 'border-white/15' : 'border-[#d6d3cc]';
-  const activeClass = isDark ? 'bg-[#c8a45e] text-[#08192e]' : 'bg-[#0b2545] text-white';
+    : 'border-[#e5e5e0] bg-[#f7f7f5] text-[#3d3b37]';
+  const dividerClass = isDark ? 'border-white/15' : 'border-[#e5e5e0]';
+  const activeClass = isDark ? 'bg-[#c8a45e] text-[#08192e]' : 'bg-[#111111] text-white';
   const hoverClass = isDark ? 'hover:bg-white/15' : 'hover:bg-[#efede8]';
   const currentPct = SCALES[scaleIndex];
 
@@ -51,7 +51,7 @@ export const FontSizeControl: React.FC<FontSizeControlProps> = ({ variant = 'lig
         onClick={() => setScaleIndex((i) => Math.max(0, i - 1))}
         disabled={scaleIndex === 0}
         aria-label="Decrease text size"
-        className={`px-2.5 text-[11px] font-semibold tracking-tight transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#0b2545] ${hoverClass} ${
+        className={`px-2.5 text-[11px] font-semibold tracking-tight transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#111111] ${hoverClass} ${
           scaleIndex < DEFAULT_INDEX ? activeClass : ''
         }`}
       >
@@ -63,7 +63,7 @@ export const FontSizeControl: React.FC<FontSizeControlProps> = ({ variant = 'lig
         onClick={() => setScaleIndex(DEFAULT_INDEX)}
         aria-label="Reset text size to default"
         aria-pressed={scaleIndex === DEFAULT_INDEX}
-        className={`border-x px-2.5 text-[12px] font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0b2545] ${dividerClass} ${hoverClass} ${
+        className={`border-x px-2.5 text-[12px] font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#111111] ${dividerClass} ${hoverClass} ${
           scaleIndex === DEFAULT_INDEX ? activeClass : ''
         }`}
       >
@@ -75,7 +75,7 @@ export const FontSizeControl: React.FC<FontSizeControlProps> = ({ variant = 'lig
         onClick={() => setScaleIndex((i) => Math.min(SCALES.length - 1, i + 1))}
         disabled={scaleIndex === SCALES.length - 1}
         aria-label="Increase text size"
-        className={`px-2.5 text-[13px] font-semibold tracking-tight transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#0b2545] ${hoverClass} ${
+        className={`px-2.5 text-[13px] font-semibold tracking-tight transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#111111] ${hoverClass} ${
           scaleIndex > DEFAULT_INDEX ? activeClass : ''
         }`}
       >

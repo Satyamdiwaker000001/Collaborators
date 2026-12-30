@@ -87,7 +87,7 @@ export function ProjectReportsTab({ projectId }: { projectId: string }) {
       {isTeamLeadForProject && (
         <Card className="border-slate-200/90 shadow-xs p-5 space-y-4">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-            <FileBarChart2 className="w-4 h-4 text-[#234d39]" />
+            <FileBarChart2 className="w-4 h-4 text-[#111111]" />
             <h3 className="text-sm font-bold text-slate-900">Submit Team Progress Report</h3>
           </div>
 
@@ -153,7 +153,7 @@ export function ProjectReportsTab({ projectId }: { projectId: string }) {
               Reports submitted by the Team Lead for mentor &amp; admin visibility
             </p>
           </div>
-          <span className="rounded-full bg-[#dbe3dc] px-2.5 py-0.5 text-xs font-bold text-[#234d39]">
+          <span className="rounded-full bg-[#e8e8e4] px-2.5 py-0.5 text-xs font-bold text-[#111111]">
             {reports.length} Total
           </span>
         </div>
@@ -181,7 +181,7 @@ export function ProjectReportsTab({ projectId }: { projectId: string }) {
                   </p>
                 )}
                 {report.nextSteps && (
-                  <p className="text-xs text-[#234d39]">
+                  <p className="text-xs text-[#111111]">
                     <strong>Next Steps:</strong> {report.nextSteps}
                   </p>
                 )}
