@@ -60,8 +60,8 @@ export const DashboardPage: React.FC = () => {
       ? rawMyProjects.data
       : [];
 
-  // Active project pool according to role authorization
-  const scopedProjects = role === Roles.ADMIN ? allProjects : myProjects.length > 0 ? myProjects : allProjects;
+  // Active project pool according to role authorization (strict team isolation)
+  const scopedProjects = role === Roles.ADMIN ? allProjects : myProjects;
 
   // Teams Query
   const { data: allTeamsData, isLoading: isLoadingAllTeams } = useTeams({ limit: 100 });
@@ -81,7 +81,7 @@ export const DashboardPage: React.FC = () => {
       ? rawMyTeams.data
       : [];
 
-  const scopedTeams = role === Roles.ADMIN ? allTeams : myTeams.length > 0 ? myTeams : allTeams;
+  const scopedTeams = role === Roles.ADMIN ? allTeams : myTeams;
 
   // Users Query (Developers)
   const { data: usersData, isLoading: isLoadingUsers } = useUsers({ limit: 100 });
@@ -107,13 +107,31 @@ export const DashboardPage: React.FC = () => {
       ? rawTasks.data
       : [];
 
+  // Helper functions reconciling Prisma snake_case and legacy camelCase fields
+  const getTaskDueDate = (t: any): string | undefined => t?.due_at || t?.dueDate;
+  const getTaskProjectId = (t: any): string | undefined => t?.project_id || t?.projectId;
+  const getTaskProjectName = (t: any): string => t?.projects?.name || t?.project?.name || t?.projectName || 'Active Sprint';
+  const isTaskDone = (status?: string) => status === 'VERIFIED' || status === 'COMPLETED';
+  const isTaskAssignedToUser = (t: any, uid?: string) => {
+    if (!uid) return false;
+    if (t?.assigneeId === uid || t?.developerId === uid) return true;
+    if (Array.isArray(t?.task_assignments)) {
+      return t.task_assignments.some(
+        (a: any) =>
+          a?.developer_user_id === uid ||
+          a?.users_task_assignments_developer_user_idTousers?.id === uid,
+      );
+    }
+    return false;
+  };
+
   // Scoped Tasks according to role
   const scopedTasks =
     role === Roles.ADMIN
       ? allTasks
       : role === Roles.MENTOR
-        ? allTasks.filter((t) => scopedProjects.some((p) => p.id === t.projectId))
-        : allTasks.filter((t) => t.assigneeId === currentUserId || t.developerId === currentUserId);
+        ? allTasks.filter((t) => scopedProjects.some((p) => p.id === getTaskProjectId(t)))
+        : allTasks.filter((t) => isTaskAssignedToUser(t, currentUserId));
 
   // -------------------------------------------------------------
   // 2. Metrics & Logic Reconciliation
@@ -122,16 +140,17 @@ export const DashboardPage: React.FC = () => {
 
   // Overdue Tasks: unresolved tasks with dueDate < now
   const overdueTasksList = scopedTasks.filter((t) => {
-    if (!t.dueDate) return false;
-    if (t.status === 'COMPLETED' || t.status === 'CANCELLED') return false;
-    return new Date(t.dueDate) < now;
+    const due = getTaskDueDate(t);
+    if (!due) return false;
+    if (isTaskDone(t.status) || t.status === 'CANCELLED') return false;
+    return new Date(due) < now;
   });
 
   const totalOverdueCount = overdueTasksList.length;
 
   const projectOverdueMap = new Map<string, number>();
   overdueTasksList.forEach((t) => {
-    const projName = t.project?.name || t.projectName || 'Active Sprint Project';
+    const projName = getTaskProjectName(t);
     projectOverdueMap.set(projName, (projectOverdueMap.get(projName) || 0) + 1);
   });
 
@@ -142,13 +161,13 @@ export const DashboardPage: React.FC = () => {
 
   // Project Progress Calculation
   const projectProgressList = scopedProjects.slice(0, 5).map((p) => {
-    const projTasks = allTasks.filter((t) => t.projectId === p.id);
+    const projTasks = allTasks.filter((t) => getTaskProjectId(t) === p.id);
     let progress = 0;
     if (projTasks.length > 0) {
-      const completed = projTasks.filter((t) => t.status === 'COMPLETED').length;
+      const completed = projTasks.filter((t) => isTaskDone(t.status)).length;
       progress = Math.round((completed / projTasks.length) * 100);
     } else {
-      progress = p.status === 'COMPLETED' ? 100 : p.status === 'ACTIVE' ? 70 : 15;
+      progress = p.status === 'COMPLETED' ? 100 : p.status === 'ACTIVE' ? 0 : 0;
     }
     return {
       id: p.id,
@@ -183,15 +202,26 @@ export const DashboardPage: React.FC = () => {
       metricLabel: 'Verified Contributor',
     }));
 
-  // Pending Reviews: Submissions / Tasks in REVIEW / UNDER_REVIEW status
+  // Pending Reviews / Submissions: tasks in SUBMITTED status awaiting mentor verification
   const pendingReviewsList = scopedTasks
-    .filter((t) => t.status === 'REVIEW' || t.status === 'UNDER_REVIEW' || t.status === 'PENDING_APPROVAL')
+    .filter(
+      (t) =>
+        t.status === 'SUBMITTED' ||
+        t.status === 'REVIEW' ||
+        t.status === 'UNDER_REVIEW' ||
+        t.status === 'PENDING_APPROVAL',
+    )
     .map((t) => ({
       id: t.id,
       taskTitle: t.title,
-      developerName: t.assignee?.name || t.assigneeName || 'Contributor',
-      projectName: t.project?.name || t.projectName || 'Active Sprint',
-      submittedAt: t.updatedAt || t.createdAt,
+      developerName:
+        t.task_assignments?.[0]?.users_task_assignments_developer_user_idTousers?.full_name ||
+        t.assignee?.name ||
+        t.assigneeName ||
+        userFullName ||
+        'Contributor',
+      projectName: getTaskProjectName(t),
+      submittedAt: t.updated_at || t.updatedAt || t.created_at || t.createdAt,
       urgency: (t.priority === 'URGENT' || t.priority === 'HIGH' ? 'HIGH' : 'NORMAL') as 'NORMAL' | 'HIGH',
     }));
 
@@ -204,33 +234,37 @@ export const DashboardPage: React.FC = () => {
   const blockedProjectsCount = blockedProjects.length;
 
   // Developer My Tasks List
-  const developerMyTasksList = scopedTasks.slice(0, 6).map((t) => ({
-    id: t.id,
-    title: t.title,
-    projectName: t.project?.name || t.projectName,
-    priority: (t.priority || 'MEDIUM') as 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT',
-    status: t.status,
-    dueDate: t.dueDate,
-    isOverdue: t.dueDate ? new Date(t.dueDate) < now && t.status !== 'COMPLETED' : false,
-  }));
+  const developerMyTasksList = scopedTasks.slice(0, 6).map((t) => {
+    const due = getTaskDueDate(t);
+    return {
+      id: t.id,
+      title: t.title,
+      projectName: getTaskProjectName(t),
+      priority: (t.priority || 'MEDIUM') as 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT',
+      status: t.status,
+      dueDate: due,
+      isOverdue: due ? new Date(due) < now && !isTaskDone(t.status) && t.status !== 'CANCELLED' : false,
+    };
+  });
 
   // Developer Upcoming Work (dueDate in future)
   const upcomingWorkList = scopedTasks
-    .filter((t) => t.dueDate && new Date(t.dueDate) >= now && t.status !== 'COMPLETED')
+    .filter((t) => {
+      const due = getTaskDueDate(t);
+      return Boolean(due && new Date(due) >= now && !isTaskDone(t.status) && t.status !== 'CANCELLED');
+    })
     .slice(0, 5)
     .map((t) => ({
       id: t.id,
       title: t.title,
-      projectName: t.project?.name || t.projectName,
+      projectName: getTaskProjectName(t),
       priority: (t.priority || 'MEDIUM') as 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT',
       status: t.status,
-      dueDate: t.dueDate,
+      dueDate: getTaskDueDate(t),
     }));
 
-  // Developer Pending Submissions (in progress or review)
-  const devPendingSubmissionsCount = scopedTasks.filter(
-    (t) => t.status === 'IN_PROGRESS' || t.status === 'TODO',
-  ).length;
+  // Developer Pending Submissions (submitted awaiting mentor verification)
+  const devPendingSubmissionsCount = pendingReviewsCount;
 
   // Developer My Team Context
   const developerFirstTeam = scopedTeams[0];
@@ -557,12 +591,13 @@ export const DashboardPage: React.FC = () => {
           {/* Second Row: Pending Submissions (Left) & My Performance (Right) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <PendingReviewsCard
-              reviews={pendingReviewsList.filter(
-                (r) => r.developerName === userFullName || r.developerName === user?.email,
-              )}
+              reviews={pendingReviewsList}
               title="Pending Submissions"
               subtitle="Work submitted awaiting mentor verification"
               viewAllHref="/tasks"
+              viewAllLabel="All Tasks"
+              actionLabel="View"
+              itemHrefPrefix="/tasks"
               isLoading={isLoadingTasks}
             />
             <PerformanceCard
