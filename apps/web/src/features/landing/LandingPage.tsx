@@ -158,7 +158,7 @@ export const LandingPage: React.FC = () => {
     <div className="min-h-dvh w-full bg-[#f2f2f0] text-[#111111] antialiased flex flex-col">
       {/* Sticky Atrium Navigation */}
       <header className="sticky top-0 z-40 w-full bg-[#f2f2f0]/85 backdrop-blur-md border-b border-black/[0.05]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="inline-flex shrink-0">
             <BrandMark size="md" subtitle="by SDC · RBCET" />
           </Link>
@@ -237,7 +237,7 @@ export const LandingPage: React.FC = () => {
 
       <main className="flex-1">
         {/* Hero — Asymmetric Atrium Bento */}
-        <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-14 sm:pb-20">
+        <section className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 pt-12 sm:pt-16 pb-14 sm:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
               <span className="inline-flex items-center gap-2 rounded-full bg-white border border-black/[0.06] px-3.5 py-1.5 text-[11px] font-medium text-[#6b6b66] shadow-[0_1px_4px_rgba(17,17,17,0.03)]">
@@ -343,7 +343,7 @@ export const LandingPage: React.FC = () => {
         </section>
 
         {/* Institutional Ecosystem */}
-        <section id="ecosystem" className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <section id="ecosystem" className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-12 sm:py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span className="inline-flex items-center rounded-full bg-white border border-black/[0.06] px-3 py-1 text-[11px] font-medium text-[#6b6b66]">
@@ -382,7 +382,7 @@ export const LandingPage: React.FC = () => {
         </section>
 
         {/* Systems Modules */}
-        <section id="systems" className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <section id="systems" className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-12 sm:py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span className="inline-flex items-center rounded-full bg-white border border-black/[0.06] px-3 py-1 text-[11px] font-medium text-[#6b6b66]">
@@ -428,7 +428,7 @@ export const LandingPage: React.FC = () => {
         </section>
 
         {/* Admissions Pipeline */}
-        <section id="admissions" className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <section id="admissions" className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-12 sm:py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span className="inline-flex items-center rounded-full bg-white border border-black/[0.06] px-3 py-1 text-[11px] font-medium text-[#6b6b66]">
@@ -471,7 +471,7 @@ export const LandingPage: React.FC = () => {
         </section>
 
         {/* Open Recruitment Drives (Live API) */}
-        <section id="drives" className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <section id="drives" className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-12 sm:py-16">
           <div className="rounded-[36px] border border-black/[0.05] bg-white p-7 sm:p-10 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
@@ -580,7 +580,7 @@ export const LandingPage: React.FC = () => {
       </main>
 
       {/* Clean Atrium Footer */}
-      <footer className="max-w-6xl w-full mx-auto px-5 sm:px-8 pt-4 pb-10">
+      <footer className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 pt-4 pb-10">
         <div className="rounded-[32px] border border-black/[0.05] bg-white px-7 py-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <BrandMark size="sm" subtitle="Software Development Cell · RBCET" />
