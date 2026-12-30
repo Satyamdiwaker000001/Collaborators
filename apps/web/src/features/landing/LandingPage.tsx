@@ -9,6 +9,7 @@ import {
   FolderLock,
   Layers,
   Menu,
+  Search,
   ShieldCheck,
   Target,
   Users2,
@@ -23,6 +24,7 @@ const NAV_ITEMS = [
   { id: 'ecosystem', label: 'Ecosystem' },
   { id: 'systems', label: 'Systems' },
   { id: 'admissions', label: 'Admissions' },
+  { id: 'people', label: 'People' },
   { id: 'drives', label: 'Open Drives' },
 ] as const;
 
@@ -119,6 +121,69 @@ const ADMISSION_STAGES = [
   },
 ] as const;
 
+const FOUNDERS = [
+  {
+    initials: 'FP',
+    name: 'Dr. Faculty Patron',
+    title: 'Chief Patron & Founder',
+    affiliation: 'Software Development Cell · RBCET',
+    term: 'Est. 2024',
+    bio: 'Oversees institutional charter, academic alignment, and long-term engineering governance across cohorts.',
+  },
+  {
+    initials: 'LF',
+    name: 'Lead Founder Name',
+    title: 'Co-Founder & Lead Architect',
+    affiliation: 'Platform & Systems Engineering · SDC',
+    term: 'Cohort 2022–26',
+    bio: 'Designed the Collaborators platform architecture, recruitment evaluation pipeline, and squad delivery model.',
+  },
+] as const;
+
+const CABINET_HEADS = [
+  {
+    initials: 'TH',
+    name: 'Technical Head',
+    role: 'Head of Engineering',
+    division: 'Core Systems & APIs',
+    pill: 'bg-[#dbeafe] text-[#1d4ed8]',
+  },
+  {
+    initials: 'DH',
+    name: 'Design Head',
+    role: 'Head of Product & UI/UX',
+    division: 'Design Systems & Standards',
+    pill: 'bg-[#ede9fe] text-[#6d28d9]',
+  },
+  {
+    initials: 'CH',
+    name: 'Cloud & Security Head',
+    role: 'Head of Infrastructure',
+    division: 'Deployment & Security',
+    pill: 'bg-[#ecfccb] text-[#3f6212]',
+  },
+  {
+    initials: 'OH',
+    name: 'Operations Head',
+    role: 'Head of Recruitment & Jury',
+    division: 'Assessments & Panels',
+    pill: 'bg-[#fef3c7] text-[#b45309]',
+  },
+] as const;
+
+const MEMBER_DIVISIONS = ['All', 'Frontend', 'Backend', 'UI/UX', 'DevOps'] as const;
+
+const CORE_MEMBERS = [
+  { initials: 'M1', name: 'Member One', role: 'Core Developer', division: 'Frontend' },
+  { initials: 'M2', name: 'Member Two', role: 'API Engineer', division: 'Backend' },
+  { initials: 'M3', name: 'Member Three', role: 'Product Designer', division: 'UI/UX' },
+  { initials: 'M4', name: 'Member Four', role: 'Site Reliability', division: 'DevOps' },
+  { initials: 'M5', name: 'Member Five', role: 'React Engineer', division: 'Frontend' },
+  { initials: 'M6', name: 'Member Six', role: 'Database Engineer', division: 'Backend' },
+  { initials: 'M7', name: 'Member Seven', role: 'UI Systems Lead', division: 'UI/UX' },
+  { initials: 'M8', name: 'Member Eight', role: 'CI/CD Specialist', division: 'DevOps' },
+] as const;
+
 function TickBar({ dark = false, count = 24 }: { dark?: boolean; count?: number }) {
   return (
     <div className="flex items-end gap-[3px] h-5 opacity-70" aria-hidden="true">
@@ -136,9 +201,22 @@ function TickBar({ dark = false, count = 24 }: { dark?: boolean; count?: number 
 export const LandingPage: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedDrive, setSelectedDrive] = useState<PublicRecruitmentDrive | null>(null);
+  const [activeDivision, setActiveDivision] = useState<(typeof MEMBER_DIVISIONS)[number]>('All');
+  const [memberQuery, setMemberQuery] = useState('');
 
   const { data: drivesResponse, isLoading: isLoadingDrives } = usePublicOpenDrives();
   const { data: portalStatus } = usePublicPortalStatus();
+
+  const filteredMembers = CORE_MEMBERS.filter((m) => {
+    const matchesDivision = activeDivision === 'All' || m.division === activeDivision;
+    const q = memberQuery.trim().toLowerCase();
+    const matchesQuery =
+      !q ||
+      m.name.toLowerCase().includes(q) ||
+      m.role.toLowerCase().includes(q) ||
+      m.division.toLowerCase().includes(q);
+    return matchesDivision && matchesQuery;
+  });
 
   const drives: PublicRecruitmentDrive[] = Array.isArray(drivesResponse)
     ? drivesResponse
@@ -470,6 +548,148 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
+        {/* People: Founders, Cabinet Heads & Core Members */}
+        <section id="people" className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-12 sm:py-16 space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center rounded-full bg-white border border-black/[0.06] px-3 py-1 text-[11px] font-medium text-[#6b6b66]">
+                People &amp; Council
+              </span>
+              <h2 className="text-3xl font-normal tracking-[-0.03em] text-[#111111] mt-3">
+                Founders, Heads &amp; Core Members
+              </h2>
+            </div>
+            <p className="text-sm text-[#6b6b66] max-w-sm">
+              The faculty patron, student leadership, and squad members running the cell.
+            </p>
+          </div>
+
+          {/* Founders */}
+          <div className="space-y-4">
+            <h3 className="text-xs font-medium uppercase tracking-wider text-[#8c8c85] pl-1">
+              Founders
+            </h3>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {FOUNDERS.map((f) => (
+                <article
+                  key={f.name}
+                  className="rounded-3xl border border-black/[0.05] bg-white p-7 flex flex-col sm:flex-row sm:items-start gap-5 hover:border-black/[0.12] transition-colors"
+                >
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#111111] text-white text-sm font-medium">
+                    {f.initials}
+                  </div>
+                  <div className="space-y-2 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h4 className="text-lg font-medium tracking-[-0.02em] text-[#111111]">
+                        {f.name}
+                      </h4>
+                      <span className="inline-flex items-center rounded-full bg-[#f2f2f0] px-2.5 py-0.5 text-[10px] font-medium text-[#6b6b66]">
+                        {f.term}
+                      </span>
+                    </div>
+                    <p className="text-xs font-medium text-[#111111]/80">{f.title}</p>
+                    <p className="text-[11px] text-[#8c8c85]">{f.affiliation}</p>
+                    <p className="text-xs text-[#6b6b66] leading-relaxed pt-1">{f.bio}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Cabinet Heads */}
+          <div className="space-y-4">
+            <h3 className="text-xs font-medium uppercase tracking-wider text-[#8c8c85] pl-1">
+              Cabinet Heads
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {CABINET_HEADS.map((h) => (
+                <article
+                  key={h.name}
+                  className="rounded-3xl border border-black/[0.05] bg-white p-6 flex flex-col justify-between gap-4 hover:border-black/[0.12] transition-colors"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#111111] text-white text-xs font-medium">
+                      {h.initials}
+                    </span>
+                    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-medium ${h.pill}`}>
+                      Head
+                    </span>
+                  </div>
+                  <div className="space-y-1">
+                    <h4 className="text-base font-medium tracking-[-0.02em] text-[#111111]">
+                      {h.name}
+                    </h4>
+                    <p className="text-xs text-[#6b6b66]">{h.role}</p>
+                    <p className="text-[11px] text-[#8c8c85]">{h.division}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Core Members Directory */}
+          <div className="space-y-4">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <h3 className="text-xs font-medium uppercase tracking-wider text-[#8c8c85] mr-2 pl-1">
+                  Core Members
+                </h3>
+                {MEMBER_DIVISIONS.map((div) => (
+                  <button
+                    key={div}
+                    type="button"
+                    onClick={() => setActiveDivision(div)}
+                    className={`h-8 rounded-full px-3.5 text-xs font-medium transition-colors cursor-pointer ${
+                      activeDivision === div
+                        ? 'bg-[#111111] text-white'
+                        : 'bg-white border border-black/[0.06] text-[#6b6b66] hover:text-[#111111]'
+                    }`}
+                  >
+                    {div}
+                  </button>
+                ))}
+              </div>
+
+              <div className="relative w-full md:w-64">
+                <Search className="w-4 h-4 text-[#8c8c85] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={memberQuery}
+                  onChange={(e) => setMemberQuery(e.target.value)}
+                  placeholder="Search members..."
+                  className="h-9 w-full rounded-full border border-black/[0.06] bg-white pl-9 pr-4 text-xs text-[#111111] placeholder:text-[#8c8c85] focus:outline-none focus:ring-2 focus:ring-[#111111]/15"
+                />
+              </div>
+            </div>
+
+            {filteredMembers.length === 0 ? (
+              <div className="rounded-3xl border border-black/[0.05] bg-white p-8 text-center text-xs text-[#6b6b66]">
+                No members match that filter.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {filteredMembers.map((m) => (
+                  <article
+                    key={m.name}
+                    className="rounded-3xl border border-black/[0.05] bg-white p-5 flex items-center gap-3.5 hover:border-black/[0.12] transition-colors"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f2f2f0] text-[#111111] text-xs font-medium">
+                      {m.initials}
+                    </span>
+                    <div className="min-w-0">
+                      <h4 className="text-sm font-medium text-[#111111] truncate">{m.name}</h4>
+                      <p className="text-[11px] text-[#6b6b66] truncate">{m.role}</p>
+                      <span className="mt-1 inline-flex items-center rounded-full bg-[#f2f2f0] px-2 py-0.5 text-[10px] font-medium text-[#6b6b66]">
+                        {m.division}
+                      </span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
         {/* Open Recruitment Drives (Live API) */}
         <section id="drives" className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-12 sm:py-16">
           <div className="rounded-[36px] border border-black/[0.05] bg-white p-7 sm:p-10 space-y-6">
@@ -595,6 +815,9 @@ export const LandingPage: React.FC = () => {
             </a>
             <a href="#systems" className="rounded-full px-3 py-1.5 hover:bg-[#f2f2f0] hover:text-[#111111]">
               Systems
+            </a>
+            <a href="#people" className="rounded-full px-3 py-1.5 hover:bg-[#f2f2f0] hover:text-[#111111]">
+              People
             </a>
             <a href="#drives" className="rounded-full px-3 py-1.5 hover:bg-[#f2f2f0] hover:text-[#111111]">
               Open Drives
