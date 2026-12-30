@@ -1,673 +1,586 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Calendar,
-  ClipboardCheck,
-  FolderLock,
-  Menu,
-  Search,
-  Target,
-  Users2,
-  X,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Menu, Search, X } from 'lucide-react';
 import { BrandMark } from '@/components/shared/BrandMark';
 import { usePublicOpenDrives, usePublicPortalStatus } from './hooks/usePublicRecruitment';
 import { ApplicationModal } from './components/ApplicationModal';
 import type { PublicRecruitmentDrive } from '@/services/api/publicRecruitmentService';
 
 const NAV_ITEMS = [
-  { id: 'showcase', label: 'Showcase' },
-  { id: 'ecosystem', label: 'Ecosystem' },
-  { id: 'people', label: 'People' },
-  { id: 'drives', label: 'Drives' },
+  { num: '01', id: 'systems', label: 'SYSTEMS' },
+  { num: '02', id: 'lineage', label: 'LINEAGE' },
+  { num: '03', id: 'roster', label: 'ROSTER' },
+  { num: '04', id: 'drives', label: 'DRIVES' },
 ] as const;
 
-const ORGANIZATIONS = [
+const SYSTEMS_INDEX = [
   {
-    code: 'RBMI',
-    name: 'RBMI Group of Institutions',
-    tier: 'Parent Group',
-    summary: 'Academic group overseeing degree programs, faculty governance, and institutional initiatives.',
+    code: 'SYS-01',
+    name: 'Team Workspaces',
+    scope: 'ADMIN / MENTOR / DEV',
+    summary: 'Projects, milestones, and tasks scoped strictly to each assigned squad.',
   },
   {
-    code: 'RBCET',
-    name: 'RBCET',
-    tier: 'Engineering Institute',
-    summary: 'Campus housing computer science labs, faculty mentors, and student engineering teams.',
+    code: 'SYS-02',
+    name: 'PR Link Reviews',
+    scope: 'LEAD / MENTOR',
+    summary: 'Team leads assign tasks, developers submit PR links, and mentors verify completion.',
   },
   {
-    code: 'NC',
-    name: 'Nucleus Cell',
-    tier: 'Technical Society',
-    summary: 'Central body coordinating technical cells, reviews, and campus recruitment cycles.',
+    code: 'SYS-03',
+    name: 'Document Storage',
+    scope: 'SQUAD READ / LEAD WRITE',
+    summary: 'Specifications stored privately as structured Markdown with formatted PDF export.',
   },
   {
-    code: 'SDC',
-    name: 'Software Development Cell',
-    tier: 'Engineering Unit',
-    summary: 'Student unit maintaining Collaborators and delivering internal software with mentor oversight.',
-  },
-] as const;
-
-const CAPABILITIES = [
-  {
-    icon: Users2,
-    title: 'Team workspaces',
-    detail: 'Projects, tasks, and updates stay inside each assigned squad.',
-  },
-  {
-    icon: Target,
-    title: 'Mentor reviews',
-    detail: 'Developers submit PR links and mentors verify every task before tracking.',
-  },
-  {
-    icon: FolderLock,
-    title: 'Document storage',
-    detail: 'Project files are kept private with formatted PDF downloads for squad members.',
-  },
-  {
-    icon: ClipboardCheck,
-    title: 'Exam portal',
-    detail: 'Passkey-protected recruitment exams run separately with camera proctoring.',
+    code: 'SYS-04',
+    name: 'Assessment Portal',
+    scope: 'CANDIDATES',
+    summary: 'Separate passkey-gated examination environment with live camera proctoring.',
   },
 ] as const;
 
-const ADMISSION_STAGES = [
+const LINEAGE = [
   {
     num: '01',
-    title: 'Apply',
-    desc: 'Submit your profile and resume during an open drive.',
+    code: 'RBMI',
+    name: 'RBMI Group of Institutions',
+    tier: 'PARENT GROUP',
+    desc: 'Academic group overseeing degree programs, faculty governance, and institutional initiatives.',
   },
   {
     num: '02',
-    title: 'Test',
-    desc: 'Take a timed technical exam using your invite passkey.',
+    code: 'RBCET',
+    name: 'RBCET',
+    tier: 'INSTITUTE',
+    desc: 'Engineering campus housing computer science labs, faculty mentors, and project cohorts.',
   },
   {
     num: '03',
-    title: 'Interview',
-    desc: 'Meet mentors for a practical review of fundamentals.',
+    code: 'NC',
+    name: 'Nucleus Cell',
+    tier: 'TECHNICAL SOCIETY',
+    desc: 'Central student body coordinating technical cells, reviews, and recruitment cycles.',
   },
   {
     num: '04',
-    title: 'Join a squad',
-    desc: 'Get your account and start contributing to real projects.',
+    code: 'SDC',
+    name: 'Software Development Cell',
+    tier: 'ENGINEERING UNIT',
+    desc: 'Unit operating Collaborators and shipping internal software under mentor supervision.',
   },
 ] as const;
 
 const FOUNDERS = [
   {
-    initials: 'FP',
+    code: 'F-01',
     name: 'Dr. Faculty Patron',
     title: 'Chief Patron & Founder',
-    affiliation: 'Software Development Cell, RBCET',
-    term: 'Est. 2024',
+    org: 'Software Development Cell, RBCET',
+    term: 'EST. 2024',
     bio: 'Oversees institutional alignment, faculty mentorship, and governance across cohorts.',
   },
   {
-    initials: 'LF',
+    code: 'F-02',
     name: 'Lead Founder Name',
     title: 'Co-Founder & Lead Architect',
-    affiliation: 'Platform Engineering, SDC',
+    org: 'Platform Engineering, SDC',
     term: '2022–26',
-    bio: 'Built the initial Collaborators architecture, recruitment flow, and squad delivery structure.',
+    bio: 'Designed the initial Collaborators architecture, recruitment flow, and squad structure.',
   },
 ] as const;
 
-const CABINET_HEADS = [
-  { initials: 'TH', name: 'Technical Head', role: 'Engineering', division: 'Core Systems & APIs' },
-  { initials: 'DH', name: 'Design Head', role: 'Product & UI', division: 'Interface Standards' },
-  { initials: 'CH', name: 'Cloud & Security Head', role: 'Infrastructure', division: 'Deployment & Access' },
-  { initials: 'OH', name: 'Operations Head', role: 'Recruitment', division: 'Assessments & Panels' },
+const HEADS = [
+  { code: 'H-01', name: 'Technical Head', role: 'Engineering', area: 'Core Systems & APIs' },
+  { code: 'H-02', name: 'Design Head', role: 'Product & UI', area: 'Interface Standards' },
+  { code: 'H-03', name: 'Cloud & Security Head', role: 'Infrastructure', area: 'Deployment & Access' },
+  { code: 'H-04', name: 'Operations Head', role: 'Recruitment', area: 'Assessments & Panels' },
 ] as const;
 
-const MEMBER_DIVISIONS = ['All', 'Frontend', 'Backend', 'UI/UX', 'DevOps'] as const;
+const DIVISIONS = ['ALL', 'FRONTEND', 'BACKEND', 'UI/UX', 'DEVOPS'] as const;
 
-const CORE_MEMBERS = [
-  { initials: 'M1', name: 'Member One', role: 'Core Developer', division: 'Frontend' },
-  { initials: 'M2', name: 'Member Two', role: 'API Engineer', division: 'Backend' },
-  { initials: 'M3', name: 'Member Three', role: 'Product Designer', division: 'UI/UX' },
-  { initials: 'M4', name: 'Member Four', role: 'Site Reliability', division: 'DevOps' },
-  { initials: 'M5', name: 'Member Five', role: 'React Engineer', division: 'Frontend' },
-  { initials: 'M6', name: 'Member Six', role: 'Database Engineer', division: 'Backend' },
-  { initials: 'M7', name: 'Member Seven', role: 'UI Engineer', division: 'UI/UX' },
-  { initials: 'M8', name: 'Member Eight', role: 'CI/CD Specialist', division: 'DevOps' },
+const MEMBERS = [
+  { id: 'SDC-01', name: 'Member One', role: 'Core Developer', division: 'FRONTEND' },
+  { id: 'SDC-02', name: 'Member Two', role: 'API Engineer', division: 'BACKEND' },
+  { id: 'SDC-03', name: 'Member Three', role: 'Product Designer', division: 'UI/UX' },
+  { id: 'SDC-04', name: 'Member Four', role: 'Site Reliability', division: 'DEVOPS' },
+  { id: 'SDC-05', name: 'Member Five', role: 'React Engineer', division: 'FRONTEND' },
+  { id: 'SDC-06', name: 'Member Six', role: 'Database Engineer', division: 'BACKEND' },
+  { id: 'SDC-07', name: 'Member Seven', role: 'UI Engineer', division: 'UI/UX' },
+  { id: 'SDC-08', name: 'Member Eight', role: 'CI/CD Specialist', division: 'DEVOPS' },
 ] as const;
 
 export const LandingPage: React.FC = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [selectedDrive, setSelectedDrive] = useState<PublicRecruitmentDrive | null>(null);
-  const [activeDivision, setActiveDivision] = useState<(typeof MEMBER_DIVISIONS)[number]>('All');
-  const [memberQuery, setMemberQuery] = useState('');
+  const [activeDiv, setActiveDiv] = useState<(typeof DIVISIONS)[number]>('ALL');
+  const [query, setQuery] = useState('');
 
-  const { data: drivesResponse, isLoading: isLoadingDrives } = usePublicOpenDrives();
+  const { data: drivesRes, isLoading: loadingDrives } = usePublicOpenDrives();
   const { data: portalStatus } = usePublicPortalStatus();
 
-  const filteredMembers = CORE_MEMBERS.filter((m) => {
-    const matchesDivision = activeDivision === 'All' || m.division === activeDivision;
-    const q = memberQuery.trim().toLowerCase();
-    const matchesQuery =
-      !q ||
-      m.name.toLowerCase().includes(q) ||
-      m.role.toLowerCase().includes(q) ||
-      m.division.toLowerCase().includes(q);
-    return matchesDivision && matchesQuery;
-  });
-
-  const drives: PublicRecruitmentDrive[] = Array.isArray(drivesResponse)
-    ? drivesResponse
-    : Array.isArray((drivesResponse as any)?.data)
-      ? (drivesResponse as any).data
+  const drives: PublicRecruitmentDrive[] = Array.isArray(drivesRes)
+    ? drivesRes
+    : Array.isArray((drivesRes as any)?.data)
+      ? (drivesRes as any).data
       : [];
-
-  const hasLiveDrive =
-    portalStatus?.hasLiveDrive ??
-    drives.some((d) => d.canApply !== false && d.phase !== 'ASSESSMENT');
 
   const hasScheduledExam =
     portalStatus?.hasScheduledExam ||
     drives.some((d) => d.phase === 'ASSESSMENT' || d.hasScheduledExam);
 
+  const filteredMembers = MEMBERS.filter((m) => {
+    const divOk = activeDiv === 'ALL' || m.division === activeDiv;
+    const q = query.trim().toLowerCase();
+    const qOk =
+      !q ||
+      m.name.toLowerCase().includes(q) ||
+      m.role.toLowerCase().includes(q) ||
+      m.id.toLowerCase().includes(q);
+    return divOk && qOk;
+  });
+
   return (
-    <div className="min-h-dvh w-full bg-[#f2f2f0] text-[#111111] antialiased flex flex-col">
-      {/* Header */}
-      <header className="sticky top-0 z-40 w-full bg-[#f2f2f0]/88 backdrop-blur-md border-b border-black/[0.06]">
-        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 h-16 flex items-center justify-between gap-4">
-          <Link to="/" className="inline-flex shrink-0">
-            <BrandMark size="md" subtitle="SDC · RBCET" />
+    <div className="min-h-dvh w-full bg-white text-[#09090b] antialiased selection:bg-[#09090b] selection:text-white">
+      {/* Top Masthead */}
+      <header className="sticky top-0 z-40 w-full bg-white border-b border-[#e4e4e7]">
+        <div className="w-full h-14 flex items-center justify-between">
+          <Link
+            to="/"
+            className="h-full px-5 sm:px-8 flex items-center border-r border-[#e4e4e7] shrink-0"
+          >
+            <BrandMark size="sm" />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-1 rounded-full bg-white/80 border border-black/[0.05] p-1">
+          <nav className="hidden lg:flex items-center h-full flex-1 px-8 gap-8">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="rounded-full px-4 py-1.5 text-xs font-medium text-[#6b6b66] hover:text-[#111111] hover:bg-[#f2f2f0] transition-colors"
+                className="font-mono text-[11px] tracking-[0.06em] text-[#71717a] hover:text-[#09090b] transition-colors flex items-center gap-1.5"
               >
-                {item.label}
+                <span className="text-[#a1a1aa]">{item.num}</span>
+                <span>{item.label}</span>
               </a>
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-2 shrink-0">
+          <div className="hidden md:flex items-center h-full shrink-0">
             <Link
               to="/exam-portal"
-              className="inline-flex h-9 items-center rounded-full border border-black/[0.1] bg-white px-4 text-xs font-medium text-[#111111] hover:bg-[#fafaf8] transition-colors"
+              className="h-full px-6 flex items-center border-l border-[#e4e4e7] font-mono text-[11px] tracking-[0.06em] text-[#09090b] hover:bg-[#f4f4f5] transition-colors"
             >
-              Exam Portal
+              EXAM PORTAL
             </Link>
             <Link
               to="/login"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#111111] px-4 text-xs font-medium text-white hover:bg-[#27272a] transition-colors"
+              className="h-full px-7 flex items-center gap-2 bg-[#09090b] text-white font-mono text-[11px] tracking-[0.06em] hover:bg-[#1d4ed8] transition-colors"
             >
-              Sign in
-              <ArrowRight className="w-3.5 h-3.5" />
+              SIGN IN
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
           <button
             type="button"
-            onClick={() => setMobileMenuOpen((v) => !v)}
-            aria-label="Toggle navigation menu"
-            className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#111111] cursor-pointer"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label="Toggle menu"
+            className="md:hidden h-full px-5 border-l border-[#e4e4e7] text-[#09090b] cursor-pointer"
           >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
-        {mobileMenuOpen && (
-          <div className="md:hidden border-t border-black/[0.06] bg-white px-5 py-4 space-y-1.5">
+        {menuOpen && (
+          <div className="md:hidden border-t border-[#e4e4e7] bg-white divide-y divide-[#e4e4e7]">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block rounded-full px-4 py-2 text-sm font-medium text-[#111111] hover:bg-[#f2f2f0]"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-between px-5 py-3.5 font-mono text-xs text-[#09090b]"
               >
-                {item.label}
+                <span>{item.label}</span>
+                <span className="text-[#a1a1aa]">{item.num}</span>
               </a>
             ))}
-            <div className="pt-3 flex flex-col gap-2 border-t border-black/[0.06]">
+            <div className="grid grid-cols-2 divide-x divide-[#e4e4e7]">
               <Link
                 to="/exam-portal"
-                onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex h-10 items-center justify-center rounded-full border border-black/[0.1] bg-white text-xs font-medium text-[#111111]"
+                onClick={() => setMenuOpen(false)}
+                className="py-3.5 text-center font-mono text-xs text-[#09090b]"
               >
-                Exam Portal
+                EXAM PORTAL
               </Link>
               <Link
                 to="/login"
-                onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#111111] text-xs font-medium text-white"
+                onClick={() => setMenuOpen(false)}
+                className="py-3.5 text-center font-mono text-xs bg-[#09090b] text-white"
               >
-                Sign in
-                <ArrowRight className="w-3.5 h-3.5" />
+                SIGN IN ↗
               </Link>
             </div>
           </div>
         )}
       </header>
 
-      <main className="flex-1">
-        {/* Hero Showcase */}
-        <section className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 pt-10 sm:pt-14 pb-10 sm:pb-14 space-y-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <div className="lg:col-span-8 space-y-3">
-              <p className="text-xs font-medium text-[#6b6b66]">
-                Software Development Cell · RBCET
+      <main className="w-full">
+        {/* Hero: Asymmetric Exposed Swiss Grid */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#e4e4e7]">
+          {/* Left Metadata Rail */}
+          <div className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-[#e4e4e7] flex flex-col justify-between">
+            <div className="p-6 sm:p-8 space-y-5 font-mono text-[11px] tracking-[0.04em]">
+              <div className="space-y-1">
+                <p className="text-[#a1a1aa]">UNIT</p>
+                <p className="text-[#09090b]">SOFTWARE DEVELOPMENT CELL</p>
+              </div>
+              <div className="space-y-1">
+                <p className="text-[#a1a1aa]">INSTITUTE</p>
+                <p className="text-[#09090b]">RBCET / RBMI GROUP</p>
+              </div>
+              <div className="space-y-1">
+                <p className="text-[#a1a1aa]">PARENT SOCIETY</p>
+                <p className="text-[#09090b]">NUCLEUS CELL</p>
+              </div>
+            </div>
+
+            <div className="border-t border-[#e4e4e7] divide-y divide-[#e4e4e7] font-mono text-[11px]">
+              <div className="px-6 sm:px-8 py-3.5 flex items-center justify-between">
+                <span className="text-[#71717a]">OPEN DRIVES</span>
+                <span className="text-[#09090b] font-semibold">
+                  {loadingDrives ? '—' : drives.length}
+                </span>
+              </div>
+              <div className="px-6 sm:px-8 py-3.5 flex items-center justify-between">
+                <span className="text-[#71717a]">EXAM PORTAL</span>
+                <span className={hasScheduledExam ? 'text-[#1d4ed8] font-semibold' : 'text-[#09090b]'}>
+                  {hasScheduledExam ? 'SCHEDULED' : 'STANDBY'}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Monumental Title & 3-Column Strip */}
+          <div className="lg:col-span-9 flex flex-col justify-between">
+            <div className="px-6 sm:px-10 lg:px-12 py-12 sm:py-16 lg:py-20 space-y-6">
+              <p className="font-mono text-[11px] tracking-[0.1em] text-[#1d4ed8]">
+                [ DIRECTORY &amp; INTERNAL WORKSPACE ]
               </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-normal tracking-[-0.04em] leading-[1.03] text-[#111111]">
+              <h1 className="text-[clamp(2.5rem,7vw,5.75rem)] font-medium tracking-[-0.045em] leading-[0.95] text-[#09090b]">
                 Collaborators
               </h1>
-            </div>
-
-            <div className="lg:col-span-4 space-y-4 lg:pb-1">
-              <p className="text-sm sm:text-base text-[#6b6b66] leading-relaxed">
-                Student engineering teams building real institutional software under faculty and
-                mentor guidance.
+              <p className="text-base sm:text-lg text-[#52525b] max-w-2xl leading-relaxed">
+                Official engineering showcase and squad operations platform for the Software
+                Development Cell at RBCET.
               </p>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   to="/login"
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[#111111] px-5 text-xs font-medium text-white hover:bg-[#27272a] transition-colors"
+                  className="inline-flex h-11 items-center gap-2.5 bg-[#09090b] text-white px-6 font-mono text-xs tracking-[0.05em] hover:bg-[#1d4ed8] transition-colors"
                 >
-                  Member Sign in
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  OPEN WORKSPACE
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
-                {hasLiveDrive ? (
-                  <a
-                    href="#drives"
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-5 text-xs font-medium text-[#111111] hover:bg-[#fafaf8] transition-colors"
-                  >
-                    Open Drives ({isLoadingDrives ? '—' : drives.length})
-                  </a>
-                ) : (
-                  <Link
-                    to="/exam-portal"
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-5 text-xs font-medium text-[#111111] hover:bg-[#fafaf8] transition-colors"
-                  >
-                    Exam Portal
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Full-Width Showcase Hero Image */}
-          <div className="relative w-full h-[300px] sm:h-[420px] lg:h-[520px] rounded-[32px] overflow-hidden bg-[#111111] shadow-[0_24px_60px_-30px_rgba(17,17,17,0.35)]">
-            <img
-              src="/login-visual.jpg"
-              alt="Software Development Cell Lab at RBCET"
-              className="h-full w-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6 sm:bottom-8 sm:left-8 sm:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
-              <div className="space-y-1">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-white/75">
-                  RBMI Group · Nucleus Cell
-                </p>
-                <p className="text-lg sm:text-xl font-medium tracking-[-0.02em]">
-                  Engineering workspace, reviews, and recruitment in one place.
-                </p>
-              </div>
-              <div className="flex items-center gap-2 shrink-0 text-[11px] font-medium">
-                <span className="rounded-full bg-white/15 backdrop-blur-md px-3 py-1">
-                  {isLoadingDrives ? 'Checking drives…' : drives.length > 0 ? `${drives.length} open drive${drives.length === 1 ? '' : 's'}` : 'Drives closed'}
-                </span>
-                {hasScheduledExam && (
-                  <span className="rounded-full bg-white text-[#111111] px-3 py-1">
-                    Exam scheduled
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Studio Photo + Capabilities Showcase */}
-        <section id="showcase" className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-10 sm:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-            <div className="lg:col-span-6 rounded-[32px] overflow-hidden bg-white min-h-[300px] shadow-[0_14px_40px_-24px_rgba(17,17,17,0.18)]">
-              <img
-                src="/showcase-team.jpg"
-                alt="Student development team collaborating"
-                className="h-full w-full object-cover object-center"
-              />
-            </div>
-
-            <div className="lg:col-span-6 flex flex-col justify-between gap-6">
-              <div className="space-y-2 px-1">
-                <p className="text-xs font-medium text-[#6b6b66]">Platform showcase</p>
-                <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.03em] text-[#111111] leading-tight">
-                  How squads work here.
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {CAPABILITIES.map((cap) => {
-                  const Icon = cap.icon;
-                  return (
-                    <article
-                      key={cap.title}
-                      className="rounded-3xl border border-black/[0.05] bg-white p-6 space-y-3 hover:border-black/[0.14] transition-colors"
-                    >
-                      <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#f2f2f0] text-[#111111]">
-                        <Icon className="w-4 h-4" />
-                      </span>
-                      <div className="space-y-1">
-                        <h3 className="text-base font-medium tracking-[-0.015em] text-[#111111]">
-                          {cap.title}
-                        </h3>
-                        <p className="text-xs text-[#6b6b66] leading-relaxed">{cap.detail}</p>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Matte Dark Institutional Showcase Band */}
-        <section id="ecosystem" className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-6 sm:py-10">
-          <div className="rounded-[36px] bg-[#111111] text-white p-7 sm:p-10 lg:p-12 space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div className="space-y-2">
-                <p className="text-xs font-medium text-white/55">Ecosystem</p>
-                <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.03em] text-white">
-                  Institutional structure
-                </h2>
-              </div>
-              <p className="text-xs sm:text-sm text-white/60 max-w-sm">
-                Operated inside the RBMI campus hierarchy from institute leadership to active squads.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {ORGANIZATIONS.map((org, idx) => (
-                <article
-                  key={org.code}
-                  className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 flex flex-col justify-between gap-5"
+                <a
+                  href="#drives"
+                  className="inline-flex h-11 items-center gap-2 border border-[#09090b] text-[#09090b] px-6 font-mono text-xs tracking-[0.05em] hover:bg-[#f4f4f5] transition-colors"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between text-[11px] text-white/50 font-mono">
-                      <span>0{idx + 1} · {org.code}</span>
-                      <span>{org.tier}</span>
-                    </div>
-                    <h3 className="text-base font-medium tracking-[-0.015em] text-white">
-                      {org.name}
-                    </h3>
-                  </div>
-                  <p className="text-xs text-white/65 leading-relaxed">{org.summary}</p>
-                </article>
-              ))}
+                  VIEW DRIVES
+                </a>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-[#e4e4e7] divide-y sm:divide-y-0 sm:divide-x divide-[#e4e4e7]">
+              <div className="p-6 sm:p-7 space-y-1.5">
+                <p className="font-mono text-[10px] text-[#a1a1aa]">A / PURPOSE</p>
+                <p className="text-xs text-[#27272a] leading-relaxed">
+                  Student squads building and maintaining campus software projects.
+                </p>
+              </div>
+              <div className="p-6 sm:p-7 space-y-1.5">
+                <p className="font-mono text-[10px] text-[#a1a1aa]">B / ACCESS</p>
+                <p className="text-xs text-[#27272a] leading-relaxed">
+                  Dedicated workspaces for Admins, Mentors, Team Leads, and Developers.
+                </p>
+              </div>
+              <div className="p-6 sm:p-7 space-y-1.5">
+                <p className="font-mono text-[10px] text-[#a1a1aa]">C / ENTRY</p>
+                <p className="text-xs text-[#27272a] leading-relaxed">
+                  Open recruitment intake followed by passkey testing and interviews.
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* People Showcase */}
-        <section id="people" className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-12 sm:py-16 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div className="space-y-1.5">
-              <p className="text-xs font-medium text-[#6b6b66]">People</p>
-              <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.03em] text-[#111111]">
-                Founders, Heads &amp; Members
-              </h2>
-            </div>
-            <p className="text-sm text-[#6b6b66] max-w-sm">
-              Faculty guidance, cell heads, and the student developers building every project.
-            </p>
+        {/* 01 / Systems Index Table */}
+        <section id="systems" className="border-b border-[#e4e4e7]">
+          <div className="px-6 sm:px-8 py-5 border-b border-[#e4e4e7] flex items-center justify-between">
+            <h2 className="font-mono text-xs tracking-[0.08em] text-[#09090b]">
+              01 / SYSTEMS INDEX
+            </h2>
+            <span className="font-mono text-[11px] text-[#a1a1aa]">04 MODULES</span>
+          </div>
+
+          <div className="divide-y divide-[#e4e4e7]">
+            {SYSTEMS_INDEX.map((sys) => (
+              <div
+                key={sys.code}
+                className="grid grid-cols-1 md:grid-cols-12 gap-3 px-6 sm:px-8 py-6 hover:bg-[#fafafa] transition-colors items-baseline"
+              >
+                <span className="md:col-span-2 font-mono text-xs text-[#1d4ed8]">{sys.code}</span>
+                <h3 className="md:col-span-3 text-lg font-medium tracking-[-0.02em] text-[#09090b]">
+                  {sys.name}
+                </h3>
+                <p className="md:col-span-5 text-sm text-[#52525b] leading-relaxed">
+                  {sys.summary}
+                </p>
+                <span className="md:col-span-2 md:text-right font-mono text-[10px] tracking-[0.05em] text-[#71717a]">
+                  {sys.scope}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 02 / Lineage Flush 4-Cell Grid */}
+        <section id="lineage" className="border-b border-[#e4e4e7]">
+          <div className="px-6 sm:px-8 py-5 border-b border-[#e4e4e7] flex items-center justify-between">
+            <h2 className="font-mono text-xs tracking-[0.08em] text-[#09090b]">
+              02 / INSTITUTIONAL LINEAGE
+            </h2>
+            <span className="font-mono text-[11px] text-[#a1a1aa]">RBMI → SDC</span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#e4e4e7]">
+            {LINEAGE.map((org) => (
+              <article
+                key={org.code}
+                className="group p-6 sm:p-8 flex flex-col justify-between gap-8 hover:bg-[#09090b] hover:text-white transition-colors"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between font-mono text-[11px] text-[#a1a1aa] group-hover:text-white/50">
+                    <span>{org.num}</span>
+                    <span>{org.tier}</span>
+                  </div>
+                  <p className="text-3xl font-medium tracking-[-0.03em]">{org.code}</p>
+                  <h3 className="text-sm font-medium">{org.name}</h3>
+                </div>
+                <p className="text-xs text-[#52525b] group-hover:text-white/75 leading-relaxed">
+                  {org.desc}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 03 / Roster Ledger */}
+        <section id="roster" className="border-b border-[#e4e4e7]">
+          <div className="px-6 sm:px-8 py-5 border-b border-[#e4e4e7] flex items-center justify-between">
+            <h2 className="font-mono text-xs tracking-[0.08em] text-[#09090b]">
+              03 / PEOPLE &amp; ROSTER
+            </h2>
+            <span className="font-mono text-[11px] text-[#a1a1aa]">
+              {FOUNDERS.length + HEADS.length + MEMBERS.length} LISTED
+            </span>
           </div>
 
           {/* Founders */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#e4e4e7] border-b border-[#e4e4e7]">
             {FOUNDERS.map((f) => (
-              <article
-                key={f.name}
-                className="rounded-3xl border border-black/[0.05] bg-white p-7 flex flex-col sm:flex-row sm:items-start gap-5 hover:border-black/[0.14] transition-colors"
-              >
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#111111] text-white text-sm font-medium">
-                  {f.initials}
+              <div key={f.code} className="p-6 sm:p-8 space-y-3">
+                <div className="flex items-center justify-between font-mono text-[11px] text-[#71717a]">
+                  <span>{f.code} · FOUNDER</span>
+                  <span>{f.term}</span>
                 </div>
-                <div className="space-y-1.5 min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-lg font-medium tracking-[-0.02em] text-[#111111]">
-                      {f.name}
-                    </h3>
-                    <span className="font-mono text-[11px] text-[#8c8c85]">{f.term}</span>
-                  </div>
-                  <p className="text-xs font-medium text-[#111111]/80">{f.title}</p>
-                  <p className="text-[11px] text-[#8c8c85]">{f.affiliation}</p>
-                  <p className="text-xs text-[#6b6b66] leading-relaxed pt-1">{f.bio}</p>
-                </div>
-              </article>
+                <h3 className="text-2xl font-medium tracking-[-0.025em] text-[#09090b]">
+                  {f.name}
+                </h3>
+                <p className="text-xs font-medium text-[#1d4ed8]">
+                  {f.title} — {f.org}
+                </p>
+                <p className="text-sm text-[#52525b] leading-relaxed">{f.bio}</p>
+              </div>
             ))}
           </div>
 
           {/* Cabinet Heads */}
-          <div className="space-y-3">
-            <h3 className="text-xs font-medium text-[#6b6b66] px-1">Cabinet Heads</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {CABINET_HEADS.map((h) => (
-                <article
-                  key={h.name}
-                  className="rounded-3xl border border-black/[0.05] bg-white p-6 space-y-4 hover:border-black/[0.14] transition-colors"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#e4e4e7] border-b border-[#e4e4e7]">
+            {HEADS.map((h) => (
+              <div key={h.code} className="p-6 space-y-2">
+                <p className="font-mono text-[10px] text-[#a1a1aa]">{h.code}</p>
+                <h4 className="text-base font-medium text-[#09090b]">{h.name}</h4>
+                <p className="text-xs text-[#52525b]">{h.role}</p>
+                <p className="text-[11px] text-[#a1a1aa]">{h.area}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Core Members Filter Bar */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-[#e4e4e7]">
+            <div className="flex flex-wrap items-center divide-x divide-[#e4e4e7] border-b md:border-b-0 border-[#e4e4e7]">
+              {DIVISIONS.map((div) => (
+                <button
+                  key={div}
+                  type="button"
+                  onClick={() => setActiveDiv(div)}
+                  className={`px-4 py-3 font-mono text-[11px] tracking-[0.05em] transition-colors cursor-pointer ${
+                    activeDiv === div
+                      ? 'bg-[#09090b] text-white'
+                      : 'text-[#52525b] hover:bg-[#f4f4f5]'
+                  }`}
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#111111] text-white text-xs font-medium">
-                    {h.initials}
-                  </span>
-                  <div className="space-y-0.5">
-                    <h4 className="text-sm font-medium text-[#111111]">{h.name}</h4>
-                    <p className="text-xs text-[#6b6b66]">{h.role}</p>
-                    <p className="text-[11px] text-[#8c8c85]">{h.division}</p>
-                  </div>
-                </article>
+                  {div}
+                </button>
               ))}
+            </div>
+
+            <div className="relative flex-1 md:max-w-xs md:border-l border-[#e4e4e7]">
+              <Search className="w-3.5 h-3.5 text-[#a1a1aa] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search roster..."
+                className="w-full h-11 bg-transparent pl-10 pr-4 font-mono text-xs text-[#09090b] placeholder:text-[#a1a1aa] focus:outline-none focus:bg-[#fafafa]"
+              />
             </div>
           </div>
 
-          {/* Core Members */}
-          <div className="space-y-3">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <h3 className="text-xs font-medium text-[#6b6b66] mr-2 px-1">Core Members</h3>
-                {MEMBER_DIVISIONS.map((div) => (
-                  <button
-                    key={div}
-                    type="button"
-                    onClick={() => setActiveDivision(div)}
-                    className={`h-8 rounded-full px-3.5 text-xs font-medium transition-colors cursor-pointer ${
-                      activeDivision === div
-                        ? 'bg-[#111111] text-white'
-                        : 'bg-white border border-black/[0.06] text-[#6b6b66] hover:text-[#111111]'
-                    }`}
-                  >
-                    {div}
-                  </button>
-                ))}
-              </div>
-
-              <div className="relative w-full md:w-64">
-                <Search className="w-4 h-4 text-[#8c8c85] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={memberQuery}
-                  onChange={(e) => setMemberQuery(e.target.value)}
-                  placeholder="Search members"
-                  className="h-9 w-full rounded-full border border-black/[0.06] bg-white pl-9 pr-4 text-xs text-[#111111] placeholder:text-[#8c8c85] focus:outline-none focus:ring-2 focus:ring-[#111111]/15"
-                />
-              </div>
-            </div>
-
-            {filteredMembers.length === 0 ? (
-              <div className="rounded-3xl border border-black/[0.05] bg-white p-8 text-center text-xs text-[#6b6b66]">
-                No members match that filter.
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {filteredMembers.map((m) => (
-                  <article
-                    key={m.name}
-                    className="rounded-3xl border border-black/[0.05] bg-white p-5 flex items-center gap-3.5 hover:border-black/[0.14] transition-colors"
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f2f2f0] text-[#111111] text-xs font-medium">
-                      {m.initials}
-                    </span>
-                    <div className="min-w-0">
-                      <h4 className="text-sm font-medium text-[#111111] truncate">{m.name}</h4>
-                      <p className="text-[11px] text-[#6b6b66] truncate">
-                        {m.role} · {m.division}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
+          {/* Core Members Table */}
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-[#fafafa] border-b border-[#e4e4e7] font-mono text-[10px] tracking-[0.06em] text-[#71717a]">
+                <tr>
+                  <th className="py-3 px-6 sm:px-8">ID</th>
+                  <th className="py-3 px-6">NAME</th>
+                  <th className="py-3 px-6">ROLE</th>
+                  <th className="py-3 px-6 sm:px-8 text-right">DIVISION</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#e4e4e7] text-sm">
+                {filteredMembers.length === 0 ? (
+                  <tr>
+                    <td colSpan={4} className="py-8 text-center font-mono text-xs text-[#71717a]">
+                      NO MATCHING MEMBERS
+                    </td>
+                  </tr>
+                ) : (
+                  filteredMembers.map((m) => (
+                    <tr key={m.id} className="hover:bg-[#fafafa] transition-colors">
+                      <td className="py-3.5 px-6 sm:px-8 font-mono text-xs text-[#71717a]">
+                        {m.id}
+                      </td>
+                      <td className="py-3.5 px-6 font-medium text-[#09090b]">{m.name}</td>
+                      <td className="py-3.5 px-6 text-[#52525b]">{m.role}</td>
+                      <td className="py-3.5 px-6 sm:px-8 text-right font-mono text-[11px] text-[#09090b]">
+                        {m.division}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
           </div>
         </section>
 
-        {/* How to Join + Open Drives */}
-        <section id="drives" className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-6 sm:py-12">
-          <div className="rounded-[36px] border border-black/[0.05] bg-white p-7 sm:p-10 space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div className="space-y-1.5">
-                <p className="text-xs font-medium text-[#6b6b66]">Recruitment</p>
-                <h2 className="text-3xl font-normal tracking-[-0.03em] text-[#111111]">
-                  How to join &amp; open drives
-                </h2>
-              </div>
-              <Link
-                to="/exam-portal"
-                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-black/[0.1] bg-[#f7f7f5] px-5 text-xs font-medium text-[#111111] hover:bg-[#f2f2f0] transition-colors self-start sm:self-auto"
-              >
-                Open Exam Portal
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
+        {/* 04 / Recruitment Drives */}
+        <section id="drives" className="border-b border-[#e4e4e7]">
+          <div className="px-6 sm:px-8 py-5 border-b border-[#e4e4e7] flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-mono text-xs tracking-[0.08em] text-[#09090b]">
+              04 / OPEN RECRUITMENT DRIVES
+            </h2>
+            <Link
+              to="/exam-portal"
+              className="font-mono text-[11px] text-[#1d4ed8] hover:underline inline-flex items-center gap-1"
+            >
+              ENTER EXAM PORTAL
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {ADMISSION_STAGES.map((stage) => (
-                <div
-                  key={stage.num}
-                  className="rounded-2xl bg-[#f7f7f5] p-5 space-y-2"
-                >
-                  <span className="font-mono text-[11px] text-[#8c8c85]">{stage.num}</span>
-                  <h3 className="text-sm font-medium text-[#111111]">{stage.title}</h3>
-                  <p className="text-xs text-[#6b6b66] leading-relaxed">{stage.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            {isLoadingDrives ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {[1, 2].map((n) => (
-                  <div key={n} className="h-36 rounded-2xl bg-[#f2f2f0] animate-pulse" />
-                ))}
-              </div>
-            ) : drives.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-black/[0.12] p-8 text-center space-y-1.5">
-                <p className="text-sm font-medium text-[#111111]">No drives open right now</p>
-                <p className="text-xs text-[#6b6b66]">
-                  Check back when the next intake opens, or sign in if you already have an account.
+          {loadingDrives ? (
+            <div className="p-8 font-mono text-xs text-[#71717a]">LOADING DRIVES...</div>
+          ) : drives.length === 0 ? (
+            <div className="px-6 sm:px-8 py-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <p className="text-base font-medium text-[#09090b]">
+                  No recruitment drives are open right now.
+                </p>
+                <p className="text-xs text-[#71717a]">
+                  New drives appear here automatically when published by an administrator.
                 </p>
               </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {drives.map((drive) => {
-                  const canApply = drive.canApply !== false && drive.phase !== 'ASSESSMENT';
-                  const isAssessment = drive.phase === 'ASSESSMENT' || drive.hasScheduledExam;
+              <Link
+                to="/login"
+                className="inline-flex h-10 items-center gap-2 border border-[#09090b] px-5 font-mono text-xs text-[#09090b] hover:bg-[#09090b] hover:text-white transition-colors self-start"
+              >
+                MEMBER LOGIN
+              </Link>
+            </div>
+          ) : (
+            <div className="divide-y divide-[#e4e4e7]">
+              {drives.map((drive) => {
+                const canApply = drive.canApply !== false && drive.phase !== 'ASSESSMENT';
+                const isAssessment = drive.phase === 'ASSESSMENT' || drive.hasScheduledExam;
 
-                  return (
-                    <article
-                      key={drive.id}
-                      className="rounded-2xl border border-black/[0.06] bg-[#f7f7f5] p-6 flex flex-col justify-between gap-5"
-                    >
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between gap-2 text-[11px] text-[#6b6b66]">
-                          <span className="font-medium text-[#111111]">
-                            {canApply ? 'Applications open' : 'Assessment phase'}
-                          </span>
-                          {drive.closes_at && (
-                            <span className="inline-flex items-center gap-1">
-                              <Calendar className="w-3.5 h-3.5" />
-                              Closes {new Date(drive.closes_at).toLocaleDateString()}
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="text-base font-medium tracking-[-0.015em] text-[#111111]">
-                          {drive.name}
-                        </h3>
-                        {drive.description && (
-                          <p className="text-xs text-[#6b6b66] leading-relaxed line-clamp-2">
-                            {drive.description}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2">
-                        {canApply && (
-                          <button
-                            type="button"
-                            onClick={() => setSelectedDrive(drive)}
-                            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#111111] px-5 text-xs font-medium text-white hover:bg-[#27272a] transition-colors cursor-pointer"
-                          >
-                            Apply
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
-                        )}
-                        {isAssessment && (
-                          <Link
-                            to="/exam-portal"
-                            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-5 text-xs font-medium text-[#111111] hover:bg-[#fafaf8] transition-colors"
-                          >
-                            Exam Portal
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </Link>
-                        )}
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </div>
+                return (
+                  <div
+                    key={drive.id}
+                    className="grid grid-cols-1 md:grid-cols-12 gap-4 px-6 sm:px-8 py-6 items-center hover:bg-[#fafafa] transition-colors"
+                  >
+                    <div className="md:col-span-5 space-y-1">
+                      <p className="font-mono text-[10px] text-[#1d4ed8]">
+                        {canApply ? 'APPLICATIONS OPEN' : 'ASSESSMENT PHASE'}
+                      </p>
+                      <h3 className="text-lg font-medium text-[#09090b]">{drive.name}</h3>
+                    </div>
+                    <p className="md:col-span-4 text-xs text-[#52525b] leading-relaxed">
+                      {drive.description || 'Technical cohort intake drive.'}
+                    </p>
+                    <div className="md:col-span-3 flex flex-wrap md:justify-end gap-2">
+                      {canApply && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedDrive(drive)}
+                          className="inline-flex h-9 items-center gap-1.5 bg-[#09090b] text-white px-4 font-mono text-[11px] hover:bg-[#1d4ed8] transition-colors cursor-pointer"
+                        >
+                          APPLY
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                      {isAssessment && (
+                        <Link
+                          to="/exam-portal"
+                          className="inline-flex h-9 items-center gap-1.5 border border-[#09090b] text-[#09090b] px-4 font-mono text-[11px] hover:bg-[#f4f4f5] transition-colors"
+                        >
+                          EXAM
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </section>
       </main>
 
       {/* Footer */}
-      <footer className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 pt-6 pb-10">
-        <div className="border-t border-black/[0.08] pt-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <BrandMark size="sm" subtitle="Software Development Cell, RBCET" />
-            <p className="text-xs text-[#8c8c85]">© 2026 Collaborators · Nucleus Cell</p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#6b6b66]">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className="rounded-full px-3 py-1.5 hover:bg-black/[0.04] hover:text-[#111111]"
-              >
-                {item.label}
-              </a>
-            ))}
-            <Link
-              to="/exam-portal"
-              className="rounded-full px-3 py-1.5 hover:bg-black/[0.04] hover:text-[#111111]"
-            >
-              Exam Portal
-            </Link>
-            <Link
-              to="/login"
-              className="rounded-full bg-[#111111] px-4 py-1.5 text-white hover:bg-[#27272a]"
-            >
-              Sign in
-            </Link>
-          </div>
+      <footer className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#e4e4e7] font-mono text-[11px] text-[#71717a]">
+        <div className="px-6 sm:px-8 py-6">
+          © 2026 COLLABORATORS
+        </div>
+        <div className="px-6 sm:px-8 py-6">
+          SOFTWARE DEVELOPMENT CELL · RBCET
+        </div>
+        <div className="px-6 sm:px-8 py-6 flex items-center sm:justify-end gap-5">
+          <Link to="/exam-portal" className="hover:text-[#09090b]">
+            EXAM PORTAL
+          </Link>
+          <Link to="/login" className="hover:text-[#09090b]">
+            SIGN IN ↗
+          </Link>
         </div>
       </footer>
 

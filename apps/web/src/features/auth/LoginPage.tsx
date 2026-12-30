@@ -1,21 +1,31 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import {
-  Eye,
-  EyeOff,
-  ArrowLeft,
-  ArrowRight,
-  AlertCircle,
-  Mail,
-  Lock,
-} from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight, ArrowUpRight, Eye, EyeOff } from 'lucide-react';
 import { useAuthStore } from './authStore';
 import { apiClient } from '@/services/api/client';
 import { BrandMark } from '@/components/shared/BrandMark';
+import {
+  usePublicOpenDrives,
+  usePublicPortalStatus,
+} from '@/features/landing/hooks/usePublicRecruitment';
+import type { PublicRecruitmentDrive } from '@/services/api/publicRecruitmentService';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const { setUser, checkSession } = useAuthStore();
+
+  const { data: drivesRes, isLoading: loadingDrives } = usePublicOpenDrives();
+  const { data: portalStatus } = usePublicPortalStatus();
+
+  const drives: PublicRecruitmentDrive[] = Array.isArray(drivesRes)
+    ? drivesRes
+    : Array.isArray((drivesRes as any)?.data)
+      ? (drivesRes as any).data
+      : [];
+
+  const hasScheduledExam =
+    portalStatus?.hasScheduledExam ||
+    drives.some((d) => d.phase === 'ASSESSMENT' || d.hasScheduledExam);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -80,78 +90,105 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh w-full bg-[#f2f2f0] text-[#111111] antialiased grid grid-cols-1 lg:grid-cols-12">
-      {/* Left: Modern Clean Sign-In Surface */}
-      <section className="lg:col-span-6 bg-white flex flex-col justify-between px-6 sm:px-10 lg:px-14 xl:px-20 py-6 lg:py-8">
-        {/* Top Bar */}
-        <div className="flex items-center justify-between gap-4">
-          <Link to="/" className="inline-flex">
-            <BrandMark size="sm" subtitle="SDC · RBCET" />
-          </Link>
+    <div className="min-h-dvh w-full bg-white text-[#09090b] antialiased flex flex-col justify-between selection:bg-[#09090b] selection:text-white">
+      {/* Row 1: Exposed Top Bar */}
+      <header className="w-full h-14 border-b border-[#e4e4e7] grid grid-cols-12 items-center">
+        <Link
+          to="/"
+          className="col-span-6 lg:col-span-4 h-full px-5 sm:px-8 flex items-center border-r border-[#e4e4e7]"
+        >
+          <BrandMark size="sm" />
+        </Link>
+        <div className="hidden lg:flex lg:col-span-5 h-full px-8 items-center border-r border-[#e4e4e7] font-mono text-[11px] tracking-[0.06em] text-[#71717a]">
+          AUTH / SIGN IN
+        </div>
+        <div className="col-span-6 lg:col-span-3 h-full flex items-center justify-end">
           <Link
             to="/"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-black/[0.08] bg-[#f7f7f5] px-4 text-xs font-medium text-[#111111] hover:bg-[#e8e8e4] transition-colors"
+            className="h-full px-6 flex items-center gap-2 font-mono text-[11px] tracking-[0.05em] text-[#09090b] hover:bg-[#f4f4f5] transition-colors"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Home
+            <ArrowLeft className="w-3.5 h-3.5" />
+            HOME
           </Link>
         </div>
+      </header>
 
-        {/* Form Block */}
-        <div className="w-full max-w-[400px] mx-auto my-10 lg:my-0 space-y-6">
-          <div className="space-y-2">
-            <h1 className="text-3xl sm:text-[34px] font-medium tracking-[-0.035em] text-[#111111] leading-tight">
+      {/* Row 2: 3-Column Exposed Blueprint Grid */}
+      <main className="flex-1 w-full grid grid-cols-1 lg:grid-cols-12">
+        {/* Left 4 Cols: Heading & Simple Context */}
+        <section className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#e4e4e7] p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
+          <div className="space-y-4">
+            <p className="font-mono text-[11px] tracking-[0.08em] text-[#1d4ed8]">
+              [ MEMBER ACCESS ]
+            </p>
+            <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.04em] leading-[1] text-[#09090b]">
               Sign in
             </h1>
-            <p className="text-sm text-[#6b6b66]">
-              Enter your email and password to continue.
+            <p className="text-sm text-[#52525b] leading-relaxed max-w-xs">
+              Enter your email and password to continue to your account.
             </p>
           </div>
 
-          {error && (
-            <div className="rounded-2xl border border-[#fecdd3] bg-[#ffe4e6]/75 px-4 py-3 flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 text-[#be123c] shrink-0 mt-0.5" />
-              <p className="text-xs font-medium text-[#be123c] leading-snug">{error}</p>
+          <div className="hidden lg:block font-mono text-[11px] text-[#71717a] space-y-2 border-t border-[#e4e4e7] pt-5">
+            <div className="flex items-center justify-between">
+              <span>UNIT</span>
+              <span className="text-[#09090b]">SDC · RBCET</span>
             </div>
-          )}
+            <div className="flex items-center justify-between">
+              <span>SOCIETY</span>
+              <span className="text-[#09090b]">NUCLEUS CELL</span>
+            </div>
+          </div>
+        </section>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-1.5">
-              <label htmlFor="email" className="block text-xs font-medium text-[#111111] pl-1">
-                Email
-              </label>
-              <div className="relative flex items-center h-12 rounded-full border border-black/[0.08] bg-[#f7f7f5] px-4 focus-within:bg-white focus-within:border-[#111111] focus-within:ring-2 focus-within:ring-[#111111]/10 transition-all">
-                <Mail className="w-4 h-4 text-[#8c8c85] mr-3 shrink-0" />
-                <input
-                  type="email"
-                  id="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@collaborators.org"
-                  required
-                  autoComplete="email"
-                  className="w-full bg-transparent text-sm text-[#111111] placeholder:text-[#9a9a94] focus:outline-none"
-                />
+        {/* Middle 5 Cols: Flush Underline/Borderless-Feel Form */}
+        <section className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#e4e4e7] p-6 sm:p-10 lg:p-12 flex items-center">
+          <form onSubmit={handleSubmit} className="w-full max-w-md space-y-6">
+            {error && (
+              <div className="border border-rose-300 bg-rose-50 px-4 py-3 flex items-start gap-2.5 text-rose-800">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <p className="text-xs font-medium leading-snug">{error}</p>
               </div>
+            )}
+
+            <div className="space-y-2">
+              <label
+                htmlFor="email"
+                className="block font-mono text-[10px] tracking-[0.08em] text-[#71717a]"
+              >
+                EMAIL ADDRESS
+              </label>
+              <input
+                type="email"
+                id="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@collaborators.org"
+                required
+                autoComplete="email"
+                className="h-12 w-full border border-[#d4d4d8] bg-white px-4 text-sm text-[#09090b] placeholder:text-[#a1a1aa] focus:border-[#09090b] focus:outline-none transition-colors"
+              />
             </div>
 
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between px-1">
-                <label htmlFor="password" className="block text-xs font-medium text-[#111111]">
-                  Password
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label
+                  htmlFor="password"
+                  className="block font-mono text-[10px] tracking-[0.08em] text-[#71717a]"
+                >
+                  PASSWORD
                 </label>
                 <button
                   type="button"
                   onClick={() =>
-                    alert('Please contact your SDC administrator to reset your password.')
+                    alert('Please contact your administrator to reset your password.')
                   }
-                  className="text-xs font-medium text-[#6b6b66] hover:text-[#111111] transition-colors cursor-pointer"
+                  className="font-mono text-[10px] tracking-[0.04em] text-[#71717a] hover:text-[#09090b] cursor-pointer"
                 >
-                  Forgot password?
+                  FORGOT?
                 </button>
               </div>
-              <div className="relative flex items-center h-12 rounded-full border border-black/[0.08] bg-[#f7f7f5] px-4 focus-within:bg-white focus-within:border-[#111111] focus-within:ring-2 focus-within:ring-[#111111]/10 transition-all">
-                <Lock className="w-4 h-4 text-[#8c8c85] mr-3 shrink-0" />
+              <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
                   id="password"
@@ -160,12 +197,12 @@ export const LoginPage: React.FC = () => {
                   placeholder="Enter password"
                   required
                   autoComplete="current-password"
-                  className="w-full bg-transparent text-sm text-[#111111] placeholder:text-[#9a9a94] focus:outline-none pr-8"
+                  className="h-12 w-full border border-[#d4d4d8] bg-white pl-4 pr-11 text-sm text-[#09090b] placeholder:text-[#a1a1aa] focus:border-[#09090b] focus:outline-none transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-4 text-[#8c8c85] hover:text-[#111111] transition-colors focus:outline-none cursor-pointer"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#71717a] hover:text-[#09090b] cursor-pointer"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -173,12 +210,12 @@ export const LoginPage: React.FC = () => {
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-xs text-[#6b6b66] cursor-pointer select-none px-1 pt-0.5">
+            <label className="flex items-center gap-2.5 text-xs text-[#52525b] cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="h-4 w-4 rounded accent-[#111111]"
+                className="h-4 w-4 accent-[#09090b]"
               />
               <span>Keep me signed in</span>
             </label>
@@ -186,51 +223,80 @@ export const LoginPage: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting || isCheckingSession}
-              className="mt-1 h-12 w-full rounded-full bg-[#111111] hover:bg-[#27272a] text-white text-sm font-medium flex items-center justify-center gap-2 transition-all active:scale-[0.99] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed shadow-[0_8px_22px_-8px_rgba(17,17,17,0.45)]"
+              className="h-12 w-full bg-[#09090b] hover:bg-[#1d4ed8] text-white font-mono text-xs tracking-[0.06em] flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Signing in…</span>
+                  <span>SIGNING IN...</span>
                 </>
               ) : (
                 <>
-                  <span>Sign in</span>
+                  <span>SIGN IN</span>
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}
             </button>
           </form>
-        </div>
+        </section>
 
-        {/* Bottom Row */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6b6b66] pt-4 border-t border-black/[0.06]">
-          <span>© 2026 Collaborators</span>
-          <Link to="/exam-portal" className="font-medium text-[#111111] hover:underline">
-            Exam Portal →
-          </Link>
-        </div>
-      </section>
-
-      {/* Right: Framed Full-Bleed Visual with Normal Caption */}
-      <aside className="hidden lg:block lg:col-span-6 p-3.5 bg-[#f2f2f0]">
-        <div className="relative h-full w-full rounded-[28px] overflow-hidden bg-[#111111] shadow-[0_20px_50px_-24px_rgba(17,17,17,0.3)]">
-          <img
-            src="/login-visual.jpg"
-            alt="Software Development Cell workspace"
-            className="h-full w-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-          <div className="absolute bottom-9 left-9 right-9 text-white space-y-1.5">
-            <h2 className="text-3xl font-medium tracking-[-0.025em]">
-              Welcome back
-            </h2>
-            <p className="text-sm text-white/80 max-w-sm">
-              Sign in to view your teams, tasks, and updates.
+        {/* Right 3 Cols: Live Utility Rail */}
+        <aside className="lg:col-span-3 flex flex-col divide-y divide-[#e4e4e7] bg-[#fafafa]">
+          <div className="p-6 sm:p-8 space-y-2">
+            <p className="font-mono text-[10px] tracking-[0.08em] text-[#a1a1aa]">
+              RECRUITMENT
+            </p>
+            <p className="text-lg font-medium text-[#09090b] tabular-nums">
+              {loadingDrives ? 'Checking…' : drives.length > 0 ? `${drives.length} open` : 'Closed'}
+            </p>
+            <p className="text-xs text-[#52525b]">
+              {drives.length > 0
+                ? 'Applications are live on the main page.'
+                : 'No drives are open right now.'}
             </p>
           </div>
+
+          <Link
+            to="/exam-portal"
+            className="p-6 sm:p-8 space-y-2 hover:bg-[#09090b] hover:text-white transition-colors group"
+          >
+            <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.08em] text-[#a1a1aa] group-hover:text-white/60">
+              <span>EXAM PORTAL</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </div>
+            <p className="text-lg font-medium">
+              {hasScheduledExam ? 'Scheduled' : 'Passkey entry'}
+            </p>
+            <p className="text-xs text-[#52525b] group-hover:text-white/75">
+              Taking a test? Open the exam portal directly.
+            </p>
+          </Link>
+
+          <div className="p-6 sm:p-8 space-y-2 mt-auto">
+            <p className="font-mono text-[10px] tracking-[0.08em] text-[#a1a1aa]">
+              NEED HELP?
+            </p>
+            <p className="text-xs text-[#52525b] leading-relaxed">
+              Accounts and password resets are managed by your administrator.
+            </p>
+          </div>
+        </aside>
+      </main>
+
+      {/* Row 3: Exposed Baseline Footer */}
+      <footer className="w-full h-12 border-t border-[#e4e4e7] grid grid-cols-12 items-center font-mono text-[10px] tracking-[0.06em] text-[#71717a]">
+        <div className="col-span-6 lg:col-span-4 px-5 sm:px-8 border-r border-[#e4e4e7] h-full flex items-center">
+          © 2026 COLLABORATORS
         </div>
-      </aside>
+        <div className="hidden lg:flex lg:col-span-5 px-8 border-r border-[#e4e4e7] h-full items-center">
+          RBMI GROUP OF INSTITUTIONS
+        </div>
+        <div className="col-span-6 lg:col-span-3 px-5 sm:px-8 h-full flex items-center justify-end">
+          <Link to="/exam-portal" className="hover:text-[#09090b]">
+            EXAM PORTAL ↗
+          </Link>
+        </div>
+      </footer>
     </div>
   );
 };
