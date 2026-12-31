@@ -3,6 +3,17 @@ import ReactDOM from 'react-dom/client';
 import { App } from './App';
 
 if (import.meta.env.PROD) {
+  // Enforce HTTPS on production origins (never on localhost)
+  if (
+    window.location.protocol === 'http:' &&
+    window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1'
+  ) {
+    window.location.replace(
+      `https://${window.location.host}${window.location.pathname}${window.location.search}${window.location.hash}`,
+    );
+  }
+
   // Prevent iframe embedding / clickjacking clones
   if (window.top && window.top !== window.self) {
     try {

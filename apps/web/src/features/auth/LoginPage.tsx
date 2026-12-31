@@ -19,9 +19,15 @@ const ORGS = ['RBMI', 'RBCET', 'Nucleus Cell', 'SDC'] as const;
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
-  const { setUser, checkSession } = useAuthStore();
+  const { setUser, checkSession, isAuthenticated, user } = useAuthStore();
   const { data: portalStatus } = usePublicPortalStatus();
   const hasScheduledExam = Boolean(portalStatus?.hasScheduledExam);
+
+  useEffect(() => {
+    if (isAuthenticated && user) {
+      navigate('/dashboard', { replace: true });
+    }
+  }, [isAuthenticated, user, navigate]);
 
   const [email, setEmail] = useState('');
 

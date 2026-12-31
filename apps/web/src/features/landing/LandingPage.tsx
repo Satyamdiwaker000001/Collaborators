@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { syncThemeForRoute } from '@/stores/themeStore';
+import { useAuthStore } from '@/features/auth/authStore';
 import {
   AlertCircle,
   ArrowDown,
@@ -454,7 +455,16 @@ const inputCls =
   'h-11 w-full rounded-xl border border-black/[0.08] bg-[#f7f7f5] px-3.5 text-sm text-[#111111] placeholder:text-[#9a9a94] focus:bg-white focus:border-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/10 transition-all disabled:opacity-50 disabled:cursor-not-allowed';
 
 export const LandingPage: React.FC = () => {
+  const navigate = useNavigate();
+  const { isAuthenticated, user } = useAuthStore();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Strict lock: authenticated users stay inside the dashboard until logout or idle timeout
+  useEffect(() => {
+    if (isAuthenticated && user) {
+      navigate('/dashboard', { replace: true });
+    }
+  }, [isAuthenticated, user, navigate]);
   const [highlightedMemberSlug, setHighlightedMemberSlug] = useState<string | null>(null);
 
   const jumpToMember = (name: string) => {
