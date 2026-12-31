@@ -22,7 +22,7 @@ export const TeamFiltersToolbar: React.FC<TeamFiltersToolbarProps> = ({
   isFiltered,
 }) => {
   return (
-    <div className="rounded-3xl border border-black/[0.05] dark:border-slate-400/[0.14] bg-white dark:bg-[#11182c] p-3.5 shadow-[0_2px_12px_-4px_rgba(17,17,17,0.04)] dark:shadow-[0_18px_42px_-18px_rgba(2,6,23,0.85)]">
+    <div className="rounded-3xl border border-black/[0.05] dark:border-[#262626] bg-white dark:bg-[#141414] p-3.5 shadow-[0_2px_12px_-4px_rgba(17,17,17,0.04)] dark:shadow-none">
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 min-w-[200px]">
           <Input
@@ -38,7 +38,7 @@ export const TeamFiltersToolbar: React.FC<TeamFiltersToolbarProps> = ({
           <select
             value={statusFilter}
             onChange={(e) => onStatusFilterChange(e.target.value as TeamStatus | '')}
-            className="h-10 px-4 rounded-full border border-black/[0.08] dark:border-slate-400/[0.18] bg-[#f7f7f5] dark:bg-[#0d1426] text-xs font-medium text-[#111111] dark:text-slate-100 hover:bg-white dark:hover:bg-[#161f38] focus:bg-white dark:focus:bg-[#161f38] focus:outline-none focus:ring-2 focus:ring-[#111111]/15 dark:focus:ring-sky-400/25 cursor-pointer transition-colors"
+            className="h-10 px-4 rounded-full border border-black/[0.08] dark:border-[#2e2e2e] bg-[#f7f7f5] dark:bg-[#141414] text-xs font-medium text-[#111111] dark:text-[#f5f5f5] hover:bg-white dark:hover:bg-[#1f1f1f] focus:bg-white dark:focus:bg-[#1f1f1f] focus:outline-none focus:ring-2 focus:ring-[#111111]/15 dark:focus:ring-white/20 cursor-pointer transition-colors"
           >
             <option value="">All Statuses</option>
             <option value={TeamStatuses.ACTIVE}>Active</option>

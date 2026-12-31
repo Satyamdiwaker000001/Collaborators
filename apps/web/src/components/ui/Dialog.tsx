@@ -51,7 +51,7 @@ export const Dialog: React.FC<DialogProps> = ({
         role="dialog"
         aria-modal="true"
         className={cn(
-          'relative z-50 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-black/[0.06] dark:border-slate-400/[0.18] bg-white dark:bg-[#11182c] p-6 sm:p-7 text-[#111111] dark:text-slate-100 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.22)] dark:shadow-[0_32px_80px_-16px_rgba(2,6,23,0.95),inset_0_1px_0_rgba(226,232,240,0.08)] transition-all',
+          'relative z-50 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-black/[0.06] dark:border-[#2e2e2e] bg-white dark:bg-[#141414] p-6 sm:p-7 text-[#111111] dark:text-[#f5f5f5] shadow-[0_24px_60px_-16px_rgba(0,0,0,0.22)] dark:shadow-[0_28px_70px_-16px_rgba(0,0,0,0.9)] transition-all',
           className,
         )}
       >

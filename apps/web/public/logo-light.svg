@@ -1,0 +1,6 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Collaborators Logo (Light)">
+  <rect width="64" height="64" rx="16" fill="#111111" />
+  <path d="M14 16H36V26H24V38H36V48H14V16Z" fill="#FFFFFF" />
+  <path d="M50 16H40V26H41V38H40V48H50V16Z" fill="#A3A3A3" />
+  <rect x="29" y="27" width="16" height="10" rx="2" fill="#FFFFFF" />
+</svg>

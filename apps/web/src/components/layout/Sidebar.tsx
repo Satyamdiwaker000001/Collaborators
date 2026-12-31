@@ -118,7 +118,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentRole, isOpen, onClose }
       {/* Fixed Left Sidebar Container with Clean Modern Light/Dark Theme */}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-60 flex-col bg-[#f2f2f0] dark:bg-[#080d1a] text-[#111111] dark:text-slate-100 transition-all lg:static lg:translate-x-0 shrink-0 select-none overflow-hidden border-r border-black/[0.06] dark:border-slate-400/[0.12]',
+          'fixed inset-y-0 left-0 z-50 flex w-60 flex-col bg-[#f2f2f0] dark:bg-[#0d0d0d] text-[#111111] dark:text-[#f5f5f5] transition-all lg:static lg:translate-x-0 shrink-0 select-none overflow-hidden border-r border-black/[0.06] dark:border-[#262626]',
           isOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
@@ -147,8 +147,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentRole, isOpen, onClose }
                   cn(
                     'flex items-center gap-3 rounded-full px-3.5 py-2.5 text-xs font-medium transition-all duration-150',
                     isActive
-                      ? 'bg-[#111111] dark:bg-[#38bdf8]/15 text-white dark:text-[#7dd3fc] dark:border dark:border-[#38bdf8]/30 font-semibold shadow-sm'
-                      : 'text-[#6b6b66] dark:text-slate-400 hover:bg-white dark:hover:bg-slate-400/[0.08] hover:text-[#111111] dark:hover:text-slate-100',
+                      ? 'bg-[#111111] dark:bg-[#262626] text-white dark:text-white dark:border dark:border-[#404040] font-semibold shadow-sm'
+                      : 'text-[#6b6b66] dark:text-[#a3a3a3] hover:bg-white dark:hover:bg-[#1a1a1a] hover:text-[#111111] dark:hover:text-white',
                   )
                 }
               >

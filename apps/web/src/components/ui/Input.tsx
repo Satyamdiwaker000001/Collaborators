@@ -34,7 +34,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             className={cn(
-              'flex h-10 w-full rounded-full border border-black/[0.06] dark:border-slate-400/[0.18] bg-[#f7f7f5] dark:bg-[#0d1426] px-4 py-2 text-sm text-[#111111] dark:text-slate-100 placeholder:text-[#8c8c85] dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#161f38] focus:outline-none focus:ring-2 focus:ring-[#111111]/15 dark:focus:ring-sky-400/25 focus:border-[#111111]/40 dark:focus:border-sky-400/55 transition-all disabled:cursor-not-allowed disabled:opacity-50',
+              'flex h-10 w-full rounded-full border border-black/[0.06] dark:border-[#2e2e2e] bg-[#f7f7f5] dark:bg-[#141414] px-4 py-2 text-sm text-[#111111] dark:text-[#f5f5f5] placeholder:text-[#8c8c85] dark:placeholder:text-[#737373] focus:bg-white dark:focus:bg-[#1a1a1a] focus:outline-none focus:ring-2 focus:ring-[#111111]/15 dark:focus:ring-white/20 focus:border-[#111111]/40 dark:focus:border-[#525252] transition-all disabled:cursor-not-allowed disabled:opacity-50',
               leftIcon && 'pl-10',
               rightIcon && 'pr-10',
               error && 'border-rose-400 dark:border-rose-500/70 focus:border-rose-500 focus:ring-rose-500/20 text-rose-900 dark:text-rose-200 placeholder:text-rose-300',
