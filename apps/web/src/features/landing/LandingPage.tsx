@@ -1,5 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { syncThemeForRoute } from '@/stores/themeStore';
 import {
   AlertCircle,
   ArrowDown,
@@ -176,6 +177,13 @@ const inputCls =
 
 export const LandingPage: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    syncThemeForRoute('/');
+    return () => {
+      syncThemeForRoute(window.location.pathname);
+    };
+  }, []);
   const [activeFilter, setActiveFilter] = useState<(typeof MEMBER_FILTERS)[number]>('All');
   const [memberQuery, setMemberQuery] = useState('');
 

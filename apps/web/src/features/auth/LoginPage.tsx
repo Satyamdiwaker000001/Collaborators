@@ -13,6 +13,7 @@ import { useAuthStore } from './authStore';
 import { apiClient } from '@/services/api/client';
 import { BrandMark } from '@/components/shared/BrandMark';
 import { usePublicPortalStatus } from '@/features/landing/hooks/usePublicRecruitment';
+import { syncThemeForRoute } from '@/stores/themeStore';
 
 const ORGS = ['RBMI', 'RBCET', 'Nucleus Cell', 'SDC'] as const;
 
@@ -23,6 +24,13 @@ export const LoginPage: React.FC = () => {
   const hasScheduledExam = Boolean(portalStatus?.hasScheduledExam);
 
   const [email, setEmail] = useState('');
+
+  useEffect(() => {
+    syncThemeForRoute('/login');
+    return () => {
+      syncThemeForRoute(window.location.pathname);
+    };
+  }, []);
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
   const [showPassword, setShowPassword] = useState(false);

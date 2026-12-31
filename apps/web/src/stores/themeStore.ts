@@ -15,15 +15,33 @@ const getSystemTheme = (): 'light' | 'dark' => {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 };
 
-const applyThemeToDOM = (resolved: 'light' | 'dark') => {
+const isPublicLightRoute = (pathname?: string): boolean => {
+  if (typeof window === 'undefined' && !pathname) return false;
+  const path = (pathname ?? window.location.pathname).replace(/\/+$/, '') || '/';
+  return path === '/' || path === '/login';
+};
+
+const applyThemeToDOM = (resolved: 'light' | 'dark', forceRespectRoute = true) => {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
-  if (resolved === 'dark') {
+  const effective = forceRespectRoute && isPublicLightRoute() ? 'light' : resolved;
+  if (effective === 'dark') {
     root.classList.add('dark');
     root.style.colorScheme = 'dark';
   } else {
     root.classList.remove('dark');
     root.style.colorScheme = 'light';
+  }
+};
+
+export const syncThemeForRoute = (pathname?: string) => {
+  if (typeof document === 'undefined') return;
+  if (isPublicLightRoute(pathname)) {
+    applyThemeToDOM('light', false);
+  } else {
+    const state = useThemeStore.getState();
+    const resolved = state.theme === 'system' ? getSystemTheme() : state.theme;
+    applyThemeToDOM(resolved, false);
   }
 };
 
