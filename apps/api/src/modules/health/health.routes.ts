@@ -2,6 +2,8 @@ import { Router } from 'express';
 import type { Request, Response } from 'express';
 import { checkDatabaseConnection, prisma } from '../../infrastructure/database/prisma.service.js';
 import { defaultCacheService } from '../../infrastructure/cache/cache.service.js';
+import { defaultRateLimiterService } from '../../infrastructure/rate-limiter/rate-limiter.service.js';
+import { defaultEmailService } from '../../infrastructure/email/email.service.js';
 
 export function createHealthRouter(): Router {
   const router = Router();
@@ -19,6 +21,9 @@ export function createHealthRouter(): Router {
         timestamp: new Date().toISOString(),
         database: dbOk ? 'connected' : 'disconnected',
         cache: 'ready',
+        cacheBackend: defaultCacheService.isRedisBacked() ? 'upstash-redis' : 'memory',
+        rateLimiterBackend: defaultRateLimiterService.isRedisBacked() ? 'upstash-redis' : 'memory',
+        emailConfigured: defaultEmailService.isConfigured(),
         uptimeSeconds: Math.floor(process.uptime()),
       },
     });

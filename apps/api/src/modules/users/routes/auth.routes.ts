@@ -2,6 +2,7 @@ import { Router, type Request, type Response, type NextFunction } from 'express'
 import { z } from 'zod';
 import { defaultSupabaseAuthService } from '../../../common/auth/supabase-auth.service.js';
 import { defaultAuthSessionService, AuthSessionService } from '../../../common/auth/auth-session.service.js';
+import { defaultLoginLockoutService } from '../../../common/security/login-lockout.service.js';
 import { PasswordService } from '../../../common/auth/password.service.js';
 import { SupabaseAdminAuthAdapter } from '../../../common/auth/supabase-admin.adapter.js';
 import type { IUserRepository } from '../repositories/user-repository.interface.js';
@@ -51,6 +52,18 @@ export function createAuthRouter(
       }
 
       const { email, password, rememberMe } = parseResult.data;
+      const clientIp = req.ip || req.socket.remoteAddress || 'Unknown IP';
+
+      // Redis-backed brute-force lockout check (5 failed attempts -> 15 min block)
+      const lockout = await defaultLoginLockoutService.checkLockout(email, clientIp);
+      if (lockout.locked) {
+        res.setHeader('Retry-After', lockout.retryAfterSec);
+        throw new AppError(
+          429,
+          `Too many failed login attempts. Please try again in ${Math.ceil(lockout.retryAfterSec / 60)} minute(s).`,
+        );
+      }
+
       const user = await userRepository.findByEmail(email);
 
       let isValidPassword = false;
@@ -88,9 +101,19 @@ export function createAuthRouter(
       }
 
       if (!user || !isValidPassword) {
+        const failState = await defaultLoginLockoutService.recordFailure(email, clientIp);
+        if (failState.locked) {
+          res.setHeader('Retry-After', failState.retryAfterSec);
+          throw new AppError(
+            429,
+            `Too many failed login attempts. Please try again in ${Math.ceil(failState.retryAfterSec / 60)} minute(s).`,
+          );
+        }
         // Uniform error response to prevent user enumeration
         throw new AppError(401, 'Invalid email or password');
       }
+
+      await defaultLoginLockoutService.clearFailures(email, clientIp);
 
       if (user.accountStatus !== 'ACTIVE') {
         throw new AppError(403, `Account status is ${user.accountStatus}. Access denied.`);
