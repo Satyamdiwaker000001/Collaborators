@@ -2,6 +2,18 @@ import { z } from 'zod';
 import { ALL_ROLES, type Role } from '../../../common/auth/roles.js';
 import { ALL_ACCOUNT_STATUSES, type AccountStatus } from '../domain/user.types.js';
 
+const OptionalProfileUrlSchema = z
+  .string()
+  .trim()
+  .max(500)
+  .transform((val) => (val === '' ? null : val))
+  .nullable()
+  .refine(
+    (val) => val === null || /^https?:\/\/.+/i.test(val),
+    { message: 'URL must start with http:// or https://' },
+  )
+  .optional();
+
 /**
  * Validation schema for admin creating or inviting an application user (Developer, Mentor, or Candidate).
  * Self-assignment or direct creation of ADMIN role is explicitly blocked.
@@ -13,6 +25,8 @@ export const CreateUserSchema = z.object({
   displayName: z.string().trim().max(150).optional().nullable(),
   phone: z.string().trim().max(25).optional().nullable(),
   bio: z.string().trim().max(1000).optional().nullable(),
+  githubUrl: OptionalProfileUrlSchema,
+  linkedinUrl: OptionalProfileUrlSchema,
   profileImageRef: z.string().trim().max(500).optional().nullable(),
   joiningDate: z.string().min(1, 'Joining date is required'),
   role: z
@@ -34,6 +48,8 @@ export const UpdateProfileSchema = z.object({
   displayName: z.string().trim().max(150).optional().nullable(),
   phone: z.string().trim().max(25).optional().nullable(),
   bio: z.string().trim().max(1000).optional().nullable(),
+  githubUrl: OptionalProfileUrlSchema,
+  linkedinUrl: OptionalProfileUrlSchema,
   profileImageRef: z.string().trim().max(500).optional().nullable(),
 });
 

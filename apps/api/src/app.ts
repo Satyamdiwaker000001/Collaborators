@@ -25,6 +25,7 @@ import { defaultProvisioningRouter } from './modules/provisioning/routes/provisi
 import { defaultNotificationRouter } from './modules/notifications/routes/notification.routes.js';
 import { defaultNoticeRouter } from './modules/notifications/routes/notice.routes.js';
 import { defaultPublicRecruitmentRouter } from './modules/recruitment/routes/public-recruitment.routes.js';
+import { defaultPublicMembersRouter } from './modules/users/routes/public-members.routes.js';
 import { defaultAuthMiddleware } from './common/auth/auth.middleware.js';
 import { notFoundHandler } from './middleware/not-found.middleware.js';
 import { errorHandler } from './middleware/error.middleware.js';
@@ -136,6 +137,7 @@ app.use('/api/v1/provisioning', defaultProvisioningRouter);
 app.use('/api/v1/notifications', defaultNotificationRouter);
 app.use('/api/v1/notices', defaultNoticeRouter);
 app.use('/api/v1/public/recruitment', defaultPublicRecruitmentRouter);
+app.use('/api/v1/public/members', defaultPublicMembersRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

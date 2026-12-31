@@ -7,6 +7,7 @@ import { PersonalFilesSection } from './PersonalFilesSection';
 import { ChangePasswordSection } from './ChangePasswordSection';
 import { GitHubAvatarSection } from './GitHubAvatarSection';
 import { ProfileAvatarUploadSection } from './ProfileAvatarUploadSection';
+import { ProfileLinksSection } from './ProfileLinksSection';
 
 interface ActiveSessionItem {
   sessionId: string;
@@ -266,6 +267,8 @@ export const SettingsPage: React.FC = () => {
           )}
         </CardContent>
       </Card>
+
+      <ProfileLinksSection />
 
       <GitHubAvatarSection />
 

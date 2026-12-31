@@ -7,6 +7,8 @@ import {
   ArrowUpRight,
   CheckCircle2,
   FileText,
+  Github,
+  Linkedin,
   Mail,
   Menu,
   Search,
@@ -14,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { BrandMark } from '@/components/shared/BrandMark';
+import { usePublicMembers, type PublicMember } from '@/services/api/publicMembersService';
 import {
   usePublicOpenDrives,
   usePublicPortalStatus,
@@ -76,26 +79,14 @@ const FOUNDERS_OF_SDC = [
   },
 ] as const;
 
-const MEMBER_DIVISIONS = ['All', 'Frontend', 'Backend', 'UI/UX', 'DevOps'] as const;
+const MEMBER_FILTERS = ['All', 'Active', 'Inactive', 'Mentor', 'Developer'] as const;
 
-const SDC_MEMBERS: ReadonlyArray<{
-  id: string;
-  initials: string;
-  photoUrl?: string;
-  name: string;
-  role: string;
-  division: Exclude<(typeof MEMBER_DIVISIONS)[number], 'All'>;
-  github?: string;
-}> = [
-  { id: 'SDC-01', initials: 'M1', name: 'Member One', role: 'Core Developer', division: 'Frontend', github: 'https://github.com' },
-  { id: 'SDC-02', initials: 'M2', name: 'Member Two', role: 'API Engineer', division: 'Backend', github: 'https://github.com' },
-  { id: 'SDC-03', initials: 'M3', name: 'Member Three', role: 'Product Designer', division: 'UI/UX', github: 'https://github.com' },
-  { id: 'SDC-04', initials: 'M4', name: 'Member Four', role: 'Site Reliability', division: 'DevOps', github: 'https://github.com' },
-  { id: 'SDC-05', initials: 'M5', name: 'Member Five', role: 'React Engineer', division: 'Frontend', github: 'https://github.com' },
-  { id: 'SDC-06', initials: 'M6', name: 'Member Six', role: 'Database Engineer', division: 'Backend', github: 'https://github.com' },
-  { id: 'SDC-07', initials: 'M7', name: 'Member Seven', role: 'UI Engineer', division: 'UI/UX', github: 'https://github.com' },
-  { id: 'SDC-08', initials: 'M8', name: 'Member Eight', role: 'CI/CD Specialist', division: 'DevOps', github: 'https://github.com' },
-];
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'SD';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
 
 const ORGANIZATIONS = [
   {
@@ -185,9 +176,10 @@ const inputCls =
 
 export const LandingPage: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeDiv, setActiveDiv] = useState<(typeof MEMBER_DIVISIONS)[number]>('All');
+  const [activeFilter, setActiveFilter] = useState<(typeof MEMBER_FILTERS)[number]>('All');
   const [memberQuery, setMemberQuery] = useState('');
 
+  const { data: liveMembers = [], isLoading: loadingMembers } = usePublicMembers();
   const { data: drivesRes, isLoading: loadingDrives } = usePublicOpenDrives();
   const { data: portalStatus } = usePublicPortalStatus();
   const { mutate: submitApp, isPending: isSubmitting } = useSubmitCandidateApplication();
@@ -227,15 +219,21 @@ export const LandingPage: React.FC = () => {
 
   const activeDrive = openDrives.find((d) => d.id === selectedDriveId) || openDrives[0] || null;
 
-  const filteredMembers = SDC_MEMBERS.filter((m) => {
-    const divOk = activeDiv === 'All' || m.division === activeDiv;
+  const filteredMembers = liveMembers.filter((m: PublicMember) => {
+    const filterOk =
+      activeFilter === 'All' ||
+      (activeFilter === 'Active' && m.status === 'ACTIVE') ||
+      (activeFilter === 'Inactive' && m.status === 'INACTIVE') ||
+      (activeFilter === 'Mentor' && m.role === 'MENTOR') ||
+      (activeFilter === 'Developer' && m.role === 'DEVELOPER');
     const q = memberQuery.trim().toLowerCase();
     const qOk =
       !q ||
       m.name.toLowerCase().includes(q) ||
       m.role.toLowerCase().includes(q) ||
-      m.division.toLowerCase().includes(q);
-    return divOk && qOk;
+      (m.bio && m.bio.toLowerCase().includes(q)) ||
+      (m.department && m.department.toLowerCase().includes(q));
+    return filterOk && qOk;
   });
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -693,24 +691,24 @@ export const LandingPage: React.FC = () => {
                 Members of Software Development Cell
               </h2>
               <p className="text-sm text-[#6b6b66]">
-                Developers, designers, and engineers contributing across active projects.
+                Active and inactive mentors and developers of the Software Development Cell.
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
               <div className="flex flex-wrap items-center gap-1 rounded-full bg-white border border-black/[0.06] p-1">
-                {MEMBER_DIVISIONS.map((div) => (
+                {MEMBER_FILTERS.map((flt) => (
                   <button
-                    key={div}
+                    key={flt}
                     type="button"
-                    onClick={() => setActiveDiv(div)}
+                    onClick={() => setActiveFilter(flt)}
                     className={`h-8 rounded-full px-3.5 text-xs font-medium transition-colors cursor-pointer ${
-                      activeDiv === div
+                      activeFilter === flt
                         ? 'bg-[#111111] text-white'
                         : 'text-[#6b6b66] hover:text-[#111111]'
                     }`}
                   >
-                    {div}
+                    {flt}
                   </button>
                 ))}
               </div>
@@ -728,58 +726,126 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
 
-          {filteredMembers.length === 0 ? (
+          {loadingMembers ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {[0, 1, 2, 3].map((idx) => (
+                <div
+                  key={idx}
+                  className="rounded-3xl bg-white border border-black/[0.05] overflow-hidden animate-pulse"
+                >
+                  <div className="aspect-[5/4] w-full bg-[#ecece7]" />
+                  <div className="p-5 space-y-2.5">
+                    <div className="h-4 w-2/3 rounded bg-[#ecece7]" />
+                    <div className="h-3 w-1/2 rounded bg-[#f3f3ef]" />
+                    <div className="h-3 w-full rounded bg-[#f3f3ef]" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : filteredMembers.length === 0 ? (
             <div className="rounded-3xl bg-white border border-black/[0.05] p-12 text-center text-sm text-[#6b6b66]">
-              No members match that filter.
+              {liveMembers.length === 0
+                ? 'Member profiles will appear here once members are onboarded.'
+                : 'No members match that filter.'}
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {filteredMembers.map((m) => (
-                <article
-                  key={m.id}
-                  className="group rounded-3xl bg-white border border-black/[0.05] overflow-hidden flex flex-col shadow-[0_10px_30px_-18px_rgba(17,17,17,0.14)] hover:-translate-y-0.5 hover:border-black/[0.14] transition-all"
-                >
-                  {/* Profile Photo / Avatar Header */}
-                  <div className="relative aspect-[5/4] w-full bg-gradient-to-br from-[#ecece7] via-[#f4f4f0] to-[#e4eae6] flex items-center justify-center overflow-hidden">
-                    {m.photoUrl ? (
-                      <img
-                        src={m.photoUrl}
-                        alt={m.name}
-                        className="h-full w-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
-                      />
-                    ) : (
-                      <span className="h-16 w-16 rounded-full bg-[#111111] text-white flex items-center justify-center text-lg font-medium shadow-md">
-                        {m.initials}
-                      </span>
-                    )}
-                    <span className="absolute top-3.5 right-3.5 rounded-full bg-white/90 backdrop-blur-xs px-2.5 py-0.5 text-[10px] font-medium text-[#111111] shadow-2xs">
-                      {m.division}
-                    </span>
-                  </div>
+              {filteredMembers.map((m) => {
+                const isMentor = m.role === 'MENTOR';
+                const showGithub = !isMentor && Boolean(m.githubUrl);
+                const showLinkedin = Boolean(m.linkedinUrl);
 
-                  {/* Card Body */}
-                  <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                    <div className="space-y-0.5">
-                      <h3 className="text-base font-semibold tracking-[-0.015em] text-[#111111]">
-                        {m.name}
-                      </h3>
-                      <p className="text-xs text-[#6b6b66]">{m.role}</p>
+                return (
+                  <article
+                    key={m.id}
+                    className={`group rounded-3xl bg-white border border-black/[0.05] overflow-hidden flex flex-col shadow-[0_10px_30px_-18px_rgba(17,17,17,0.14)] hover:-translate-y-0.5 hover:border-black/[0.14] transition-all ${
+                      m.status === 'INACTIVE' ? 'opacity-90' : ''
+                    }`}
+                  >
+                    {/* Profile Photo / Avatar Header */}
+                    <div className="relative aspect-[5/4] w-full bg-gradient-to-br from-[#ecece7] via-[#f4f4f0] to-[#e4eae6] flex items-center justify-center overflow-hidden">
+                      {m.avatarUrl ? (
+                        <img
+                          src={m.avatarUrl}
+                          alt={m.name}
+                          className={`h-full w-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300 ${
+                            m.status === 'INACTIVE' ? 'grayscale-[35%]' : ''
+                          }`}
+                        />
+                      ) : (
+                        <span className="h-16 w-16 rounded-full bg-[#111111] text-white flex items-center justify-center text-lg font-medium shadow-md">
+                          {getInitials(m.name)}
+                        </span>
+                      )}
+
+                      <span
+                        className={`absolute top-3.5 left-3.5 rounded-full backdrop-blur-xs px-2.5 py-0.5 text-[10px] font-medium shadow-2xs ${
+                          m.status === 'ACTIVE'
+                            ? 'bg-[#ecfdf5]/95 text-[#0f5132]'
+                            : 'bg-white/90 text-[#6b6b66]'
+                        }`}
+                      >
+                        {m.status === 'ACTIVE' ? 'Active' : 'Inactive'}
+                      </span>
+
+                      <span className="absolute top-3.5 right-3.5 rounded-full bg-white/90 backdrop-blur-xs px-2.5 py-0.5 text-[10px] font-medium text-[#111111] shadow-2xs">
+                        {isMentor ? 'Mentor' : 'Developer'}
+                      </span>
                     </div>
 
-                    {m.github && (
-                      <a
-                        href={m.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center justify-between pt-3 border-t border-black/[0.06] text-xs font-medium text-[#6b6b66] group-hover:text-[#0f5132] transition-colors"
-                      >
-                        <span>GitHub</span>
-                        <ArrowUpRight className="w-4 h-4" />
-                      </a>
-                    )}
-                  </div>
-                </article>
-              ))}
+                    {/* Card Body */}
+                    <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                      <div className="space-y-1.5">
+                        <h3 className="text-base font-semibold tracking-[-0.015em] text-[#111111]">
+                          {m.name}
+                        </h3>
+                        <p className="text-xs font-medium text-[#0f5132]">
+                          {isMentor ? 'Mentor' : 'Developer'}
+                          {m.department ? ` · ${m.department}` : ''}
+                        </p>
+                        {m.bio ? (
+                          <p className="text-xs text-[#6b6b66] leading-relaxed line-clamp-3">
+                            {m.bio}
+                          </p>
+                        ) : (
+                          <p className="text-xs text-[#9a9a94] italic">
+                            Member of Software Development Cell
+                          </p>
+                        )}
+                      </div>
+
+                      {(showGithub || showLinkedin) && (
+                        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-black/[0.06]">
+                          {showGithub && m.githubUrl && (
+                            <a
+                              href={m.githubUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-black/[0.1] bg-[#f7f7f5] px-3 text-[11px] font-medium text-[#111111] hover:bg-[#111111] hover:text-white transition-colors"
+                            >
+                              <Github className="w-3.5 h-3.5" />
+                              <span>GitHub</span>
+                              <ArrowUpRight className="w-3 h-3" />
+                            </a>
+                          )}
+                          {showLinkedin && m.linkedinUrl && (
+                            <a
+                              href={m.linkedinUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#0a66c2]/20 bg-[#eef5fb] px-3 text-[11px] font-medium text-[#0a66c2] hover:bg-[#0a66c2] hover:text-white transition-colors"
+                            >
+                              <Linkedin className="w-3.5 h-3.5" />
+                              <span>LinkedIn</span>
+                              <ArrowUpRight className="w-3 h-3" />
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           )}
         </section>

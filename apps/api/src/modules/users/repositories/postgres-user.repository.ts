@@ -20,6 +20,8 @@ export class PostgresUserRepository implements IUserRepository {
       phone: u.phone || null,
       profileImageRef: u.avatar_path || null,
       bio: u.user_profiles?.bio || null,
+      githubUrl: u.user_profiles?.github_url || null,
+      linkedinUrl: u.user_profiles?.linkedin_url || null,
       role: u.role as Role,
       accountStatus: u.account_status,
       joiningDate: u.joined_at || u.created_at,
@@ -209,6 +211,24 @@ export class PostgresUserRepository implements IUserRepository {
     if (updates.accountStatus) data.account_status = this.normalizeDbAccountStatus(updates.accountStatus);
     if (updates.phone !== undefined) data.phone = updates.phone;
     if (updates.profileImageRef !== undefined) data.avatar_path = updates.profileImageRef;
+
+    const profileUpdates: { bio?: string | null; github_url?: string | null; linkedin_url?: string | null } = {};
+    if (updates.bio !== undefined) profileUpdates.bio = updates.bio;
+    if (updates.githubUrl !== undefined) profileUpdates.github_url = updates.githubUrl;
+    if (updates.linkedinUrl !== undefined) profileUpdates.linkedin_url = updates.linkedinUrl;
+
+    if (Object.keys(profileUpdates).length > 0) {
+      data.user_profiles = {
+        upsert: {
+          create: {
+            bio: profileUpdates.bio ?? null,
+            github_url: profileUpdates.github_url ?? null,
+            linkedin_url: profileUpdates.linkedin_url ?? null,
+          },
+          update: profileUpdates,
+        },
+      };
+    }
 
     const updated = await prisma.public_users.update({
       where: { id },

@@ -129,6 +129,8 @@ export class UserService {
     if (dto.displayName !== undefined) updates.displayName = dto.displayName;
     if (dto.phone !== undefined) updates.phone = dto.phone;
     if (dto.bio !== undefined) updates.bio = dto.bio;
+    if (dto.githubUrl !== undefined) updates.githubUrl = dto.githubUrl;
+    if (dto.linkedinUrl !== undefined) updates.linkedinUrl = dto.linkedinUrl;
     if (dto.profileImageRef !== undefined) updates.profileImageRef = dto.profileImageRef;
 
     // Only Admin can update roles

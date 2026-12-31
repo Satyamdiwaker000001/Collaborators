@@ -30,6 +30,8 @@ export interface User {
   phone: string | null;
   profileImageRef: string | null;
   bio: string | null;
+  githubUrl?: string | null;
+  linkedinUrl?: string | null;
   role: Role;
   accountStatus: AccountStatus;
   joiningDate?: Date | string | null;
@@ -52,6 +54,8 @@ export type UserResponse = {
   phone: string | null;
   profileImageRef: string | null;
   bio: string | null;
+  githubUrl: string | null;
+  linkedinUrl: string | null;
   role: Role;
   accountStatus: AccountStatus;
   createdAt: string;
@@ -70,6 +74,8 @@ export function toUserResponse(user: User): UserResponse {
     phone: user.phone,
     profileImageRef: user.profileImageRef,
     bio: user.bio,
+    githubUrl: user.githubUrl ?? null,
+    linkedinUrl: user.linkedinUrl ?? null,
     role: user.role,
     accountStatus: user.accountStatus,
     createdAt: user.createdAt.toISOString(),
