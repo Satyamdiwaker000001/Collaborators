@@ -1,4 +1,5 @@
 import { defaultCandidateSessionService, CandidateSessionService } from "../../../common/auth/candidate-session.service.js";
+import { defaultCacheService } from '../../../infrastructure/cache/cache.service.js';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { AppError } from '../../../utils/app-error.js';
 import { SpreadsheetExporter } from '../utils/spreadsheet-exporter.js';
@@ -298,8 +299,14 @@ export class AssessmentService {
       throw new AppError(409, `Clock time collision: Candidate ${dto.candidateEmail} currently has another active exam in progress. Only one exam can be taken at a given time.`);
     }
 
-    // Generate secure email-bound 8-character alphanumeric passcode
+    // Generate secure email-bound 8-character alphanumeric passcode & mirror to Redis OTK store
     const accessPasscode = randomBytes(4).toString('hex').toUpperCase();
+    const normalizedEmail = dto.candidateEmail.toLowerCase().trim();
+    void defaultCacheService.set(
+      `otk:exam-passkey:${normalizedEmail}:${accessPasscode}`,
+      { assessmentId: dto.assessmentId, email: normalizedEmail, createdAt: Date.now() },
+      24 * 60 * 60, // 24-hour TTL
+    );
 
     const assignment = await this.assessmentRepository.createAssignment({
       assessmentId: dto.assessmentId,
