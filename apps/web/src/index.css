@@ -508,3 +508,18 @@ body,
 .dark .hover\:bg-\[\#f2f2f0\]:hover {
   background-color: #222222;
 }
+
+/* Ensure any solid black/dark background always has crisp white text & icons */
+.bg-\[\#111111\],
+.bg-black,
+.dark .bg-\[\#111111\],
+.dark .bg-black {
+  color: #ffffff;
+}
+
+.bg-\[\#111111\] svg,
+.bg-black svg,
+.dark .bg-\[\#111111\] svg,
+.dark .bg-black svg {
+  color: #ffffff;
+}
