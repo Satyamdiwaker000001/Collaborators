@@ -512,15 +512,18 @@ body,
 
 /* Ensure any solid black/dark background always has crisp white text & icons */
 .bg-\[\#111111\],
-.bg-black,
-.dark .bg-\[\#111111\],
-.dark .bg-black {
+.bg-black {
   color: #ffffff;
 }
 
 .bg-\[\#111111\] svg,
-.bg-black svg,
-.dark .bg-\[\#111111\] svg,
-.dark .bg-black svg {
+.bg-black svg {
   color: #ffffff;
+}
+
+/* When a light-mode black element switches to white in dark mode, force black text & icons */
+.dark .dark\:bg-white,
+.dark .dark\:bg-white svg {
+  color: #0a0a0a !important;
+  stroke: #0a0a0a !important;
 }
