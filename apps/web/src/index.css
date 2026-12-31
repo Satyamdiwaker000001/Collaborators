@@ -117,7 +117,18 @@
   .dark .atrium-grad-green svg,
   .dark .atrium-grad-orange svg,
   .dark .atrium-grad-violet svg {
-    color: #111111;
+    color: #ffffff;
+  }
+
+  .atrium-grad-green .rounded-full,
+  .atrium-grad-orange .rounded-full,
+  .atrium-grad-violet .rounded-full,
+  .dark .atrium-grad-green .rounded-full,
+  .dark .atrium-grad-orange .rounded-full,
+  .dark .atrium-grad-violet .rounded-full {
+    background-color: #111111 !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
   }
 
   /* Strict Brand Logo Text Rules (never overridden by parent or utility classes) */
