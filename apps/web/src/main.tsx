@@ -14,6 +14,12 @@ if (import.meta.env.PROD) {
     );
   }
 
+  // Block browser Back / Forward navigation buttons across all pages
+  window.history.pushState(null, '', window.location.href);
+  window.addEventListener('popstate', () => {
+    window.history.pushState(null, '', window.location.href);
+  });
+
   // Prevent iframe embedding / clickjacking clones
   if (window.top && window.top !== window.self) {
     try {
