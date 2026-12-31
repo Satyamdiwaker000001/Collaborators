@@ -85,12 +85,15 @@ export const GitHubAvatarSection: React.FC = () => {
   return (
     <Card className="border-slate-200/90 shadow-xs">
       <CardHeader>
-        <div className="flex items-center gap-2">
-          <Github className="w-5 h-5 text-[#111111]" />
-          <CardTitle>Live GitHub Profile Photo</CardTitle>
+        <div className="flex flex-wrap items-center gap-2">
+          <Github className="w-5 h-5 text-[#111111] dark:text-white" />
+          <CardTitle>GitHub Profile Photo</CardTitle>
+          <span className="inline-flex items-center rounded-full bg-[#ecfdf5] border border-[#bbf7d0] px-2.5 py-0.5 text-[11px] font-medium text-[#0f5132]">
+            Recommended
+          </span>
         </div>
         <CardDescription>
-          Connect your GitHub username so your profile photo updates automatically whenever you change it on GitHub.
+          Enter your GitHub username or profile link — your photo updates automatically whenever you change it on GitHub and uses zero storage.
         </CardDescription>
       </CardHeader>
       <CardContent>

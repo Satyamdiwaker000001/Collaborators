@@ -267,9 +267,9 @@ export const SettingsPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      <ProfileAvatarUploadSection />
-
       <GitHubAvatarSection />
+
+      <ProfileAvatarUploadSection />
 
       <ChangePasswordSection />
 
