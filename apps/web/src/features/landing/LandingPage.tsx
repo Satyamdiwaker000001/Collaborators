@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { BrandMark } from '@/components/shared/BrandMark';
 import { usePublicMembers, type PublicMember } from '@/services/api/publicMembersService';
+import { usePublicProjects, type PublicProject } from '@/services/api/publicProjectsService';
 import {
   usePublicOpenDrives,
   usePublicPortalStatus,
@@ -131,6 +132,7 @@ const NAV_LINKS = [
   { href: '#head', label: 'Head' },
   { href: '#founders', label: 'Founders' },
   { href: '#members', label: 'Members' },
+  { href: '#projects', label: 'Projects' },
   { href: '#apply', label: 'Apply' },
 ] as const;
 
@@ -188,6 +190,7 @@ export const LandingPage: React.FC = () => {
   const [memberQuery, setMemberQuery] = useState('');
 
   const { data: liveMembers = [], isLoading: loadingMembers } = usePublicMembers();
+  const { data: completedProjects = [] } = usePublicProjects();
   const { data: drivesRes, isLoading: loadingDrives } = usePublicOpenDrives();
   const { data: portalStatus } = usePublicPortalStatus();
   const { mutate: submitApp, isPending: isSubmitting } = useSubmitCandidateApplication();
@@ -205,7 +208,12 @@ export const LandingPage: React.FC = () => {
       drives.some((d) => d.phase === 'ASSESSMENT' || d.hasScheduledExam),
   );
 
-  const visibleNavLinks = NAV_LINKS.filter((item) => item.href !== '#apply' || hasLiveDrive);
+  const hasCompletedProjects = completedProjects.length > 0;
+  const visibleNavLinks = NAV_LINKS.filter(
+    (item) =>
+      (item.href !== '#apply' || hasLiveDrive) &&
+      (item.href !== '#projects' || hasCompletedProjects),
+  );
 
   const [selectedDriveId, setSelectedDriveId] = useState('');
   const [fullName, setFullName] = useState('');
@@ -857,6 +865,106 @@ export const LandingPage: React.FC = () => {
             </div>
           )}
         </section>
+
+        {/* 6. COMPLETED PROJECTS SHOWCASE (Only rendered when at least one project is COMPLETED) */}
+        {hasCompletedProjects && (
+          <section id="projects" className="w-full px-5 sm:px-8 lg:px-14 py-16 sm:py-24 bg-[#f3f3ef] space-y-10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-2">
+                <p className="text-xs font-medium text-[#0f5132]">Delivered Work</p>
+                <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#111111]">
+                  Completed Projects
+                </h2>
+              </div>
+              <p className="text-sm text-[#6b6b66] max-w-sm">
+                Finished software built and shipped by Software Development Cell teams.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {completedProjects.map((project: PublicProject) => (
+                <article
+                  key={project.id}
+                  className="rounded-3xl bg-white border border-black/[0.06] p-6 flex flex-col justify-between gap-5 shadow-[0_10px_30px_-18px_rgba(17,17,17,0.14)]"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center rounded-full bg-[#ecfdf5] border border-[#bbf7d0] px-2.5 py-0.5 text-[10px] font-semibold text-[#0f5132]">
+                        Completed
+                      </span>
+                      {project.completedAt && (
+                        <span className="text-[11px] text-[#6b6b66]">
+                          {new Date(project.completedAt).toLocaleDateString('en-US', {
+                            month: 'short',
+                            year: 'numeric',
+                          })}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <h3 className="text-lg font-semibold tracking-[-0.02em] text-[#111111]">
+                        {project.name}
+                      </h3>
+                      {project.description && (
+                        <p className="text-xs text-[#52524e] leading-relaxed">
+                          {project.description}
+                        </p>
+                      )}
+                    </div>
+
+                    {project.teams.length > 0 && (
+                      <div className="space-y-3 pt-3 border-t border-black/[0.06]">
+                        {project.teams.map((team, idx) => (
+                          <div key={`${project.id}-${team.name}-${idx}`} className="space-y-1.5 text-xs">
+                            <p className="font-semibold text-[#111111]">
+                              Team: {team.name}
+                            </p>
+                            {team.description && (
+                              <p className="text-[11px] text-[#6b6b66] leading-relaxed">
+                                {team.description}
+                              </p>
+                            )}
+                            {team.mentors.length > 0 && (
+                              <p className="text-[#52524e]">
+                                <span className="font-medium text-[#111111]">Mentor:</span>{' '}
+                                {team.mentors.join(', ')}
+                              </p>
+                            )}
+                            {team.teamLeader && (
+                              <p className="text-[#52524e]">
+                                <span className="font-medium text-[#111111]">Team Leader:</span>{' '}
+                                {team.teamLeader}
+                              </p>
+                            )}
+                            {team.developers.length > 0 && (
+                              <p className="text-[#52524e]">
+                                <span className="font-medium text-[#111111]">Developers:</span>{' '}
+                                {team.developers.join(', ')}
+                              </p>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[#111111] px-5 text-xs font-medium text-white hover:bg-[#27272a] transition-colors"
+                    >
+                      <span>Live Project</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* 6. APPLY TO JOIN FORM (Only rendered when at least one drive is open) */}
         {hasLiveDrive && (
