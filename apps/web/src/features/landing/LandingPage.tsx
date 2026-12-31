@@ -1171,7 +1171,7 @@ export const LandingPage: React.FC = () => {
                   className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-xs font-medium text-[#111111] hover:bg-[#f3f3ef] transition-colors"
                 >
                   Member Login
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#111111]" stroke="#111111" />
                 </Link>
                 {hasScheduledExam && (
                   <Link
