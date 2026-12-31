@@ -98,6 +98,7 @@ const SDC_MEMBERS: ReadonlyArray<{
 const ORGANIZATIONS = [
   {
     code: 'RBMI',
+    logoUrl: '/organizations/RBMI.svg',
     tier: 'Parent Group',
     name: 'RBMI Group of Institutions',
     summary:
@@ -105,6 +106,8 @@ const ORGANIZATIONS = [
   },
   {
     code: 'RBCET',
+    logoUrl:
+      'https://frfzucbqqeyngpywxgot.supabase.co/storage/v1/object/public/public-photos/organizations/RBCET.jpg',
     tier: 'Engineering Institute',
     name: 'RBCET',
     summary:
@@ -112,6 +115,7 @@ const ORGANIZATIONS = [
   },
   {
     code: 'NC',
+    logoUrl: '',
     tier: 'Technical Society',
     name: 'Nucleus Cell',
     summary:
@@ -119,6 +123,8 @@ const ORGANIZATIONS = [
   },
   {
     code: 'SDC',
+    logoUrl:
+      'https://frfzucbqqeyngpywxgot.supabase.co/storage/v1/object/public/public-photos/organizations/sdc_logo.png',
     tier: 'Engineering Unit',
     name: 'Software Development Cell',
     summary:
@@ -501,10 +507,20 @@ export const LandingPage: React.FC = () => {
                   } ${!isFirst ? '-ml-5' : ''} ${bgColors[idx] || bgColors[0]} transition-transform duration-200 hover:-translate-y-0.5`}
                 >
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex h-8 px-3 items-center justify-center rounded-full bg-white/15 text-[11px] font-semibold tracking-wider text-white">
-                        {org.code}
-                      </span>
+                    <div className="flex items-center justify-between gap-3">
+                      {org.logoUrl ? (
+                        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm overflow-hidden">
+                          <img
+                            src={org.logoUrl}
+                            alt={`${org.name} logo`}
+                            className="h-full w-full object-contain"
+                          />
+                        </span>
+                      ) : (
+                        <span className="inline-flex h-11 px-3 items-center justify-center rounded-xl bg-white/15 text-xs font-semibold tracking-wider text-white">
+                          {org.code}
+                        </span>
+                      )}
                       <span className="text-[11px] font-medium text-white/65">
                         0{idx + 1} · {org.tier}
                       </span>
@@ -525,9 +541,19 @@ export const LandingPage: React.FC = () => {
               <React.Fragment key={org.code}>
                 <article className="rounded-3xl bg-white border border-black/[0.06] p-6 space-y-3 shadow-[0_8px_24px_-16px_rgba(17,17,17,0.12)]">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-9 px-3.5 items-center justify-center rounded-full bg-[#111111] text-white text-xs font-semibold tracking-wide">
-                      {org.code}
-                    </span>
+                    {org.logoUrl ? (
+                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f3f3ef] border border-black/[0.06] p-1.5 overflow-hidden">
+                        <img
+                          src={org.logoUrl}
+                          alt={`${org.name} logo`}
+                          className="h-full w-full object-contain"
+                        />
+                      </span>
+                    ) : (
+                      <span className="inline-flex h-10 px-3.5 items-center justify-center rounded-full bg-[#111111] text-white text-xs font-semibold tracking-wide">
+                        {org.code}
+                      </span>
+                    )}
                     <span className="rounded-full bg-[#f3f3ef] px-2.5 py-0.5 text-[10px] font-medium text-[#6b6b66]">
                       0{idx + 1} · {org.tier}
                     </span>
