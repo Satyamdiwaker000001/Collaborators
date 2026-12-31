@@ -144,7 +144,7 @@ export const Header: React.FC<HeaderProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between bg-[#f2f2f0]/85 dark:bg-[#0e0e10]/85 backdrop-blur-md border-b border-black/[0.05] dark:border-white/[0.07] px-4 sm:px-6 lg:px-8 select-none transition-colors">
+    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between bg-[#f2f2f0]/85 dark:bg-[#09090b]/80 backdrop-blur-xl border-b border-black/[0.05] dark:border-white/[0.07] px-4 sm:px-6 lg:px-8 select-none transition-colors">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
@@ -171,7 +171,7 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={toggleTheme}
           aria-label={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}
           title={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.06] dark:border-white/10 bg-white dark:bg-[#161619] text-[#6b6b66] dark:text-zinc-300 hover:text-[#111111] dark:hover:text-white hover:border-black/[0.12] dark:hover:border-white/20 transition-all cursor-pointer"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.06] dark:border-white/[0.1] bg-white dark:bg-[#121215] text-[#6b6b66] dark:text-zinc-300 hover:text-[#111111] dark:hover:text-white hover:border-black/[0.12] dark:hover:border-emerald-400/35 transition-all cursor-pointer"
         >
           {resolvedTheme === 'dark' ? (
             <Sun className="w-4 h-4 text-amber-400" />
@@ -187,8 +187,8 @@ export const Header: React.FC<HeaderProps> = ({
           aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ''}`}
           className={`relative flex h-9 w-9 items-center justify-center rounded-full border transition-all cursor-pointer ${
             location.pathname.startsWith('/notifications')
-              ? 'bg-[#111111] text-white border-[#111111] dark:bg-white dark:text-[#111111] dark:border-white'
-              : 'bg-white dark:bg-[#161619] text-[#6b6b66] dark:text-zinc-300 border-black/[0.06] dark:border-white/10 hover:text-[#111111] dark:hover:text-white hover:border-black/[0.12] dark:hover:border-white/20'
+              ? 'bg-[#111111] text-white border-[#111111] dark:bg-white dark:text-[#09090b] dark:border-white'
+              : 'bg-white dark:bg-[#121215] text-[#6b6b66] dark:text-zinc-300 border-black/[0.06] dark:border-white/[0.1] hover:text-[#111111] dark:hover:text-white hover:border-black/[0.12] dark:hover:border-emerald-400/35'
           }`}
         >
           <Bell className="w-4 h-4" />
@@ -207,7 +207,7 @@ export const Header: React.FC<HeaderProps> = ({
           trigger={
             <button
               type="button"
-              className="flex items-center gap-2 rounded-full border border-black/[0.06] dark:border-white/10 bg-white dark:bg-[#161619] pl-1.5 pr-3 py-1 hover:border-black/[0.14] dark:hover:border-white/20 transition-all cursor-pointer text-left"
+              className="flex items-center gap-2 rounded-full border border-black/[0.06] dark:border-white/[0.1] bg-white dark:bg-[#121215] pl-1.5 pr-3 py-1 hover:border-black/[0.14] dark:hover:border-emerald-400/35 transition-all cursor-pointer text-left"
             >
               <Avatar
                 size="sm"

@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 
 export const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
   ({ className, ...props }, ref) => (
-    <div className="relative w-full overflow-x-auto rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] shadow-[0_2px_12px_-4px_rgba(17,17,17,0.04)] dark:shadow-none">
+    <div className="relative w-full overflow-x-auto rounded-3xl border border-black/[0.05] dark:border-white/[0.09] bg-white dark:bg-[#121215] shadow-[0_2px_12px_-4px_rgba(17,17,17,0.04)] dark:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.04)]">
       <table ref={ref} className={cn('w-full text-left text-sm border-collapse', className)} {...props} />
     </div>
   ),
@@ -15,7 +15,7 @@ export const TableHeader = React.forwardRef<HTMLTableSectionElement, React.HTMLA
     <thead
       ref={ref}
       className={cn(
-        'bg-[#f7f7f5]/80 dark:bg-white/[0.03] border-b border-black/[0.06] dark:border-white/10 text-[11px] font-medium text-[#6b6b66] dark:text-zinc-400 uppercase tracking-wider',
+        'bg-[#f7f7f5]/80 dark:bg-white/[0.03] border-b border-black/[0.06] dark:border-white/[0.08] text-[11px] font-medium text-[#6b6b66] dark:text-zinc-400 uppercase tracking-wider',
         className,
       )}
       {...props}
