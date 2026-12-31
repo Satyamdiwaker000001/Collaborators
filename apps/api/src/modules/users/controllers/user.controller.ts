@@ -11,6 +11,17 @@ import {
 import { AppError } from '../../../utils/app-error.js';
 import { Roles } from '../../../common/auth/roles.js';
 import { parseMembersFromUploadedFile } from '../utils/member-file-parser.js';
+import { createClient } from '@supabase/supabase-js';
+
+const AVATAR_BUCKET = 'public-photos';
+const AVATAR_MIN_BYTES = 1024; // 1 KB non-empty guard
+const AVATAR_MAX_BYTES = 150 * 1024; // 150 KB strict storage cap
+const ALLOWED_AVATAR_MIMES: Record<string, string> = {
+  'image/webp': 'webp',
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/avif': 'avif',
+};
 
 export class UserController {
   constructor(private readonly userService: UserService) {}
@@ -153,6 +164,102 @@ export class UserController {
       res.status(200).json({
         success: true,
         data: updated,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  /**
+   * POST /api/v1/users/me/avatar
+   * Upload profile photo (<= 150 KB) to Supabase public-photos under role-specific folder.
+   * Overwrites existing file for the user (upsert: true) to keep storage compact.
+   */
+  public uploadMyAvatar = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      if (!req.user) {
+        throw new AppError(401, 'Authentication required');
+      }
+
+      const rawBase64 = typeof req.body?.base64Data === 'string' ? req.body.base64Data : '';
+      const rawMime = typeof req.body?.mimeType === 'string' ? req.body.mimeType.toLowerCase().trim() : '';
+
+      if (!rawBase64) {
+        throw new AppError(400, 'Image data is required');
+      }
+
+      // Parse data URI prefix if present
+      let mimeType = rawMime;
+      let base64Payload = rawBase64;
+      const dataUriMatch = rawBase64.match(/^data:([^;]+);base64,(.+)$/s);
+      if (dataUriMatch) {
+        mimeType = dataUriMatch[1].toLowerCase().trim();
+        base64Payload = dataUriMatch[2];
+      }
+
+      const ext = ALLOWED_AVATAR_MIMES[mimeType];
+      if (!ext) {
+        throw new AppError(400, 'Only WebP, JPEG, PNG, or AVIF images are allowed');
+      }
+
+      const buffer = Buffer.from(base64Payload, 'base64');
+      if (buffer.length < AVATAR_MIN_BYTES) {
+        throw new AppError(400, 'Uploaded image is too small or corrupted');
+      }
+      if (buffer.length > AVATAR_MAX_BYTES) {
+        throw new AppError(
+          400,
+          `Profile image must be 150 KB or smaller (received ${Math.round(buffer.length / 1024)} KB)`,
+        );
+      }
+
+      const supabaseUrl = process.env.SUPABASE_URL?.trim();
+      const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+      if (!supabaseUrl || !serviceRoleKey) {
+        throw new AppError(500, 'Storage service is not configured');
+      }
+
+      const roleFolder =
+        req.user.role === Roles.MENTOR
+          ? 'members/mentor'
+          : req.user.role === Roles.DEVELOPER
+            ? 'members/developer'
+            : 'heads';
+      const objectPath = `${roleFolder}/${req.user.id}.${ext}`;
+
+      const sb = createClient(supabaseUrl, serviceRoleKey, {
+        auth: { autoRefreshToken: false, persistSession: false },
+      });
+
+      const { error: uploadErr } = await sb.storage
+        .from(AVATAR_BUCKET)
+        .upload(objectPath, buffer, {
+          contentType: mimeType,
+          upsert: true,
+          cacheControl: '3600',
+        });
+
+      if (uploadErr) {
+        throw new AppError(500, `Failed to upload profile photo: ${uploadErr.message}`);
+      }
+
+      const { data: pub } = sb.storage.from(AVATAR_BUCKET).getPublicUrl(objectPath);
+      const avatarUrl = `${pub.publicUrl}?v=${Date.now()}`;
+
+      const updated = await this.userService.updateUser(
+        req.user.id,
+        { profileImageRef: avatarUrl },
+        req.user,
+      );
+
+      res.status(200).json({
+        success: true,
+        data: {
+          profileImageRef: avatarUrl,
+          sizeBytes: buffer.length,
+          folder: roleFolder,
+          user: updated,
+        },
       });
     } catch (error) {
       next(error);

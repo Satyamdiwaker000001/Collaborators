@@ -6,6 +6,7 @@ import { Shield, User, Monitor, RefreshCw, LogOut, Clock } from 'lucide-react';
 import { PersonalFilesSection } from './PersonalFilesSection';
 import { ChangePasswordSection } from './ChangePasswordSection';
 import { GitHubAvatarSection } from './GitHubAvatarSection';
+import { ProfileAvatarUploadSection } from './ProfileAvatarUploadSection';
 
 interface ActiveSessionItem {
   sessionId: string;
@@ -265,6 +266,8 @@ export const SettingsPage: React.FC = () => {
           )}
         </CardContent>
       </Card>
+
+      <ProfileAvatarUploadSection />
 
       <GitHubAvatarSection />
 

@@ -32,6 +32,18 @@ export function createUserRouter(userController: UserController): Router {
   );
 
   /**
+   * POST /api/v1/users/me/avatar
+   * Upload own profile photo (<= 150 KB) into role-based Supabase public-photos folder.
+   */
+  router.post(
+    '/me/avatar',
+    requirePermission({
+      permission: Permissions.USERS_PROFILE_UPDATE_OWN,
+    }),
+    userController.uploadMyAvatar,
+  );
+
+  /**
    * GET /api/v1/users
    * List, search, filter, paginate users (Admin only).
    */
