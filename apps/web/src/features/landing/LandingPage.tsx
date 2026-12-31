@@ -1128,13 +1128,11 @@ export const LandingPage: React.FC = () => {
             {/* Brand */}
             <div className="md:col-span-5 space-y-3">
               <div className="inline-flex items-center gap-2.5">
-                <span className="h-8 w-8 rounded-[8px] bg-white text-[#111111] inline-flex items-center justify-center shrink-0">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M4 5H13.5V9H8V15H13.5V19H4V5Z" fill="currentColor" />
-                    <path d="M20 5H15.5V9H16V15H15.5V19H20V5Z" fill="currentColor" fillOpacity="0.42" />
-                    <rect x="10.5" y="10.5" width="7" height="3" fill="currentColor" />
-                  </svg>
-                </span>
+                <img
+                  src="/logo-dark.svg"
+                  alt="Collaborators"
+                  className="h-8 w-8 shrink-0"
+                />
                 <span className="text-lg font-semibold tracking-[-0.03em] text-white">
                   Collaborators
                 </span>
