@@ -55,7 +55,7 @@ export function createPublicProjectsRouter(): Router {
                     },
                   },
                   team_leader_assignments: {
-                    where: { ended_at: null },
+                    where: { revoked_at: null },
                     select: {
                       team_members: {
                         select: {
