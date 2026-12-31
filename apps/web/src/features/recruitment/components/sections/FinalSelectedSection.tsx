@@ -195,7 +195,7 @@ export const FinalSelectedSection: React.FC<FinalSelectedSectionProps> = ({
       />
 
       {/* Recruitment Status Header Bar */}
-      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] border border-emerald-200 bg-gradient-to-r from-emerald-50/40 via-white to-sky-50/40 p-5 shadow-xs">
+      <div className="rounded-3xl border border-black/[0.06] dark:border-[#262626] bg-[#f5f5f2] dark:bg-[#1a1a1a] p-5 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">

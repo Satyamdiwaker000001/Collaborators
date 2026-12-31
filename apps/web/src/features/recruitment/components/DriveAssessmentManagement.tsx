@@ -466,7 +466,7 @@ export const DriveAssessmentManagement: React.FC<DriveAssessmentManagementProps>
       </div>
 
       {/* 2. Shortlisted Candidates Overview Card for the Selected Drive */}
-      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] p-4 border border-black/[0.06] dark:border-white/10 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-gradient-to-r from-sky-50/50 via-white to-sky-50/30">
+      <div className="rounded-3xl border border-black/[0.06] dark:border-[#262626] bg-[#f5f5f2] dark:bg-[#1a1a1a] p-4 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#e8e8e4] flex items-center justify-center text-[#111111] font-bold">
             <Users className="w-5 h-5" />

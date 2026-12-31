@@ -47,7 +47,7 @@ export const OnboardingSection: React.FC<OnboardingSectionProps> = ({
   return (
     <div className="space-y-5">
       {/* Onboarding Header */}
-      <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] bg-gradient-to-r from-purple-50/40 via-white to-sky-50/40 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-3xl border border-black/[0.06] dark:border-[#262626] bg-[#f5f5f2] dark:bg-[#1a1a1a] p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#111111] text-white shadow-2xs">

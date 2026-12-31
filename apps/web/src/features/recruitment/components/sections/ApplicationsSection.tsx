@@ -279,7 +279,7 @@ export const ApplicationsSection: React.FC<ApplicationsSectionProps> = ({
 
       {/* 3. Candidate List Section */}
       <div className="rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] overflow-hidden shadow-xs">
-        <div className="px-5 py-3.5 bg-gradient-to-r from-[#e8e8e4]/50 to-white border-b border-black/[0.06] dark:border-white/10 flex items-center justify-between">
+        <div className="px-5 py-3.5 bg-[#f5f5f2] dark:bg-[#1a1a1a] border-b border-black/[0.06] dark:border-[#262626] flex items-center justify-between">
           <div>
             <h2 className="text-xs font-semibold tracking-[-0.02em] uppercase tracking-wider text-slate-800">
               Candidate list

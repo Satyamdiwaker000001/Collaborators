@@ -101,24 +101,23 @@
     background: radial-gradient(circle at 18% 15%, #f5f3ff 0%, #c4b5fd 55%, #7c3aed 100%);
   }
 
+  /* Keep Atrium KPI gradient cards identical in both light & dark mode */
+  .atrium-grad-green,
+  .atrium-grad-orange,
+  .atrium-grad-violet,
   .dark .atrium-grad-green,
   .dark .atrium-grad-orange,
   .dark .atrium-grad-violet {
-    background: #1f1f1f;
-    color: #f5f5f5;
-    border: 1px solid #333333;
+    color: #111111;
   }
 
   .atrium-grad-green svg,
   .atrium-grad-orange svg,
-  .atrium-grad-violet svg {
-    color: #111111;
-  }
-
+  .atrium-grad-violet svg,
   .dark .atrium-grad-green svg,
   .dark .atrium-grad-orange svg,
   .dark .atrium-grad-violet svg {
-    color: #ffffff;
+    color: #111111;
   }
 
   /* Strict Brand Logo Text Rules (never overridden by parent or utility classes) */
