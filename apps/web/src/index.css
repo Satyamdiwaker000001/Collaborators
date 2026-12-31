@@ -117,7 +117,8 @@
   .dark .atrium-grad-green svg,
   .dark .atrium-grad-orange svg,
   .dark .atrium-grad-violet svg {
-    color: #ffffff;
+    color: #ffffff !important;
+    stroke: #ffffff !important;
   }
 
   .atrium-grad-green .rounded-full,
