@@ -110,7 +110,7 @@ export const SessionIdleGuard: React.FC = () => {
     >
       <div className="w-full max-w-sm rounded-3xl border border-black/[0.08] dark:border-[#2e2e2e] bg-white dark:bg-[#141414] p-6 text-center shadow-[0_24px_60px_-16px_rgba(0,0,0,0.45)] space-y-5">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#111111] dark:bg-white text-white dark:text-[#0a0a0a]">
-          <Clock className="w-5 h-5" />
+          <Clock className="w-5 h-5 text-white dark:text-[#0a0a0a]" />
         </div>
 
         <div className="space-y-1.5">
