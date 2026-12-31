@@ -109,6 +109,18 @@
     border: 1px solid #333333;
   }
 
+  .atrium-grad-green svg,
+  .atrium-grad-orange svg,
+  .atrium-grad-violet svg {
+    color: #111111;
+  }
+
+  .dark .atrium-grad-green svg,
+  .dark .atrium-grad-orange svg,
+  .dark .atrium-grad-violet svg {
+    color: #ffffff;
+  }
+
   .atrium-dot-num {
     font-family: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
     letter-spacing: 0.04em;
