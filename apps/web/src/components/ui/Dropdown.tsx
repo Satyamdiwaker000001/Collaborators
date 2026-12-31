@@ -43,7 +43,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
       {isOpen && (
         <div
           className={cn(
-            'absolute z-50 mt-2 w-52 rounded-2xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-[#1c1c20] p-1.5 shadow-[0_16px_40px_-12px_rgba(17,17,17,0.18)] dark:shadow-[0_18px_48px_-12px_rgba(0,0,0,0.85)] focus:outline-none',
+            'absolute z-50 mt-2 w-52 rounded-2xl border border-black/[0.08] dark:border-[#2e2e2e] bg-white dark:bg-[#141414] p-1.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.16)] dark:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.9)] focus:outline-none',
             align === 'right' ? 'right-0' : 'left-0',
             className,
           )}
@@ -57,10 +57,10 @@ export const Dropdown: React.FC<DropdownProps> = ({
                 setIsOpen(false);
               }}
               className={cn(
-                'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-left transition-colors cursor-pointer',
+                'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-left transition-colors cursor-pointer',
                 item.danger
                   ? 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10'
-                  : 'text-[#111111] dark:text-stone-200 hover:bg-[#f2f2f0] dark:hover:bg-white/10',
+                  : 'text-[#111111] dark:text-[#f5f5f5] hover:bg-[#f2f2f0] dark:hover:bg-[#222222]',
               )}
             >
               {item.icon && <span className="w-4 h-4 shrink-0">{item.icon}</span>}
