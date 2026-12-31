@@ -83,11 +83,287 @@ const FOUNDERS_OF_SDC = [
 
 const MEMBER_FILTERS = ['All', 'Active', 'Inactive', 'Mentor', 'Developer'] as const;
 
+function openSdcApplicationPdf(params: {
+  candidateName: string;
+  branchYear: string;
+  driveName: string;
+  about: string;
+  resumeFilename: string;
+  submittedAt: string;
+}) {
+  const esc = (s: string) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const win = window.open('', '_blank', 'width=860,height=1080');
+  if (!win) return;
+  const refId = `SDC-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const collabLogoUrl = `${window.location.origin}/logo-light.svg`;
+  const rbcetLogoUrl =
+    'https://frfzucbqqeyngpywxgot.supabase.co/storage/v1/object/public/public-photos/organizations/RBCET.jpg';
+  const sdcLogoUrl =
+    'https://frfzucbqqeyngpywxgot.supabase.co/storage/v1/object/public/public-photos/organizations/sdc_logo.png';
+  const nameParts = params.candidateName.trim().split(/\s+/);
+  const firstLine = nameParts[0] || params.candidateName;
+  const secondLine = nameParts.slice(1).join(' ');
+
+  win.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>${esc(params.candidateName)} — SDC Application Resume</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Arial, sans-serif;
+      color: #111111;
+      background: #ffffff;
+      font-size: 9.8pt;
+      line-height: 1.45;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14mm 15mm;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .header {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #d4d4d4;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 8.5pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #333333;
+      margin-bottom: 10px;
+    }
+    .eyebrow::after {
+      content: '';
+      display: inline-block;
+      width: 38px;
+      height: 1px;
+      background: #111111;
+    }
+    .name {
+      font-size: 30pt;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.98;
+      color: #000000;
+    }
+    .role {
+      margin-top: 10px;
+      font-size: 8.2pt;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #333333;
+    }
+    .contact {
+      border-left: 1px solid #111111;
+      padding-left: 20px;
+      font-size: 8.8pt;
+      color: #222222;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      word-break: break-word;
+    }
+    .logos {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .logos img {
+      height: 28px;
+      width: 28px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid #e5e5e5;
+      padding: 2px;
+      background: #fff;
+    }
+    .band {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid #d4d4d4;
+    }
+    .band-label {
+      font-size: 9.5pt;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #000000;
+    }
+    .band-label::after {
+      content: '';
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: #111111;
+      margin-top: 6px;
+    }
+    .summary {
+      font-size: 9.6pt;
+      line-height: 1.58;
+      color: #1a1a1a;
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      row-gap: 6px;
+      font-size: 9.3pt;
+    }
+    .kv-k { font-weight: 700; color: #000000; }
+    .kv-v { color: #262626; }
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .edu-title { font-size: 9.8pt; font-weight: 700; color: #000000; }
+    .edu-date { font-size: 8.8pt; color: #333333; white-space: nowrap; }
+    .edu-sub { font-size: 9pt; color: #444444; margin-top: 2px; }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding-top: 18px;
+    }
+    .split-col:first-child {
+      padding-right: 22px;
+      border-right: 1px solid #111111;
+    }
+    .split-col:last-child {
+      padding-left: 22px;
+    }
+    .split h3 {
+      font-size: 9.5pt;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .split ul {
+      padding-left: 16px;
+      font-size: 9pt;
+      color: #222222;
+    }
+    .split li {
+      margin-bottom: 5px;
+      line-height: 1.45;
+    }
+    .footer {
+      margin-top: 28px;
+      padding-top: 10px;
+      border-top: 1px solid #e5e5e5;
+      font-size: 7.8pt;
+      color: #666666;
+      display: flex;
+      justify-content: space-between;
+    }
+    @media print { body { padding: 14mm 15mm; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div>
+      <div class="eyebrow">SDC Resume</div>
+      <div class="name">${esc(firstLine)}${secondLine ? `<br/>${esc(secondLine)}` : ''}</div>
+      <div class="role">${esc(params.branchYear || 'Engineering Student')} &nbsp;|&nbsp; Software Development Cell</div>
+    </div>
+    <div class="contact">
+      <div class="logos">
+        <img src="${rbcetLogoUrl}" alt="RBCET" />
+        <img src="${sdcLogoUrl}" alt="SDC" />
+        <img src="${collabLogoUrl}" alt="Collaborators" />
+      </div>
+      <div class="contact-row"><strong>Ref:</strong> ${refId}</div>
+      <div class="contact-row"><strong>Drive:</strong> ${esc(params.driveName)}</div>
+      <div class="contact-row"><strong>Date:</strong> ${esc(params.submittedAt)}</div>
+      <div class="contact-row"><strong>Campus:</strong> RBCET, RBMI Group</div>
+      <div class="contact-row"><strong>File:</strong> ${esc(params.resumeFilename || 'Uploaded_Resume.pdf')}</div>
+    </div>
+  </header>
+
+  <section class="band">
+    <div class="band-label">About</div>
+    <p class="summary">${esc(params.about || 'Computer Science undergraduate passionate about building scalable web applications and contributing to mentored engineering squads.')}</p>
+  </section>
+
+  <section class="band">
+    <div class="band-label">Education</div>
+    <div>
+      <div class="edu-row">
+        <span class="edu-title">Rakshpal Bahadur College of Engineering &amp; Technology (RBCET)</span>
+        <span class="edu-date">${esc(params.branchYear || 'Current')}</span>
+      </div>
+      <div class="edu-sub">RBMI Group of Institutions &middot; Nucleus Cell &middot; Software Development Cell</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-label">Application</div>
+    <div class="kv-grid">
+      <div class="kv-k">Drive</div><div class="kv-v">${esc(params.driveName)}</div>
+      <div class="kv-k">Reference ID</div><div class="kv-v">${refId}</div>
+      <div class="kv-k">Submitted On</div><div class="kv-v">${esc(params.submittedAt)}</div>
+      <div class="kv-k">Attached Resume</div><div class="kv-v">${esc(params.resumeFilename || 'Uploaded_Resume.pdf')}</div>
+    </div>
+  </section>
+
+  <section class="split">
+    <div class="split-col">
+      <h3>Mandatory Documents</h3>
+      <ul>
+        <li>Printed copy of this <strong>SDC Resume</strong> (${refId}).</li>
+        <li>Original uploaded <strong>Resume</strong> (${esc(params.resumeFilename || 'PDF')}).</li>
+      </ul>
+    </div>
+    <div class="split-col">
+      <h3>Verification Note</h3>
+      <ul>
+        <li>Carry both documents for assessment and interview check-in.</li>
+        <li>Additional profile details are verified directly from your attached resume.</li>
+      </ul>
+    </div>
+  </section>
+
+  <script>window.onload = () => { window.print(); };</script>
+</body>
+</html>`);
+  win.document.close();
+}
+
 function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return 'SD';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+function slugifyName(name: string): string {
+  return name
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 }
 
 const ORGANIZATIONS = [
@@ -179,6 +455,23 @@ const inputCls =
 
 export const LandingPage: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [highlightedMemberSlug, setHighlightedMemberSlug] = useState<string | null>(null);
+
+  const jumpToMember = (name: string) => {
+    const slug = slugifyName(name);
+    setActiveFilter('All');
+    setMemberQuery('');
+    setHighlightedMemberSlug(slug);
+    window.setTimeout(() => {
+      const el = document.getElementById(`member-${slug}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 40);
+    window.setTimeout(() => {
+      setHighlightedMemberSlug((prev) => (prev === slug ? null : prev));
+    }, 2200);
+  };
 
   useEffect(() => {
     syncThemeForRoute('/');
@@ -230,7 +523,9 @@ export const LandingPage: React.FC = () => {
     sizeKb: number;
   } | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
-  const [receipt, setReceipt] = useState<SubmitApplicationResponse | null>(null);
+  const [receipt, setReceipt] = useState<
+    (SubmitApplicationResponse & { branchYear?: string; about?: string; resumeFilename?: string; submittedAt?: string }) | null
+  >(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const activeDrive = openDrives.find((d) => d.id === selectedDriveId) || openDrives[0] || null;
@@ -316,7 +611,26 @@ export const LandingPage: React.FC = () => {
       },
       {
         onSuccess: (res) => {
-          setReceipt(res);
+          const snapshot = {
+            ...res,
+            branchYear: branchYear.trim(),
+            about: coverLetter.trim(),
+            resumeFilename: resumeFile?.filename || 'Attached',
+            submittedAt: new Date().toLocaleDateString('en-IN', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric',
+            }),
+          };
+          setReceipt(snapshot);
+          openSdcApplicationPdf({
+            candidateName: snapshot.candidateName,
+            branchYear: snapshot.branchYear,
+            driveName: snapshot.driveName,
+            about: snapshot.about,
+            resumeFilename: snapshot.resumeFilename,
+            submittedAt: snapshot.submittedAt,
+          });
           setFullName('');
           setEmail('');
           setPhone('');
@@ -774,9 +1088,12 @@ export const LandingPage: React.FC = () => {
                 return (
                   <article
                     key={m.id}
-                    className={`group rounded-3xl bg-white border border-black/[0.05] overflow-hidden flex flex-col shadow-[0_10px_30px_-18px_rgba(17,17,17,0.14)] hover:-translate-y-0.5 hover:border-black/[0.14] transition-all ${
-                      m.status === 'INACTIVE' ? 'opacity-90' : ''
-                    }`}
+                    id={`member-${slugifyName(m.name)}`}
+                    className={`scroll-mt-24 group rounded-3xl bg-white border overflow-hidden flex flex-col shadow-[0_10px_30px_-18px_rgba(17,17,17,0.14)] hover:-translate-y-0.5 hover:border-black/[0.14] transition-all ${
+                      highlightedMemberSlug === slugifyName(m.name)
+                        ? 'border-[#111111] ring-2 ring-[#111111]/25 -translate-y-0.5'
+                        : 'border-black/[0.05]'
+                    } ${m.status === 'INACTIVE' ? 'opacity-90' : ''}`}
                   >
                     {/* Profile Photo / Avatar Header */}
                     <div className="relative aspect-[5/4] w-full bg-gradient-to-br from-[#ecece7] via-[#f4f4f0] to-[#e4eae6] flex items-center justify-center overflow-hidden">
@@ -876,24 +1193,44 @@ export const LandingPage: React.FC = () => {
                   Completed Projects
                 </h2>
               </div>
-              <p className="text-sm text-[#6b6b66] max-w-sm">
-                Finished software built and shipped by Software Development Cell teams.
-              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {completedProjects.map((project: PublicProject) => (
-                <article
-                  key={project.id}
-                  className="rounded-3xl bg-white border border-black/[0.06] p-6 flex flex-col justify-between gap-5 shadow-[0_10px_30px_-18px_rgba(17,17,17,0.14)]"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center rounded-full bg-[#ecfdf5] border border-[#bbf7d0] px-2.5 py-0.5 text-[10px] font-semibold text-[#0f5132]">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {completedProjects.map((project: PublicProject) => {
+                const previewSrc =
+                  project.previewImageUrl ||
+                  (project.liveUrl
+                    ? `https://api.microlink.io/?url=${encodeURIComponent(project.liveUrl)}&screenshot=true&meta=false&embed=screenshot.url`
+                    : null);
+
+                return (
+                  <article
+                    key={project.id}
+                    className="group rounded-2xl bg-white border border-black/[0.07] overflow-hidden flex flex-col hover:border-black/[0.18] hover:shadow-[0_14px_34px_-18px_rgba(17,17,17,0.18)] transition-all"
+                  >
+                    {/* Compact 16:9 Preview */}
+                    <div className="relative aspect-[16/9] w-full bg-[#111111] overflow-hidden flex items-center justify-center">
+                      {previewSrc ? (
+                        <img
+                          src={previewSrc}
+                          alt={`${project.name} preview`}
+                          loading="lazy"
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).style.display = 'none';
+                          }}
+                          className="h-full w-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                        />
+                      ) : (
+                        <span className="px-4 text-center text-xs font-medium text-white/75">
+                          {project.name}
+                        </span>
+                      )}
+
+                      <span className="absolute top-2.5 left-2.5 inline-flex items-center rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-[#111111]">
                         Completed
                       </span>
                       {project.completedAt && (
-                        <span className="text-[11px] text-[#6b6b66]">
+                        <span className="absolute top-2.5 right-2.5 inline-flex items-center rounded-full bg-[#111111]/80 px-2 py-0.5 text-[10px] font-medium text-white">
                           {new Date(project.completedAt).toLocaleDateString('en-US', {
                             month: 'short',
                             year: 'numeric',
@@ -902,77 +1239,116 @@ export const LandingPage: React.FC = () => {
                       )}
                     </div>
 
-                    <div className="space-y-1.5">
-                      <h3 className="text-lg font-semibold tracking-[-0.02em] text-[#111111]">
-                        {project.name}
-                      </h3>
-                      {project.description && (
-                        <p className="text-xs text-[#52524e] leading-relaxed">
-                          {project.description}
-                        </p>
+                    {/* Tight Editorial Card Body */}
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                      <div className="space-y-1">
+                        <h3 className="text-[15px] font-semibold tracking-[-0.02em] text-[#111111] leading-snug">
+                          {project.name}
+                        </h3>
+                        {project.description && (
+                          <p className="text-xs text-[#6b6b66] leading-relaxed line-clamp-2">
+                            {project.description}
+                          </p>
+                        )}
+                      </div>
+
+                      {project.teams.length > 0 && (
+                        <div className="pt-2.5 border-t border-black/[0.06] space-y-1.5 text-[11px]">
+                          {project.teams.map((team, idx) => (
+                            <div key={`${project.id}-${team.name}-${idx}`} className="space-y-1">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-semibold text-[#111111] truncate">
+                                  {team.name}
+                                </span>
+                                {project.liveUrl && idx === 0 && (
+                                  <a
+                                    href={project.liveUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex h-6 shrink-0 items-center gap-1 rounded-full bg-[#111111] px-2.5 text-[10px] font-medium text-white hover:bg-[#27272a] transition-colors"
+                                  >
+                                    Live
+                                    <ArrowUpRight className="w-3 h-3" />
+                                  </a>
+                                )}
+                              </div>
+
+                              {team.mentors.length > 0 && (
+                                <p className="text-[#6b6b66] leading-snug">
+                                  <span className="text-[#111111] font-medium">Mentor:</span>{' '}
+                                  {team.mentors.map((person, i) => (
+                                    <React.Fragment key={`${person}-${i}`}>
+                                      <a
+                                        href={`#member-${slugifyName(person)}`}
+                                        onClick={(e) => {
+                                          e.preventDefault();
+                                          jumpToMember(person);
+                                        }}
+                                        className="hover:text-[#111111] underline decoration-black/20 underline-offset-2 transition-colors"
+                                      >
+                                        {person}
+                                      </a>
+                                      {i < team.mentors.length - 1 ? ', ' : ''}
+                                    </React.Fragment>
+                                  ))}
+                                </p>
+                              )}
+
+                              {team.teamLeader && (
+                                <p className="text-[#6b6b66] leading-snug">
+                                  <span className="text-[#111111] font-medium">Lead:</span>{' '}
+                                  <a
+                                    href={`#member-${slugifyName(team.teamLeader)}`}
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      jumpToMember(team.teamLeader!);
+                                    }}
+                                    className="hover:text-[#111111] underline decoration-black/20 underline-offset-2 transition-colors"
+                                  >
+                                    {team.teamLeader}
+                                  </a>
+                                </p>
+                              )}
+
+                              {team.developers.length > 0 && (
+                                <p className="text-[#6b6b66] leading-snug">
+                                  <span className="text-[#111111] font-medium">Team:</span>{' '}
+                                  {team.developers.map((person, i) => (
+                                    <React.Fragment key={`${person}-${i}`}>
+                                      <a
+                                        href={`#member-${slugifyName(person)}`}
+                                        onClick={(e) => {
+                                          e.preventDefault();
+                                          jumpToMember(person);
+                                        }}
+                                        className="hover:text-[#111111] underline decoration-black/20 underline-offset-2 transition-colors"
+                                      >
+                                        {person}
+                                      </a>
+                                      {i < team.developers.length - 1 ? ', ' : ''}
+                                    </React.Fragment>
+                                  ))}
+                                </p>
+                              )}
+                            </div>
+                          ))}
+                        </div>
                       )}
                     </div>
-
-                    {project.teams.length > 0 && (
-                      <div className="space-y-3 pt-3 border-t border-black/[0.06]">
-                        {project.teams.map((team, idx) => (
-                          <div key={`${project.id}-${team.name}-${idx}`} className="space-y-1.5 text-xs">
-                            <p className="font-semibold text-[#111111]">
-                              Team: {team.name}
-                            </p>
-                            {team.description && (
-                              <p className="text-[11px] text-[#6b6b66] leading-relaxed">
-                                {team.description}
-                              </p>
-                            )}
-                            {team.mentors.length > 0 && (
-                              <p className="text-[#52524e]">
-                                <span className="font-medium text-[#111111]">Mentor:</span>{' '}
-                                {team.mentors.join(', ')}
-                              </p>
-                            )}
-                            {team.teamLeader && (
-                              <p className="text-[#52524e]">
-                                <span className="font-medium text-[#111111]">Team Leader:</span>{' '}
-                                {team.teamLeader}
-                              </p>
-                            )}
-                            {team.developers.length > 0 && (
-                              <p className="text-[#52524e]">
-                                <span className="font-medium text-[#111111]">Developers:</span>{' '}
-                                {team.developers.join(', ')}
-                              </p>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[#111111] px-5 text-xs font-medium text-white hover:bg-[#27272a] transition-colors"
-                    >
-                      <span>Live Project</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           </section>
         )}
 
         {/* 6. APPLY TO JOIN FORM (Only rendered when at least one drive is open) */}
         {hasLiveDrive && (
-        <section id="apply" className="w-full px-5 sm:px-8 lg:px-14 py-12 sm:py-20 bg-[#fbfbf9]">
-          <div className="rounded-[36px] bg-[#111111] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start shadow-[0_28px_70px_-30px_rgba(17,17,17,0.35)]">
-            {/* Left Heading */}
-            <div className="lg:col-span-5 text-white space-y-6 lg:sticky lg:top-24">
-              <span className="inline-flex items-center rounded-full bg-white/10 px-3.5 py-1 text-xs font-medium text-white/90">
+        <section id="apply" className="w-full px-4 sm:px-8 lg:px-14 py-8 sm:py-12 bg-[#fbfbf9]">
+          <div className="rounded-[24px] sm:rounded-[32px] bg-[#111111] p-4 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center shadow-[0_24px_60px_-30px_rgba(17,17,17,0.35)]">
+            {/* Left Heading (compact) */}
+            <div className="lg:col-span-4 text-white space-y-3 sm:space-y-4">
+              <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-0.5 text-[11px] font-medium text-white/90">
                 {loadingDrives
                   ? 'Checking intake…'
                   : openDrives.length > 0
@@ -980,45 +1356,40 @@ export const LandingPage: React.FC = () => {
                     : 'Intake currently closed'}
               </span>
 
-              <div className="space-y-3">
-                <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-tight">
+              <div className="space-y-1.5">
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] leading-tight">
                   Apply to join SDC
                 </h2>
-                <p className="text-sm text-white/70 leading-relaxed max-w-md">
-                  Interested in building real software with mentors and fellow students? Submit your
-                  details and resume to apply for the upcoming cohort.
+                <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
+                  Submit your details and resume for the upcoming cohort.
                 </p>
               </div>
 
               {activeDrive ? (
-                <div className="rounded-2xl bg-white/[0.06] border border-white/10 p-5 space-y-1">
-                  <p className="text-[11px] font-medium text-white/55">Active drive</p>
-                  <p className="text-sm font-medium text-white">{activeDrive.name}</p>
+                <div className="rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-2.5 space-y-0.5">
+                  <p className="text-[10px] font-medium text-white/55">Active drive</p>
+                  <p className="text-xs font-medium text-white">{activeDrive.name}</p>
                   {activeDrive.closes_at && (
-                    <p className="text-xs text-white/60">
+                    <p className="text-[11px] text-white/60">
                       Closes {new Date(activeDrive.closes_at).toLocaleDateString()}
                     </p>
                   )}
                 </div>
               ) : (
-                <div className="rounded-2xl bg-white/[0.06] border border-white/10 p-5 space-y-1">
-                  <p className="text-sm font-medium text-white">No drive open right now</p>
-                  <p className="text-xs text-white/60">
-                    The form unlocks automatically once an administrator opens a new recruitment
-                    drive.
-                  </p>
+                <div className="rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-2.5 space-y-0.5">
+                  <p className="text-xs font-medium text-white">No drive open right now</p>
                 </div>
               )}
 
-              <div className="space-y-2 text-xs text-white/65 pt-2">
-                <p>1. Submit your profile and resume.</p>
-                <p>2. Receive your Exam Portal passkey if shortlisted.</p>
-                <p>3. Complete the interview and join a squad.</p>
+              <div className="hidden lg:block space-y-1 text-[11px] text-white/60 pt-1">
+                <p>1. Submit profile &amp; resume</p>
+                <p>2. Shortlisted exam passkey</p>
+                <p>3. Interview &amp; squad onboarding</p>
               </div>
             </div>
 
-            {/* Right White Form Card */}
-            <div className="lg:col-span-7 rounded-[28px] bg-white p-6 sm:p-8 text-[#111111]">
+            {/* Right White Form Card (compact 1→2→3 col grid) */}
+            <div className="lg:col-span-8 rounded-[20px] sm:rounded-[24px] bg-white p-4 sm:p-6 text-[#111111]">
               {receipt ? (
                 <div className="py-8 text-center space-y-4">
                   <div className="mx-auto h-12 w-12 rounded-full bg-[#ecfdf5] text-[#0f5132] flex items-center justify-center">
@@ -1032,13 +1403,32 @@ export const LandingPage: React.FC = () => {
                     <strong>{receipt.driveName}</strong> is submitted. Updates will be sent to{' '}
                     {receipt.email}.
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setReceipt(null)}
-                    className="h-10 rounded-full bg-[#111111] px-6 text-xs font-medium text-white hover:bg-[#27272a] cursor-pointer"
-                  >
-                    Submit another response
-                  </button>
+                  <div className="flex flex-wrap items-center justify-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openSdcApplicationPdf({
+                          candidateName: receipt.candidateName,
+                          branchYear: receipt.branchYear || '',
+                          driveName: receipt.driveName,
+                          about: receipt.about || '',
+                          resumeFilename: receipt.resumeFilename || 'Attached',
+                          submittedAt:
+                            receipt.submittedAt || new Date().toLocaleDateString('en-IN'),
+                        })
+                      }
+                      className="h-10 rounded-full bg-[#111111] px-6 text-xs font-medium text-white hover:bg-[#27272a] cursor-pointer"
+                    >
+                      Download SDC Application PDF
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setReceipt(null)}
+                      className="h-10 rounded-full border border-black/[0.12] bg-white px-5 text-xs font-medium text-[#111111] hover:bg-[#f3f3ef] cursor-pointer"
+                    >
+                      Submit another response
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleApplySubmit} className="space-y-4">
@@ -1066,7 +1456,7 @@ export const LandingPage: React.FC = () => {
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1.5">
                       <label className="block text-xs font-medium text-[#111111]">
                         Full name *
@@ -1083,70 +1473,16 @@ export const LandingPage: React.FC = () => {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-medium text-[#111111]">Email *</label>
-                      <input
-                        type="email"
-                        required
-                        disabled={!activeDrive}
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@example.com"
-                        className={inputCls}
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-medium text-[#111111]">Phone</label>
-                      <input
-                        type="tel"
-                        disabled={!activeDrive}
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98765 43210"
-                        className={inputCls}
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
                       <label className="block text-xs font-medium text-[#111111]">
-                        Branch &amp; year
+                        Year / Branch *
                       </label>
                       <input
                         type="text"
+                        required
                         disabled={!activeDrive}
                         value={branchYear}
                         onChange={(e) => setBranchYear(e.target.value)}
-                        placeholder="B.Tech CSE, 2nd Year"
-                        className={inputCls}
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-medium text-[#111111]">
-                        Preferred track
-                      </label>
-                      <select
-                        disabled={!activeDrive}
-                        value={track}
-                        onChange={(e) => setTrack(e.target.value)}
-                        className={inputCls}
-                      >
-                        <option value="Frontend">Frontend</option>
-                        <option value="Backend">Backend</option>
-                        <option value="Full Stack">Full Stack</option>
-                        <option value="UI/UX">UI/UX</option>
-                        <option value="DevOps">DevOps</option>
-                      </select>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-medium text-[#111111]">Skills</label>
-                      <input
-                        type="text"
-                        disabled={!activeDrive}
-                        value={skillsInput}
-                        onChange={(e) => setSkillsInput(e.target.value)}
-                        placeholder="React, Node.js, SQL"
+                        placeholder="e.g. 2nd Year, CSE"
                         className={inputCls}
                       />
                     </div>
@@ -1194,17 +1530,32 @@ export const LandingPage: React.FC = () => {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block text-xs font-medium text-[#111111]">
-                      Short note (optional)
-                    </label>
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="block text-xs font-medium text-[#111111]">
+                        Tell me about yourself
+                      </label>
+                      <span className="text-[11px] font-medium text-[#6b6b66] tabular-nums">
+                        {coverLetter.trim() ? coverLetter.trim().split(/\s+/).length : 0} / 50 words
+                      </span>
+                    </div>
                     <textarea
-                      rows={3}
+                      rows={2}
+                      maxLength={350}
                       disabled={!activeDrive}
                       value={coverLetter}
-                      onChange={(e) => setCoverLetter(e.target.value)}
-                      placeholder="Share your GitHub profile or a project you built."
-                      className="w-full rounded-xl border border-black/[0.08] bg-[#f7f7f5] p-3.5 text-sm text-[#111111] placeholder:text-[#9a9a94] focus:bg-white focus:border-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/10 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        const words = val.trim() ? val.trim().split(/\s+/) : [];
+                        if (words.length <= 50) {
+                          setCoverLetter(val);
+                        }
+                      }}
+                      placeholder="In 2–3 lines: your focus area, top skills, and one project you're proud of."
+                      className="w-full rounded-xl border border-black/[0.08] bg-[#f7f7f5] p-3 text-sm text-[#111111] placeholder:text-[#9a9a94] focus:bg-white focus:border-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/10 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     />
+                    <p className="text-[10px] text-[#8c8c85]">
+                      Keep it crisp (up to 50 words / 350 chars) — everything else is pulled from your resume.
+                    </p>
                   </div>
 
                   <button

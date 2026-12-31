@@ -15,6 +15,7 @@ export interface PublicProject {
   description: string | null;
   completedAt: string | null;
   liveUrl: string | null;
+  previewImageUrl?: string | null;
   teams: PublicProjectTeam[];
 }
 
