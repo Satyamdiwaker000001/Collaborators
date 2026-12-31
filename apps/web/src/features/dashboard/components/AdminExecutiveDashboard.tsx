@@ -160,14 +160,14 @@ export const AdminExecutiveDashboard: React.FC = () => {
           className="atrium-grad-green rounded-3xl p-5 text-white flex flex-col justify-between min-h-[176px] shadow-xs hover:scale-[1.01] transition-transform"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-white/95">Overall Progress</span>
+            <span className="text-xs font-semibold text-[#111111]/85">Overall Progress</span>
             <span className="h-7 w-7 rounded-full bg-white/90 dark:bg-[#111111] text-[#111111] dark:text-white inline-flex items-center justify-center">
               <ArrowUpRight className="w-3.5 h-3.5 text-[#111111] dark:text-white" />
             </span>
           </div>
           <div className="space-y-1.5">
-            <p className="atrium-dot-num text-5xl font-bold leading-none">{avgProgress}%</p>
-            <p className="text-[11px] text-white/85">
+            <p className="atrium-dot-num text-5xl font-bold leading-none text-[#111111]">{avgProgress}%</p>
+            <p className="text-[11px] font-medium text-[#111111]/75">
               {submittedCount} PRs in mentor review
             </p>
           </div>
@@ -179,14 +179,14 @@ export const AdminExecutiveDashboard: React.FC = () => {
           className="atrium-grad-orange rounded-3xl p-5 text-white flex flex-col justify-between min-h-[176px] shadow-xs hover:scale-[1.01] transition-transform"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-white/95">Overdue Risk</span>
+            <span className="text-xs font-semibold text-[#111111]/85">Overdue Risk</span>
             <span className="h-7 w-7 rounded-full bg-white/90 dark:bg-[#111111] text-[#111111] dark:text-white inline-flex items-center justify-center">
               <ArrowUpRight className="w-3.5 h-3.5 text-[#111111] dark:text-white" />
             </span>
           </div>
           <div className="space-y-1.5">
-            <p className="atrium-dot-num text-5xl font-bold leading-none">{overdueCount}</p>
-            <p className="text-[11px] text-white/85">
+            <p className="atrium-dot-num text-5xl font-bold leading-none text-[#111111]">{overdueCount}</p>
+            <p className="text-[11px] font-medium text-[#111111]/75">
               {overdueCount > 0 ? 'Tasks past due date' : 'All tasks on schedule'}
             </p>
           </div>
