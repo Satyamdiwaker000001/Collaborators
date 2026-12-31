@@ -7,7 +7,6 @@ import { env } from './config/env.js';
 import { logger } from './config/logger.js';
 
 import { createHealthRouter } from './modules/health/health.routes.js';
-import { createDocsRouter } from './infrastructure/docs/swagger.config.js';
 import { createRateLimitMiddleware } from './common/security/rate-limit.middleware.js';
 import { ddosProtectionMiddleware } from './common/security/ddos-protection.middleware.js';
 import { RateLimitConfig } from './infrastructure/rate-limiter/rate-limit.config.js';
@@ -52,6 +51,8 @@ app.use(
 // Security transport headers & anti-caching for sensitive auth/portal routes
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Content-Security-Policy', "frame-ancestors 'none'");
   res.setHeader('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=()');
   const reqId = req.headers['x-request-id'];
   if (typeof reqId === 'string' && reqId.length <= 64) {
@@ -87,16 +88,6 @@ app.use(express.urlencoded({ extended: true, limit: '5mb' }));
 app.use(
   pinoHttp({
     logger,
-    autoLogging: {
-      ignore: (req) => {
-        // Suppress noisy JSON log lines for static swagger assets
-        return (
-          req.url?.startsWith('/doc') ||
-          req.url?.startsWith('/api-docs') ||
-          req.url?.includes('swagger-ui')
-        );
-      },
-    },
   }),
 );
 
@@ -114,11 +105,8 @@ app.use(
 app.use(defaultAuthMiddleware);
 
 app.get('/', (_req, res) => {
-  return res.redirect('/doc');
+  return res.status(200).json({ success: true, status: 'ok' });
 });
-
-// Swagger / OpenAPI Interactive Documentation
-app.use(createDocsRouter());
 
 app.use('/api/v1', createHealthRouter());
 app.use('/api/v1/auth', defaultAuthRouter);

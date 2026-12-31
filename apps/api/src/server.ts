@@ -8,25 +8,7 @@ import { env } from './config/env.js';
 import { logger } from './config/logger.js';
 
 const server = app.listen(env.PORT, () => {
-  const line = '═'.repeat(60);
-  console.log(`\n\x1b[36m╔${line}╗\x1b[0m`);
-  console.log(`\x1b[36m║\x1b[0m  \x1b[1m\x1b[32mCOLLABORATORS PLATFORM API ENGINE\x1b[0m                     \x1b[36m║\x1b[0m`);
-  console.log(`\x1b[36m╠${line}╣\x1b[0m`);
-  console.log(`\x1b[36m║\x1b[0m  🚀  \x1b[1mServer\x1b[0m        : \x1b[34mhttp://localhost:${env.PORT}\x1b[0m              \x1b[36m║\x1b[0m`);
-  console.log(`\x1b[36m║\x1b[0m  📖  \x1b[1mSwagger Docs\x1b[0m  : \x1b[33mhttp://localhost:${env.PORT}/doc\x1b[0m          \x1b[36m║\x1b[0m`);
-  console.log(`\x1b[36m║\x1b[0m  ⚡  \x1b[1mOpenAPI Spec\x1b[0m  : \x1b[35mhttp://localhost:${env.PORT}/doc.json\x1b[0m     \x1b[36m║\x1b[0m`);
-  console.log(`\x1b[36m║\x1b[0m  🏥  \x1b[1mHealth Check\x1b[0m  : \x1b[32mhttp://localhost:${env.PORT}/api/v1/health\x1b[0m \x1b[36m║\x1b[0m`);
-  console.log(`\x1b[36m║\x1b[0m  🛡️   \x1b[1mSecurity\x1b[0m      : \x1b[36mRate Limiting, Helmet, RBAC Active\x1b[0m \x1b[36m║\x1b[0m`);
-  console.log(`\x1b[36m╚${line}╝\x1b[0m\n`);
-
-  logger.info(
-    {
-      port: env.PORT,
-      environment: env.NODE_ENV,
-      documentationUrl: `http://localhost:${env.PORT}/doc`,
-    },
-    'Collaborators API started',
-  );
+  logger.info({ port: env.PORT }, 'API server started');
 });
 
 server.on('error', (error) => {
