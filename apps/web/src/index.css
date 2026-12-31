@@ -101,11 +101,12 @@
     background: radial-gradient(circle at 18% 15%, #f5f3ff 0%, #c4b5fd 55%, #7c3aed 100%);
   }
 
-  /* Keep gradient cards identical in both light & dark mode */
   .dark .atrium-grad-green,
   .dark .atrium-grad-orange,
   .dark .atrium-grad-violet {
-    color: #111111;
+    background: #1f1f1f;
+    color: #f5f5f5;
+    border: 1px solid #333333;
   }
 
   .atrium-dot-num {
