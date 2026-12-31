@@ -2,6 +2,7 @@ import React from 'react';
 import { Search, X } from 'lucide-react';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
+import { Select } from '@/components/ui/Select';
 import { TeamStatuses, type TeamStatus } from '@/types';
 
 interface TeamFiltersToolbarProps {
@@ -35,16 +36,18 @@ export const TeamFiltersToolbar: React.FC<TeamFiltersToolbarProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <select
-            value={statusFilter}
-            onChange={(e) => onStatusFilterChange(e.target.value as TeamStatus | '')}
-            className="h-10 px-4 rounded-full border border-black/[0.08] dark:border-[#2e2e2e] bg-[#f7f7f5] dark:bg-[#141414] text-xs font-medium text-[#111111] dark:text-[#f5f5f5] hover:bg-white dark:hover:bg-[#1f1f1f] focus:bg-white dark:focus:bg-[#1f1f1f] focus:outline-none focus:ring-2 focus:ring-[#111111]/15 dark:focus:ring-white/20 cursor-pointer transition-colors"
-          >
-            <option value="">All Statuses</option>
-            <option value={TeamStatuses.ACTIVE}>Active</option>
-            <option value={TeamStatuses.INACTIVE}>Inactive</option>
-            <option value={TeamStatuses.ARCHIVED}>Archived</option>
-          </select>
+          <div className="w-40">
+            <Select
+              value={statusFilter}
+              onChange={(e) => onStatusFilterChange(e.target.value as TeamStatus | '')}
+              options={[
+                { label: 'All Statuses', value: '' },
+                { label: 'Active', value: TeamStatuses.ACTIVE },
+                { label: 'Inactive', value: TeamStatuses.INACTIVE },
+                { label: 'Archived', value: TeamStatuses.ARCHIVED },
+              ]}
+            />
+          </div>
 
           {isFiltered && (
             <Button

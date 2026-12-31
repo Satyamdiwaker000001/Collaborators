@@ -2,6 +2,7 @@ import React from 'react';
 import { Search, X } from 'lucide-react';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
+import { Select } from '@/components/ui/Select';
 
 interface LeaderboardFiltersToolbarProps {
   search: string;
@@ -44,30 +45,26 @@ export const LeaderboardFiltersToolbar: React.FC<LeaderboardFiltersToolbarProps>
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="w-full sm:w-44">
-            <select
+            <Select
               value={selectedTeam}
               onChange={(e) => onTeamChange(e.target.value)}
-              className={selectClass}
-            >
-              <option value="ALL">All Squads</option>
-              {teams.map((t) => (
-                <option key={t.id} value={t.name}>
-                  {t.name}
-                </option>
-              ))}
-            </select>
+              options={[
+                { label: 'All Squads', value: 'ALL' },
+                ...teams.map((t) => ({ label: t.name, value: t.name })),
+              ]}
+            />
           </div>
 
           <div className="w-full sm:w-52">
-            <select
+            <Select
               value={sortBy}
               onChange={(e) => onSortByChange(e.target.value as any)}
-              className={selectClass}
-            >
-              <option value="score">Sort: Total Score</option>
-              <option value="completed">Sort: Verified Tasks</option>
-              <option value="inProgress">Sort: Active Workload</option>
-            </select>
+              options={[
+                { label: 'Sort: Total Score', value: 'score' },
+                { label: 'Sort: Verified Tasks', value: 'completed' },
+                { label: 'Sort: Active Workload', value: 'inProgress' },
+              ]}
+            />
           </div>
 
           {isFiltered && (

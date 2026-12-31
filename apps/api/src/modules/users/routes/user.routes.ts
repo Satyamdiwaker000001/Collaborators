@@ -135,5 +135,15 @@ export function createUserRouter(userController: UserController): Router {
     userController.resetPassword,
   );
 
+  /**
+   * DELETE /api/v1/users/:userId
+   * Permanently delete a user account (Admin only).
+   */
+  router.delete(
+    '/:userId',
+    requireRoles(Roles.ADMIN),
+    userController.deleteUser,
+  );
+
   return router;
 }

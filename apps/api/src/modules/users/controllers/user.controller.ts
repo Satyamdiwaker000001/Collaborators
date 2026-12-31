@@ -389,4 +389,34 @@ export class UserController {
       next(error);
     }
   };
+
+  /**
+   * DELETE /api/v1/users/:userId
+   * Permanently delete a user account (Admin only).
+   */
+  public deleteUser = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    try {
+      if (!req.user) {
+        throw new AppError(401, 'Authentication required');
+      }
+
+      const userId = Array.isArray(req.params.userId) ? req.params.userId[0] : req.params.userId;
+      if (!userId) {
+        throw new AppError(400, 'User ID is required');
+      }
+
+      const result = await this.userService.deleteUser(userId, req.user);
+
+      res.status(200).json({
+        success: true,
+        data: result,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
 }

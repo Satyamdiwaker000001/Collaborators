@@ -240,6 +240,46 @@ export class UserService {
     };
   }
 
+  /**
+   * Permanently delete a user account (Admin only).
+   * Blocks self-deletion and revokes active sessions first.
+   */
+  public async deleteUser(
+    targetUserId: string,
+    currentUser: AuthenticatedUser,
+  ): Promise<{ deleted: boolean; userId: string; email: string }> {
+    if (currentUser.role !== Roles.ADMIN) {
+      throw new AppError(403, 'Only administrators can permanently delete users');
+    }
+
+    if (currentUser.id === targetUserId) {
+      throw new AppError(400, 'Administrators cannot delete their own account');
+    }
+
+    const existing = await this.userRepository.findById(targetUserId);
+    if (!existing) {
+      throw new AppError(404, `User not found: ${targetUserId}`);
+    }
+
+    await defaultAuthSessionService.revokeAllUserSessionsAsync(existing.id);
+
+    const deleted = await this.userRepository.delete(targetUserId);
+    if (!deleted) {
+      throw new AppError(500, 'Failed to delete user record');
+    }
+
+    if (existing.supabaseAuthId) {
+      const supabaseAdmin = new SupabaseAdminAuthAdapter();
+      await supabaseAdmin.deleteUser(existing.supabaseAuthId).catch(() => {});
+    }
+
+    return {
+      deleted: true,
+      userId: existing.id,
+      email: existing.email,
+    };
+  }
+
   private generateTemporaryPassword(): string {
     const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*';
     const bytes = randomBytes(16);

@@ -2,6 +2,7 @@ import React from 'react';
 import { Search, X, LayoutList, Users2, User } from 'lucide-react';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
+import { Select } from '@/components/ui/Select';
 import { TaskStatuses, TaskPriorities, type TaskStatus, type TaskPriority } from '@/types';
 
 export type TaskViewMode = 'all' | 'teams' | 'members';
@@ -100,56 +101,56 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
 
       {/* Filter Dropdowns Strip */}
       <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-black/[0.05] dark:border-[#262626]">
-        <select
-          value={selectedProjectFilter}
-          onChange={(e) => onProjectFilterChange(e.target.value)}
-          className={selectClass}
-        >
-          <option value="ALL">All Projects</option>
-          {projects.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.name}
-            </option>
-          ))}
-        </select>
+        <div className="w-40">
+          <Select
+            value={selectedProjectFilter}
+            onChange={(e) => onProjectFilterChange(e.target.value)}
+            options={[
+              { label: 'All Projects', value: 'ALL' },
+              ...projects.map((p) => ({ label: p.name, value: p.id })),
+            ]}
+          />
+        </div>
 
-        <select
-          value={selectedTeamFilter}
-          onChange={(e) => onTeamFilterChange(e.target.value)}
-          className={selectClass}
-        >
-          <option value="ALL">All Teams</option>
-          {teams.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.name}
-            </option>
-          ))}
-        </select>
+        <div className="w-36">
+          <Select
+            value={selectedTeamFilter}
+            onChange={(e) => onTeamFilterChange(e.target.value)}
+            options={[
+              { label: 'All Teams', value: 'ALL' },
+              ...teams.map((t) => ({ label: t.name, value: t.id })),
+            ]}
+          />
+        </div>
 
-        <select
-          value={statusFilter}
-          onChange={(e) => onStatusFilterChange(e.target.value as TaskStatus | '')}
-          className={selectClass}
-        >
-          <option value="">All Statuses</option>
-          <option value={TaskStatuses.TODO}>To Do</option>
-          <option value={TaskStatuses.IN_PROGRESS}>In Progress</option>
-          <option value={TaskStatuses.IN_REVIEW}>In Review</option>
-          <option value={TaskStatuses.COMPLETED}>Completed</option>
-          <option value={TaskStatuses.BLOCKED}>Blocked</option>
-        </select>
+        <div className="w-36">
+          <Select
+            value={statusFilter}
+            onChange={(e) => onStatusFilterChange(e.target.value as TaskStatus | '')}
+            options={[
+              { label: 'All Statuses', value: '' },
+              { label: 'To Do', value: TaskStatuses.TODO },
+              { label: 'In Progress', value: TaskStatuses.IN_PROGRESS },
+              { label: 'In Review', value: TaskStatuses.IN_REVIEW },
+              { label: 'Completed', value: TaskStatuses.COMPLETED },
+              { label: 'Blocked', value: TaskStatuses.BLOCKED },
+            ]}
+          />
+        </div>
 
-        <select
-          value={priorityFilter}
-          onChange={(e) => onPriorityFilterChange(e.target.value as TaskPriority | '')}
-          className={selectClass}
-        >
-          <option value="">All Priorities</option>
-          <option value={TaskPriorities.LOW}>Low</option>
-          <option value={TaskPriorities.MEDIUM}>Medium</option>
-          <option value={TaskPriorities.HIGH}>High</option>
-          <option value={TaskPriorities.CRITICAL}>Critical</option>
-        </select>
+        <div className="w-36">
+          <Select
+            value={priorityFilter}
+            onChange={(e) => onPriorityFilterChange(e.target.value as TaskPriority | '')}
+            options={[
+              { label: 'All Priorities', value: '' },
+              { label: 'Low', value: TaskPriorities.LOW },
+              { label: 'Medium', value: TaskPriorities.MEDIUM },
+              { label: 'High', value: TaskPriorities.HIGH },
+              { label: 'Critical', value: TaskPriorities.CRITICAL },
+            ]}
+          />
+        </div>
 
         {isFiltered && (
           <Button

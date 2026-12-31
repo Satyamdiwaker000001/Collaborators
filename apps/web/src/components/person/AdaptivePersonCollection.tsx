@@ -4,6 +4,7 @@ import { AdaptivePersonItem } from './AdaptivePersonItem';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { Select } from '@/components/ui/Select';
 import {
   Search,
   ChevronLeft,
@@ -149,37 +150,31 @@ export const AdaptivePersonCollection: React.FC<AdaptivePersonCollectionProps> =
         {/* Filter Dropdowns & Sorting */}
         <div className="flex items-center gap-2 flex-wrap">
           {filters.map((filter) => (
-            <select
-              key={filter.id}
-              value={filter.value}
-              onChange={(e) => filter.onChange(e.target.value)}
-              className="h-9 px-3 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white/80 dark:bg-[#141414] text-xs font-semibold text-slate-700 dark:text-[#f5f5f5] hover:bg-white dark:hover:bg-[#1f1f1f] focus:outline-hidden focus:ring-1 focus:ring-[#111111] dark:focus:ring-white/30 cursor-pointer"
-            >
-              <option value="">{filter.label}: All</option>
-              {filter.options.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
+            <div key={filter.id} className="w-40">
+              <Select
+                value={filter.value}
+                onChange={(e) => filter.onChange(e.target.value)}
+                options={[
+                  { label: `${filter.label}: All`, value: '' },
+                  ...filter.options,
+                ]}
+              />
+            </div>
           ))}
 
           {/* Sort Selection */}
           {sortOptions.length > 0 && onSortChange && (
-            <select
-              value={activeSortColumn || ''}
-              onChange={(e) => onSortChange(e.target.value)}
-              className="h-9 px-3 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white/80 dark:bg-[#141414] text-xs font-semibold text-slate-700 dark:text-[#f5f5f5] hover:bg-white dark:hover:bg-[#1f1f1f] focus:outline-hidden focus:ring-1 focus:ring-[#111111] dark:focus:ring-white/30 cursor-pointer"
-            >
-              <option value="" disabled>
-                Sort By
-              </option>
-              {sortOptions.map((opt) => (
-                <option key={opt.column} value={opt.column}>
-                  {opt.label} {activeSortColumn === opt.column ? `(${activeSortOrder.toUpperCase()})` : ''}
-                </option>
-              ))}
-            </select>
+            <div className="w-48">
+              <Select
+                value={activeSortColumn || ''}
+                onChange={(e) => onSortChange(e.target.value)}
+                placeholder="Sort By"
+                options={sortOptions.map((opt) => ({
+                  value: opt.column,
+                  label: `${opt.label} ${activeSortColumn === opt.column ? `(${activeSortOrder.toUpperCase()})` : ''}`,
+                }))}
+              />
+            </div>
           )}
 
           {isFiltered && onResetFilters && (

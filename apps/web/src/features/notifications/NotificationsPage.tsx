@@ -12,6 +12,7 @@ import {
   ShieldAlert,
   Users2,
 } from 'lucide-react';
+import { Select } from '@/components/ui/Select';
 import {
   useMarkAllNotificationsAsRead,
   useMarkNotificationAsRead,
@@ -202,17 +203,16 @@ export const NotificationsPage: React.FC = () => {
             />
           </div>
 
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value as CategoryFilter)}
-            className="h-9 rounded-full border border-black/[0.08] dark:border-[#2e2e2e] bg-[#f7f7f5] dark:bg-[#0f0f0f] px-3.5 text-xs font-medium text-[#111111] dark:text-[#f5f5f5] focus:outline-none focus:ring-2 focus:ring-[#111111]/15 dark:focus:ring-white/20 cursor-pointer"
-          >
-            {CATEGORY_OPTIONS.map((opt) => (
-              <option key={opt.id} value={opt.id}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
+          <div className="w-40">
+            <Select
+              value={category}
+              onChange={(e) => setCategory(e.target.value as CategoryFilter)}
+              options={CATEGORY_OPTIONS.map((opt) => ({
+                label: opt.label,
+                value: opt.id,
+              }))}
+            />
+          </div>
         </div>
       </div>
 
