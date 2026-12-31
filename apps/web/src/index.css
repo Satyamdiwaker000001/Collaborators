@@ -121,6 +121,20 @@
     color: #ffffff;
   }
 
+  /* Strict Brand Logo Text Rules (never overridden by parent or utility classes) */
+  .brand-wordmark {
+    color: #111111 !important;
+  }
+  .brand-subtitle {
+    color: #525252 !important;
+  }
+  .dark .brand-wordmark {
+    color: #ffffff !important;
+  }
+  .dark .brand-subtitle {
+    color: #a3a3a3 !important;
+  }
+
   .atrium-dot-num {
     font-family: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
     letter-spacing: 0.04em;

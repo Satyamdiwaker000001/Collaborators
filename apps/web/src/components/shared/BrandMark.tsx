@@ -42,14 +42,14 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
         <span className="flex flex-col leading-none">
           <span
             className={cn(
-              'font-semibold tracking-[-0.035em] text-[#111111] dark:text-white transition-colors duration-200',
+              'brand-wordmark font-semibold tracking-[-0.035em] transition-colors duration-200',
               wordSize,
             )}
           >
             Collaborators
           </span>
           {subtitle && (
-            <span className="text-[10px] font-medium text-[#73736e] dark:text-[#a3a3a3] tracking-[0.01em] mt-[3px] transition-colors duration-200">
+            <span className="brand-subtitle text-[10px] font-medium tracking-[0.01em] mt-[3px] transition-colors duration-200">
               {subtitle}
             </span>
           )}
