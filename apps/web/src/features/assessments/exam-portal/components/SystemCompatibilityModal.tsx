@@ -32,10 +32,15 @@ export const SystemCompatibilityModal: React.FC<SystemCompatibilityModalProps> =
   const webrtcSupported = typeof window !== 'undefined' && typeof window.RTCPeerConnection !== 'undefined';
 
   useEffect(() => {
-    if (open && systemCheck.camera === 'IDLE') {
+    if (!open) return;
+    if (systemCheck.camera === 'IDLE') {
+      onRequestDevices();
+      return;
+    }
+    if (systemCheck.camera === 'GRANTED' && videoRef.current && !videoRef.current.srcObject) {
       onRequestDevices();
     }
-  }, [open, systemCheck.camera, onRequestDevices]);
+  }, [open, systemCheck.camera, onRequestDevices, videoRef]);
 
   if (!open) return null;
 

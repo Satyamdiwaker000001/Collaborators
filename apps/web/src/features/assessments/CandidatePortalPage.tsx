@@ -131,10 +131,12 @@ export const CandidatePortalPage: React.FC = () => {
     };
   }, [cameraStream]);
 
-  // Attach stream whenever video element mounts
+  // Attach stream and explicitly play whenever video element mounts
   useEffect(() => {
-    if (cameraStream && videoRef.current) {
-      videoRef.current.srcObject = cameraStream;
+    const videoEl = videoRef.current;
+    if (cameraStream && videoEl) {
+      videoEl.srcObject = cameraStream;
+      void videoEl.play().catch(() => {});
     }
   }, [cameraStream, stage, showLoginCompat]);
 
@@ -164,6 +166,7 @@ export const CandidatePortalPage: React.FC = () => {
       setSystemCheck((s) => ({ ...s, camera: 'GRANTED', microphone: micState }));
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
+        void videoRef.current.play().catch(() => {});
       }
     } catch {
       setSystemCheck((s) => ({ ...s, camera: 'DENIED' }));
@@ -176,6 +179,212 @@ export const CandidatePortalPage: React.FC = () => {
       requestDevices();
     }
   }, [stage, systemCheck.camera, requestDevices]);
+
+  // Real-time Face Presence Detection during EXAM using Google MediaPipe FaceDetector
+  const [faceWarning, setFaceWarning] = useState<string | null>(null);
+  const [faceStrikeCount, setFaceStrikeCount] = useState(0);
+  const faceStrikeCountRef = useRef(0);
+  const lastFaceMissingRef = useRef(false);
+  const [fullscreenCountdown, setFullscreenCountdown] = useState<number | null>(null);
+
+  const triggerAutoSubmitExam = useCallback(() => {
+    setFaceWarning(null);
+    setFullscreenCountdown(null);
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => {});
+    }
+    setStage('COMPLETED');
+  }, []);
+
+  useEffect(() => {
+    if (stage !== 'EXAM') {
+      setFaceWarning(null);
+      setFaceStrikeCount(0);
+      faceStrikeCountRef.current = 0;
+      lastFaceMissingRef.current = false;
+      setFullscreenCountdown(null);
+      return;
+    }
+
+    let cancelled = false;
+    let timerId: number | null = null;
+    let faceDetector: {
+      detectForVideo: (video: HTMLVideoElement, timestampMs: number) => { detections: unknown[] };
+      close: () => void;
+    } | null = null;
+
+    const playAlertTone = () => {
+      try {
+        const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+        if (!AudioCtx) return;
+        const audio = new AudioCtx();
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 720;
+        gain.gain.value = 0.03; // Soft low-volume beep
+        osc.connect(gain);
+        gain.connect(audio.destination);
+        osc.start();
+        osc.stop(audio.currentTime + 0.12);
+      } catch {
+        // Ignore audio autoplay restrictions
+      }
+    };
+
+    const init = async () => {
+      try {
+        const vision = await import('@mediapipe/tasks-vision');
+        const fileset = await vision.FilesetResolver.forVisionTasks(
+          'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm',
+        );
+        if (cancelled) return;
+
+        faceDetector = await vision.FaceDetector.createFromOptions(fileset, {
+          baseOptions: {
+            modelAssetPath:
+              'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite',
+          },
+          runningMode: 'VIDEO',
+          minDetectionConfidence: 0.45,
+        });
+
+        if (cancelled) {
+          faceDetector.close();
+          return;
+        }
+
+        timerId = window.setInterval(() => {
+          const video = videoRef.current;
+          if (!video || !faceDetector || video.readyState < 2 || video.videoWidth === 0) {
+            return;
+          }
+          try {
+            const result = faceDetector.detectForVideo(video, performance.now());
+            const count = result.detections.length;
+
+            if (count === 0) {
+              if (!lastFaceMissingRef.current) {
+                lastFaceMissingRef.current = true;
+                faceStrikeCountRef.current += 1;
+                setFaceStrikeCount(faceStrikeCountRef.current);
+                if (faceStrikeCountRef.current > 5) {
+                  triggerAutoSubmitExam();
+                  return;
+                }
+              }
+              setFaceWarning(
+                `Violation ${faceStrikeCountRef.current}/5: Face not visible in camera! Keep your face in front of the camera. Exam auto-submits after 5 violations.`,
+              );
+              playAlertTone();
+            } else if (count > 1) {
+              if (!lastFaceMissingRef.current) {
+                lastFaceMissingRef.current = true;
+                faceStrikeCountRef.current += 1;
+                setFaceStrikeCount(faceStrikeCountRef.current);
+                if (faceStrikeCountRef.current > 5) {
+                  triggerAutoSubmitExam();
+                  return;
+                }
+              }
+              setFaceWarning(
+                `Violation ${faceStrikeCountRef.current}/5: Multiple faces detected! Only the candidate should be visible.`,
+              );
+              playAlertTone();
+            } else {
+              lastFaceMissingRef.current = false;
+              setFaceWarning(null);
+            }
+          } catch {
+            // Skip single frame errors
+          }
+        }, 1000);
+      } catch {
+        // Model load failed (offline/firewall)
+      }
+    };
+
+    void init();
+
+    return () => {
+      cancelled = true;
+      if (timerId !== null) window.clearInterval(timerId);
+      if (faceDetector) faceDetector.close();
+    };
+  }, [stage]);
+
+  // Automatically exit fullscreen and redirect to landing page as soon as the exam is submitted
+  useEffect(() => {
+    if (stage !== 'COMPLETED') return;
+    const goHome = () => {
+      window.location.href = '/';
+    };
+    if (document.fullscreenElement && document.exitFullscreen) {
+      void document.exitFullscreen().catch(() => {}).finally(goHome);
+    } else {
+      goHome();
+    }
+  }, [stage]);
+
+  // Keep fullscreen locked across INSPECTION and EXAM; auto-submit EXAM if outside fullscreen > 5s
+  useEffect(() => {
+    if (stage !== 'INSPECTION' && stage !== 'EXAM') {
+      setFullscreenCountdown(null);
+      return;
+    }
+
+    let countdownTimer: number | null = null;
+    const clearCountdown = () => {
+      if (countdownTimer !== null) {
+        window.clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
+      setFullscreenCountdown(null);
+    };
+
+    const ensureFullscreen = () => {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        void document.documentElement.requestFullscreen().catch(() => {});
+      }
+    };
+
+    const startExitCountdown = () => {
+      if (stage !== 'EXAM' || countdownTimer !== null) return;
+      let remaining = 5;
+      setFullscreenCountdown(remaining);
+      countdownTimer = window.setInterval(() => {
+        remaining -= 1;
+        if (document.fullscreenElement) {
+          clearCountdown();
+          return;
+        }
+        if (remaining <= 0) {
+          clearCountdown();
+          triggerAutoSubmitExam();
+          return;
+        }
+        setFullscreenCountdown(remaining);
+      }, 1000);
+    };
+
+    const onFullscreenChange = () => {
+      if (document.fullscreenElement) {
+        clearCountdown();
+      } else {
+        window.addEventListener('pointerdown', ensureFullscreen, { once: true });
+        if (stage === 'EXAM') {
+          startExitCountdown();
+        }
+      }
+    };
+
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFullscreenChange);
+      window.removeEventListener('pointerdown', ensureFullscreen);
+      clearCountdown();
+    };
+  }, [stage, triggerAutoSubmitExam]);
 
   // Restore saved draft
   const restoreDraft = (assignmentId: string, firstQuestionId?: string) => {
@@ -215,6 +424,11 @@ export const CandidatePortalPage: React.FC = () => {
     e.preventDefault();
     setAuthError(null);
     setIsLoggingIn(true);
+
+    // Enter fullscreen immediately from user click gesture so INSPECTION -> EXAM stays locked
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      void document.documentElement.requestFullscreen().catch(() => {});
+    }
 
     try {
       const response = await assessmentService.candidateLogin({
@@ -544,15 +758,21 @@ export const CandidatePortalPage: React.FC = () => {
       )}
 
       {/* Proctoring Violation Banner */}
-      {stage === 'EXAM' && warningBanner && (
-        <div className="bg-rose-50 border-b border-rose-200 px-6 py-2.5 flex items-center justify-between gap-3 text-xs text-rose-800 font-medium">
+      {stage === 'EXAM' && (fullscreenCountdown !== null || faceWarning || warningBanner) && (
+        <div className="bg-rose-600 text-white px-6 py-2.5 flex items-center justify-between gap-3 text-xs font-semibold shadow-sm">
           <div className="flex items-center gap-2">
-            <ShieldAlert className="w-4 h-4 text-rose-600 shrink-0" />
-            <span>{warningBanner}</span>
+            <ShieldAlert className="w-4 h-4 text-white shrink-0" />
+            <span>
+              {fullscreenCountdown !== null
+                ? `Fullscreen exited! Return to fullscreen within ${fullscreenCountdown}s or your exam will be auto-submitted.`
+                : faceWarning || warningBanner}
+            </span>
           </div>
-          <button type="button" onClick={dismissWarning} className="text-rose-500 hover:text-rose-800 cursor-pointer">
-            <X className="w-4 h-4" />
-          </button>
+          {fullscreenCountdown === null && !faceWarning && (
+            <button type="button" onClick={dismissWarning} className="text-white/80 hover:text-white cursor-pointer">
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
       )}
 
@@ -587,23 +807,68 @@ export const CandidatePortalPage: React.FC = () => {
         </div>
       )}
 
-      {/* STAGE 1: MODERN SPLIT-SCREEN EXAM LOGIN (Matches LoginPage) */}
+      {/* STAGE 1: MODERN EDITORIAL EXAM LOGIN (Desktop-only, zero scroll) */}
       {stage === 'LOGIN' && isExamPortalOpen && !showLoginCompat && (
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 bg-[#f2f2f0]">
-          {/* LEFT PANEL (White): Clean Candidate Sign-In */}
-          <section className="lg:col-span-6 bg-white px-6 sm:px-10 lg:px-14 xl:px-20 py-10 flex flex-col justify-center">
-            <div className="w-full max-w-[400px] mx-auto space-y-6">
+        <main className="flex-1 w-full px-4 sm:px-8 lg:px-12 py-4 flex items-center justify-center bg-[#fbfbf9] overflow-hidden">
+          {/* Mobile / Small Screen Blocker */}
+          <div className="lg:hidden w-full max-w-sm rounded-3xl border border-black/[0.08] bg-white p-7 text-center space-y-4 shadow-[0_14px_36px_-18px_rgba(17,17,17,0.16)]">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#111111] text-white">
+              <ShieldAlert className="h-5 w-5" />
+            </div>
+            <div className="space-y-1.5">
+              <h1 className="text-xl font-semibold tracking-[-0.025em] text-[#111111]">
+                Desktop Required
+              </h1>
+              <p className="text-xs text-[#6b6b66] leading-relaxed">
+                This proctored exam can only be opened on a laptop or desktop computer with a webcam. Please switch to a larger screen to continue.
+              </p>
+            </div>
+            <Link
+              to="/"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#111111] px-5 text-xs font-medium text-white hover:bg-[#27272a] transition-colors"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to Home
+            </Link>
+          </div>
+
+          {/* Desktop Exam Login Card (compact, zero vertical scroll) */}
+          <div className="hidden lg:grid w-full max-w-4xl rounded-[28px] bg-[#111111] p-7 grid-cols-12 gap-8 items-center shadow-[0_24px_60px_-28px_rgba(17,17,17,0.35)]">
+            {/* Left Obsidian Panel */}
+            <div className="col-span-5 text-white space-y-4">
+              <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-0.5 text-[11px] font-medium text-white/90">
+                SDC · Exam Portal
+              </span>
+
               <div className="space-y-2">
-                <h1 className="text-3xl sm:text-[34px] font-medium tracking-[-0.035em] text-[#111111] leading-tight">
+                <h1 className="text-3xl font-semibold tracking-[-0.035em] leading-[1.08]">
                   Exam sign in
                 </h1>
-                <p className="text-sm text-[#6b6b66]">
-                  Enter your email and exam passkey to begin.
+                <p className="text-xs text-white/70 leading-relaxed">
+                  Enter your registered email and 8-character passkey to begin your proctored assessment.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-1.5 pt-3 border-t border-white/10 text-[11px] text-white/75">
+                <span>• Single-screen fullscreen lock</span>
+                <span>• Mandatory webcam monitoring</span>
+                <span>• Audited assessment session</span>
+              </div>
+            </div>
+
+            {/* Right Crisp White Form Card */}
+            <div className="col-span-7 w-full min-w-0 rounded-[22px] bg-white p-6 text-[#111111] space-y-3.5">
+              <div className="space-y-0.5">
+                <h2 className="text-xl font-semibold tracking-[-0.025em] text-[#111111]">
+                  Candidate verification
+                </h2>
+                <p className="text-[11px] text-[#6b6b66]">
+                  Use the credentials issued for your drive.
                 </p>
               </div>
 
               {authError && (
-                <div className="p-3.5 bg-[#ffe4e6]/75 border border-[#fecdd3] rounded-2xl flex items-start gap-2.5 text-[#be123c] text-xs font-medium leading-relaxed">
+                <div className="p-3.5 bg-[#ffe4e6]/75 border border-[#fecdd3] rounded-xl flex items-start gap-2.5 text-[#be123c] text-xs font-medium leading-relaxed">
                   <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{authError}</span>
                 </div>
@@ -620,7 +885,7 @@ export const CandidatePortalPage: React.FC = () => {
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full h-12 px-4 bg-[#f7f7f5] border border-black/[0.08] focus:border-[#111111] focus:bg-white focus:ring-2 focus:ring-[#111111]/10 rounded-full text-sm text-[#111111] placeholder:text-[#9a9a94] focus:outline-none transition-all"
+                    className="w-full min-w-0 h-11 sm:h-12 px-4 bg-[#f7f7f5] border border-black/[0.1] focus:border-[#111111] focus:bg-white focus:ring-2 focus:ring-[#111111]/10 rounded-xl text-sm text-[#111111] placeholder:text-[#9a9a94] focus:outline-none transition-all"
                   />
                 </div>
 
@@ -634,7 +899,7 @@ export const CandidatePortalPage: React.FC = () => {
                     placeholder="8-character passkey"
                     value={passcode}
                     onChange={(e) => setPasscode(e.target.value.toUpperCase())}
-                    className="w-full h-12 px-4 bg-[#f7f7f5] border border-black/[0.08] focus:border-[#111111] focus:bg-white focus:ring-2 focus:ring-[#111111]/10 rounded-full text-sm font-mono tracking-widest text-[#111111] placeholder:text-[#9a9a94] placeholder:tracking-normal placeholder:font-sans focus:outline-none transition-all uppercase"
+                    className="w-full min-w-0 h-11 sm:h-12 px-4 bg-[#f7f7f5] border border-black/[0.1] focus:border-[#111111] focus:bg-white focus:ring-2 focus:ring-[#111111]/10 rounded-xl text-sm font-mono tracking-widest text-[#111111] placeholder:text-[#9a9a94] placeholder:tracking-normal placeholder:font-sans focus:outline-none transition-all uppercase"
                   />
                 </div>
 
@@ -707,29 +972,8 @@ export const CandidatePortalPage: React.FC = () => {
                 )}
               </div>
             </div>
-          </section>
-
-          {/* RIGHT PANEL: Matching Framed Visual (Matches LoginPage) */}
-          <aside className="hidden lg:block lg:col-span-6 p-3.5 bg-[#f2f2f0]">
-            <div className="relative h-full w-full min-h-[460px] rounded-[28px] overflow-hidden bg-[#111111] shadow-[0_20px_50px_-24px_rgba(17,17,17,0.3)]">
-              <img
-                src="/login-visual.jpg"
-                alt="Exam Portal"
-                className="h-full w-full object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-              <div className="absolute bottom-9 left-9 right-9 text-white space-y-1.5">
-                <p className="text-xs font-mono text-white/75">{examTimingLabel}</p>
-                <h2 className="text-3xl font-medium tracking-[-0.025em]">
-                  Ready for your test?
-                </h2>
-                <p className="text-sm text-white/80 max-w-sm">
-                  Keep your camera on, stay in fullscreen, and check your system before starting.
-                </p>
-              </div>
-            </div>
-          </aside>
-        </div>
+          </div>
+        </main>
       )}
 
       {/* STAGE 1B: 4-STEP SYSTEM COMPATIBILITY CHECK FROM FIRST PAGE */}
