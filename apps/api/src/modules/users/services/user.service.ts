@@ -133,7 +133,13 @@ export class UserService {
 
     if (dto.firstName !== undefined) updates.firstName = dto.firstName;
     if (dto.lastName !== undefined) updates.lastName = dto.lastName;
-    if (dto.displayName !== undefined) updates.displayName = dto.displayName;
+    if (dto.firstName !== undefined || dto.lastName !== undefined) {
+      const nextFirst = (dto.firstName ?? existing.firstName ?? '').trim();
+      const nextLast = (dto.lastName ?? existing.lastName ?? '').trim();
+      updates.displayName = [nextFirst, nextLast].filter(Boolean).join(' ');
+    } else if (dto.displayName !== undefined) {
+      updates.displayName = dto.displayName;
+    }
     if (dto.phone !== undefined) updates.phone = dto.phone;
     if (dto.bio !== undefined) updates.bio = dto.bio;
     if (dto.githubUrl !== undefined) updates.githubUrl = dto.githubUrl;
