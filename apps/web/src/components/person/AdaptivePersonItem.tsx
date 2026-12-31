@@ -21,8 +21,10 @@ export const AdaptivePersonItem: React.FC<AdaptivePersonItemProps> = ({
 }) => {
   return (
     <div
-      className={`group w-full rounded-2xl border transition-all duration-200 bg-white/80 hover:bg-white hover:border-[#111111]/40 shadow-2xs hover:shadow-xs ${
-        isSelected ? 'border-[#111111] bg-[#e8e8e4]/20 ring-1 ring-[#111111]' : 'border-slate-200/90'
+      className={`group w-full rounded-2xl border transition-all duration-200 bg-white/80 dark:bg-[#11182c] hover:bg-white dark:hover:bg-[#161f38] hover:border-[#111111]/40 dark:hover:border-sky-400/35 shadow-2xs hover:shadow-xs dark:shadow-[0_10px_28px_-14px_rgba(2,6,23,0.85)] ${
+        isSelected
+          ? 'border-[#111111] dark:border-sky-400/60 bg-[#e8e8e4]/20 dark:bg-sky-400/10 ring-1 ring-[#111111] dark:ring-sky-400/30'
+          : 'border-slate-200/90 dark:border-slate-400/[0.14]'
       }`}
     >
       {/* ============================================================== */}
@@ -100,7 +102,7 @@ export const AdaptivePersonItem: React.FC<AdaptivePersonItemProps> = ({
         </div>
 
         {/* Badges Row */}
-        <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+        <div className="pt-2 border-t border-slate-100 dark:border-slate-400/[0.12] flex items-center justify-between gap-2 flex-wrap">
           <PersonStatus
             primaryBadge={person.primaryBadge}
             statusBadge={person.statusBadge}
@@ -114,7 +116,7 @@ export const AdaptivePersonItem: React.FC<AdaptivePersonItemProps> = ({
 
         {/* Skills Tag Cloud */}
         {person.skills && person.skills.length > 0 && (
-          <div className="pt-1 border-t border-slate-100">
+          <div className="pt-1 border-t border-slate-100 dark:border-slate-400/[0.12]">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
               Skills & Proficiencies
             </span>

@@ -24,14 +24,14 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-3xl border border-black/[0.05] dark:border-white/10 bg-white dark:bg-[#161619] text-center transition-all shadow-[0_2px_12px_-4px_rgba(17,17,17,0.04)] dark:shadow-none',
+        'flex flex-col items-center justify-center rounded-3xl border border-black/[0.05] dark:border-slate-400/[0.14] bg-white dark:bg-[#11182c] text-center transition-all shadow-[0_2px_12px_-4px_rgba(17,17,17,0.04)] dark:shadow-[0_18px_42px_-18px_rgba(2,6,23,0.85)]',
         compact ? 'p-6' : 'p-10 sm:p-12',
         className,
       )}
     >
       <div
         className={cn(
-          'flex items-center justify-center rounded-full bg-[#f2f2f0] dark:bg-white/10 text-[#111111] dark:text-white mb-4',
+          'flex items-center justify-center rounded-full bg-[#f2f2f0] dark:bg-slate-400/[0.12] text-[#111111] dark:text-sky-300 mb-4',
           compact ? 'h-10 w-10' : 'h-12 w-12',
         )}
       >
@@ -45,7 +45,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
         <button
           type="button"
           onClick={onAction}
-          className="mt-5 rounded-full bg-[#111111] dark:bg-white text-white dark:text-[#111111] hover:bg-[#27272a] dark:hover:bg-stone-200 px-5 py-2 text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="mt-5 rounded-full bg-[#111111] dark:bg-[#38bdf8] text-white dark:text-[#082f49] hover:bg-[#27272a] dark:hover:bg-[#7dd3fc] px-5 py-2 text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           {actionLabel}
         </button>

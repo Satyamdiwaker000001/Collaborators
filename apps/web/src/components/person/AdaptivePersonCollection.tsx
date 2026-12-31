@@ -126,7 +126,7 @@ export const AdaptivePersonCollection: React.FC<AdaptivePersonCollectionProps> =
       )}
 
       {/* Toolbar: Search, Filters, Sorting & Bulk Selection */}
-      <div className="glass-surface rounded-2xl p-3.5 border border-[#e8e8e4] shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div className="glass-surface rounded-2xl p-3.5 border border-[#e8e8e4] dark:border-slate-400/[0.14] shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         {/* Search Input */}
         <div className="relative flex-1 min-w-[240px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
@@ -134,7 +134,7 @@ export const AdaptivePersonCollection: React.FC<AdaptivePersonCollectionProps> =
             value={search || ''}
             onChange={(e) => onSearchChange?.(e.target.value)}
             placeholder={searchPlaceholder}
-            className="pl-9 pr-8 h-9 text-xs bg-white/70 border-slate-200 focus:bg-white rounded-xl"
+            className="pl-9 pr-8 h-9 text-xs bg-white/70 dark:bg-[#0d1426] border-slate-200 dark:border-slate-400/[0.18] focus:bg-white dark:focus:bg-[#161f38] rounded-xl"
           />
           {search && (
             <button
@@ -153,7 +153,7 @@ export const AdaptivePersonCollection: React.FC<AdaptivePersonCollectionProps> =
               key={filter.id}
               value={filter.value}
               onChange={(e) => filter.onChange(e.target.value)}
-              className="h-9 px-3 rounded-xl border border-slate-200 bg-white/80 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#111111] cursor-pointer"
+              className="h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-400/[0.18] bg-white/80 dark:bg-[#0d1426] text-xs font-semibold text-slate-700 dark:text-slate-100 hover:bg-white dark:hover:bg-[#161f38] focus:outline-hidden focus:ring-1 focus:ring-[#111111] dark:focus:ring-sky-400/40 cursor-pointer"
             >
               <option value="">{filter.label}: All</option>
               {filter.options.map((opt) => (
@@ -169,7 +169,7 @@ export const AdaptivePersonCollection: React.FC<AdaptivePersonCollectionProps> =
             <select
               value={activeSortColumn || ''}
               onChange={(e) => onSortChange(e.target.value)}
-              className="h-9 px-3 rounded-xl border border-slate-200 bg-white/80 text-xs font-semibold text-slate-700 hover:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#111111] cursor-pointer"
+              className="h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-400/[0.18] bg-white/80 dark:bg-[#0d1426] text-xs font-semibold text-slate-700 dark:text-slate-100 hover:bg-white dark:hover:bg-[#161f38] focus:outline-hidden focus:ring-1 focus:ring-[#111111] dark:focus:ring-sky-400/40 cursor-pointer"
             >
               <option value="" disabled>
                 Sort By

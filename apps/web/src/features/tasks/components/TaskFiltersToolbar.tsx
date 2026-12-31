@@ -26,7 +26,7 @@ interface TaskFiltersToolbarProps {
 }
 
 const selectClass =
-  'h-9 px-3.5 rounded-full border border-black/[0.08] bg-[#f7f7f5] text-xs font-medium text-[#111111] hover:bg-white focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#111111]/15 cursor-pointer transition-colors';
+  'h-9 px-3.5 rounded-full border border-black/[0.08] dark:border-slate-400/[0.18] bg-[#f7f7f5] dark:bg-[#0d1426] text-xs font-medium text-[#111111] dark:text-slate-100 hover:bg-white dark:hover:bg-[#161f38] focus:bg-white dark:focus:bg-[#161f38] focus:outline-none focus:ring-2 focus:ring-[#111111]/15 dark:focus:ring-sky-400/25 cursor-pointer transition-colors';
 
 export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
   search,
@@ -47,7 +47,7 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
   isFiltered,
 }) => {
   return (
-    <div className="rounded-3xl border border-black/[0.05] bg-white p-4 shadow-[0_2px_12px_-4px_rgba(17,17,17,0.04)] space-y-3">
+    <div className="rounded-3xl border border-black/[0.05] dark:border-slate-400/[0.14] bg-white dark:bg-[#11182c] p-4 shadow-[0_2px_12px_-4px_rgba(17,17,17,0.04)] dark:shadow-[0_18px_42px_-18px_rgba(2,6,23,0.85)] space-y-3">
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
         {/* Search */}
         <div className="relative flex-1 min-w-[240px]">
@@ -71,7 +71,7 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
         </div>
 
         {/* View Mode Pill Switcher */}
-        <div className="flex items-center gap-1 p-1 bg-[#f2f2f0] rounded-full self-start lg:self-auto shrink-0">
+        <div className="flex items-center gap-1 p-1 bg-[#f2f2f0] dark:bg-[#0d1426] dark:border dark:border-slate-400/[0.14] rounded-full self-start lg:self-auto shrink-0">
           {[
             { id: 'all' as const, label: 'List', icon: LayoutList },
             { id: 'teams' as const, label: 'By Team', icon: Users2 },
@@ -86,8 +86,8 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
                 onClick={() => onViewModeChange(mode.id)}
                 className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#111111] text-white shadow-xs'
-                    : 'text-[#6b6b66] hover:text-[#111111]'
+                    ? 'bg-[#111111] dark:bg-[#38bdf8]/20 text-white dark:text-[#7dd3fc] shadow-xs'
+                    : 'text-[#6b6b66] dark:text-slate-400 hover:text-[#111111] dark:hover:text-slate-100'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -99,7 +99,7 @@ export const TaskFiltersToolbar: React.FC<TaskFiltersToolbarProps> = ({
       </div>
 
       {/* Filter Dropdowns Strip */}
-      <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-black/[0.05]">
+      <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-black/[0.05] dark:border-slate-400/[0.12]">
         <select
           value={selectedProjectFilter}
           onChange={(e) => onProjectFilterChange(e.target.value)}

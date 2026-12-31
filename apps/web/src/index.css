@@ -104,6 +104,36 @@
     background: radial-gradient(circle at 18% 15%, #f5f3ff 0%, #c4b5fd 55%, #7c3aed 100%);
   }
 
+  .dark .atrium-grad-green {
+    background: linear-gradient(135deg, #0f2942 0%, #0d3b46 52%, #0c4a3e 100%);
+    color: #e2f8f5 !important;
+    border: 1px solid rgba(56, 189, 248, 0.25) !important;
+  }
+
+  .dark .atrium-grad-green * {
+    color: #e2f8f5 !important;
+  }
+
+  .dark .atrium-grad-orange {
+    background: linear-gradient(135deg, #2d1b2e 0%, #3b1e29 55%, #4a2118 100%);
+    color: #fde8e1 !important;
+    border: 1px solid rgba(251, 146, 60, 0.28) !important;
+  }
+
+  .dark .atrium-grad-orange * {
+    color: #fde8e1 !important;
+  }
+
+  .dark .atrium-grad-violet {
+    background: linear-gradient(135deg, #1b1d3a 0%, #26204f 55%, #2f1f5e 100%);
+    color: #ede9fe !important;
+    border: 1px solid rgba(167, 139, 250, 0.28) !important;
+  }
+
+  .dark .atrium-grad-violet * {
+    color: #ede9fe !important;
+  }
+
   .atrium-dot-num {
     font-family: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
     letter-spacing: 0.04em;
