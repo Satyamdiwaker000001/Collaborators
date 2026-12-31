@@ -45,8 +45,8 @@ export function createAuthMiddleware(
       return next();
     }
 
-    // 1. Try resolving via internal AuthSessionService
-    const sessionResult = sessionService.verifySession(token);
+    // 1. Try resolving via internal AuthSessionService (Redis-backed when configured)
+    const sessionResult = await sessionService.verifySessionAsync(token);
     if (sessionResult.valid && sessionResult.payload) {
       const user = await userRepository.findById(sessionResult.payload.userId);
       if (!user || user.accountStatus !== 'ACTIVE') {

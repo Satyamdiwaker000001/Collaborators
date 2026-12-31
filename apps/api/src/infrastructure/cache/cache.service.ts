@@ -1,8 +1,13 @@
 import type { ICacheService } from './cache.interface.js';
 import { MemoryCacheAdapter } from './memory-cache.adapter.js';
+import { createDefaultCacheAdapter, isUpstashRedisConfigured } from './upstash-redis-cache.adapter.js';
 
 export class CacheService implements ICacheService {
-  constructor(private adapter: ICacheService = new MemoryCacheAdapter()) {}
+  constructor(private adapter: ICacheService = createDefaultCacheAdapter(new MemoryCacheAdapter())) {}
+
+  public isRedisBacked(): boolean {
+    return isUpstashRedisConfigured();
+  }
 
   async get<T>(key: string): Promise<T | null> {
     try {

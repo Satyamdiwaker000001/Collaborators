@@ -73,6 +73,33 @@ const envSchema = z.object({
   TURN_SERVER_CREDENTIAL: z
     .string()
     .optional(),
+
+  // Upstash Redis REST (optional — falls back to in-memory cache/sessions when unset)
+  UPSTASH_REDIS_REST_URL: z
+    .string()
+    .url()
+    .optional(),
+
+  UPSTASH_REDIS_REST_TOKEN: z
+    .string()
+    .min(1)
+    .optional(),
+
+  // Resend Email API (optional — logs & skips sending when unset)
+  RESEND_API_KEY: z
+    .string()
+    .min(1)
+    .optional(),
+
+  EMAIL_FROM: z
+    .string()
+    .min(3)
+    .default('Collaborators <onboarding@resend.dev>'),
+
+  APP_PUBLIC_URL: z
+    .string()
+    .url()
+    .optional(),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);

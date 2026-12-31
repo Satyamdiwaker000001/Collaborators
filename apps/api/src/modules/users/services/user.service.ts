@@ -20,6 +20,7 @@ import type { AuthenticatedUser } from '../../../common/auth/principal.js';
 import type { AccountProvisioningManager } from '../../../common/auth/provisioning.manager.js';
 import { SupabaseAdminAuthAdapter } from '../../../common/auth/supabase-admin.adapter.js';
 import { defaultAuthSessionService } from '../../../common/auth/auth-session.service.js';
+import { defaultEmailService } from '../../../infrastructure/email/email.service.js';
 
 export class UserService {
   constructor(
@@ -79,6 +80,12 @@ export class UserService {
         phone: dto.phone,
         bio: dto.bio,
         profileImageRef: dto.profileImageRef,
+      });
+      void defaultEmailService.sendMemberWelcomeEmail({
+        to: provisionResult.internalUser.email,
+        name: provisionResult.internalUser.displayName || provisionResult.internalUser.firstName,
+        role: provisionResult.internalUser.role,
+        ...(provisionResult.temporaryPassword ? { temporaryPassword: provisionResult.temporaryPassword } : {}),
       });
       return toUserResponse(provisionResult.internalUser);
     }
@@ -211,8 +218,14 @@ export class UserService {
     await supabaseAdmin.updateUserPassword(existing.supabaseAuthId, password);
 
     if (currentUser.id !== existing.id) {
-      defaultAuthSessionService.revokeAllUserSessions(existing.id);
+      await defaultAuthSessionService.revokeAllUserSessionsAsync(existing.id);
     }
+
+    void defaultEmailService.sendPasswordResetEmail({
+      to: existing.email,
+      name: existing.displayName || existing.firstName,
+      temporaryPassword: password,
+    });
 
     return {
       userId: existing.id,

@@ -100,7 +100,7 @@ export function createAuthRouter(
       const ttlMs = rememberMe ? 7 * 24 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
       const userAgent = req.get('user-agent') || 'Unknown device';
       const ipAddress = req.ip || req.socket.remoteAddress || 'Unknown IP';
-      const { token, payload } = sessionService.createSession(
+      const { token, payload } = await sessionService.createSessionAsync(
         { id: user.id, email: user.email, role: user.role },
         ttlMs,
         { userAgent, ipAddress, rememberMe: Boolean(rememberMe) },
@@ -187,7 +187,7 @@ export function createAuthRouter(
    * Session termination endpoint.
    * Revokes the active session token and clears the HttpOnly cookie.
    */
-  router.post('/logout', (req: Request, res: Response) => {
+  router.post('/logout', async (req: Request, res: Response) => {
     // Extract token to revoke
     let tokenToRevoke: string | null = null;
     const authHeader = req.headers.authorization;
@@ -211,7 +211,7 @@ export function createAuthRouter(
     }
 
     if (tokenToRevoke) {
-      sessionService.revokeToken(tokenToRevoke);
+      await sessionService.revokeTokenAsync(tokenToRevoke);
     }
 
     const isProduction = process.env.NODE_ENV === 'production';
@@ -232,7 +232,7 @@ export function createAuthRouter(
    * POST /api/v1/auth/refresh
    * Rotates and extends the current active session token and HttpOnly cookie.
    */
-  router.post('/refresh', sensitiveAuthLimiter, requireAuth(), (req: Request, res: Response, next: NextFunction) => {
+  router.post('/refresh', sensitiveAuthLimiter, requireAuth(), async (req: Request, res: Response, next: NextFunction) => {
     try {
       let currentToken: string | null = null;
       const authHeader = req.headers.authorization;
@@ -259,7 +259,7 @@ export function createAuthRouter(
         throw new AppError(401, 'No active session token to refresh');
       }
 
-      const { token, payload, ttlMs } = sessionService.refreshSession(currentToken, {
+      const { token, payload, ttlMs } = await sessionService.refreshSessionAsync(currentToken, {
         userAgent: req.get('user-agent') || 'Unknown device',
         ipAddress: req.ip || req.socket.remoteAddress || 'Unknown IP',
       });
@@ -294,9 +294,9 @@ export function createAuthRouter(
    * GET /api/v1/auth/sessions
    * Lists all active sessions for the currently authenticated user.
    */
-  router.get('/sessions', requireAuth(), (req: Request, res: Response) => {
+  router.get('/sessions', requireAuth(), async (req: Request, res: Response) => {
     const userId = req.user!.id;
-    const sessions = sessionService.listUserSessions(userId).map((s) => ({
+    const sessions = (await sessionService.listUserSessionsAsync(userId)).map((s) => ({
       sessionId: s.sessionId,
       userAgent: s.userAgent,
       ipAddress: s.ipAddress,
@@ -317,9 +317,9 @@ export function createAuthRouter(
    * POST /api/v1/auth/sessions/revoke-others
    * Signs out all other active sessions for the authenticated user except the current one.
    */
-  router.post('/sessions/revoke-others', sensitiveAuthLimiter, requireAuth(), (req: Request, res: Response) => {
+  router.post('/sessions/revoke-others', sensitiveAuthLimiter, requireAuth(), async (req: Request, res: Response) => {
     const userId = req.user!.id;
-    const revokedCount = sessionService.revokeAllUserSessions(userId, req.sessionId);
+    const revokedCount = await sessionService.revokeAllUserSessionsAsync(userId, req.sessionId);
 
     res.status(200).json({
       success: true,
@@ -331,11 +331,11 @@ export function createAuthRouter(
    * DELETE /api/v1/auth/sessions/:sessionId
    * Revokes a specific active session belonging to the authenticated user.
    */
-  router.delete('/sessions/:sessionId', requireAuth(), (req: Request, res: Response, next: NextFunction) => {
+  router.delete('/sessions/:sessionId', requireAuth(), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const userId = req.user!.id;
       const targetSessionId = String(req.params.sessionId || '');
-      const revoked = sessionService.revokeSession(targetSessionId, userId);
+      const revoked = await sessionService.revokeSessionAsync(targetSessionId, userId);
 
       res.status(200).json({
         success: true,
