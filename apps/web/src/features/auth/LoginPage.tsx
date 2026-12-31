@@ -178,7 +178,7 @@ export const LoginPage: React.FC = () => {
                   Email
                 </label>
                 <div className="relative flex items-center h-12 rounded-xl border border-black/[0.1] bg-[#f7f7f5] px-3.5 focus-within:bg-white focus-within:border-[#111111] focus-within:ring-2 focus-within:ring-[#111111]/10 transition-all">
-                  <Mail className="w-4 h-4 text-[#111111] mr-3 shrink-0" />
+                  <Mail className="w-4 h-4 text-[#111111] mr-3 shrink-0" stroke="#111111" />
                   <input
                     type="email"
                     id="email"
@@ -208,7 +208,7 @@ export const LoginPage: React.FC = () => {
                   </button>
                 </div>
                 <div className="relative flex items-center h-12 rounded-xl border border-black/[0.1] bg-[#f7f7f5] px-3.5 focus-within:bg-white focus-within:border-[#111111] focus-within:ring-2 focus-within:ring-[#111111]/10 transition-all">
-                  <Lock className="w-4 h-4 text-[#111111] mr-3 shrink-0" />
+                  <Lock className="w-4 h-4 text-[#111111] mr-3 shrink-0" stroke="#111111" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     id="password"
@@ -225,7 +225,11 @@ export const LoginPage: React.FC = () => {
                     className="absolute right-3.5 text-[#111111] hover:text-[#3f3f46] transition-colors cursor-pointer"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    {showPassword ? (
+                      <EyeOff className="w-4 h-4 text-[#111111]" stroke="#111111" />
+                    ) : (
+                      <Eye className="w-4 h-4 text-[#111111]" stroke="#111111" />
+                    )}
                   </button>
                 </div>
               </div>
