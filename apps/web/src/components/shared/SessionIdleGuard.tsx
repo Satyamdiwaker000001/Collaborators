@@ -1,20 +1,25 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Clock, LogOut } from 'lucide-react';
 import { useAuthStore } from '@/features/auth/authStore';
+import { apiClient } from '@/services/api/client';
 
 const IDLE_TIMEOUT_MS = 90 * 1000; // 90 seconds
 const WARNING_THRESHOLD_SEC = 5; // Show warning popup 5 seconds before timeout
+const HEARTBEAT_INTERVAL_MS = 30 * 1000; // Keep backend Redis session alive while user is active
 
 export const SessionIdleGuard: React.FC = () => {
   const { isAuthenticated, logout } = useAuthStore();
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
   const lastActivityRef = useRef<number>(Date.now());
+  const lastHeartbeatRef = useRef<number>(Date.now());
   const loggedOutRef = useRef<boolean>(false);
 
   const resetTimer = useCallback(() => {
     lastActivityRef.current = Date.now();
     loggedOutRef.current = false;
     setSecondsLeft(null);
+    lastHeartbeatRef.current = Date.now();
+    void apiClient.get('/auth/me').catch(() => {});
   }, []);
 
   const handleStaySignedIn = useCallback(() => {
@@ -60,9 +65,16 @@ export const SessionIdleGuard: React.FC = () => {
     });
 
     const interval = window.setInterval(() => {
-      const elapsedMs = Date.now() - lastActivityRef.current;
+      const now = Date.now();
+      const elapsedMs = now - lastActivityRef.current;
       const remainingMs = IDLE_TIMEOUT_MS - elapsedMs;
       const remainingSec = Math.ceil(remainingMs / 1000);
+
+      // Keep backend Redis session alive while user is actively moving/typing
+      if (elapsedMs < HEARTBEAT_INTERVAL_MS && now - lastHeartbeatRef.current >= HEARTBEAT_INTERVAL_MS) {
+        lastHeartbeatRef.current = now;
+        void apiClient.get('/auth/me').catch(() => {});
+      }
 
       if (remainingMs <= 0) {
         window.clearInterval(interval);
