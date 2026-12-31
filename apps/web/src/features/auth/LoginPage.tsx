@@ -96,7 +96,7 @@ export const LoginPage: React.FC = () => {
     <div className="min-h-dvh w-full bg-[#fbfbf9] text-[#111111] antialiased flex flex-col">
       {/* Frosted Top Navbar (exact match to LandingPage) */}
       <header className="shrink-0 w-full bg-[#fbfbf9]/85 backdrop-blur-md border-b border-black/[0.05]">
-        <div className="w-full px-5 sm:px-8 lg:px-14 h-16 flex items-center justify-between gap-4">
+        <div className="w-full px-4 sm:px-8 lg:px-14 h-14 sm:h-16 flex items-center justify-between gap-3">
           <Link to="/" className="inline-flex shrink-0">
             <BrandMark size="md" subtitle="SDC · RBCET" />
           </Link>
@@ -122,19 +122,19 @@ export const LoginPage: React.FC = () => {
       </header>
 
       {/* Main: Obsidian Outer Frame + Crisp White Sign-In Form (matches LandingPage Apply Section) */}
-      <main className="flex-1 w-full px-5 sm:px-8 lg:px-14 py-8 sm:py-12 flex items-center justify-center">
-        <div className="w-full max-w-5xl rounded-[36px] bg-[#111111] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center shadow-[0_28px_70px_-30px_rgba(17,17,17,0.35)]">
+      <main className="flex-1 w-full px-3 sm:px-8 lg:px-14 py-4 sm:py-10 flex items-center justify-center overflow-x-hidden">
+        <div className="w-full max-w-5xl rounded-[24px] sm:rounded-[36px] bg-[#111111] p-4 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center shadow-[0_28px_70px_-30px_rgba(17,17,17,0.35)]">
           {/* Left Panel */}
-          <div className="lg:col-span-6 text-white space-y-6">
-            <span className="inline-flex items-center rounded-full bg-white/10 px-3.5 py-1 text-xs font-medium text-white/90">
+          <div className="lg:col-span-6 text-white space-y-2.5 sm:space-y-6 px-1 sm:px-0">
+            <span className="hidden sm:inline-flex items-center rounded-full bg-white/10 px-3.5 py-1 text-xs font-medium text-white/90">
               Software Development Cell · RBCET
             </span>
 
-            <div className="space-y-3">
-              <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.06]">
+            <div className="space-y-1.5 sm:space-y-3">
+              <h1 className="text-2xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.06]">
                 Welcome back
               </h1>
-              <p className="text-sm sm:text-base text-white/70 leading-relaxed max-w-md">
+              <p className="text-xs sm:text-base text-white/70 leading-relaxed max-w-md">
                 Sign in with your email and password to view your teams, tasks, and updates.
               </p>
             </div>
@@ -155,9 +155,9 @@ export const LoginPage: React.FC = () => {
           </div>
 
           {/* Right Panel: Crisp White Form Card */}
-          <div className="lg:col-span-6 rounded-[28px] bg-white p-6 sm:p-8 text-[#111111] space-y-5">
-            <div className="space-y-1">
-              <h2 className="text-2xl font-semibold tracking-[-0.025em] text-[#111111]">
+          <div className="lg:col-span-6 w-full min-w-0 rounded-[20px] sm:rounded-[28px] bg-white p-5 sm:p-8 text-[#111111] space-y-4 sm:space-y-5">
+            <div className="space-y-0.5 sm:space-y-1">
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-[#111111]">
                 Sign in
               </h2>
               <p className="text-xs text-[#6b6b66]">
@@ -187,7 +187,7 @@ export const LoginPage: React.FC = () => {
                     placeholder="you@collaborators.org"
                     required
                     autoComplete="email"
-                    className="w-full bg-transparent text-sm text-[#111111] placeholder:text-[#9a9a94] focus:outline-none"
+                    className="w-full min-w-0 flex-1 bg-transparent text-sm text-[#111111] placeholder:text-[#9a9a94] focus:outline-none"
                   />
                 </div>
               </div>
@@ -217,7 +217,7 @@ export const LoginPage: React.FC = () => {
                     placeholder="Enter password"
                     required
                     autoComplete="current-password"
-                    className="w-full bg-transparent text-sm text-[#111111] placeholder:text-[#9a9a94] focus:outline-none pr-8"
+                    className="w-full min-w-0 flex-1 bg-transparent text-sm text-[#111111] placeholder:text-[#9a9a94] focus:outline-none pr-8"
                   />
                   <button
                     type="button"

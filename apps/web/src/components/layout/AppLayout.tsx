@@ -11,7 +11,7 @@ export const AppLayout: React.FC = () => {
   useIdleSessionManager();
 
   return (
-    <div className="flex min-h-screen h-screen w-full bg-[#f2f2f0] dark:bg-[#0e0e10] text-[#111111] dark:text-stone-100 antialiased selection:bg-[#111111] selection:text-white dark:selection:bg-white dark:selection:text-[#111111] overflow-hidden transition-colors duration-200">
+    <div className="flex min-h-dvh h-dvh w-full bg-[#f6f5f1] dark:bg-[#0a0a0a] text-[#111111] dark:text-[#f5f5f5] antialiased selection:bg-[#111111] selection:text-white dark:selection:bg-white dark:selection:text-[#0a0a0a] overflow-hidden transition-colors duration-200">
       {/* Fixed Left Sidebar with Deep Twilight Palette */}
       <Sidebar
         currentRole={user?.role}
@@ -27,8 +27,8 @@ export const AppLayout: React.FC = () => {
           onLogout={logout}
         />
 
-        <main className="flex-1 overflow-y-auto no-scrollbar overscroll-none px-6 py-6 lg:px-8 box-border">
-          <div className="mx-auto max-w-7xl box-border">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden no-scrollbar overscroll-none px-4 py-4 sm:px-6 sm:py-6 lg:px-8 box-border">
+          <div className="mx-auto max-w-7xl w-full min-w-0 box-border">
             <Outlet />
           </div>
         </main>
