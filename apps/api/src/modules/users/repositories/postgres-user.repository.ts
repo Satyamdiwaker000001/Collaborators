@@ -241,7 +241,12 @@ export class PostgresUserRepository implements IUserRepository {
   }
 
   async delete(id: string): Promise<boolean> {
-    await prisma.public_users.delete({ where: { id } });
+    await prisma.$transaction([
+      prisma.user_profiles.deleteMany({ where: { user_id: id } }),
+      prisma.user_role_history.deleteMany({ where: { user_id: id } }),
+      prisma.notifications.deleteMany({ where: { recipient_user_id: id } }),
+      prisma.public_users.delete({ where: { id } }),
+    ]);
     await defaultCacheService.delete(CacheKeys.user(id));
     return true;
   }
