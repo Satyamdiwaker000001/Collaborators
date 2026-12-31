@@ -31,3 +31,13 @@ test
 
 #folders
 .agent
+
+
+# Build caches & dead backups
+*.tsbuildinfo
+*.backup.tsx
+*.bak
+*.tmp
+
+# Local raw SQL reference/seed scripts (Prisma schema is the source of truth)
+database/
