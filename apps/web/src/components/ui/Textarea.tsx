@@ -26,7 +26,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           id={textareaId}
           rows={rows}
           className={cn(
-            'flex w-full rounded-2xl border border-black/[0.06] dark:border-white/[0.1] bg-[#f7f7f5] dark:bg-white/[0.04] px-4 py-3 text-sm text-[#111111] dark:text-stone-100 placeholder:text-[#8c8c85] dark:placeholder:text-zinc-500 focus:bg-white dark:focus:bg-[#18181c] focus:outline-none focus:ring-2 focus:ring-[#111111]/15 dark:focus:ring-emerald-400/20 focus:border-[#111111]/40 dark:focus:border-emerald-400/45 transition-all disabled:cursor-not-allowed disabled:opacity-50',
+            'flex w-full rounded-2xl border border-black/[0.06] dark:border-slate-400/[0.18] bg-[#f7f7f5] dark:bg-[#0d1426] px-4 py-3 text-sm text-[#111111] dark:text-slate-100 placeholder:text-[#8c8c85] dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-[#161f38] focus:outline-none focus:ring-2 focus:ring-[#111111]/15 dark:focus:ring-sky-400/25 focus:border-[#111111]/40 dark:focus:border-sky-400/55 transition-all disabled:cursor-not-allowed disabled:opacity-50',
             error && 'border-rose-400 dark:border-rose-500/70 focus:border-rose-500 focus:ring-rose-500/20',
             className,
           )}

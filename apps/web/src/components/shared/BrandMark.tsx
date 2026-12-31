@@ -29,7 +29,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       {/* Theme-adaptive interlocking architectural mark — pure 24x24 geometric grid */}
       <span
         className={cn(
-          'inline-flex items-center justify-center bg-[#111111] text-white dark:bg-white dark:text-[#09090b] dark:shadow-[0_4px_18px_-6px_rgba(74,222,128,0.4)] shrink-0 transition-colors duration-200',
+          'inline-flex items-center justify-center bg-[#111111] text-white dark:bg-[#f1f5f9] dark:text-[#0b1020] dark:shadow-[0_6px_22px_-6px_rgba(56,189,248,0.5)] shrink-0 transition-colors duration-200',
           iconBox,
         )}
       >
@@ -61,14 +61,14 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
         <span className="flex flex-col leading-none">
           <span
             className={cn(
-              'font-semibold tracking-[-0.035em] text-[#111111] dark:text-stone-100 transition-colors duration-200',
+              'font-semibold tracking-[-0.035em] text-[#111111] dark:text-slate-100 transition-colors duration-200',
               wordSize,
             )}
           >
             Collaborators
           </span>
           {subtitle && (
-            <span className="text-[10px] font-medium text-[#73736e] dark:text-zinc-400 tracking-[0.01em] mt-[3px] transition-colors duration-200">
+            <span className="text-[10px] font-medium text-[#73736e] dark:text-slate-400 tracking-[0.01em] mt-[3px] transition-colors duration-200">
               {subtitle}
             </span>
           )}

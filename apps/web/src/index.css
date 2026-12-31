@@ -28,20 +28,20 @@
   .dark {
     color-scheme: dark;
 
-    /* Dark Theme Canvas & Surface Tokens (Polished Obsidian-Emerald Atrium) */
-    --app-bg: #09090b;
-    --panel-muted: #18181c;
-    --text-primary: #f5f5f4;
-    --text-secondary: #a1a1aa;
-    --card-bg: #121215;
-    --card-border: rgba(255, 255, 255, 0.09);
-    --card-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    /* Dark Theme Canvas & Surface Tokens (Deep Midnight Slate & Ice) */
+    --app-bg: #0b1020;
+    --panel-muted: #161f38;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --card-bg: #11182c;
+    --card-border: rgba(148, 163, 184, 0.14);
+    --card-shadow: 0 18px 42px -18px rgba(2, 6, 23, 0.9), inset 0 1px 0 rgba(226, 232, 240, 0.06);
 
-    --deep-twilight: #ffffff;
-    --bright-teal-blue: #ffffff;
-    --turquoise-surf: #4ade80;
-    --frosted-blue: #102418;
-    --light-cyan: rgba(255, 255, 255, 0.06);
+    --deep-twilight: #f8fafc;
+    --bright-teal-blue: #38bdf8;
+    --turquoise-surf: #38bdf8;
+    --frosted-blue: rgba(56, 189, 248, 0.12);
+    --light-cyan: rgba(148, 163, 184, 0.08);
   }
 
   *, *::before, *::after {
@@ -77,8 +77,8 @@
 
   .dark body {
     background-image:
-      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(16, 82, 50, 0.22), transparent 65%),
-      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(255, 255, 255, 0.03), transparent 60%);
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.14), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 95% 10%, rgba(99, 102, 241, 0.1), transparent 60%);
     background-attachment: fixed;
   }
 
@@ -127,9 +127,9 @@
   .dark input:-webkit-autofill:hover,
   .dark input:-webkit-autofill:focus,
   .dark input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 40px #18181c inset !important;
-    -webkit-text-fill-color: #f5f5f4 !important;
-    caret-color: #4ade80 !important;
+    -webkit-box-shadow: 0 0 0 40px #161f38 inset !important;
+    -webkit-text-fill-color: #f1f5f9 !important;
+    caret-color: #38bdf8 !important;
   }
 }
 
@@ -208,8 +208,8 @@ body,
 }
 
 .dark .clay-stat-card:hover {
-  border-color: rgba(74, 222, 128, 0.28);
-  box-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(74, 222, 128, 0.08);
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 20px 44px -18px rgba(2, 6, 23, 0.95), 0 0 0 1px rgba(56, 189, 248, 0.12);
 }
 
 .clay-btn-primary {

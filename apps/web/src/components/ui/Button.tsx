@@ -28,15 +28,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary:
-        'bg-[#111111] text-white hover:bg-[#27272a] dark:bg-white dark:text-[#09090b] dark:hover:bg-stone-200 border border-transparent shadow-xs dark:shadow-[0_6px_20px_-6px_rgba(255,255,255,0.28)]',
+        'bg-[#111111] text-white hover:bg-[#27272a] dark:bg-[#38bdf8] dark:text-[#082f49] dark:hover:bg-[#7dd3fc] border border-transparent shadow-xs dark:shadow-[0_6px_22px_-6px_rgba(56,189,248,0.5)]',
       secondary:
-        'bg-[#f2f2f0] text-[#111111] hover:bg-[#e8e8e4] dark:bg-white/[0.08] dark:text-stone-100 dark:hover:bg-white/[0.14] border border-black/[0.04] dark:border-white/[0.08]',
+        'bg-[#f2f2f0] text-[#111111] hover:bg-[#e8e8e4] dark:bg-slate-400/[0.12] dark:text-slate-100 dark:hover:bg-slate-400/[0.2] border border-black/[0.04] dark:border-slate-400/[0.14]',
       outline:
-        'border border-black/[0.1] dark:border-white/[0.14] bg-white dark:bg-[#121215] text-[#111111] dark:text-stone-100 hover:bg-[#f7f7f5] dark:hover:bg-white/[0.06] dark:hover:border-white/[0.24] shadow-[0_1px_2px_rgba(17,17,17,0.03)]',
+        'border border-black/[0.1] dark:border-slate-400/[0.2] bg-white dark:bg-[#11182c] text-[#111111] dark:text-slate-100 hover:bg-[#f7f7f5] dark:hover:bg-slate-400/[0.08] dark:hover:border-sky-400/40 shadow-[0_1px_2px_rgba(17,17,17,0.03)]',
       ghost:
-        'text-[#6b6b66] dark:text-zinc-400 hover:bg-[#f2f2f0] dark:hover:bg-white/[0.08] hover:text-[#111111] dark:hover:text-white border border-transparent',
+        'text-[#6b6b66] dark:text-slate-400 hover:bg-[#f2f2f0] dark:hover:bg-slate-400/[0.1] hover:text-[#111111] dark:hover:text-slate-100 border border-transparent',
       danger:
-        'bg-rose-600 text-white hover:bg-rose-700 dark:bg-rose-500/90 dark:hover:bg-rose-500 border border-transparent shadow-xs dark:shadow-[0_6px_20px_-6px_rgba(244,63,94,0.35)]',
+        'bg-rose-600 text-white hover:bg-rose-700 dark:bg-rose-500/90 dark:hover:bg-rose-500 border border-transparent shadow-xs dark:shadow-[0_6px_20px_-6px_rgba(244,63,94,0.4)]',
     };
 
     const sizes = {
