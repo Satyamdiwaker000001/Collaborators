@@ -28,20 +28,20 @@
   .dark {
     color-scheme: dark;
 
-    /* Dark Theme Canvas & Surface Tokens (True Atrium Dark) */
-    --app-bg: #0e0e10;
-    --panel-muted: #18181b;
+    /* Dark Theme Canvas & Surface Tokens (Polished Obsidian-Emerald Atrium) */
+    --app-bg: #09090b;
+    --panel-muted: #18181c;
     --text-primary: #f5f5f4;
     --text-secondary: #a1a1aa;
-    --card-bg: #161619;
-    --card-border: rgba(255, 255, 255, 0.08);
-    --card-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+    --card-bg: #121215;
+    --card-border: rgba(255, 255, 255, 0.09);
+    --card-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 
     --deep-twilight: #ffffff;
     --bright-teal-blue: #ffffff;
-    --turquoise-surf: #63c96e;
-    --frosted-blue: #1c2c1e;
-    --light-cyan: rgba(255, 255, 255, 0.08);
+    --turquoise-surf: #4ade80;
+    --frosted-blue: #102418;
+    --light-cyan: rgba(255, 255, 255, 0.06);
   }
 
   *, *::before, *::after {
@@ -73,6 +73,13 @@
     -moz-osx-font-smoothing: grayscale;
     touch-action: manipulation;
     transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(16, 82, 50, 0.22), transparent 65%),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(255, 255, 255, 0.03), transparent 60%);
+    background-attachment: fixed;
   }
 
   #root {
@@ -114,6 +121,15 @@
     caret-color: #2563eb !important;
     border-radius: 9999px !important;
     font-family: inherit !important;
+  }
+
+  .dark input:-webkit-autofill,
+  .dark input:-webkit-autofill:hover,
+  .dark input:-webkit-autofill:focus,
+  .dark input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 40px #18181c inset !important;
+    -webkit-text-fill-color: #f5f5f4 !important;
+    caret-color: #4ade80 !important;
   }
 }
 
@@ -192,7 +208,8 @@ body,
 }
 
 .dark .clay-stat-card:hover {
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(74, 222, 128, 0.28);
+  box-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(74, 222, 128, 0.08);
 }
 
 .clay-btn-primary {
