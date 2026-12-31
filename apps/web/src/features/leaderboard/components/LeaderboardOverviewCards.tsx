@@ -43,16 +43,16 @@ export const LeaderboardOverviewCards: React.FC<LeaderboardOverviewCardsProps> =
 
   return (
     <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-      <div className="atrium-grad-violet rounded-3xl p-5 text-white flex flex-col justify-between min-h-[124px]">
+      <div className="atrium-grad-violet rounded-3xl p-5 text-[#111111] flex flex-col justify-between min-h-[124px]">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-medium text-white/85">Ranked</span>
+          <span className="text-xs font-semibold text-[#111111]/85">Ranked</span>
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/25">
             <Trophy className="w-3.5 h-3.5" />
           </span>
         </div>
         <div>
-          <p className="atrium-dot-num text-3xl font-bold tracking-tight mt-2">{rankedCount}</p>
-          <p className="text-[11px] text-white/75 mt-0.5">Active contributors</p>
+          <p className="atrium-dot-num text-3xl font-bold tracking-tight mt-2 text-[#111111]">{rankedCount}</p>
+          <p className="text-[11px] font-medium text-[#111111]/75 mt-0.5">Active contributors</p>
         </div>
       </div>
 
