@@ -40,6 +40,7 @@ export function createPublicProjectsRouter(): Router {
           id: true,
           name: true,
           description: true,
+          live_url: true,
           completed_at: true,
           project_team_assignments: {
             select: {
@@ -86,7 +87,7 @@ export function createPublicProjectsRouter(): Router {
         name: p.name,
         description: p.description || null,
         completedAt: p.completed_at ? new Date(p.completed_at).toISOString() : null,
-        liveUrl: null, // Reserved for public live deployment URL (never GitHub repo URL)
+        liveUrl: p.live_url || null, // Public live deployment URL only (never GitHub repo URL)
         teams: (p.project_team_assignments || [])
           .map((a: any) => a.teams)
           .filter(Boolean)

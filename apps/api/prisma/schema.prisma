@@ -1357,6 +1357,7 @@ model projects {
   description              String?
   status                   project_status             @default(PLANNING)
   github_repository_url    String?
+  live_url                 String?
   start_date               DateTime?                  @db.Date
   target_end_date          DateTime?                  @db.Date
   completed_at             DateTime?                  @db.Timestamptz(6)
