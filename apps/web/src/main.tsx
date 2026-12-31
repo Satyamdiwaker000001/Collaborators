@@ -32,7 +32,8 @@ if (import.meta.env.PROD) {
   });
 
   document.addEventListener('keydown', (e) => {
-    const key = e.key.toLowerCase();
+    const key = typeof e.key === 'string' ? e.key.toLowerCase() : '';
+    if (!key) return;
     const blockedShortcut =
       key === 'f12' ||
       (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
