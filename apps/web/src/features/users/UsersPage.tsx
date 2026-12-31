@@ -11,7 +11,8 @@ import { MemberHeader } from './components/MemberHeader';
 import { useAuthStore } from '@/features/auth/authStore';
 import { Roles, type Role } from '@/types';
 import { AccountStatuses, type AccountStatus, type UserItem } from '@/types/user.types';
-import { Edit, Shield, Eye, KeyRound } from 'lucide-react';
+import { Edit, Shield, Eye, KeyRound, Trash2, CheckCircle2, Ban } from 'lucide-react';
+import { apiClient } from '@/services/api/client';
 
 // Adaptive Person Collection Components
 import {
@@ -172,10 +173,29 @@ export function UsersPage() {
                   onClick: () => setEditingUser(user),
                 },
                 {
-                  id: 'status',
-                  label: 'Manage Status Lifecycle',
-                  icon: <Shield className="w-3.5 h-3.5" />,
-                  onClick: () => setStatusUser(user),
+                  id: 'toggle-status',
+                  label:
+                    user.accountStatus === AccountStatuses.ACTIVE
+                      ? 'Suspend (Make Inactive)'
+                      : 'Activate (Make Active)',
+                  icon:
+                    user.accountStatus === AccountStatuses.ACTIVE ? (
+                      <Ban className="w-3.5 h-3.5" />
+                    ) : (
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                    ),
+                  onClick: async () => {
+                    const nextStatus =
+                      user.accountStatus === AccountStatuses.ACTIVE
+                        ? AccountStatuses.SUSPENDED
+                        : AccountStatuses.ACTIVE;
+                    try {
+                      await apiClient.patch(`/users/${user.id}/status`, { status: nextStatus });
+                      await refetch();
+                    } catch (err: any) {
+                      alert(err?.error?.message || err?.message || 'Failed to update status');
+                    }
+                  },
                 },
                 {
                   id: 'reset-password',
@@ -183,6 +203,28 @@ export function UsersPage() {
                   icon: <KeyRound className="w-3.5 h-3.5" />,
                   onClick: () => setResetPasswordUser(user),
                 },
+                ...(user.id !== currentUser?.id
+                  ? [
+                      {
+                        id: 'delete-permanently',
+                        label: 'Delete Permanently',
+                        icon: <Trash2 className="w-3.5 h-3.5 text-rose-500" />,
+                        danger: true,
+                        onClick: async () => {
+                          const ok = window.confirm(
+                            `Permanently delete "${displayName}" (${user.email})?\n\nThis removes all profile, session, notification, and login data from the database. This cannot be undone.`,
+                          );
+                          if (!ok) return;
+                          try {
+                            await apiClient.delete(`/users/${user.id}`);
+                            await refetch();
+                          } catch (err: any) {
+                            alert(err?.error?.message || err?.message || 'Failed to delete user');
+                          }
+                        },
+                      },
+                    ]
+                  : []),
               ]
             : []),
         ],
