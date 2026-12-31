@@ -14,10 +14,14 @@ export const SESSION_ELIGIBLE_ROLES: ReadonlySet<Role> = new Set([
 export const SESSION_POLICY = {
   /** Each eligible user can hold only one active login session at a time. */
   SINGLE_SESSION_PER_USER: true,
-  /** Inactivity timeout in milliseconds (default: 120 seconds). */
+  /**
+   * Backend Redis hard inactivity safety cap (default: 180 seconds).
+   * Intentionally higher than frontend's 90s SessionIdleGuard so the 5s warning
+   * countdown ALWAYS displays before any forced logout.
+   */
   IDLE_TIMEOUT_MS: Math.max(
     15_000,
-    Number(process.env.SESSION_IDLE_TIMEOUT_SECONDS || 120) * 1000,
+    Number(process.env.SESSION_IDLE_TIMEOUT_SECONDS || 180) * 1000,
   ),
 } as const;
 
