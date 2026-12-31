@@ -161,8 +161,8 @@ export const AdminExecutiveDashboard: React.FC = () => {
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-white/95">Overall Progress</span>
-            <span className="h-7 w-7 rounded-full bg-white/90 text-[#111111] inline-flex items-center justify-center">
-              <ArrowUpRight className="w-3.5 h-3.5" />
+            <span className="h-7 w-7 rounded-full bg-white/90 dark:bg-[#111111] text-[#111111] dark:text-white inline-flex items-center justify-center">
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#111111] dark:text-white" />
             </span>
           </div>
           <div className="space-y-1.5">
@@ -180,8 +180,8 @@ export const AdminExecutiveDashboard: React.FC = () => {
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-white/95">Overdue Risk</span>
-            <span className="h-7 w-7 rounded-full bg-white/90 text-[#111111] inline-flex items-center justify-center">
-              <ArrowUpRight className="w-3.5 h-3.5" />
+            <span className="h-7 w-7 rounded-full bg-white/90 dark:bg-[#111111] text-[#111111] dark:text-white inline-flex items-center justify-center">
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#111111] dark:text-white" />
             </span>
           </div>
           <div className="space-y-1.5">
