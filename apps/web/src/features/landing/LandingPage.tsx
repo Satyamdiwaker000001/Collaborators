@@ -41,17 +41,19 @@ const HEAD_OF_SDC = {
 
 const FOUNDERS_OF_SDC = [
   {
-    initials: 'F1',
-    photoUrl: '' as string, // e.g. '/team/founder-1.jpg'
-    name: 'Founder One',
+    initials: 'AY',
+    photoUrl:
+      'https://frfzucbqqeyngpywxgot.supabase.co/storage/v1/object/public/public-photos/founders/Ayush.jpg',
+    name: 'Ayush',
     role: 'Co-Founder & Lead Architect',
     term: 'Cohort 2022–26',
     github: 'https://github.com/Satyamdiwaker000001',
   },
   {
-    initials: 'F2',
-    photoUrl: '' as string, // e.g. '/team/founder-2.jpg'
-    name: 'Founder Two',
+    initials: 'TU',
+    photoUrl:
+      'https://frfzucbqqeyngpywxgot.supabase.co/storage/v1/object/public/public-photos/founders/Tushar.jpg',
+    name: 'Tushar',
     role: 'Co-Founder & Engineering Lead',
     term: 'Cohort 2022–26',
     github: 'https://github.com',
