@@ -6,8 +6,9 @@
 
 # Collaborators
 <div>
-   <img src="apps/web/public/organizations/RBMI.svg" alt="RBMI Group" height="46" />
+  <img src="apps/web/public/organizations/RBCET.jpg" alt="RBCET" height="46" />
   &nbsp;&nbsp;&nbsp;
+  <img src="apps/web/public/organizations/sdc_logo.png" alt="Software Development Cell" height="46" />
 </div>
 
 **Engineering Workspace, Project Management & Recruitment Platform**
