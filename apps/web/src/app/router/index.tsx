@@ -1,34 +1,42 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { AppLayout } from '@/components/layout';
 import { ProtectedRoute } from './ProtectedRoute';
-import { DashboardPage } from '@/features/dashboard/DashboardPage';
-import { LoginPage } from '@/features/auth/LoginPage';
-import { AuthVerifiedPage } from '@/features/auth/AuthVerifiedPage';
-import { UnauthorizedPage } from '@/features/auth/UnauthorizedPage';
-import { NotFoundPage } from '@/features/auth/NotFoundPage';
-import { UsersPage } from '@/features/users/UsersPage';
-import { TeamsPage } from '@/features/teams/TeamsPage';
-import { TeamDetailPage } from '@/features/teams/TeamDetailPage';
-import { ProjectsPage } from '@/features/projects/ProjectsPage';
-import { ProjectDetailPage } from '@/features/projects/ProjectDetailPage';
-import { ProgressTrackerPage } from '@/features/projects/ProgressTrackerPage';
-import { MilestonesPage } from '@/features/milestones/MilestonesPage';
-import { TasksPage } from '@/features/tasks/TasksPage';
-import { TaskDetailPage } from '@/features/tasks/TaskDetailPage';
-import { AssessmentsPage } from '@/features/assessments/AssessmentsPage';
-import { CandidatePortalPage } from '@/features/assessments/CandidatePortalPage';
-import { RecruitmentPage } from '@/features/recruitment/RecruitmentPage';
-import { SettingsPage } from '@/features/settings/SettingsPage';
-import { NotificationsPage } from '@/features/notifications/NotificationsPage';
-import { SubmissionsPage } from '@/features/tasks/SubmissionsPage';
-import { ReviewsPage } from '@/features/tasks/ReviewsPage';
-import { ReportsPage } from '@/features/projects/ReportsPage';
-import { LeaderboardPage } from '@/features/leaderboard/LeaderboardPage';
-import { AnalyticsPage } from '@/features/analytics/AnalyticsPage';
-import { NoticePage } from '@/features/notice/NoticePage';
-import { LandingPage } from '@/features/landing/LandingPage';
 import { Roles } from '@/types';
+
+const PageFallback: React.FC = () => (
+  <div className="min-h-[40vh] w-full flex items-center justify-center">
+    <div className="h-6 w-6 rounded-full border-2 border-black/15 dark:border-white/20 border-t-[#111111] dark:border-t-white animate-spin" />
+  </div>
+);
+
+// Route-level lazy loading for fast initial load & smaller chunks
+const DashboardPage = lazy(() => import('@/features/dashboard/DashboardPage').then((m) => ({ default: m.DashboardPage })));
+const LoginPage = lazy(() => import('@/features/auth/LoginPage').then((m) => ({ default: m.LoginPage })));
+const AuthVerifiedPage = lazy(() => import('@/features/auth/AuthVerifiedPage').then((m) => ({ default: m.AuthVerifiedPage })));
+const UnauthorizedPage = lazy(() => import('@/features/auth/UnauthorizedPage').then((m) => ({ default: m.UnauthorizedPage })));
+const NotFoundPage = lazy(() => import('@/features/auth/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
+const UsersPage = lazy(() => import('@/features/users/UsersPage').then((m) => ({ default: m.UsersPage })));
+const TeamsPage = lazy(() => import('@/features/teams/TeamsPage').then((m) => ({ default: m.TeamsPage })));
+const TeamDetailPage = lazy(() => import('@/features/teams/TeamDetailPage').then((m) => ({ default: m.TeamDetailPage })));
+const ProjectsPage = lazy(() => import('@/features/projects/ProjectsPage').then((m) => ({ default: m.ProjectsPage })));
+const ProjectDetailPage = lazy(() => import('@/features/projects/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage })));
+const ProgressTrackerPage = lazy(() => import('@/features/projects/ProgressTrackerPage').then((m) => ({ default: m.ProgressTrackerPage })));
+const MilestonesPage = lazy(() => import('@/features/milestones/MilestonesPage').then((m) => ({ default: m.MilestonesPage })));
+const TasksPage = lazy(() => import('@/features/tasks/TasksPage').then((m) => ({ default: m.TasksPage })));
+const TaskDetailPage = lazy(() => import('@/features/tasks/TaskDetailPage').then((m) => ({ default: m.TaskDetailPage })));
+const AssessmentsPage = lazy(() => import('@/features/assessments/AssessmentsPage').then((m) => ({ default: m.AssessmentsPage })));
+const CandidatePortalPage = lazy(() => import('@/features/assessments/CandidatePortalPage').then((m) => ({ default: m.CandidatePortalPage })));
+const RecruitmentPage = lazy(() => import('@/features/recruitment/RecruitmentPage').then((m) => ({ default: m.RecruitmentPage })));
+const SettingsPage = lazy(() => import('@/features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })));
+const NotificationsPage = lazy(() => import('@/features/notifications/NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
+const SubmissionsPage = lazy(() => import('@/features/tasks/SubmissionsPage').then((m) => ({ default: m.SubmissionsPage })));
+const ReviewsPage = lazy(() => import('@/features/tasks/ReviewsPage').then((m) => ({ default: m.ReviewsPage })));
+const ReportsPage = lazy(() => import('@/features/projects/ReportsPage').then((m) => ({ default: m.ReportsPage })));
+const LeaderboardPage = lazy(() => import('@/features/leaderboard/LeaderboardPage').then((m) => ({ default: m.LeaderboardPage })));
+const AnalyticsPage = lazy(() => import('@/features/analytics/AnalyticsPage').then((m) => ({ default: m.AnalyticsPage })));
+const NoticePage = lazy(() => import('@/features/notice/NoticePage').then((m) => ({ default: m.NoticePage })));
+const LandingPage = lazy(() => import('@/features/landing/LandingPage').then((m) => ({ default: m.LandingPage })));
 
 export const router = createBrowserRouter([
   // 1. Root and Public routes (Standalone, completely outside AppLayout)
@@ -261,5 +269,9 @@ export const router = createBrowserRouter([
 ]);
 
 export const AppRouter: React.FC = () => {
-  return <RouterProvider router={router} />;
+  return (
+    <Suspense fallback={<PageFallback />}>
+      <RouterProvider router={router} />
+    </Suspense>
+  );
 };
