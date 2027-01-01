@@ -191,17 +191,21 @@ export const MemberWorkspaceDashboard: React.FC = () => {
           )}
         </section>
 
-        <div className="lg:col-span-5 grid grid-cols-1 gap-4">
-          <div className="atrium-grad-green rounded-3xl p-5 text-white flex flex-col justify-between min-h-[160px] shadow-xs">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold">{primaryProject?.name || 'Project Progress'}</span>
-              <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#15803d]">
+        <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 min-w-0">
+          <div className="atrium-grad-green rounded-3xl p-4 sm:p-5 text-[#111111] flex flex-col justify-between min-h-[148px] sm:min-h-[160px] shadow-xs min-w-0 overflow-hidden">
+            <div className="flex items-center justify-between gap-2 min-w-0">
+              <span className="text-xs font-semibold text-[#111111]/90 truncate min-w-0">
+                {primaryProject?.name || 'Project Progress'}
+              </span>
+              <span className="rounded-full bg-[#111111] px-2.5 py-0.5 text-[10px] font-bold text-white shrink-0">
                 Live
               </span>
             </div>
-            <div className="flex items-baseline gap-2">
-              <p className="atrium-dot-num text-5xl font-bold leading-none">{primaryProgress}</p>
-              <span className="text-sm font-semibold text-white/90">% goal reached</span>
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mt-3">
+              <p className="atrium-dot-num text-4xl sm:text-5xl font-bold leading-none text-[#111111]">
+                {primaryProgress}
+              </p>
+              <span className="text-xs sm:text-sm font-semibold text-[#111111]/80">% goal reached</span>
             </div>
           </div>
 
