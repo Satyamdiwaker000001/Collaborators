@@ -1,14 +1,17 @@
 <div align="center">
 
 <p>
-  <img src="apps/web/public/organizations/RBMI.svg" alt="RBMI Group" height="46" />
-  &nbsp;&nbsp;&nbsp;
   <img src="apps/web/public/logo-light.svg" alt="Collaborators" height="46" />
 </p>
 
 # Collaborators
+<div>
+   <img src="apps/web/public/organizations/RBMI.svg" alt="RBMI Group" height="46" />
+  &nbsp;&nbsp;&nbsp;
+</div>
 
-**Engineering Workspace, Project Management & Recruitment Platform**  
+**Engineering Workspace, Project Management & Recruitment Platform**
+
 *Software Development Cell (SDC) · Nucleus Cell · RBCET · RBMI Group of Institutions*
 
 </div>
